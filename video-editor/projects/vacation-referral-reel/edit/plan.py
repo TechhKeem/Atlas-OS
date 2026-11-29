@@ -10,23 +10,23 @@ def wt(lab, text, nth=0):
     return [w["start"] for w in W if w["label"] == lab and re.sub(r"[^\w$]", "", w["text"]).lower() == text.lower()][nth]
 END0 = round(en("bye") + 0.3, 2)
 TOTAL = round(END0 + 5.0, 2)
-# (kind, key, out_start, out_end, media_start, natural_audio_volume)   kind: face | clip | photo | end
+# (kind, key, out_start, out_end, media_start, clip_volume)  — always 0: b-roll is muted (Hakeem's rule)   kind: face | clip | photo | end
 PIC = [
     ("face", "aroll", 0.0, wt("hook", "anywhere"), None, 0),
-    ("clip", "IMG_2885", wt("hook", "anywhere"), wt("hook", "im"), 18.0, 0.08),          # takeoff: "anywhere in the world"
+    ("clip", "IMG_2885", wt("hook", "anywhere"), wt("hook", "im"), 18.0, 0),          # takeoff: "anywhere in the world"
     ("face", "aroll", wt("hook", "im"), st("name"), None, 0),                              # "I'm serious."
     ("clip", "IMG_0635", st("name"), st("goal"), 10.0, 0),                                 # moderating on stage: "My name is Finance Keem"
     ("face", "aroll", st("goal"), wt("goal", "celebrated"), None, 0),
-    ("clip", "IMG_2935", wt("goal", "celebrated"), st("sent"), 0.8, 0.14),                 # toast: "celebrated"
+    ("clip", "IMG_2935", wt("goal", "celebrated"), st("sent"), 0.8, 0),                 # toast: "celebrated"
     ("face", "aroll", st("sent"), wt("sent", "all"), None, 0),                             # his real text screenshots: Santorini / Hawaii
-    ("clip", "a410c7cc", wt("sent", "all"), st("secret"), 1.5, 0.10),                      # rooftop with friends: "helped me in business"
+    ("clip", "a410c7cc", wt("sent", "all"), st("secret"), 1.5, 0),                      # rooftop with friends: "helped me in business"
     ("face", "aroll", st("secret"), st("help"), None, 0),                                  # "keeping this a secret"
-    ("clip", "IMG_7079", st("help"), wt("help", "i"), 0.0, 0.06),                          # palm-lined street
+    ("clip", "IMG_7079", st("help"), wt("help", "i"), 0.0, 0),                          # palm-lined street
     ("clip", "IMG_7104", wt("help", "i"), st("refer"), 1.5, 0),                            # hillside view: "send you two on a vacation"
     ("photo", "IMG_1734", st("refer"), wt("refer", "or"), 0, 0),                           # in the water: "the people you refer me to"
-    ("clip", "IMG_2903", wt("refer", "or"), st("reach"), 0.0, 0.10),                       # plaza fountain: "any other vacation"
+    ("clip", "IMG_2903", wt("refer", "or"), st("reach"), 0.0, 0),                       # plaza fountain: "any other vacation"
     ("face", "aroll", st("reach"), wt("reach", "or"), None, 0),
-    ("clip", "88D8E05D", wt("reach", "or"), st("simple"), 12.5, 0.06),                     # community event, older guests: "someone retiring"
+    ("clip", "88D8E05D", wt("reach", "or"), st("simple"), 12.5, 0),                     # community event, older guests: "someone retiring"
     ("face", "aroll", st("simple"), st("outro"), None, 0),                                 # "That's it."
     ("clip", "IMG_6399", st("outro"), wt("outro", "and"), 12.0, 0),                        # on the Wealth Summit panel
     ("clip", "IMG_8803", wt("outro", "and"), st("bye"), 30.0, 0),                          # rooftop interview, camera crew

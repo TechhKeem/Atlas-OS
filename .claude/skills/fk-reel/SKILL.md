@@ -8,13 +8,16 @@ description: Make a Finance Keem (FK Management) Instagram/TikTok reel end to en
 Distilled from three reference reels Hakeem picked (Drive **Video Edits / Launch Video / Content Examples**,
 `1yiXEaNbAH6Xb11VduRUs3UMsA2ltRtJG`; breakdown in `references/examples.md`) plus the house rules in the repo's
 `CLAUDE.md` (fonts, colours, Drive folders). The working reference build is
-`video-editor/projects/same-million-reel/edit3/` (talking head + inserts + own animations) — copy `plan.py`,
+`video-editor/projects/vacation-referral-reel/edit/` (talking head + vacation/Authority inserts; voice-only `finish.sh`)
+and `video-editor/projects/same-million-reel/edit3/` (talking head + inserts + own animations) — copy `plan.py`,
 `build_aroll.py`, `prep_inserts.py`, `build_hf.py`, `finish.sh`.
 
 ## Hard rules (always)
 
 1. **No music by default.** Add a bed only when Hakeem asks for one (then: `video-editor/tools/*.py`, ducked
    ~12 dB under voice, `mix.sh` pattern).
+1a. **Mute every b-roll clip.** The soundtrack is Hakeem's voice only: insert clips carry no audio (`muted`, clip volume 0),
+   and `finish.sh` builds the final mix from `vo.wav` alone, never from the render's mixed track.
 2. **Every word on screen is Outfit** (Hakeem's "Deco"). Titles 600, captions 600, body 300–400, numbers 700.
 3. **Brand colours exactly:** sage `#5CA581`, charcoal `#20252D`, white `#FFFFFF` (tints: platinum `#C1C4C8`,
    soft white `#F6F7F9`).
@@ -58,8 +61,7 @@ Distilled from three reference reels Hakeem picked (Drive **Video Edits / Launch
   colours — see `same-million-reel/edit3/build_hf.py`.
 - **One text layer most of the time:** captions only (no bounce, a 0.06 s fade), the hook title above his head, cards
   live inside the animations. No section labels over footage.
-- **Natural clip audio** at ~0.10–0.12 volume under his voice where it adds life (kids, crowd, Topgolf); never music
-  unless he asks.
+- **No clip audio:** b-roll is always muted (Hard rule 1a); only his voice is heard.
 - **Handmade touches:** one consistent light grade on every clip (`eq` contrast 1.04 / saturation 1.06 + slight warmth),
   one slow-motion moment (the end card), punch-ins instead of fake camera moves.
 - **Reuse his spoken lines:** intros and CTAs often already exist in other recordings (e.g. the "comment PLAN, I'll reach
