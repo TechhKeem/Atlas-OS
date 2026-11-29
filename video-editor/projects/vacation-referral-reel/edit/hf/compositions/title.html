@@ -1,0 +1,20 @@
+<template>
+  <style>
+
+    #root { position: absolute; inset: 0; font-family: 'Outfit', sans-serif; color: #FFFFFF; }
+    .glass { background: linear-gradient(140deg, rgba(92,165,129,0.9), rgba(32,37,45,0.94)); border: 2px solid rgba(255,255,255,0.36);
+              backdrop-filter: blur(20px); border-radius: 30px; box-shadow: 0 18px 44px rgba(0,0,0,0.35); }
+    .box { display: inline-block; background: #20252D; color: #FFFFFF; border-radius: 22px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+    .hl { color: #8FD6AE; }
+
+
+  </style>
+  <div id="root" data-composition-id="title" data-width="1080" data-height="1920">
+    <div style="position:absolute; left:100px; right:180px; top:330px; text-align:center"><div class="box" id="tt" style="padding:14px 28px; font-weight:600; font-size:50px; line-height:1.15"><svg width="38" height="38" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-8px"><path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5z"/></svg> Anywhere in the world.<br><span class="hl">On me.</span></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#tt", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 0.02);
+    window.__timelines["title"] = tl;
+  </script>
+</template>
