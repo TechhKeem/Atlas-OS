@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin:0; padding:0; box-sizing:border-box; }
+      html, body { width:1080px; height:1920px; overflow:hidden; background:#20252D; }
+      #root { position:relative; width:100%; height:100%; background:#20252D; overflow:hidden; }
+      #vig { position:absolute; inset:0; z-index:2; pointer-events:none; background: radial-gradient(130% 90% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.45) 100%); }
+      #fadeout { position:absolute; inset:0; z-index:9; background:#000; opacity:0; pointer-events:none; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="12.0" data-width="1080" data-height="1920">
+      <video id="s0" class="clip" src="assets/s0.mp4" data-start="0.00" data-duration="2.40" data-track-index="0" muted playsinline style="position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; z-index:1; transform-origin:50% 45%"></video>
+      <video id="s1" class="clip" src="assets/s1.mp4" data-start="2.40" data-duration="2.40" data-track-index="0" muted playsinline style="position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; z-index:1; transform-origin:50% 45%"></video>
+      <video id="s2" class="clip" src="assets/s2.mp4" data-start="4.80" data-duration="2.40" data-track-index="0" muted playsinline style="position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; z-index:1; transform-origin:50% 45%"></video>
+      <video id="s3" class="clip" src="assets/s3.mp4" data-start="7.20" data-duration="2.40" data-track-index="0" muted playsinline style="position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; z-index:1; transform-origin:50% 45%"></video>
+      <video id="s4" class="clip" src="assets/s4.mp4" data-start="9.60" data-duration="2.40" data-track-index="0" muted playsinline style="position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; z-index:1; transform-origin:50% 45%"></video>
+      <div id="vig"></div>
+      <div id="fadeout"></div>
+      <audio id="music" class="clip" src="assets/music.m4a" data-start="0" data-duration="12.0" data-track-index="2" data-volume="1"></audio>
+      <div id="text" data-composition-id="text" data-composition-src="compositions/text.html" data-start="0" data-duration="12.0" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:6"></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s0", { scale: 1.0 }, { scale: 1.07, duration: 2.4, ease: "none" }, 0.00);
+      tl.fromTo("#s1", { scale: 1.0 }, { scale: 1.07, duration: 2.4, ease: "none" }, 2.40);
+      tl.fromTo("#s2", { scale: 1.0 }, { scale: 1.07, duration: 2.4, ease: "none" }, 4.80);
+      tl.fromTo("#s3", { scale: 1.0 }, { scale: 1.07, duration: 2.4, ease: "none" }, 7.20);
+      tl.fromTo("#s4", { scale: 1.0 }, { scale: 1.07, duration: 2.4, ease: "none" }, 9.60);
+      tl.fromTo("#fadeout", { opacity: 1 }, { opacity: 0, duration: 0.5, ease: "power2.out" }, 0);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
