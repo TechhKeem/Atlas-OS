@@ -53,6 +53,8 @@ and `video-editor/projects/same-million-reel/edit3/` (talking head + inserts + o
 
 - **His face is the backbone when it exists.** Search the library for an on-camera take of the script (the transcripts in
   `video-editor/projects/clip-library/review/*.json` make this a grep) before building a voice-over over stills.
+- **Prefer clips no earlier reel has used** (check the other projects' `plan.py` / `prep*.py`); Hakeem notices repeats
+  across reels too.
 - **Every library clip appears once per reel.** If the material runs out, make an animation instead of repeating a clip.
 - **Cut on his words, not on a timer:** inserts start on the noun they illustrate, punch-ins land on emphasis words,
   a beat of near-stillness before the quotable line. Long inserts (> 4.5 s) get one punch-in halfway.

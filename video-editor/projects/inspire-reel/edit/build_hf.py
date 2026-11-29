@@ -4,8 +4,8 @@ import os
 E = os.path.dirname(os.path.abspath(__file__)); HF = os.path.join(E, "hf")
 WD, HT, TOTAL, SLOT = 1080, 1920, 12.0, 2.4
 SAGE_L, CHAR = "#8FD6AE", "#20252D"
-LINES = [("One day,", 100, 300, "left"), ("your paycheck <span class='hl'>stops.</span>", 100, 310, "left"),
-         ("Your life <span class='hl'>doesn't.</span>", 260, 300, "left"), ("Build the <span class='hl'>income</span>", 0, 330, "center"),
+LINES = [("One day,", 100, 300, "left"), ("your paycheck <span class='hl'>stops.</span>", 100, 300, "left"),
+         ("Your life<br><span class='hl'>doesn't.</span>", 560, 300, "left"), ("Build the <span class='hl'>income</span>", 0, 330, "center"),
          ("that outlives<br>the <span class='hl'>job.</span>", 0, 360, "center")]
 for f in os.listdir(os.path.join(HF, "compositions")): os.remove(os.path.join(HF, "compositions", f))
 blocks, js = [], []
@@ -38,7 +38,8 @@ open(os.path.join(HF, "compositions", "text.html"), "w").write(f"""<template>
 """)
 style = f"position:absolute; left:0; top:0; width:{WD}px; height:{HT}px; object-fit:cover; z-index:1; transform-origin:50% 45%"
 vids = "\n".join(f'      <video id="s{i}" class="clip" src="assets/s{i}.mp4" data-start="{i * SLOT:.2f}" data-duration="{SLOT:.2f}" data-track-index="0" muted playsinline style="{style}"></video>' for i in range(5))
-push = "\n".join(f'      tl.fromTo("#s{i}", {{ scale: 1.0 }}, {{ scale: 1.07, duration: {SLOT}, ease: "none" }}, {i * SLOT:.2f});' for i in range(5))
+DY = {}   # shot 3 (birthday candle): slide the frame down so the text sits over the window, not his head
+push = "\n".join(f'      tl.fromTo("#s{i}", {{ scale: {1.3 if i in DY else 1.0}, y: {DY.get(i, 0)} }}, {{ scale: {1.34 if i in DY else 1.07}, y: {DY.get(i, 0)}, duration: {SLOT}, ease: "none" }}, {i * SLOT:.2f});' for i in range(5))
 open(os.path.join(HF, "index.html"), "w").write(f"""<!doctype html>
 <html lang="en">
   <head>

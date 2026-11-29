@@ -26,11 +26,11 @@
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo("#s0", { scale: 1.0 }, { scale: 1.07, duration: 2.4, ease: "none" }, 0.00);
-      tl.fromTo("#s1", { scale: 1.0 }, { scale: 1.07, duration: 2.4, ease: "none" }, 2.40);
-      tl.fromTo("#s2", { scale: 1.0 }, { scale: 1.07, duration: 2.4, ease: "none" }, 4.80);
-      tl.fromTo("#s3", { scale: 1.0 }, { scale: 1.07, duration: 2.4, ease: "none" }, 7.20);
-      tl.fromTo("#s4", { scale: 1.0 }, { scale: 1.07, duration: 2.4, ease: "none" }, 9.60);
+      tl.fromTo("#s0", { scale: 1.0, y: 0 }, { scale: 1.07, y: 0, duration: 2.4, ease: "none" }, 0.00);
+      tl.fromTo("#s1", { scale: 1.0, y: 0 }, { scale: 1.07, y: 0, duration: 2.4, ease: "none" }, 2.40);
+      tl.fromTo("#s2", { scale: 1.0, y: 0 }, { scale: 1.07, y: 0, duration: 2.4, ease: "none" }, 4.80);
+      tl.fromTo("#s3", { scale: 1.0, y: 0 }, { scale: 1.07, y: 0, duration: 2.4, ease: "none" }, 7.20);
+      tl.fromTo("#s4", { scale: 1.0, y: 0 }, { scale: 1.07, y: 0, duration: 2.4, ease: "none" }, 9.60);
       tl.fromTo("#fadeout", { opacity: 1 }, { opacity: 0, duration: 0.5, ease: "power2.out" }, 0);
       window.__timelines["main"] = tl;
     </script>

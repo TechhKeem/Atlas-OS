@@ -2,7 +2,7 @@
 import os, subprocess
 E = os.path.dirname(os.path.abspath(__file__)); RAW = os.path.join(E, "..", "..", "clip-library", "raw"); A = os.path.join(E, "hf", "assets")
 SLOT = 2.4; SPEED = 0.7
-SHOTS = [("IMG_7104", 1.0), ("8A2EAFA9", 67.5), ("IMG_5362", 0.8), ("IMG_0635", 10.0), ("IMG_2885", 20.0)]
+SHOTS = [("IMG_6362", 0.6), ("IMG_8362", 6.8), ("IMG_3051", 2.7), ("IMG_6409", 40.0), ("IMG_2886", 1.0)]
 TM = "zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p,"
 for i, (key, ms) in enumerate(SHOTS):
     f = [os.path.join(RAW, x) for x in os.listdir(RAW) if key in x]

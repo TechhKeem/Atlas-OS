@@ -9,3 +9,8 @@ per shot clear of people: "One day," / "your paycheck stops." / "Your life doesn
 "that outlives the job." + FK MANAGEMENT mark. Shots: hillside (IMG_7104), closing the laptop (8A2EAFA9 @67.5),
 cornhole with his son (IMG_5362), on stage at Wealth Summit (IMG_0635), takeoff at golden hour (IMG_2885).
 B-roll muted; music only (requested). −14.5 LUFS.
+
+**v2 (Hakeem: "use new videos that you haven't yet used"):** all five shots swapped for clips no reel has used —
+walking the courtyard at golden hour (IMG_6362), empty desk with the monitor off (IMG_8362), birthday dessert with a
+candle (IMG_3051 @2.7, line on the window side), Creating Financial Wellness panel (IMG_6409 @40), wing over the clouds
+(IMG_2886). Same lines and score.
