@@ -63,6 +63,9 @@ charcoal is `#20252D`.
 
 **Reel titles, step labels and captions:** Outfit (Deco) text in a `#20252D` rounded box so it reads on any footage;
 white text; the one keyword per caption highlighted in sage `#5CA581`. Glass widgets stay Hakeem's signature.
+**Bold style (default since 2026-11-30):** money words in captions pop as big Outfit 800 sage caps under the caption
+line ("punch word"); glass cards show one huge Outfit 800 number; the CTA is "COMMENT / PLAN" in big Outfit 800 inside the
+glass card. When a bold card is on screen, captions sit in the lower third. Captions and big text never cover his face.
 
 ## Carousel style rules (Hakeem's standing preferences)
 

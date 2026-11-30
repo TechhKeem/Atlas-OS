@@ -21,7 +21,8 @@ and `video-editor/projects/same-million-reel/edit3/` (talking head + inserts + o
 2. **Every word on screen is Outfit** (Hakeem's "Deco"). Titles 600, captions 600, body 300–400, numbers 700.
 3. **Brand colours exactly:** sage `#5CA581`, charcoal `#20252D`, white `#FFFFFF` (tints: platinum `#C1C4C8`,
    soft white `#F6F7F9`).
-4. **Captions always on**, in a `#20252D` rounded box, white text, **one keyword per caption in sage `#5CA581`**.
+4. **Captions always on**, in a `#20252D` rounded box, white text, **one keyword per caption in sage `#5CA581`**; money
+   words get the big bold "punch word" treatment (§4d).
    Titles / step labels use the same box style.
 5. **CTA is "Comment <WORD>"**, never "DM me" (comments boost reach). Freebie = the free retirement quiz at
    **hello.financekeem.com**. Keyword is **PLAN** (Hakeem’s choice) unless he names another for a specific reel.
@@ -174,7 +175,15 @@ Reference build: `video-editor/projects/quote-reel/edit/build_hf.py`.
   every shot's frames: if his face sits where the text would go, move the text (lower third / top band / other side)
   or shift the shot; never let it overlap eyes, nose or mouth.
 - Mockups of all options: `video-editor/projects/style-lab/mock.py` (renders panels on real frames).
-- Still open with Hakeem: caption style A (punch word) vs B (bold statement), and CTA "bold in glass" vs "bold, no card".
+- **Captions = style A "punch word":** normal captions stay small (Outfit 600 ~48–52 px, `#20252D` box, white). On the few
+  money/payoff words (a place, a number, "income", "for life", the CTA keyword) the word appears **big under the caption
+  line: Outfit 800 caps ~120–140 px, sage `#8FD6AE`, dark stroke (`-webkit-text-stroke: 3px #20252D; paint-order: stroke
+  fill`) + soft shadow, no box**. Use it sparingly, about 3–6 times per minute, so it lands. Same face rule: if the punch
+  word would touch his face, move the whole caption stack lower.
+- **CTA = "bold in glass":** wide glass card in the top band (left/right ~90 px), small caps question ("KNOW SOMEONE
+  RETIRING?"), **"COMMENT" Outfit 800 ~96 px white, "PLAN" Outfit 800 ~230 px sage** stacked, then "for my free retirement
+  quiz · hello.financekeem.com" small. Keep his face clear (shift the shot down if needed). Mockup: style-lab panel
+  `7_cta_glass`.
 
 ## 5. Glass widgets (Hakeem's signature — use 1–3 per reel)
 
