@@ -19,3 +19,22 @@ Reviewed 2026-11-27. Local copies: `video-editor/projects/reference-examples/` (
 `#20252D` box with Outfit and a sage `#5CA581` keyword (instead of white box / yellow word); "Comment" CTAs; freebie =
 free retirement quiz (hello.financekeem.com); no music unless he asks; locations per section when possible,
 otherwise b-roll from distinct settings.
+
+## Overlay + Explain (Hakeem's three best performers, reviewed 2026-11-30)
+
+Drive Content Examples: "Overlay + Explain" (88 s), "Overlay + Explain 2" (80 s), "Overlay + Explain 3" (79 s).
+
+| | 1. $1.3M CD vs pension | 2. "This lady is absolutely right" | 3. Roth IRA $250/paycheck |
+|---|---|---|---|
+| Act 1 — the source (0 → ~18–30 s) | Someone else's viral clip as a **floating card** (with its burned-in text "My 1M is making me 5k every month") over Hakeem's own face, Hakeem silent / reacting (hand on chin) | Viral clip of a woman explaining insurance companies, card on the left, Hakeem listening on the right (car) | Viral clip card (red background, bold claim text) on the left, Hakeem listening, hand on chin |
+| Turn line | "So $4,800 is not bad, but what if I could get you more money with the same safeties and guarantees?" | "Okay, this lady is absolutely right." | "First of all, he wasn't even using the 4% rule…" |
+| Act 2 — the explain | Talking head with a **proof screenshot on top half** (quote: guaranteed income $7,356/mo; payout table with the row highlighted) and his face in the bottom half | Full-screen talking head, plain | Full-screen talking head, hands moving |
+| Product | Private pension account vs CD/HYSA | Private pension account | Private pension account vs 4% rule; "No, I'm not talking about an IUL" |
+| Close | "This is Finance Keem, I do this every single day… DM me… I'll see you on the other side." | "…for the last six years… comment [word] and I'll message you" | "…DM me or click the link in my bio… I'll see you on the other side." |
+| Captions | small black-box word captions, mid-frame | none / minimal | none |
+| Cuts | 3 (source → explain → proof screen) | 1 | 3 |
+
+**Formula:** (1) open on a popular claim someone else made, shown as a card on top of Hakeem's silent reaction — the
+viewer gets the claim AND his skeptical face in frame 1; (2) one turn line (agree, correct, or "what if I told you…");
+(3) his explanation, ideally with a proof visual (quote screenshot / payout table / calculation) on the top half and
+his face below; (4) who it's for + "I do this every day" proof + CTA ("Comment PLAN") + "I'll see you on the other side."

@@ -84,7 +84,12 @@ and `video-editor/projects/same-million-reel/edit3/` (talking head + inserts + o
      (agree / correct / add the fiduciary view). Flag anything misleading he could debunk. Publish the list as a page
      (Artifact) so he can open it on his phone. Do not download or edit anyone's video at this step.
   2. When he sends back his recorded explanation (+ which source clip), edit it in the overlay + explain layout
-     (structure to match his three reference videos in Drive Content Examples once reviewed): the source clip as the
+     (see `references/examples.md` → "Overlay + Explain"): **Act 1** the source clip as a rounded floating card
+     (~55 % width, left/top) over his silent reaction shot, source audio up, credit "@creator" under the card;
+     **turn line** cut hard to his face; **Act 2** his explanation full-frame, and when he mentions numbers put a proof
+     visual (quote/payout table, or my own glass widget recreating it) on the top half with his face in the bottom half;
+     close on "who it's for → CTA Comment PLAN → I'll see you on the other side." Captions in house style; the source clip
+     keeps its own audio only in Act 1; the source clip as the
      overlay/visual, his explanation as the voice and face, captions in house style, credit the original creator on
      screen, keep the borrowed clip short and transformed (commentary), b-roll muted, no music unless asked.
 
