@@ -44,3 +44,6 @@ projects/**/edit3/hf/assets/*.m4a
 projects/**/hf/assets/
 projects/**/work-*/
 projects/**/photos/
+projects/style-lab/assets/
+projects/style-lab/panels/
+projects/style-lab/*.png
