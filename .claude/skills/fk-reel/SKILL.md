@@ -124,6 +124,13 @@ b-roll from a distinct setting so sections still feel different.
 3. **Captions** (chest height, bottom of box at y ≈ 1220): 2–4 words, white Outfit 600 ~52 px in a `#20252D` box
    (~88–100 % opacity), keyword in `#5CA581`. Group at punctuation; never over the end card.
 
+## 4b. Text-only / inspirational pieces (no voice)
+
+Hakeem's preferred look: **bold statement lines centred in the frame, spanning the width** — Outfit 800 (ship
+`outfit-latin-800-normal.woff2` with an `@font-face`), uppercase, white with the payoff word in sage, each line sized
+(measure with PIL) to ~940 px wide, stacked 1–2 rows, a soft charcoal band behind for legibility, no box. One statement per
+shot, each landing on a beat of the score. Reference: `video-editor/projects/inspire-reel/edit/build_hf.py`.
+
 ## 5. Glass widgets (Hakeem's signature — use 1–3 per reel)
 
 Prefer compact **ticker cards** (fixed ~196 px tall, ≤ 560 px wide): a kicker line (section label merged in, e.g.

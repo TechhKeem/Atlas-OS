@@ -4,24 +4,32 @@ import os
 E = os.path.dirname(os.path.abspath(__file__)); HF = os.path.join(E, "hf")
 WD, HT, TOTAL, SLOT = 1080, 1920, 12.0, 2.4
 SAGE_L, CHAR = "#8FD6AE", "#20252D"
-LINES = [("One day,", 100, 300, "left"), ("your paycheck <span class='hl'>stops.</span>", 100, 300, "left"),
-         ("Your life<br><span class='hl'>doesn't.</span>", 560, 300, "left"), ("Build the <span class='hl'>income</span>", 0, 330, "center"),
-         ("that outlives<br>the <span class='hl'>job.</span>", 0, 360, "center")]
+# Bold block lines, each sized (Outfit 800, measured) to span ~940 px of the 1080 px width; keyword lines in sage.
+LINES = [[("ONE DAY,", 205, False)],
+         [("YOUR PAYCHECK", 114, False), ("STOPS.", 240, True)],
+         [("YOUR LIFE", 187, False), ("DOESN'T.", 203, True)],
+         [("BUILD THE", 185, False), ("INCOME", 237, True)],
+         [("THAT OUTLIVES", 122, False), ("THE JOB.", 213, True)]]
 for f in os.listdir(os.path.join(HF, "compositions")): os.remove(os.path.join(HF, "compositions", f))
 blocks, js = [], []
-for i, (txt, x, y, al) in enumerate(LINES):
+for i, rows in enumerate(LINES):
     t0 = i * SLOT
-    pos = f"left:{x}px; top:{y}px" if al == "left" else f"left:100px; right:180px; top:{y}px; text-align:center"
-    blocks.append(f'    <div style="position:absolute; {pos}"><div class="box" id="l{i}">{txt}</div></div>')
-    js.append(f'    tl.fromTo("#l{i}", {{ opacity: 0, scale: 1.18, filter: "blur(12px)" }}, {{ opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }}, {t0 + 0.12:.2f});')
+    inner = "".join(f'<div class="ln{" hl" if hl else ""}" id="l{i}r{k}" style="font-size:{fs}px">{txt}</div>' for k, (txt, fs, hl) in enumerate(rows))
+    blocks.append(f'    <div class="blk" id="l{i}">{inner}</div>')
+    for k in range(len(rows)):
+        js.append(f'    tl.fromTo("#l{i}r{k}", {{ opacity: 0, y: 40, filter: "blur(14px)" }}, {{ opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power3.out", immediateRender: false }}, {t0 + 0.1 + k * 0.16:.2f});')
+    js.append(f'    tl.set("#l{i}", {{ opacity: 1 }}, {t0:.2f});')
     if i < len(LINES) - 1:
-        js.append(f'    tl.to("#l{i}", {{ opacity: 0, filter: "blur(8px)", duration: 0.3, ease: "power2.in" }}, {t0 + SLOT - 0.32:.2f});')
-blocks.append('    <div style="position:absolute; left:100px; right:180px; top:650px; text-align:center"><div id="mk" style="display:inline-block; background:#20252D; border-radius:18px; padding:10px 22px; font-weight:300; font-size:32px; letter-spacing:0.22em; color:#fff"><span style="font-weight:700; color:#8FD6AE">FK</span> MANAGEMENT</div></div>')
+        js.append(f'    tl.to("#l{i}", {{ opacity: 0, scale: 1.06, filter: "blur(10px)", duration: 0.28, ease: "power2.in" }}, {t0 + SLOT - 0.3:.2f});')
+blocks.append('    <div style="position:absolute; left:0; right:0; top:1250px; text-align:center"><div id="mk" style="display:inline-block; font-weight:300; font-size:36px; letter-spacing:0.26em; color:#fff"><span style="font-weight:700; color:#8FD6AE">FK</span> MANAGEMENT</div></div>')
 js.append('    tl.fromTo("#mk", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 9.85);')
-css = f"""    #root {{ position:absolute; inset:0; font-family:'Outfit', sans-serif; color:#fff; }}
-    .box {{ display:inline-block; background:{CHAR}; border-radius:24px; padding:16px 30px; font-weight:700; font-size:76px; line-height:1.08;
-            letter-spacing:-0.015em; box-shadow:0 14px 40px rgba(0,0,0,0.35); transform-origin: left center; }}
+css = f"""    @font-face {{ font-family: 'Outfit'; font-weight: 800; src: url('assets/fonts/outfit-latin-800-normal.woff2') format('woff2'); }}
+    #root {{ position:absolute; inset:0; font-family:'Outfit', sans-serif; color:#fff; }}
+    #band {{ position:absolute; left:0; right:0; top:560px; height:800px; background: linear-gradient(to bottom, rgba(32,37,45,0) 0%, rgba(32,37,45,0.6) 28%, rgba(32,37,45,0.6) 72%, rgba(32,37,45,0) 100%); }}
+    .blk {{ position:absolute; left:0; right:0; top:960px; transform: translateY(-50%); text-align:center; opacity:0; }}
+    .ln {{ font-weight:800; line-height:0.98; letter-spacing:-0.01em; white-space:nowrap; text-shadow: 0 8px 36px rgba(0,0,0,0.45); }}
     .hl {{ color:{SAGE_L}; }}"""
+blocks.insert(0, '    <div id="band"></div>')
 open(os.path.join(HF, "compositions", "text.html"), "w").write(f"""<template>
   <style>
 {css}

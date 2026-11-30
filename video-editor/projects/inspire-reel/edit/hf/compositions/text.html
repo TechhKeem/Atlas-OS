@@ -1,29 +1,41 @@
 <template>
   <style>
+    @font-face { font-family: 'Outfit'; font-weight: 800; src: url('assets/fonts/outfit-latin-800-normal.woff2') format('woff2'); }
     #root { position:absolute; inset:0; font-family:'Outfit', sans-serif; color:#fff; }
-    .box { display:inline-block; background:#20252D; border-radius:24px; padding:16px 30px; font-weight:700; font-size:76px; line-height:1.08;
-            letter-spacing:-0.015em; box-shadow:0 14px 40px rgba(0,0,0,0.35); transform-origin: left center; }
+    #band { position:absolute; left:0; right:0; top:560px; height:800px; background: linear-gradient(to bottom, rgba(32,37,45,0) 0%, rgba(32,37,45,0.6) 28%, rgba(32,37,45,0.6) 72%, rgba(32,37,45,0) 100%); }
+    .blk { position:absolute; left:0; right:0; top:960px; transform: translateY(-50%); text-align:center; opacity:0; }
+    .ln { font-weight:800; line-height:0.98; letter-spacing:-0.01em; white-space:nowrap; text-shadow: 0 8px 36px rgba(0,0,0,0.45); }
     .hl { color:#8FD6AE; }
   </style>
   <div id="root" data-composition-id="text" data-width="1080" data-height="1920">
-    <div style="position:absolute; left:100px; top:300px"><div class="box" id="l0">One day,</div></div>
-    <div style="position:absolute; left:100px; top:300px"><div class="box" id="l1">your paycheck <span class='hl'>stops.</span></div></div>
-    <div style="position:absolute; left:560px; top:300px"><div class="box" id="l2">Your life<br><span class='hl'>doesn't.</span></div></div>
-    <div style="position:absolute; left:100px; right:180px; top:330px; text-align:center"><div class="box" id="l3">Build the <span class='hl'>income</span></div></div>
-    <div style="position:absolute; left:100px; right:180px; top:360px; text-align:center"><div class="box" id="l4">that outlives<br>the <span class='hl'>job.</span></div></div>
-    <div style="position:absolute; left:100px; right:180px; top:650px; text-align:center"><div id="mk" style="display:inline-block; background:#20252D; border-radius:18px; padding:10px 22px; font-weight:300; font-size:32px; letter-spacing:0.22em; color:#fff"><span style="font-weight:700; color:#8FD6AE">FK</span> MANAGEMENT</div></div>
+    <div id="band"></div>
+    <div class="blk" id="l0"><div class="ln" id="l0r0" style="font-size:205px">ONE DAY,</div></div>
+    <div class="blk" id="l1"><div class="ln" id="l1r0" style="font-size:114px">YOUR PAYCHECK</div><div class="ln hl" id="l1r1" style="font-size:240px">STOPS.</div></div>
+    <div class="blk" id="l2"><div class="ln" id="l2r0" style="font-size:187px">YOUR LIFE</div><div class="ln hl" id="l2r1" style="font-size:203px">DOESN'T.</div></div>
+    <div class="blk" id="l3"><div class="ln" id="l3r0" style="font-size:185px">BUILD THE</div><div class="ln hl" id="l3r1" style="font-size:237px">INCOME</div></div>
+    <div class="blk" id="l4"><div class="ln" id="l4r0" style="font-size:122px">THAT OUTLIVES</div><div class="ln hl" id="l4r1" style="font-size:213px">THE JOB.</div></div>
+    <div style="position:absolute; left:0; right:0; top:1250px; text-align:center"><div id="mk" style="display:inline-block; font-weight:300; font-size:36px; letter-spacing:0.26em; color:#fff"><span style="font-weight:700; color:#8FD6AE">FK</span> MANAGEMENT</div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#l0", { opacity: 0, scale: 1.18, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, 0.12);
-    tl.to("#l0", { opacity: 0, filter: "blur(8px)", duration: 0.3, ease: "power2.in" }, 2.08);
-    tl.fromTo("#l1", { opacity: 0, scale: 1.18, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, 2.52);
-    tl.to("#l1", { opacity: 0, filter: "blur(8px)", duration: 0.3, ease: "power2.in" }, 4.48);
-    tl.fromTo("#l2", { opacity: 0, scale: 1.18, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, 4.92);
-    tl.to("#l2", { opacity: 0, filter: "blur(8px)", duration: 0.3, ease: "power2.in" }, 6.88);
-    tl.fromTo("#l3", { opacity: 0, scale: 1.18, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, 7.32);
-    tl.to("#l3", { opacity: 0, filter: "blur(8px)", duration: 0.3, ease: "power2.in" }, 9.28);
-    tl.fromTo("#l4", { opacity: 0, scale: 1.18, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, 9.72);
+    tl.fromTo("#l0r0", { opacity: 0, y: 40, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power3.out", immediateRender: false }, 0.10);
+    tl.set("#l0", { opacity: 1 }, 0.00);
+    tl.to("#l0", { opacity: 0, scale: 1.06, filter: "blur(10px)", duration: 0.28, ease: "power2.in" }, 2.10);
+    tl.fromTo("#l1r0", { opacity: 0, y: 40, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power3.out", immediateRender: false }, 2.50);
+    tl.fromTo("#l1r1", { opacity: 0, y: 40, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power3.out", immediateRender: false }, 2.66);
+    tl.set("#l1", { opacity: 1 }, 2.40);
+    tl.to("#l1", { opacity: 0, scale: 1.06, filter: "blur(10px)", duration: 0.28, ease: "power2.in" }, 4.50);
+    tl.fromTo("#l2r0", { opacity: 0, y: 40, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power3.out", immediateRender: false }, 4.90);
+    tl.fromTo("#l2r1", { opacity: 0, y: 40, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power3.out", immediateRender: false }, 5.06);
+    tl.set("#l2", { opacity: 1 }, 4.80);
+    tl.to("#l2", { opacity: 0, scale: 1.06, filter: "blur(10px)", duration: 0.28, ease: "power2.in" }, 6.90);
+    tl.fromTo("#l3r0", { opacity: 0, y: 40, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power3.out", immediateRender: false }, 7.30);
+    tl.fromTo("#l3r1", { opacity: 0, y: 40, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power3.out", immediateRender: false }, 7.46);
+    tl.set("#l3", { opacity: 1 }, 7.20);
+    tl.to("#l3", { opacity: 0, scale: 1.06, filter: "blur(10px)", duration: 0.28, ease: "power2.in" }, 9.30);
+    tl.fromTo("#l4r0", { opacity: 0, y: 40, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power3.out", immediateRender: false }, 9.70);
+    tl.fromTo("#l4r1", { opacity: 0, y: 40, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power3.out", immediateRender: false }, 9.86);
+    tl.set("#l4", { opacity: 1 }, 9.60);
     tl.fromTo("#mk", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 9.85);
     window.__timelines["text"] = tl;
   </script>

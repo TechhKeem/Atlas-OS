@@ -14,3 +14,5 @@ B-roll muted; music only (requested). −14.5 LUFS.
 walking the courtyard at golden hour (IMG_6362), empty desk with the monitor off (IMG_8362), birthday dessert with a
 candle (IMG_3051 @2.7, line on the window side), Creating Financial Wellness panel (IMG_6409 @40), wing over the clouds
 (IMG_2886). Same lines and score.
+
+**v3:** text restyled per Hakeem: bold Outfit 800, uppercase, centred, each line sized to span the width (sage payoff word), charcoal band behind, no box.
