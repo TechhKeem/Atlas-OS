@@ -47,3 +47,4 @@ projects/**/photos/
 projects/style-lab/assets/
 projects/style-lab/panels/
 projects/style-lab/*.png
+projects/style-lab/_*
