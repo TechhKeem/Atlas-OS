@@ -131,6 +131,15 @@ Hakeem's preferred look: **bold statement lines centred in the frame, spanning t
 (measure with PIL) to ~940 px wide, stacked 1–2 rows, a soft charcoal band behind for legibility, no box. One statement per
 shot, each landing on a beat of the score. Reference: `video-editor/projects/inspire-reel/edit/build_hf.py`.
 
+## 4c. "Text on screen" quote format (Hakeem's best performer)
+
+Reference: Drive Content Examples "Text on Screen". **One continuous candid shot** of Hakeem (working, driving, thinking —
+not talking to camera), **no cuts**, ~10–11 s; **one quote centred** over the chest area and held the whole time; white
+text with a dark outline; soft instrumental bed (this format carries music). House build: Outfit 600 (house font) with
+`-webkit-text-stroke` + a soft charcoal scrim if the background is busy, sage on the payoff words, b-roll muted.
+Write quotes as a reframe + an open loop ("Retirement isn't an age. It's a number — and most people never … find theirs.").
+Reference build: `video-editor/projects/quote-reel/edit/build_hf.py`.
+
 ## 5. Glass widgets (Hakeem's signature — use 1–3 per reel)
 
 Prefer compact **ticker cards** (fixed ~196 px tall, ≤ 560 px wide): a kicker line (section label merged in, e.g.
