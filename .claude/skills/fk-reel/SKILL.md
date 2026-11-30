@@ -162,6 +162,20 @@ text with a dark outline; soft instrumental bed (this format carries music). Hou
 Write quotes as a reframe + an open loop ("Retirement isn't an age. It's a number — and most people never … find theirs.").
 Reference build: `video-editor/projects/quote-reel/edit/build_hf.py`.
 
+## 4d. Bold style (Hakeem's choices, 2026-11-30) — DEFAULT
+
+- **Glass card = bold card:** wide glass card (left/right ~80 px, top ~300 px), small kicker in caps
+  ("JAMES · AFTER 3 YEARS", Outfit 600 ~26 px, tracking .18em), **one huge value in Outfit 800 (~150–170 px,
+  e.g. "$575K")**, one short punch line under it in Outfit 800 sage caps ("DOWN 42%"). One number per card; swap the value
+  on the spoken word instead of stacking rows. Ship `outfit-latin-800-normal.woff2` with an `@font-face`.
+- **When a bold card is on screen, captions move to the lower third** (caption box top ≈ y 1330, still above the
+  Reels UI), and come back to their normal band when the card leaves.
+- **Captions and big text never cover his face** — not the bold card, not captions, not titles, not the CTA. Check
+  every shot's frames: if his face sits where the text would go, move the text (lower third / top band / other side)
+  or shift the shot; never let it overlap eyes, nose or mouth.
+- Mockups of all options: `video-editor/projects/style-lab/mock.py` (renders panels on real frames).
+- Still open with Hakeem: caption style A (punch word) vs B (bold statement), and CTA "bold in glass" vs "bold, no card".
+
 ## 5. Glass widgets (Hakeem's signature — use 1–3 per reel)
 
 Prefer compact **ticker cards** (fixed ~196 px tall, ≤ 560 px wide): a kicker line (section label merged in, e.g.
