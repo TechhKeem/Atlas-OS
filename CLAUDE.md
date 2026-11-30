@@ -5,6 +5,9 @@ The video editor lives in `video-editor/` (see `video-editor/README.md`).
 **Making a reel? Load the `fk-reel` skill first** (`.claude/skills/fk-reel/`): script formula, format choice, b-roll
 rules, captions, glass widgets, CTA ("Comment PLAN" → free retirement quiz at hello.financekeem.com; comment automation to be built internally later), approved proof
 lines. Default: **no music** unless Hakeem asks for it, and **every b-roll clip is muted** (voice only).
+Shorthand: **"general"** = a general inspirational video not tied to his business; **"overlay + explain"** = first
+research and send him the top circulating insurance/retirement/savings videos, then edit his recorded explanation
+over the one he picks (details in the skill).
 
 ## When a video is finished: deliver it (Connie reads these folders)
 

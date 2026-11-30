@@ -71,6 +71,23 @@ and `video-editor/projects/same-million-reel/edit3/` (talking head + inserts + o
 - The review pipeline for new uploads: `clip-library/dl.sh` (parallel download) → `clip-library/review.py`
   (contact sheet + transcript per clip) → update both index copies.
 
+## Request keywords (Hakeem's shorthand)
+
+- **"general"** → a *general* inspirational video that does NOT have to be about his business: universal motivation /
+  mindset / life message, no retirement or finance angle, no "Comment PLAN" CTA (a small FK MANAGEMENT mark at the end is
+  fine). Use the text-only style in §4b or the quote format in §4c, his library footage, music allowed (these formats carry
+  music), b-roll muted.
+- **"overlay + explain"** → two-step job:
+  1. **Research first, edit later.** Find the top insurance / retirement / savings short videos currently circulating
+     (TikTok, Instagram Reels, YouTube Shorts; recent, high views/engagement). Send Hakeem a short list (5–8): link,
+     creator, platform, approx. views/date when visible, the claim or hook, why it travels, and the angle he could take
+     (agree / correct / add the fiduciary view). Flag anything misleading he could debunk. Publish the list as a page
+     (Artifact) so he can open it on his phone. Do not download or edit anyone's video at this step.
+  2. When he sends back his recorded explanation (+ which source clip), edit it in the overlay + explain layout
+     (structure to match his three reference videos in Drive Content Examples once reviewed): the source clip as the
+     overlay/visual, his explanation as the voice and face, captions in house style, credit the original creator on
+     screen, keep the borrowed clip short and transformed (commentary), b-roll muted, no music unless asked.
+
 ## 1. Pick the format (one per reel, from what exists)
 
 | Format | When | Backbone | B-roll role |
