@@ -166,8 +166,8 @@ a = wt("if", 0, wt("plan")) - 0.05
 add("cta", a, TOTAL, f'''    <div style="position:absolute; left:162px; right:162px; top:1170px; text-align:center"><div class="glass" id="ct" style="padding:22px 30px 26px">
       <div class="kick" style="color:{WHITE}">Want your retirement plan?</div>
       <div class="big" style="font-size:86px; margin-top:8px">COMMENT</div>
-      <div class="big hl" style="font-size:190px; margin-top:-4px">PLAN</div>
-      <div style="font-weight:400; font-size:28px; margin-top:6px">for my free retirement quiz &middot; hello.financekeem.com</div></div></div>''',
+      <div class="big hl" style="font-size:190px; margin-top:-4px">ME</div>
+      <div style="font-weight:400; font-size:30px; margin-top:6px">and I&#39;ll reach out to you personally</div></div></div>''',
     [pop("#ct", 0.1)], z=5, fade=False)
 
 # ---------- punch words (below chin when no panel is up) ----------
@@ -187,7 +187,7 @@ FIX = {"kim.": "Keem.", "annuity.": "pension.", "annuity": "pension", "annuities
 for w in toks:
     k = w["text"].lower()
     if k in FIX: w["text"] = FIX[k]
-    if k == "me" and toks[toks.index(w) - 1]["text"].lower() == "comment": w["text"] = "PLAN"
+    if k == "me" and toks[toks.index(w) - 1]["text"].lower() == "comment": w["text"] = "ME"
 KEY = re.compile(r"^(\$[\d,.]+[km]?|\d+|million|legit|right|pension|pensions|private|security|never|money|life|guaranteed|grow|market|advisor|plan|income|yourself|client|keem)$", re.I)
 groups, cur = [], []
 for w in toks:
