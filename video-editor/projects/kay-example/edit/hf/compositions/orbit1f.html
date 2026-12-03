@@ -1,0 +1,24 @@
+<template>
+  <style>
+    @font-face { font-family: 'Pacifico'; src: url('assets/fonts/pacifico-latin-400-normal.woff2') format('woff2'); }
+    #root { position: absolute; inset: 0; font-family: 'Pacifico', cursive; }
+    .ink { color: #D7192A; -webkit-text-stroke: 10px #FFFFFF; paint-order: stroke fill; text-shadow: 0 10px 28px rgba(0,0,0,0.35); }
+    .n { position: absolute; left: 0; top: 0; line-height: 1; opacity: 0; will-change: transform; }
+  </style>
+  <div id="root" data-composition-id="orbit1f" data-width="1080" data-height="1920">
+    <div class="ink n" id="n0" style="font-size:340px">2</div>
+    <div class="ink n" id="n1" style="font-size:230px">2</div>
+    <div class="ink n" id="n2" style="font-size:230px">2</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const N = [0, 1, 2].map(j => document.querySelector("#n" + j));
+    const st = { a: -Math.PI / 2, s: 0 };
+    function place() { N.forEach((el, j) => { const th = st.a + j * 2 * Math.PI / 3; const depth = (Math.sin(th) + 1) / 2; el.style.transform = `translate(${540 + 430 * Math.cos(th)}px, ${700 + 450 * Math.sin(th)}px) translate(-50%, -50%) scale(${st.s * (0.72 + 0.4 * depth)})`; el.style.opacity = (st.s > 0.02 && (Math.sin(th) >= 0)) ? 1 : 0; }); }
+    place();
+    tl.to(st, { s: 1, duration: 0.3, ease: "back.out(2)", onUpdate: place }, 0.0);
+    tl.to(st, { a: 1.5 * Math.PI, duration: 1.75, ease: "power2.inOut", onUpdate: place }, 0.15);
+    tl.to(st, { s: 0, duration: 0.3, ease: "power2.in", onUpdate: place }, 2.05);
+    window.__timelines["orbit1f"] = tl;
+  </script>
+</template>
