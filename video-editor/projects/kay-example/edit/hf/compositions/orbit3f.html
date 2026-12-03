@@ -1,14 +1,14 @@
 <template>
   <style>
-    @font-face { font-family: 'Pacifico'; src: url('assets/fonts/pacifico-latin-400-normal.woff2') format('woff2'); }
-    #root { position: absolute; inset: 0; font-family: 'Pacifico', cursive; }
-    .ink { color: #D7192A; -webkit-text-stroke: 10px #FFFFFF; paint-order: stroke fill; text-shadow: 0 10px 28px rgba(0,0,0,0.35); }
+    @font-face { font-family: 'Playfair Display'; font-weight: 600; src: url('assets/fonts/playfair-display-latin-600-normal.woff2') format('woff2'); } @font-face { font-family: 'Playfair Display'; font-weight: 700; src: url('assets/fonts/playfair-display-latin-700-normal.woff2') format('woff2'); } @font-face { font-family: 'Playfair Display'; font-weight: 900; src: url('assets/fonts/playfair-display-latin-900-normal.woff2') format('woff2'); }
+    #root { position: absolute; inset: 0; font-family: 'Playfair Display', Georgia, serif; }
+    .ink { color: #D7192A; font-weight: 700; -webkit-text-stroke: 10px #FFFFFF; paint-order: stroke fill; text-shadow: 0 10px 28px rgba(0,0,0,0.35); }
     .n { position: absolute; left: 0; top: 0; line-height: 1; opacity: 0; will-change: transform; }
   </style>
   <div id="root" data-composition-id="orbit3f" data-width="1080" data-height="1920">
-    <div class="ink n" id="n0" style="font-size:340px">4</div>
-    <div class="ink n" id="n1" style="font-size:230px">4</div>
-    <div class="ink n" id="n2" style="font-size:230px">4</div>
+    <div class="ink n" id="n0" style="font-size:340px; font-weight:900">4</div>
+    <div class="ink n" id="n1" style="font-size:230px; font-weight:900">4</div>
+    <div class="ink n" id="n2" style="font-size:230px; font-weight:900">4</div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });

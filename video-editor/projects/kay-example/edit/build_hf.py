@@ -1,5 +1,5 @@
-"""Kay Example: a friend demo of the edit system (not FK brand). Hakeem's brief: red fonts close to cursive but
-easy to read; big numbers that spin around her when she starts a new step; captions.
+"""Kay Example: a friend demo of the edit system (not FK brand). Hakeem's brief: red, elegant high-contrast serif
+(like "Amored"; free match Playfair Display) — NOT cursive; confetti on "Congratulations"; captions at 60 % down; big numbers that spin around her when she starts a new step; captions.
 Look: Pacifico (script, legible) in red #D7192A with a white outline; captions red on white pills; each step number
 orbits behind her (cutout layered over it) then settles as a badge beside the step title in the top band.
 Run: plan.py -> build_aroll.py -> remove-background per orbit -> this -> hyperframes render --sdr -> finish.sh
@@ -19,9 +19,9 @@ def norm(t): return re.sub(r"[^\w%']", "", t).lower()
 def wt(word, n=0, after=0.0): return [w for w in W if norm(w["text"]) == word and w["start"] >= after][n]["start"]
 
 
-FONT = "'Pacifico', cursive"
-FACE = "@font-face { font-family: 'Pacifico'; src: url('assets/fonts/pacifico-latin-400-normal.woff2') format('woff2'); }"
-INK = f"color: {RED}; -webkit-text-stroke: 10px {WHITE}; paint-order: stroke fill; text-shadow: 0 10px 28px rgba(0,0,0,0.35);"
+FONT = "'Playfair Display', Georgia, serif"
+FACE = " ".join(f"@font-face {{ font-family: 'Playfair Display'; font-weight: {w}; src: url('assets/fonts/playfair-display-latin-{w}-normal.woff2') format('woff2'); }}" for w in (600, 700, 900))
+INK = f"color: {RED}; font-weight: 700; -webkit-text-stroke: 10px {WHITE}; paint-order: stroke fill; text-shadow: 0 10px 28px rgba(0,0,0,0.35);"
 BASE = f"    {FACE}\n    #root {{ position: absolute; inset: 0; font-family: {FONT}; }}\n    .ink {{ {INK} }}"
 SCENES = []
 for f in os.listdir(os.path.join(HF, "compositions")): os.remove(os.path.join(HF, "compositions", f))
@@ -56,23 +56,37 @@ nums = [o["t"] for o in ORB]
 bands = [(0.05, nums[0] - 0.05, "Just got approved?", "Do these 4 things")]
 ends = nums[1:] + [wt("listen") - 0.05]
 for k, (a, b) in enumerate(zip(nums, ends)):
-    bands.append((a + 1.7, b - 0.05, None, STEPS[k]))
+    bands.append((a + ORB[k]["len"] - 0.05, b - 0.05, None, STEPS[k]))
 bands.append((wt("save") - 0.1, TOTAL, "Save this", "& send it to someone"))
 for k, (a, b, l1, l2) in enumerate(bands):
     body = f'''    <div id="t" style="position:absolute; left:60px; right:60px; top:{70 if l1 else 120}px; text-align:center">
       {f'<div class="ink" style="font-size:64px; line-height:1.15">{l1}</div>' if l1 else ''}
       <div class="ink" style="font-size:{76 if len(l2) < 20 else 64}px; line-height:1.2">{l2}</div></div>'''
-    if l1 is None:   # step title: the settled number badge sits in front of it
-        body += f'\n    <div class="ink" id="bd" style="position:absolute; left:60px; right:60px; top:-6px; text-align:center; font-size:96px; line-height:1.1">{k}</div>'
-        body = body.replace('top:120px', 'top:150px')
-    add(f"band{k}", a, b, body, [fin("#t", 0.02), fin("#bd", 0.0, 0.3) if l1 is None else "", f'    tl.to("#root", {{ opacity: 0, duration: 0.15 }}, {b - a - 0.15:.2f});'], z=6)
+    if l1 is None:   # step title: the step number zooms in large and bold, title under it
+        body = body.replace('top:120px', 'top:240px')
+        body += f'\n    <div class="ink" id="bd" style="position:absolute; left:60px; right:60px; top:-40px; text-align:center; font-size:250px; font-weight:900; line-height:1.1; transform-origin:50% 60%">{k}</div>'
+    add(f"band{k}", a, b, body, [fin("#t", 0.15), ('    tl.fromTo("#bd", { opacity: 0, scale: 0.15 }, { opacity: 1, scale: 1.18, duration: 0.35, ease: "power3.out", immediateRender: false }, 0.0);\n    tl.to("#bd", { scale: 1, duration: 0.25, ease: "power2.inOut" }, 0.35);') if l1 is None else "", f'    tl.to("#root", {{ opacity: 0, duration: 0.15 }}, {b - a - 0.15:.2f});'], z=6)
+
+
+# ---------- confetti on "Congratulations" ----------
+import random
+rnd = random.Random(7)
+a = wt("congratulations") - 0.05
+cols = [RED, WHITE, "#F2C14E", "#FF8FA3", DARK]
+bits, js = [], []
+for i in range(130):
+    x0 = rnd.uniform(40, 1040); w = rnd.uniform(20, 36); h = w * rnd.uniform(0.4, 1.6)
+    bits.append(f'    <div class="cf" id="c{i}" style="left:{x0:.0f}px; width:{w:.0f}px; height:{h:.0f}px; background:{rnd.choice(cols)}; border-radius:{rnd.choice([2, 50])}%"></div>')
+    d = rnd.uniform(1.6, 2.4); dl = rnd.uniform(0, 0.35)
+    js.append(f'    tl.fromTo("#c{i}", {{ y: {rnd.uniform(-260, -40):.0f}, x: 0, rotation: 0, opacity: 1 }}, {{ y: {rnd.uniform(1500, 2000):.0f}, x: {rnd.uniform(-160, 160):.0f}, rotation: {rnd.uniform(-720, 720):.0f}, duration: {d:.2f}, ease: "power1.in", immediateRender: false }}, {dl:.2f});')
+add("confetti", a, a + 2.8, "\n".join(bits), js, "    .cf { position: absolute; top: 0; opacity: 0; }", z=8)
 
 # ---------- the spinning numbers (behind her; her cutout sits on top) ----------
 CX, CY, RX, RY = 540, 700, 430, 450      # tall ellipse: far side passes behind her head, near side in front of her chest
 for k, o in enumerate(ORB):
     n = k + 1
     for layer, z, show in (("b", 3, "Math.sin(th) < 0"), ("f", 5, "Math.sin(th) >= 0")):
-        copies = "\n".join(f'    <div class="ink n" id="n{j}" style="font-size:{340 if j == 0 else 230}px">{n}</div>' for j in range(3))
+        copies = "\n".join(f'    <div class="ink n" id="n{j}" style="font-size:{340 if j == 0 else 230}px; font-weight:900">{n}</div>' for j in range(3))
         add(f"orbit{k}{layer}", o["t"], o["t"] + o["len"], copies, [
             '    const N = [0, 1, 2].map(j => document.querySelector("#n" + j));',
             '    const st = { a: -Math.PI / 2, s: 0 };',
@@ -108,8 +122,8 @@ for k, g in enumerate(groups):
     items.append((s0, min(nxt, g[-1]["end"] + 0.45, TOTAL) - s0, " ".join(parts)))
 caps = "\n".join(f'    <div class="cap clip" id="cp{k}" data-start="{s:.3f}" data-duration="{d:.3f}" data-track-index="0"><span>{t}</span></div>' for k, (s, d, t) in enumerate(items))
 add("captions", 0, TOTAL, caps, [f'    tl.fromTo("#cp{k}", {{ opacity: 0, y: 8 }}, {{ opacity: 1, y: 0, duration: 0.08 }}, {s:.3f});' for k, (s, d, t) in enumerate(items)],
-    f"""    .cap {{ position: absolute; left: 110px; right: 110px; top: 1090px; text-align: center; }}
-    .cap span {{ display: inline-block; padding: 6px 30px 14px; border-radius: 26px; background: {WHITE}; color: {RED}; font-size: 58px; line-height: 1.25; box-shadow: 0 10px 30px rgba(0,0,0,0.25); }}
+    f"""    .cap {{ position: absolute; left: 90px; right: 90px; top: 1152px; text-align: center; }}
+    .cap span {{ display: inline-block; padding: 8px 30px 12px; border-radius: 22px; background: {WHITE}; color: {RED}; font-weight: 700; font-size: 56px; line-height: 1.2; box-shadow: 0 10px 30px rgba(0,0,0,0.25); }}
     .cap i {{ font-style: normal; color: {WHITE}; background: {RED}; border-radius: 14px; padding: 0 12px; }}""", z=7, kind="captions")
 
 # ---------- root ----------
