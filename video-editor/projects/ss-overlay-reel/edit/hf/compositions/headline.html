@@ -1,0 +1,62 @@
+<template>
+  <style>
+    @font-face { font-family: 'Outfit'; font-weight: 800; src: url('assets/fonts/outfit-latin-800-normal.woff2') format('woff2'); }
+    #root { position: absolute; inset: 0; font-family: 'Outfit', sans-serif; color: #FFFFFF; }
+    .hl { color: #8FD6AE; }
+    .glass { background: linear-gradient(140deg, rgba(92,165,129,0.92), rgba(32,37,45,0.94)); border: 2px solid rgba(255,255,255,0.36); border-radius: 30px; box-shadow: 0 18px 44px rgba(0,0,0,0.35); }
+    .disc { font-weight: 400; font-size: 28px; line-height: 1.3; color: rgba(255,255,255,0.92); background: rgba(32,37,45,0.8); padding: 8px 16px; border-radius: 12px; display: inline-block; }
+
+    .beat { position: absolute; left: 60px; right: 60px; top: 84px; text-align: center; }
+    .ln { font-weight: 800; line-height: 1.02; letter-spacing: -0.01em; white-space: nowrap; text-transform: uppercase;
+          -webkit-text-stroke: 2px rgba(32,37,45,0.85); paint-order: stroke fill; text-shadow: 0 6px 22px rgba(0,0,0,0.45); }
+    .l2 { margin-top: 10px; }
+  </style>
+  <div id="root" data-composition-id="headline" data-width="1080" data-height="1920">
+    <div id="shade" style="position:absolute; left:0; right:0; top:0; height:470px; background:linear-gradient(to bottom, rgba(32,37,45,0.82) 0%, rgba(32,37,45,0.55) 55%, rgba(32,37,45,0) 100%)"></div>
+    <div class="beat" id="b0" style="opacity:0"><div class="ln l1">62 OR 70?</div><div class="ln l2">WHEN SHOULD <span class="hl">MOM</span> CLAIM?</div></div>
+    <div class="beat" id="b1" style="opacity:0"><div class="ln l1">3 CLAIMING AGES</div><div class="ln l2"><span class="hl">62</span> · <span class="hl">67</span> · <span class="hl">70</span></div></div>
+    <div class="beat" id="b2" style="opacity:0"><div class="ln l1">WAIT =</div><div class="ln l2"><span class="hl">BIGGER CHECK</span>?</div></div>
+    <div class="beat" id="b3" style="opacity:0"><div class="ln l1">WAIT TO 67 =</div><div class="ln l2"><span class="hl">5 YEARS</span> OF CHECKS MISSED</div></div>
+    <div class="beat" id="b4" style="opacity:0"><div class="ln l1">WAITING ONLY ADDS</div><div class="ln l2"><span class="hl">+$600</span>/MONTH</div></div>
+    <div class="beat" id="b5" style="opacity:0"><div class="ln l1">$108K MISSED</div><div class="ln l2">÷ <span class="hl">$7,200</span>/YEAR</div></div>
+    <div class="beat" id="b6" style="opacity:0"><div class="ln l1">15 YEARS</div><div class="ln l2">TO BREAK EVEN · AGE <span class="hl">82</span></div></div>
+    <div class="beat" id="b7" style="opacity:0"><div class="ln l1">THIS IS LEGIT.</div><div class="ln l2"><span class="hl">PER YEAR</span> ISN'T THE STORY</div></div>
+    <div class="beat" id="b8" style="opacity:0"><div class="ln l1">IT'S WHAT YOU <span class="hl">MISS</span></div><div class="ln l2">OVER THE LONG TERM</div></div>
+    <div class="beat" id="b9" style="opacity:0"><div class="ln l1">BIGGER CHECK LATER</div><div class="ln l2">≠ <span class="hl">MORE MONEY</span></div></div>
+    <div class="beat" id="b10" style="opacity:0"><div class="ln l1"><span class="hl">TIME</span></div><div class="ln l2">IS THE REAL WONDER</div></div>
+    <div class="beat" id="b11" style="opacity:0"><div class="ln l1">FOLLOW FOR</div><div class="ln l2">MORE <span class="hl">RETIREMENT</span> TIPS</div></div>
+    <div class="beat" id="b12" style="opacity:0"><div class="ln l1">COMMENT <span class="hl">PLAN</span></div><div class="ln l2">FOR MY FREE RETIREMENT QUIZ</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    document.querySelectorAll(".ln").forEach(el => { const max = el.classList.contains("l1") ? 104 : 74; let s = max;
+      el.style.fontSize = s + "px"; while (el.scrollWidth > 960 && s > 30) { s -= 2; el.style.fontSize = s + "px"; } });
+    tl.fromTo("#b0", { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out", immediateRender: false }, 0.10);
+    tl.to("#b0", { opacity: 0, duration: 0.14 }, 5.96);
+    tl.fromTo("#b1", { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out", immediateRender: false }, 6.10);
+    tl.to("#b1", { opacity: 0, duration: 0.14 }, 12.21);
+    tl.fromTo("#b2", { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out", immediateRender: false }, 12.35);
+    tl.to("#b2", { opacity: 0, duration: 0.14 }, 14.86);
+    tl.fromTo("#b3", { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out", immediateRender: false }, 15.00);
+    tl.to("#b3", { opacity: 0, duration: 0.14 }, 21.66);
+    tl.fromTo("#b4", { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out", immediateRender: false }, 21.80);
+    tl.to("#b4", { opacity: 0, duration: 0.14 }, 26.26);
+    tl.fromTo("#b5", { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out", immediateRender: false }, 26.40);
+    tl.to("#b5", { opacity: 0, duration: 0.14 }, 31.31);
+    tl.fromTo("#b6", { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out", immediateRender: false }, 31.45);
+    tl.to("#b6", { opacity: 0, duration: 0.14 }, 37.06);
+    tl.fromTo("#b7", { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out", immediateRender: false }, 37.20);
+    tl.to("#b7", { opacity: 0, duration: 0.14 }, 43.51);
+    tl.fromTo("#b8", { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out", immediateRender: false }, 43.65);
+    tl.to("#b8", { opacity: 0, duration: 0.14 }, 51.16);
+    tl.fromTo("#b9", { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out", immediateRender: false }, 51.30);
+    tl.to("#b9", { opacity: 0, duration: 0.14 }, 55.26);
+    tl.fromTo("#b10", { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out", immediateRender: false }, 55.40);
+    tl.to("#b10", { opacity: 0, duration: 0.14 }, 61.96);
+    tl.fromTo("#b11", { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out", immediateRender: false }, 62.10);
+    tl.to("#b11", { opacity: 0, duration: 0.14 }, 65.11);
+    tl.fromTo("#b12", { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out", immediateRender: false }, 65.25);
+    tl.to("#b12", { opacity: 0, duration: 0.14 }, 71.46);
+    window.__timelines["headline"] = tl;
+  </script>
+</template>

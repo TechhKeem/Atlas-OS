@@ -1,0 +1,24 @@
+<template>
+  <style>
+
+    @font-face { font-family: 'Outfit'; font-weight: 800; src: url('assets/fonts/outfit-latin-800-normal.woff2') format('woff2'); }
+    #root { position: absolute; inset: 0; font-family: 'Outfit', sans-serif; color: #FFFFFF; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(120% 70% at 50% 35%, #2B3A36 0%, #20252D 62%); }
+    .grid { position: absolute; inset: 0; opacity: 0.07; background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px); background-size: 90px 90px; }
+    .glass { background: linear-gradient(140deg, rgba(92,165,129,0.9), rgba(32,37,45,0.94)); border: 2px solid rgba(255,255,255,0.36); backdrop-filter: blur(20px); border-radius: 34px; box-shadow: 0 20px 50px rgba(0,0,0,0.35); }
+    .box { display: inline-block; background: #20252D; color: #FFFFFF; border-radius: 22px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+    .kick { font-weight: 600; font-size: 28px; letter-spacing: 0.18em; text-transform: uppercase; color: #8FD6AE; }
+    .hl { color: #8FD6AE; }
+    .disc { font-weight: 400; font-size: 28px; line-height: 1.3; color: rgba(255,255,255,0.88); }
+
+
+  </style>
+  <div id="root" data-composition-id="specnote" data-width="1080" data-height="1920">
+    <div style="position:absolute; left:120px; right:120px; top:150px; text-align:center"><span class="disc" id="sn" style="display:inline-block; background:rgba(32,37,45,0.82); padding:8px 16px; border-radius:12px">Opinion, not a prediction. Not investment advice.</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#sn", { opacity: 0, y: 0 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out", immediateRender: false }, 0.10);
+    window.__timelines["specnote"] = tl;
+  </script>
+</template>

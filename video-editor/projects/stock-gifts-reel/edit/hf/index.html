@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: 'Outfit'; font-weight: 800; src: url('assets/fonts/outfit-latin-800-normal.woff2') format('woff2'); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #20252D; }
+      #root { position: relative; width: 100%; height: 100%; font-family: 'Outfit', sans-serif; background: #20252D; overflow: hidden; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="70.9" data-width="1080" data-height="1920">
+      <video id="aroll" class="clip" src="assets/aroll.mp4" data-start="0" data-duration="70.9" data-track-index="0" muted playsinline style="position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; transform-origin:50% 35%; z-index:1"></video>
+      <video id="calc" class="clip" src="assets/calc.mp4" data-start="20.430" data-duration="6.730" data-track-index="3" muted playsinline style="position:absolute; left:0; top:0; width:1080px; height:1920px; z-index:2"></video>
+      <video id="cut" class="clip" src="assets/orbit_cut.webm" data-start="44.900" data-duration="2.600" data-media-start="0" data-track-index="4" muted playsinline style="position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; transform-origin:50% 35%; z-index:4; transform:scale(1.08)"></video>
+      <audio id="vo" class="clip" src="assets/vo.m4a" data-start="0" data-duration="70.9" data-track-index="2" data-volume="1"></audio>
+      <div id="title" data-composition-id="title" data-composition-src="compositions/title.html" data-start="0.000" data-duration="6.309" data-track-index="5" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:6"></div>
+      <div id="calcfx" data-composition-id="calcfx" data-composition-src="compositions/calcfx.html" data-start="20.430" data-duration="6.730" data-track-index="6" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:5"></div>
+      <div id="dell" data-composition-id="dell" data-composition-src="compositions/dell.html" data-start="34.583" data-duration="3.997" data-track-index="7" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:4"></div>
+      <div id="elon" data-composition-id="elon" data-composition-src="compositions/elon.html" data-start="48.813" data-duration="6.437" data-track-index="8" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:4"></div>
+      <div id="orbit" data-composition-id="orbit" data-composition-src="compositions/orbit.html" data-start="44.900" data-duration="2.600" data-track-index="9" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="specnote" data-composition-id="specnote" data-composition-src="compositions/specnote.html" data-start="56.251" data-duration="5.982" data-track-index="10" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:6"></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0.000" data-duration="70.900" data-track-index="11" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:7"></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#aroll", { scale: 1.0 }, 0.000);
+      tl.set("#aroll", { scale: 1.08 }, 1.667);
+      tl.set("#aroll", { scale: 1.0 }, 5.400);
+      tl.set("#aroll", { scale: 1.08 }, 6.367);
+      tl.set("#aroll", { scale: 1.0 }, 9.933);
+      tl.set("#aroll", { scale: 1.08 }, 12.233);
+      tl.set("#aroll", { scale: 1.0 }, 15.700);
+      tl.set("#aroll", { scale: 1.08 }, 20.500);
+      tl.set("#aroll", { scale: 1.0 }, 23.133);
+      tl.set("#aroll", { scale: 1.08 }, 27.133);
+      tl.set("#aroll", { scale: 1.0 }, 30.433);
+      tl.set("#aroll", { scale: 1.08 }, 33.567);
+      tl.set("#aroll", { scale: 1.0 }, 38.600);
+      tl.set("#aroll", { scale: 1.08 }, 41.033);
+      tl.set("#aroll", { scale: 1.0 }, 48.800);
+      tl.set("#aroll", { scale: 1.08 }, 53.100);
+      tl.set("#aroll", { scale: 1.0 }, 55.000);
+      tl.set("#aroll", { scale: 1.08 }, 56.033);
+      tl.set("#aroll", { scale: 1.0 }, 62.233);
+      tl.set("#aroll", { scale: 1.08 }, 63.933);
+      tl.set("#aroll", { scale: 1.0 }, 65.733);
+      tl.set("#aroll", { scale: 1.08 }, 66.100);
+      tl.set("#aroll", { scale: 1.0 }, 68.500);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
