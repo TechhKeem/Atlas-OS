@@ -2,7 +2,9 @@
 
 The video editor lives in `video-editor/` (see `video-editor/README.md`).
 
-**Making a reel? Load the `fk-reel` skill first** (`.claude/skills/fk-reel/`): script formula, format choice, b-roll
+**Making a reel? Load the `fk-reel` skill first**, then the style skill it routes to: `fk-edit-overlay`,
+`fk-edit-voiceover-broll`, `fk-edit-talking-head` or `fk-edit-motivational` (each holds Hakeem's defaults for that style
+and a dated "Hakeem's notes" log; save new standing instructions there). `fk-reel` (`.claude/skills/fk-reel/`): script formula, format choice, b-roll
 rules, captions, glass widgets, CTA ("Comment PLAN" → free retirement quiz at hello.financekeem.com; comment automation to be built internally later), approved proof
 lines. Default: **no music** unless Hakeem asks for it, and **every b-roll clip is muted** (voice only).
 Shorthand: **"general"** = a general inspirational video not tied to his business; **"overlay + explain"** = first

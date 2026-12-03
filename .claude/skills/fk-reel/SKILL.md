@@ -1,6 +1,6 @@
 ---
 name: fk-reel
-description: Make a Finance Keem (FK Management) Instagram/TikTok reel end to end — script, format choice, b-roll from Hakeem's Authority/B Roll library, Outfit captions, FK glass widgets, CTA end card, render and delivery to Drive. Use whenever Hakeem asks for a reel, short, video edit, or "create a video", from raw footage, an old recording, or nothing at all. Load before video-use/hyperframes; it decides WHAT to make, they do the HOW.
+description: Start here for any Finance Keem (FK Management) reel, short or video edit. Holds the house rules (brand, Outfit, CTA, proof lines, compliance, delivery), routes to the style skill (overlay, voiceover + b-roll, talking head, short motivational) and defines how Hakeem's extra instructions are applied and saved. Use whenever Hakeem asks for a reel, edit or "create a video". Load before video-use/hyperframes.
 ---
 
 # FK Reel — how Hakeem's reels are made
@@ -11,6 +11,32 @@ Distilled from three reference reels Hakeem picked (Drive **Video Edits / Launch
 `video-editor/projects/vacation-referral-reel/edit/` (talking head + vacation/Authority inserts; voice-only `finish.sh`)
 and `video-editor/projects/same-million-reel/edit3/` (talking head + inserts + own animations) — copy `plan.py`,
 `build_aroll.py`, `prep_inserts.py`, `build_hf.py`, `finish.sh`.
+
+## Start here: pick the style skill
+
+Hakeem's content falls into four styles. Identify the style from his message and the footage, load that skill, and
+follow its defaults without asking for direction (ask only for choices that are genuinely his: what to cut for
+accuracy, which brands/inserts, how to end).
+
+| Style | Signs | Skill |
+|---|---|---|
+| 1. Overlays | Reacting to / explaining another creator's clip; "overlay"; headlines, screenshots or logos over his video | `fk-edit-overlay` |
+| 2. Voiceover & B-roll | His voice (new VO or old recordings) over library clips; "use b-roll" | `fk-edit-voiceover-broll` |
+| 3. Talking head | A to-camera recording to cut, no overlay clip | `fk-edit-talking-head` |
+| 4. Short motivational | 7–15 s, no voice, text + music: bold lines, a quote, an acronym; "general" | `fk-edit-motivational` |
+
+Mixed requests: use the main style's skill and borrow the specific piece from another (e.g. talking head + logo orbit).
+A new style that fits none: use the nearest, and after Hakeem approves it, write a new `fk-edit-<style>` skill in the
+same shape (what we have / default edit / checklist / Hakeem's notes).
+
+## Additional instructions (how Hakeem's extra direction is handled)
+
+1. **For this edit, his words win.** Apply anything he adds on top of the style defaults, even when it contradicts them.
+2. **Save what should stick.** If he says always/never/"make that a rule", repeats a correction, or corrects a default,
+   append a dated line to that style skill's "Hakeem's notes" section and update the default it changes. A one-off
+   (this topic, this clip) goes only in the project's `edit/project.md`.
+3. **Not sure?** Apply it to this edit and ask once in the hand-off: "Make this the default for <style>?"
+4. Notes that apply to every style (brand, CTA, proof, compliance) go into this file instead.
 
 ## Hard rules (always)
 
@@ -45,7 +71,8 @@ and `video-editor/projects/same-million-reel/edit3/` (talking head + inserts + o
 ## Approved proof lines (for hooks, name cards, end cards)
 
 - Licensed fiduciary
-- 6 years in business
+- Years in business: count from 2020 (6 years in 2026, **7 years from 2027**). Use the current year's number on screen;
+  if he says a different number in the recording, flag it in the hand-off
 - Over 200 families helped
 - Spoken at major conferences and on panels (e.g. Wealth Summit "Assets vs Liabilities" panel, Operation HOPE panel)
 - Owner of FK Management ("Finance Keem")
@@ -78,23 +105,9 @@ and `video-editor/projects/same-million-reel/edit3/` (talking head + inserts + o
   mindset / life message, no retirement or finance angle, no "Comment PLAN" CTA (a small FK MANAGEMENT mark at the end is
   fine). Use the text-only style in §4b or the quote format in §4c, his library footage, music allowed (these formats carry
   music), b-roll muted.
-- **"overlay + explain"** → two-step job:
-  1. **Research first, edit later.** Find the top insurance / retirement / savings short videos currently circulating
-     (TikTok, Instagram Reels, YouTube Shorts; recent, high views/engagement). Send Hakeem a short list (5–8): link,
-     creator, platform, approx. views/date when visible, the claim or hook, why it travels, and the angle he could take
-     (agree / correct / add the fiduciary view). Flag anything misleading he could debunk. Publish the list as a page
-     (Artifact) so he can open it on his phone. Do not download or edit anyone's video at this step.
-  2. When he sends back his recorded explanation (+ which source clip), edit it in the overlay + explain layout
-     (see `references/examples.md` → "Overlay + Explain"): **Act 1** the source clip as a rounded floating card
-     (~55 % width, left/top) over his silent reaction shot, source audio up, credit "@creator" under the card;
-     **turn line** cut hard to his face; **Act 2** his explanation full-frame, and when he mentions numbers put a proof
-     visual (quote/payout table, or my own glass widget recreating it) on the top half with his face in the bottom half;
-     close on "who it's for → CTA Comment PLAN → I'll see you on the other side." Captions in house style; the source clip
-     keeps its own audio only in Act 1; the source clip as the
-     overlay/visual, his explanation as the voice and face, captions in house style, credit the original creator on
-     screen, keep the borrowed clip short and transformed (commentary), b-roll muted, no music unless asked.
+- **"overlay + explain"** → research picks first (direct video links), then edit his recording: see `fk-edit-overlay`.
 
-## 1. Pick the format (one per reel, from what exists)
+## 1. Formats inside a voiced reel (talking head / voiceover; details in the style skills)
 
 | Format | When | Backbone | B-roll role |
 |---|---|---|---|
@@ -109,7 +122,7 @@ Formats mix: A with a C-style hook, or C with a few talking-head seconds. Glass 
 Target **55–75 s**, ~150–190 words. Write it before touching footage (or map an existing recording onto it).
 
 1. **Proof hook (0–7 s)** — personal proof before advice, from the approved list, said fast:
-   "I'm a licensed fiduciary. In six years I've helped over 200 families retire…". Show each claim as it's said
+   "I'm a licensed fiduciary. In seven years I've helped over 200 families retire…". Show each claim as it's said
    (Authority stage/panel shots).
 2. **Bridge (1 line)** — the promise: "Here are 3 things…", "If you do these 3 steps…", "Let me show you how."
 3. **Three named items** — each gets a 1–3-word label ("Track it", "Number two: insurance") + ONE concrete action
@@ -147,21 +160,9 @@ b-roll from a distinct setting so sections still feel different.
 3. **Captions** (chest height, bottom of box at y ≈ 1220): 2–4 words, white Outfit 600 ~52 px in a `#20252D` box
    (~88–100 % opacity), keyword in `#5CA581`. Group at punctuation; never over the end card.
 
-## 4b. Text-only / inspirational pieces (no voice)
+## 4b / 4c. Short motivational formats (bold lines, quote, acronym)
 
-Hakeem's preferred look: **bold statement lines centred in the frame, spanning the width** — Outfit 800 (ship
-`outfit-latin-800-normal.woff2` with an `@font-face`), uppercase, white with the payoff word in sage, each line sized
-(measure with PIL) to ~940 px wide, stacked 1–2 rows, a soft charcoal band behind for legibility, no box. One statement per
-shot, each landing on a beat of the score. Reference: `video-editor/projects/inspire-reel/edit/build_hf.py`.
-
-## 4c. "Text on screen" quote format (Hakeem's best performer)
-
-Reference: Drive Content Examples "Text on Screen". **One continuous candid shot** of Hakeem (working, driving, thinking —
-not talking to camera), **no cuts**, ~10–11 s; **one quote centred** over the chest area and held the whole time; white
-text with a dark outline; soft instrumental bed (this format carries music). House build: Outfit 600 (house font) with
-`-webkit-text-stroke` + a soft charcoal scrim if the background is busy, sage on the payoff words, b-roll muted.
-Write quotes as a reframe + an open loop ("Retirement isn't an age. It's a number — and most people never … find theirs.").
-Reference build: `video-editor/projects/quote-reel/edit/build_hf.py`.
+Moved to `fk-edit-motivational` (templates A/B/C, references, Hakeem's notes).
 
 ## 4d. Bold style (Hakeem's choices, 2026-11-30) — DEFAULT
 
