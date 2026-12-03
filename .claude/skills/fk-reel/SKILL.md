@@ -37,6 +37,8 @@ same shape (what we have / default edit / checklist / Hakeem's notes).
    (this topic, this clip) goes only in the project's `edit/project.md`.
 3. **Not sure?** Apply it to this edit and ask once in the hand-off: "Make this the default for <style>?"
 4. Notes that apply to every style (brand, CTA, proof, compliance) go into this file instead.
+5. **Edits for someone else** (a friend's or client's video, "just an example") are one-offs: follow his brief for
+   that video, but never save their fonts, colours or effects to these skills or to the house rules.
 
 ## Hard rules (always)
 
