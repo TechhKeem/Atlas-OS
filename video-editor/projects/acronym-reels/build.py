@@ -11,6 +11,9 @@ DUR = 7.0
 SIZE = 96  # same text size as the original Acronym reel (line pitch ~101px at 1080x1920); block centred, may cover the face
 
 REELS = {
+    "wealth": dict(words="Wake Early Act Learn Trust Habits".split(),
+                   top=0, size=SIZE,
+                   shots=[("copy_813EE23A", 1.0, 4.2), ("IMG_3172", 0.2, 2.8)]),
     "freedom": dict(words="Fear Robs Everyone Except Disciplined Obsessed Minds".split(),
                     top=0, size=SIZE,
                     shots=[("IMG_1998", 8.5, 4.2), ("IMG_2857", 4.0, 2.8)]),
@@ -34,7 +37,7 @@ DIM = "curves=all='0/0 0.5/0.36 1/0.72',vignette=angle=PI/5"
 def run(cmd): subprocess.run(cmd, check=True)
 
 
-def src(key): return os.path.join(RAW, next(f for f in sorted(os.listdir(RAW)) if f.split("__", 1)[1].startswith(key)))
+def src(key): return os.path.join(RAW, next(f for f in sorted(os.listdir(RAW)) if f.split("__", 1)[1].lstrip("_").startswith(key)))
 
 
 def is_hlg(p):
