@@ -95,7 +95,7 @@ try {
     const a = await call(`${C360}/accounts`, { headers: { Authorization: c360Auth, Accept: 'application/json' } }, 'Content360 accounts');
     console.log(`Content360: ${(a?.data || []).length} accounts`);
     const r = await fetch(`${RUNWAY}/api/health`);
-    console.log(`Runway: ${r.status}`);
+    console.log(`Runway: reachable (${r.status}; the password itself is checked by the jobs call)`);
   } else {
     console.log('Commands: jobs | upload <file>... | done <jobId> --files ... | fail <jobId> "<why>" | check');
     process.exitCode = 1;
