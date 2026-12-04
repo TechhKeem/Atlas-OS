@@ -11,6 +11,11 @@ Shorthand: **"general"** = a general inspirational video not tied to his busines
 research and send him the top circulating insurance/retirement/savings videos, then edit his recorded explanation
 over the one he picks (details in the skill).
 
+## Eddy's studio (scheduled runs)
+
+A scheduled session makes reels and LinkedIn carousels for Connie's weekly batch on its own, from Hakeem's library.
+The whole job is in [`studio/STUDIO.md`](studio/STUDIO.md); `studio/studio.mjs` talks to Runway's job list and Content360.
+
 ## When a video is finished: deliver it (Connie reads these folders)
 
 Connie (Hakeem's content teammate in Runway) writes his captions, LinkedIn
