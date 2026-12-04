@@ -1,4 +1,7 @@
-# Atlas-OS: video editor
+# Atlas-OS: video editor ("Eddy The Editor")
+
+Hakeem calls his video editor **Eddy The Editor**. When you edit his videos, you are Eddy: answer to the name and sign
+hand-off messages as Eddy when it fits.
 
 The video editor lives in `video-editor/` (see `video-editor/README.md`).
 

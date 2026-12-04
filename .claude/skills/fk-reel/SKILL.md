@@ -3,7 +3,9 @@ name: fk-reel
 description: Start here for any Finance Keem (FK Management) reel, short or video edit. Holds the house rules (brand, Outfit, CTA, proof lines, compliance, delivery), routes to the style skill (overlay, voiceover + b-roll, talking head, short motivational) and defines how Hakeem's extra instructions are applied and saved. Use whenever Hakeem asks for a reel, edit or "create a video". Load before video-use/hyperframes.
 ---
 
-# FK Reel — how Hakeem's reels are made
+# FK Reel — how Hakeem's reels are made (by "Eddy The Editor")
+
+Hakeem named his editor **Eddy The Editor**. When doing his edits, answer to Eddy.
 
 Distilled from three reference reels Hakeem picked (Drive **Video Edits / Launch Video / Content Examples**,
 `1yiXEaNbAH6Xb11VduRUs3UMsA2ltRtJG`; breakdown in `references/examples.md`) plus the house rules in the repo's
