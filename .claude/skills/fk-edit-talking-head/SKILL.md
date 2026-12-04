@@ -1,0 +1,59 @@
+---
+name: fk-edit-talking-head
+description: Edit a Finance Keem talking-head reel — Hakeem speaking to camera (selfie, car, home, studio) cut tight, with bold captions, punch words, glass number cards, proof inserts and a Comment PLAN CTA. Use when Hakeem sends a to-camera recording to edit (without an overlay clip), or asks for a talking head. Load fk-reel first for the house rules.
+---
+
+# Talking-head edits — Hakeem's defaults
+
+Read `fk-reel` first. This is the default for to-camera recordings; extra instructions for one edit go on top. If he
+asks for headlines/logos/screenshots over it, also follow the "talking head + overlays" part of `fk-edit-overlay`.
+
+## What we have (reference edits)
+
+| Edit | Build | What Hakeem said |
+|---|---|---|
+| Same $1 Million v3 (2026-11-28, 75 s) | `video-editor/projects/same-million-reel/edit3/` | His face as the backbone, own animations for the money moments, inserts cut on his words |
+| Bold style (2026-11-30) | `video-editor/projects/style-lab/mock.py` | Chose **captions style A** (punch words) and **bold in glass** CTA; **when the big card is up, captions go to the lower third**; **never cover his face** |
+| Trump Account Stock Gifts (2026-12-01) | `video-editor/projects/stock-gifts-reel/edit/` | Asked questions first; target 1:20–1:30; cut duplicated lines (keep the first) |
+| Coworker Retiring, Rewards Program, Funnel Intro (Nov) | `coworker-retiring/`, `rewards-program/`, `apple-style/` | Earlier styles (header band, bright fast cuts, Apple-style); before the bold style became the default |
+
+## Default edit (no direction needed)
+
+**Cut**
+- Best take of each line; drop retakes, false starts, off-camera interruptions, and **the second copy of any line he
+  says twice**. Pauses squeezed to ≤ 0.4 s; cut points snapped to whole frames; one `select/aselect` pass so picture and
+  voice can't drift (`stock-gifts-reel/edit/plan.py` + `build_aroll.py`). Check the first and last words survived.
+- End on his last line, cut before he reaches for the phone.
+- Alternate punch-in 1.0 / 1.08 at each cut (transform-origin 50 % 35 %) so jump cuts read as edits.
+
+**Text** (map his face on a gridded frame first; nothing over eyes, nose, mouth)
+- Hook title: `#20252D` box, Outfit 600 ~50 px, sage keyword, in the band above his head, for the first line or two.
+- **Captions: bold, spanning the width of the screen.** Outfit 800 caps, 2–4 words per caption, each caption
+  auto-fit to ~940 px wide (cap ~96 px), white with the key word in sage `#8FD6AE`, charcoal stroke + soft charcoal band
+  behind; placed in the band just below his chin (never over the face).
+- **Punch words (keep)**: 4–6 per minute on money/payoff words ("FREE $1,000", "90%", "$1M SHARES"): Outfit 800 caps ~128 px,
+  sage `#8FD6AE`, charcoal stroke, under the caption line (the caption steps aside when a punch word fires).
+- Bold glass card for a number he explains: one huge Outfit 800 value; captions drop to the lower third while it's up.
+- Proof inserts (headline, screenshot, screen recording) as full-screen cards; see `fk-edit-overlay`.
+- CTA: if he says it, "COMMENT / PLAN" bold in glass in the top band; if he ends without one and didn't ask for a CTA,
+  end on his line (ask once in the hand-off whether to add it).
+
+**Audio**: voice only, −14 LUFS, no music.
+**Length**: 55–90 s; if he names a range, hit it.
+
+**Ask first when it matters**: if the edit needs his choice (what to cut for accuracy, which logos, which inserts,
+how to end), ask up to 4 short questions before building; otherwise just build.
+
+## Checklist before delivering
+
+- [ ] Re-transcribe the cut voice: no repeated lines, no clipped first/last word.
+- [ ] Snapshot hook, every card, every punch word: face clear.
+- [ ] Accuracy: flag anything he said that is wrong or overstated (offer to cut it; don't silently change his words).
+- [ ] Captions fix mishears (names, "Finance Keem", tickers).
+
+## Hakeem's notes (append new standing instructions here, dated)
+
+- 2026-11-30 — Bold style is the default: punch words, bold glass cards, bold-in-glass CTA (small style-A captions replaced by full-width bold captions on 2026-12-01).
+- 2026-11-30 — Big card on screen → captions to the lower third. Never cover his face with captions or big text.
+- 2026-12-01 — Cut the second copy of a repeated line.
+- 2026-12-01 — Approved the talking-head defaults. Captions: bold, spanning the width of the screen. Keep punch words.

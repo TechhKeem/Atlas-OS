@@ -1,0 +1,1370 @@
+{
+"aroll_end": 44.22,
+"srcmap": [
+[
+0.0,
+1.1,
+1.9000000000000001
+],
+[
+0.8,
+2.1,
+5.7
+],
+[
+4.4,
+8.74,
+11.62
+],
+[
+7.28,
+11.8,
+16.9
+],
+[
+12.38,
+17.12,
+22.7
+],
+[
+17.96,
+22.86,
+24.34
+],
+[
+19.44,
+24.5,
+25.76
+],
+[
+20.7,
+25.9,
+27.32
+],
+[
+22.12,
+27.5,
+29.78
+],
+[
+24.4,
+29.96,
+35.48
+],
+[
+29.92,
+35.62,
+40.78
+],
+[
+35.08,
+41.08,
+41.68
+],
+[
+35.68,
+41.86,
+42.8
+],
+[
+36.62,
+42.9,
+48.88
+],
+[
+42.6,
+49.38,
+51.0
+]
+],
+"words": [
+{
+"text": "Hey",
+"start": 0.06,
+"end": 0.46,
+"label": "hook",
+"src": 1.16
+},
+{
+"text": "you,",
+"start": 0.46,
+"end": 0.7,
+"label": "hook",
+"src": 1.56
+},
+{
+"text": "yeah",
+"start": 0.9,
+"end": 1.12,
+"label": "hook",
+"src": 2.2
+},
+{
+"text": "you.",
+"start": 1.22,
+"end": 1.32,
+"label": "hook",
+"src": 2.52
+},
+{
+"text": "How",
+"start": 1.58,
+"end": 1.64,
+"label": "hook",
+"src": 2.88
+},
+{
+"text": "would",
+"start": 1.64,
+"end": 1.74,
+"label": "hook",
+"src": 2.94
+},
+{
+"text": "you",
+"start": 1.74,
+"end": 1.82,
+"label": "hook",
+"src": 3.04
+},
+{
+"text": "like",
+"start": 1.82,
+"end": 1.94,
+"label": "hook",
+"src": 3.12
+},
+{
+"text": "to",
+"start": 1.94,
+"end": 2.04,
+"label": "hook",
+"src": 3.24
+},
+{
+"text": "go",
+"start": 2.04,
+"end": 2.16,
+"label": "hook",
+"src": 3.34
+},
+{
+"text": "anywhere",
+"start": 2.16,
+"end": 2.48,
+"label": "hook",
+"src": 3.46
+},
+{
+"text": "in",
+"start": 2.48,
+"end": 2.64,
+"label": "hook",
+"src": 3.78
+},
+{
+"text": "the",
+"start": 2.64,
+"end": 2.74,
+"label": "hook",
+"src": 3.94
+},
+{
+"text": "world",
+"start": 2.74,
+"end": 2.98,
+"label": "hook",
+"src": 4.04
+},
+{
+"text": "on",
+"start": 2.98,
+"end": 3.38,
+"label": "hook",
+"src": 4.28
+},
+{
+"text": "my",
+"start": 3.38,
+"end": 3.58,
+"label": "hook",
+"src": 4.68
+},
+{
+"text": "dime?",
+"start": 3.58,
+"end": 3.8,
+"label": "hook",
+"src": 4.88
+},
+{
+"text": "I'm",
+"start": 4.02,
+"end": 4.18,
+"label": "hook",
+"src": 5.32
+},
+{
+"text": "serious.",
+"start": 4.18,
+"end": 4.38,
+"label": "hook",
+"src": 5.48
+},
+{
+"text": "My",
+"start": 4.44,
+"end": 4.54,
+"label": "name",
+"src": 8.78
+},
+{
+"text": "name",
+"start": 4.54,
+"end": 4.66,
+"label": "name",
+"src": 8.88
+},
+{
+"text": "is",
+"start": 4.66,
+"end": 4.82,
+"label": "name",
+"src": 9.0
+},
+{
+"text": "Finance",
+"start": 4.82,
+"end": 5.12,
+"label": "name",
+"src": 9.16
+},
+{
+"text": "Keem.",
+"start": 5.12,
+"end": 5.44,
+"label": "name",
+"src": 9.46
+},
+{
+"text": "I",
+"start": 5.6,
+"end": 5.6,
+"label": "name",
+"src": 9.94
+},
+{
+"text": "work",
+"start": 5.6,
+"end": 5.76,
+"label": "name",
+"src": 9.94
+},
+{
+"text": "in",
+"start": 5.76,
+"end": 5.92,
+"label": "name",
+"src": 10.1
+},
+{
+"text": "the",
+"start": 5.92,
+"end": 6.02,
+"label": "name",
+"src": 10.26
+},
+{
+"text": "financial",
+"start": 6.02,
+"end": 6.24,
+"label": "name",
+"src": 10.36
+},
+{
+"text": "services",
+"start": 6.24,
+"end": 6.78,
+"label": "name",
+"src": 10.58
+},
+{
+"text": "industry,",
+"start": 6.78,
+"end": 7.26,
+"label": "name",
+"src": 11.12
+},
+{
+"text": "and",
+"start": 7.3,
+"end": 7.4,
+"label": "goal",
+"src": 11.82
+},
+{
+"text": "my",
+"start": 7.4,
+"end": 7.54,
+"label": "goal",
+"src": 11.92
+},
+{
+"text": "goal",
+"start": 7.54,
+"end": 7.78,
+"label": "goal",
+"src": 12.06
+},
+{
+"text": "is",
+"start": 7.78,
+"end": 8.04,
+"label": "goal",
+"src": 12.3
+},
+{
+"text": "to",
+"start": 8.04,
+"end": 8.14,
+"label": "goal",
+"src": 12.56
+},
+{
+"text": "change",
+"start": 8.14,
+"end": 8.36,
+"label": "goal",
+"src": 12.66
+},
+{
+"text": "the",
+"start": 8.36,
+"end": 8.54,
+"label": "goal",
+"src": 12.88
+},
+{
+"text": "way",
+"start": 8.54,
+"end": 8.76,
+"label": "goal",
+"src": 13.06
+},
+{
+"text": "that",
+"start": 8.76,
+"end": 9.0,
+"label": "goal",
+"src": 13.28
+},
+{
+"text": "my",
+"start": 9.0,
+"end": 9.12,
+"label": "goal",
+"src": 13.52
+},
+{
+"text": "clients",
+"start": 9.12,
+"end": 9.4,
+"label": "goal",
+"src": 13.64
+},
+{
+"text": "are",
+"start": 9.4,
+"end": 9.58,
+"label": "goal",
+"src": 13.92
+},
+{
+"text": "celebrated",
+"start": 9.58,
+"end": 10.14,
+"label": "goal",
+"src": 14.1
+},
+{
+"text": "when",
+"start": 10.14,
+"end": 10.58,
+"label": "goal",
+"src": 14.66
+},
+{
+"text": "they",
+"start": 10.58,
+"end": 10.72,
+"label": "goal",
+"src": 15.1
+},
+{
+"text": "make",
+"start": 10.72,
+"end": 11.0,
+"label": "goal",
+"src": 15.24
+},
+{
+"text": "big",
+"start": 11.0,
+"end": 11.36,
+"label": "goal",
+"src": 15.52
+},
+{
+"text": "changes",
+"start": 11.36,
+"end": 11.74,
+"label": "goal",
+"src": 15.88
+},
+{
+"text": "in",
+"start": 11.74,
+"end": 11.96,
+"label": "goal",
+"src": 16.26
+},
+{
+"text": "their",
+"start": 11.96,
+"end": 12.1,
+"label": "goal",
+"src": 16.48
+},
+{
+"text": "lives.",
+"start": 12.1,
+"end": 12.34,
+"label": "goal",
+"src": 16.62
+},
+{
+"text": "I",
+"start": 12.42,
+"end": 12.44,
+"label": "sent",
+"src": 17.16
+},
+{
+"text": "just",
+"start": 12.44,
+"end": 12.6,
+"label": "sent",
+"src": 17.18
+},
+{
+"text": "sent",
+"start": 12.6,
+"end": 12.8,
+"label": "sent",
+"src": 17.34
+},
+{
+"text": "a",
+"start": 12.8,
+"end": 12.96,
+"label": "sent",
+"src": 17.54
+},
+{
+"text": "friend",
+"start": 12.96,
+"end": 13.16,
+"label": "sent",
+"src": 17.7
+},
+{
+"text": "to",
+"start": 13.16,
+"end": 13.38,
+"label": "sent",
+"src": 17.9
+},
+{
+"text": "Santorini,",
+"start": 13.38,
+"end": 13.9,
+"label": "sent",
+"src": 18.12
+},
+{
+"text": "Greece.",
+"start": 13.9,
+"end": 14.2,
+"label": "sent",
+"src": 18.64
+},
+{
+"text": "I",
+"start": 14.42,
+"end": 14.42,
+"label": "sent",
+"src": 19.16
+},
+{
+"text": "sent",
+"start": 14.42,
+"end": 14.54,
+"label": "sent",
+"src": 19.16
+},
+{
+"text": "another",
+"start": 14.54,
+"end": 14.8,
+"label": "sent",
+"src": 19.28
+},
+{
+"text": "friend",
+"start": 14.8,
+"end": 15.08,
+"label": "sent",
+"src": 19.54
+},
+{
+"text": "to",
+"start": 15.08,
+"end": 15.24,
+"label": "sent",
+"src": 19.82
+},
+{
+"text": "Hawaii,",
+"start": 15.24,
+"end": 15.62,
+"label": "sent",
+"src": 19.98
+},
+{
+"text": "all",
+"start": 15.78,
+"end": 16.0,
+"label": "sent",
+"src": 20.52
+},
+{
+"text": "because",
+"start": 16.0,
+"end": 16.3,
+"label": "sent",
+"src": 20.74
+},
+{
+"text": "they",
+"start": 16.3,
+"end": 16.48,
+"label": "sent",
+"src": 21.04
+},
+{
+"text": "helped",
+"start": 16.48,
+"end": 16.66,
+"label": "sent",
+"src": 21.22
+},
+{
+"text": "me",
+"start": 16.66,
+"end": 16.82,
+"label": "sent",
+"src": 21.4
+},
+{
+"text": "one",
+"start": 16.82,
+"end": 17.0,
+"label": "sent",
+"src": 21.56
+},
+{
+"text": "way",
+"start": 17.0,
+"end": 17.16,
+"label": "sent",
+"src": 21.74
+},
+{
+"text": "or",
+"start": 17.16,
+"end": 17.28,
+"label": "sent",
+"src": 21.9
+},
+{
+"text": "another",
+"start": 17.28,
+"end": 17.44,
+"label": "sent",
+"src": 22.02
+},
+{
+"text": "in",
+"start": 17.44,
+"end": 17.66,
+"label": "sent",
+"src": 22.18
+},
+{
+"text": "business.",
+"start": 17.66,
+"end": 17.94,
+"label": "sent",
+"src": 22.4
+},
+{
+"text": "For",
+"start": 17.98,
+"end": 18.06,
+"label": "secret",
+"src": 22.88
+},
+{
+"text": "some",
+"start": 18.06,
+"end": 18.2,
+"label": "secret",
+"src": 22.96
+},
+{
+"text": "time,",
+"start": 18.2,
+"end": 18.42,
+"label": "secret",
+"src": 23.1
+},
+{
+"text": "I've",
+"start": 18.42,
+"end": 18.58,
+"label": "secret",
+"src": 23.32
+},
+{
+"text": "been",
+"start": 18.58,
+"end": 18.68,
+"label": "secret",
+"src": 23.48
+},
+{
+"text": "keeping",
+"start": 18.68,
+"end": 18.82,
+"label": "secret",
+"src": 23.58
+},
+{
+"text": "this",
+"start": 18.82,
+"end": 19.02,
+"label": "secret",
+"src": 23.72
+},
+{
+"text": "a",
+"start": 19.02,
+"end": 19.12,
+"label": "secret",
+"src": 23.92
+},
+{
+"text": "secret,",
+"start": 19.12,
+"end": 19.34,
+"label": "secret",
+"src": 24.02
+},
+{
+"text": "but",
+"start": 19.54,
+"end": 19.84,
+"label": "secret",
+"src": 24.6
+},
+{
+"text": "why",
+"start": 19.84,
+"end": 19.96,
+"label": "secret",
+"src": 24.9
+},
+{
+"text": "not",
+"start": 19.96,
+"end": 20.16,
+"label": "secret",
+"src": 25.02
+},
+{
+"text": "open",
+"start": 20.16,
+"end": 20.36,
+"label": "secret",
+"src": 25.22
+},
+{
+"text": "it",
+"start": 20.36,
+"end": 20.54,
+"label": "secret",
+"src": 25.42
+},
+{
+"text": "up?",
+"start": 20.54,
+"end": 20.68,
+"label": "secret",
+"src": 25.6
+},
+{
+"text": "If",
+"start": 20.72,
+"end": 20.84,
+"label": "help",
+"src": 25.92
+},
+{
+"text": "you",
+"start": 20.84,
+"end": 20.96,
+"label": "help",
+"src": 26.04
+},
+{
+"text": "help",
+"start": 20.96,
+"end": 21.12,
+"label": "help",
+"src": 26.16
+},
+{
+"text": "me",
+"start": 21.12,
+"end": 21.3,
+"label": "help",
+"src": 26.32
+},
+{
+"text": "grow",
+"start": 21.3,
+"end": 21.46,
+"label": "help",
+"src": 26.5
+},
+{
+"text": "my",
+"start": 21.46,
+"end": 21.66,
+"label": "help",
+"src": 26.66
+},
+{
+"text": "business,",
+"start": 21.66,
+"end": 22.02,
+"label": "help",
+"src": 26.86
+},
+{
+"text": "I",
+"start": 22.22,
+"end": 22.42,
+"label": "help",
+"src": 27.6
+},
+{
+"text": "could",
+"start": 22.42,
+"end": 22.5,
+"label": "help",
+"src": 27.8
+},
+{
+"text": "send",
+"start": 22.5,
+"end": 22.68,
+"label": "help",
+"src": 27.88
+},
+{
+"text": "you",
+"start": 22.68,
+"end": 22.92,
+"label": "help",
+"src": 28.06
+},
+{
+"text": "two",
+"start": 22.92,
+"end": 23.26,
+"label": "help",
+"src": 28.3
+},
+{
+"text": "on",
+"start": 23.26,
+"end": 23.94,
+"label": "help",
+"src": 28.64
+},
+{
+"text": "a",
+"start": 23.94,
+"end": 24.04,
+"label": "help",
+"src": 29.32
+},
+{
+"text": "vacation.",
+"start": 24.04,
+"end": 24.36,
+"label": "help",
+"src": 29.42
+},
+{
+"text": "And",
+"start": 24.44,
+"end": 24.86,
+"label": "refer",
+"src": 30.0
+},
+{
+"text": "the",
+"start": 24.86,
+"end": 25.56,
+"label": "refer",
+"src": 30.42
+},
+{
+"text": "people",
+"start": 25.56,
+"end": 25.76,
+"label": "refer",
+"src": 31.12
+},
+{
+"text": "that",
+"start": 25.76,
+"end": 25.92,
+"label": "refer",
+"src": 31.32
+},
+{
+"text": "you",
+"start": 25.92,
+"end": 26.04,
+"label": "refer",
+"src": 31.48
+},
+{
+"text": "refer",
+"start": 26.04,
+"end": 26.26,
+"label": "refer",
+"src": 31.6
+},
+{
+"text": "me",
+"start": 26.26,
+"end": 26.46,
+"label": "refer",
+"src": 31.82
+},
+{
+"text": "to",
+"start": 26.46,
+"end": 26.76,
+"label": "refer",
+"src": 32.02
+},
+{
+"text": "on",
+"start": 26.76,
+"end": 27.16,
+"label": "refer",
+"src": 32.32
+},
+{
+"text": "that",
+"start": 27.16,
+"end": 27.34,
+"label": "refer",
+"src": 32.72
+},
+{
+"text": "same",
+"start": 27.34,
+"end": 27.62,
+"label": "refer",
+"src": 32.9
+},
+{
+"text": "vacation",
+"start": 27.62,
+"end": 28.04,
+"label": "refer",
+"src": 33.18
+},
+{
+"text": "or",
+"start": 28.04,
+"end": 28.58,
+"label": "refer",
+"src": 33.6
+},
+{
+"text": "any",
+"start": 28.58,
+"end": 28.7,
+"label": "refer",
+"src": 34.14
+},
+{
+"text": "other",
+"start": 28.7,
+"end": 28.88,
+"label": "refer",
+"src": 34.26
+},
+{
+"text": "vacation",
+"start": 28.88,
+"end": 29.24,
+"label": "refer",
+"src": 34.44
+},
+{
+"text": "around",
+"start": 29.24,
+"end": 29.52,
+"label": "refer",
+"src": 34.8
+},
+{
+"text": "the",
+"start": 29.52,
+"end": 29.66,
+"label": "refer",
+"src": 35.08
+},
+{
+"text": "world.",
+"start": 29.66,
+"end": 29.88,
+"label": "refer",
+"src": 35.22
+},
+{
+"text": "All",
+"start": 29.96,
+"end": 30.0,
+"label": "reach",
+"src": 35.66
+},
+{
+"text": "you",
+"start": 30.0,
+"end": 30.1,
+"label": "reach",
+"src": 35.7
+},
+{
+"text": "gotta",
+"start": 30.1,
+"end": 30.18,
+"label": "reach",
+"src": 35.8
+},
+{
+"text": "do",
+"start": 30.18,
+"end": 30.46,
+"label": "reach",
+"src": 35.88
+},
+{
+"text": "is",
+"start": 30.46,
+"end": 30.72,
+"label": "reach",
+"src": 36.16
+},
+{
+"text": "reach",
+"start": 30.72,
+"end": 30.88,
+"label": "reach",
+"src": 36.42
+},
+{
+"text": "out",
+"start": 30.88,
+"end": 31.12,
+"label": "reach",
+"src": 36.58
+},
+{
+"text": "to",
+"start": 31.12,
+"end": 31.24,
+"label": "reach",
+"src": 36.82
+},
+{
+"text": "me",
+"start": 31.24,
+"end": 31.44,
+"label": "reach",
+"src": 36.94
+},
+{
+"text": "or",
+"start": 31.44,
+"end": 31.86,
+"label": "reach",
+"src": 37.14
+},
+{
+"text": "connect",
+"start": 31.86,
+"end": 32.18,
+"label": "reach",
+"src": 37.56
+},
+{
+"text": "me",
+"start": 32.18,
+"end": 32.36,
+"label": "reach",
+"src": 37.88
+},
+{
+"text": "with",
+"start": 32.36,
+"end": 32.5,
+"label": "reach",
+"src": 38.06
+},
+{
+"text": "someone",
+"start": 32.5,
+"end": 32.74,
+"label": "reach",
+"src": 38.2
+},
+{
+"text": "that",
+"start": 32.74,
+"end": 32.92,
+"label": "reach",
+"src": 38.44
+},
+{
+"text": "you",
+"start": 32.92,
+"end": 33.04,
+"label": "reach",
+"src": 38.62
+},
+{
+"text": "know",
+"start": 33.04,
+"end": 33.24,
+"label": "reach",
+"src": 38.74
+},
+{
+"text": "that",
+"start": 33.24,
+"end": 33.44,
+"label": "reach",
+"src": 38.94
+},
+{
+"text": "may",
+"start": 33.44,
+"end": 33.56,
+"label": "reach",
+"src": 39.14
+},
+{
+"text": "be",
+"start": 33.56,
+"end": 33.7,
+"label": "reach",
+"src": 39.26
+},
+{
+"text": "retiring",
+"start": 33.7,
+"end": 34.14,
+"label": "reach",
+"src": 39.4
+},
+{
+"text": "and",
+"start": 34.14,
+"end": 34.58,
+"label": "reach",
+"src": 39.84
+},
+{
+"text": "in",
+"start": 34.58,
+"end": 34.66,
+"label": "reach",
+"src": 40.28
+},
+{
+"text": "their",
+"start": 34.66,
+"end": 34.8,
+"label": "reach",
+"src": 40.36
+},
+{
+"text": "future.",
+"start": 34.8,
+"end": 35.04,
+"label": "reach",
+"src": 40.5
+},
+{
+"text": "That's",
+"start": 35.12,
+"end": 35.42,
+"label": "simple",
+"src": 41.12
+},
+{
+"text": "it.",
+"start": 35.42,
+"end": 35.58,
+"label": "simple",
+"src": 41.42
+},
+{
+"text": "It's",
+"start": 35.78,
+"end": 35.9,
+"label": "simple",
+"src": 41.96
+},
+{
+"text": "as",
+"start": 35.9,
+"end": 36.0,
+"label": "simple",
+"src": 42.08
+},
+{
+"text": "simple",
+"start": 36.0,
+"end": 36.18,
+"label": "simple",
+"src": 42.18
+},
+{
+"text": "as",
+"start": 36.18,
+"end": 36.38,
+"label": "simple",
+"src": 42.36
+},
+{
+"text": "that.",
+"start": 36.38,
+"end": 36.6,
+"label": "simple",
+"src": 42.56
+},
+{
+"text": "I'm",
+"start": 36.66,
+"end": 36.8,
+"label": "outro",
+"src": 42.94
+},
+{
+"text": "Finance",
+"start": 36.8,
+"end": 37.1,
+"label": "outro",
+"src": 43.08
+},
+{
+"text": "Keem.",
+"start": 37.1,
+"end": 37.46,
+"label": "outro",
+"src": 43.38
+},
+{
+"text": "I'm",
+"start": 37.7,
+"end": 37.76,
+"label": "outro",
+"src": 43.98
+},
+{
+"text": "looking",
+"start": 37.76,
+"end": 37.88,
+"label": "outro",
+"src": 44.04
+},
+{
+"text": "to",
+"start": 37.88,
+"end": 38.02,
+"label": "outro",
+"src": 44.16
+},
+{
+"text": "become",
+"start": 38.02,
+"end": 38.28,
+"label": "outro",
+"src": 44.3
+},
+{
+"text": "your",
+"start": 38.28,
+"end": 38.64,
+"label": "outro",
+"src": 44.56
+},
+{
+"text": "next",
+"start": 38.64,
+"end": 38.94,
+"label": "outro",
+"src": 44.92
+},
+{
+"text": "financial",
+"start": 38.94,
+"end": 39.22,
+"label": "outro",
+"src": 45.22
+},
+{
+"text": "advisor",
+"start": 39.22,
+"end": 39.72,
+"label": "outro",
+"src": 45.5
+},
+{
+"text": "and",
+"start": 39.72,
+"end": 40.4,
+"label": "outro",
+"src": 46.0
+},
+{
+"text": "change",
+"start": 40.4,
+"end": 40.66,
+"label": "outro",
+"src": 46.68
+},
+{
+"text": "the",
+"start": 40.66,
+"end": 40.82,
+"label": "outro",
+"src": 46.94
+},
+{
+"text": "way",
+"start": 40.82,
+"end": 40.98,
+"label": "outro",
+"src": 47.1
+},
+{
+"text": "financial",
+"start": 40.98,
+"end": 41.38,
+"label": "outro",
+"src": 47.26
+},
+{
+"text": "advisory",
+"start": 41.38,
+"end": 41.92,
+"label": "outro",
+"src": 47.66
+},
+{
+"text": "is",
+"start": 41.92,
+"end": 42.12,
+"label": "outro",
+"src": 48.2
+},
+{
+"text": "celebrated.",
+"start": 42.12,
+"end": 42.56,
+"label": "outro",
+"src": 48.4
+},
+{
+"text": "I'll",
+"start": 42.64,
+"end": 42.72,
+"label": "bye",
+"src": 49.42
+},
+{
+"text": "see",
+"start": 42.72,
+"end": 42.86,
+"label": "bye",
+"src": 49.5
+},
+{
+"text": "you",
+"start": 42.86,
+"end": 43.08,
+"label": "bye",
+"src": 49.64
+},
+{
+"text": "on",
+"start": 43.08,
+"end": 43.64,
+"label": "bye",
+"src": 49.86
+},
+{
+"text": "the",
+"start": 43.64,
+"end": 43.74,
+"label": "bye",
+"src": 50.42
+},
+{
+"text": "other",
+"start": 43.74,
+"end": 43.82,
+"label": "bye",
+"src": 50.52
+},
+{
+"text": "side.",
+"start": 43.82,
+"end": 44.16,
+"label": "bye",
+"src": 50.6
+}
+]
+}

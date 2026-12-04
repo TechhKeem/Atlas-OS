@@ -1,0 +1,274 @@
+<template>
+  <style>
+    @font-face { font-family: 'Playfair Display'; font-weight: 600; src: url('assets/fonts/playfair-display-latin-600-normal.woff2') format('woff2'); } @font-face { font-family: 'Playfair Display'; font-weight: 700; src: url('assets/fonts/playfair-display-latin-700-normal.woff2') format('woff2'); } @font-face { font-family: 'Playfair Display'; font-weight: 900; src: url('assets/fonts/playfair-display-latin-900-normal.woff2') format('woff2'); }
+    #root { position: absolute; inset: 0; font-family: 'Playfair Display', Georgia, serif; }
+    .ink { color: #D7192A; font-weight: 700; -webkit-text-stroke: 10px #FFFFFF; paint-order: stroke fill; text-shadow: 0 10px 28px rgba(0,0,0,0.35); }
+    .cf { position: absolute; top: 0; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="confetti" data-width="1080" data-height="1920">
+    <div class="cf" id="c0" style="left:364px; width:22px; height:26px; background:#D7192A; border-radius:2%"></div>
+    <div class="cf" id="c1" style="left:131px; width:27px; height:37px; background:#D7192A; border-radius:2%"></div>
+    <div class="cf" id="c2" style="left:597px; width:22px; height:20px; background:#7A0C14; border-radius:2%"></div>
+    <div class="cf" id="c3" style="left:137px; width:31px; height:34px; background:#7A0C14; border-radius:2%"></div>
+    <div class="cf" id="c4" style="left:288px; width:23px; height:31px; background:#D7192A; border-radius:50%"></div>
+    <div class="cf" id="c5" style="left:458px; width:32px; height:19px; background:#FF8FA3; border-radius:50%"></div>
+    <div class="cf" id="c6" style="left:735px; width:30px; height:32px; background:#FF8FA3; border-radius:2%"></div>
+    <div class="cf" id="c7" style="left:687px; width:36px; height:50px; background:#F2C14E; border-radius:50%"></div>
+    <div class="cf" id="c8" style="left:258px; width:25px; height:32px; background:#FF8FA3; border-radius:50%"></div>
+    <div class="cf" id="c9" style="left:471px; width:29px; height:36px; background:#F2C14E; border-radius:50%"></div>
+    <div class="cf" id="c10" style="left:629px; width:24px; height:10px; background:#FF8FA3; border-radius:50%"></div>
+    <div class="cf" id="c11" style="left:780px; width:27px; height:39px; background:#7A0C14; border-radius:50%"></div>
+    <div class="cf" id="c12" style="left:481px; width:22px; height:24px; background:#D7192A; border-radius:2%"></div>
+    <div class="cf" id="c13" style="left:416px; width:30px; height:47px; background:#7A0C14; border-radius:50%"></div>
+    <div class="cf" id="c14" style="left:184px; width:32px; height:41px; background:#FF8FA3; border-radius:2%"></div>
+    <div class="cf" id="c15" style="left:798px; width:25px; height:29px; background:#D7192A; border-radius:50%"></div>
+    <div class="cf" id="c16" style="left:676px; width:30px; height:40px; background:#FFFFFF; border-radius:2%"></div>
+    <div class="cf" id="c17" style="left:68px; width:24px; height:17px; background:#7A0C14; border-radius:50%"></div>
+    <div class="cf" id="c18" style="left:267px; width:23px; height:15px; background:#7A0C14; border-radius:2%"></div>
+    <div class="cf" id="c19" style="left:822px; width:32px; height:31px; background:#FFFFFF; border-radius:50%"></div>
+    <div class="cf" id="c20" style="left:987px; width:32px; height:19px; background:#FFFFFF; border-radius:2%"></div>
+    <div class="cf" id="c21" style="left:697px; width:26px; height:27px; background:#FFFFFF; border-radius:2%"></div>
+    <div class="cf" id="c22" style="left:912px; width:33px; height:22px; background:#F2C14E; border-radius:2%"></div>
+    <div class="cf" id="c23" style="left:950px; width:26px; height:24px; background:#7A0C14; border-radius:50%"></div>
+    <div class="cf" id="c24" style="left:817px; width:30px; height:40px; background:#FFFFFF; border-radius:2%"></div>
+    <div class="cf" id="c25" style="left:522px; width:32px; height:47px; background:#D7192A; border-radius:2%"></div>
+    <div class="cf" id="c26" style="left:103px; width:25px; height:40px; background:#7A0C14; border-radius:2%"></div>
+    <div class="cf" id="c27" style="left:917px; width:35px; height:25px; background:#7A0C14; border-radius:2%"></div>
+    <div class="cf" id="c28" style="left:113px; width:31px; height:41px; background:#FFFFFF; border-radius:50%"></div>
+    <div class="cf" id="c29" style="left:527px; width:36px; height:50px; background:#FFFFFF; border-radius:50%"></div>
+    <div class="cf" id="c30" style="left:378px; width:27px; height:34px; background:#FF8FA3; border-radius:50%"></div>
+    <div class="cf" id="c31" style="left:916px; width:21px; height:16px; background:#FFFFFF; border-radius:50%"></div>
+    <div class="cf" id="c32" style="left:577px; width:28px; height:28px; background:#F2C14E; border-radius:2%"></div>
+    <div class="cf" id="c33" style="left:129px; width:24px; height:27px; background:#FFFFFF; border-radius:2%"></div>
+    <div class="cf" id="c34" style="left:662px; width:21px; height:26px; background:#D7192A; border-radius:2%"></div>
+    <div class="cf" id="c35" style="left:486px; width:31px; height:22px; background:#D7192A; border-radius:50%"></div>
+    <div class="cf" id="c36" style="left:487px; width:31px; height:36px; background:#FF8FA3; border-radius:50%"></div>
+    <div class="cf" id="c37" style="left:769px; width:22px; height:35px; background:#D7192A; border-radius:2%"></div>
+    <div class="cf" id="c38" style="left:421px; width:28px; height:44px; background:#7A0C14; border-radius:2%"></div>
+    <div class="cf" id="c39" style="left:369px; width:36px; height:28px; background:#D7192A; border-radius:50%"></div>
+    <div class="cf" id="c40" style="left:288px; width:32px; height:17px; background:#D7192A; border-radius:2%"></div>
+    <div class="cf" id="c41" style="left:569px; width:32px; height:38px; background:#7A0C14; border-radius:50%"></div>
+    <div class="cf" id="c42" style="left:865px; width:31px; height:32px; background:#FF8FA3; border-radius:2%"></div>
+    <div class="cf" id="c43" style="left:838px; width:31px; height:49px; background:#FFFFFF; border-radius:2%"></div>
+    <div class="cf" id="c44" style="left:668px; width:30px; height:37px; background:#FF8FA3; border-radius:50%"></div>
+    <div class="cf" id="c45" style="left:106px; width:32px; height:22px; background:#D7192A; border-radius:50%"></div>
+    <div class="cf" id="c46" style="left:117px; width:35px; height:26px; background:#D7192A; border-radius:2%"></div>
+    <div class="cf" id="c47" style="left:52px; width:21px; height:15px; background:#D7192A; border-radius:2%"></div>
+    <div class="cf" id="c48" style="left:934px; width:23px; height:36px; background:#FF8FA3; border-radius:2%"></div>
+    <div class="cf" id="c49" style="left:957px; width:35px; height:17px; background:#D7192A; border-radius:2%"></div>
+    <div class="cf" id="c50" style="left:153px; width:26px; height:26px; background:#FF8FA3; border-radius:50%"></div>
+    <div class="cf" id="c51" style="left:384px; width:25px; height:35px; background:#D7192A; border-radius:50%"></div>
+    <div class="cf" id="c52" style="left:330px; width:26px; height:23px; background:#7A0C14; border-radius:2%"></div>
+    <div class="cf" id="c53" style="left:326px; width:35px; height:24px; background:#F2C14E; border-radius:50%"></div>
+    <div class="cf" id="c54" style="left:671px; width:35px; height:53px; background:#7A0C14; border-radius:2%"></div>
+    <div class="cf" id="c55" style="left:326px; width:21px; height:31px; background:#FFFFFF; border-radius:2%"></div>
+    <div class="cf" id="c56" style="left:696px; width:25px; height:27px; background:#FF8FA3; border-radius:2%"></div>
+    <div class="cf" id="c57" style="left:946px; width:36px; height:34px; background:#FFFFFF; border-radius:2%"></div>
+    <div class="cf" id="c58" style="left:242px; width:20px; height:29px; background:#FF8FA3; border-radius:50%"></div>
+    <div class="cf" id="c59" style="left:400px; width:31px; height:32px; background:#FFFFFF; border-radius:2%"></div>
+    <div class="cf" id="c60" style="left:913px; width:20px; height:9px; background:#FF8FA3; border-radius:50%"></div>
+    <div class="cf" id="c61" style="left:288px; width:22px; height:13px; background:#7A0C14; border-radius:2%"></div>
+    <div class="cf" id="c62" style="left:80px; width:33px; height:22px; background:#D7192A; border-radius:50%"></div>
+    <div class="cf" id="c63" style="left:340px; width:35px; height:22px; background:#F2C14E; border-radius:2%"></div>
+    <div class="cf" id="c64" style="left:879px; width:24px; height:25px; background:#7A0C14; border-radius:2%"></div>
+    <div class="cf" id="c65" style="left:687px; width:21px; height:14px; background:#FF8FA3; border-radius:50%"></div>
+    <div class="cf" id="c66" style="left:837px; width:32px; height:32px; background:#FFFFFF; border-radius:50%"></div>
+    <div class="cf" id="c67" style="left:335px; width:35px; height:35px; background:#FFFFFF; border-radius:2%"></div>
+    <div class="cf" id="c68" style="left:64px; width:30px; height:27px; background:#D7192A; border-radius:2%"></div>
+    <div class="cf" id="c69" style="left:369px; width:23px; height:35px; background:#FF8FA3; border-radius:2%"></div>
+    <div class="cf" id="c70" style="left:118px; width:21px; height:19px; background:#D7192A; border-radius:2%"></div>
+    <div class="cf" id="c71" style="left:236px; width:29px; height:27px; background:#F2C14E; border-radius:50%"></div>
+    <div class="cf" id="c72" style="left:416px; width:27px; height:37px; background:#D7192A; border-radius:50%"></div>
+    <div class="cf" id="c73" style="left:84px; width:32px; height:39px; background:#F2C14E; border-radius:50%"></div>
+    <div class="cf" id="c74" style="left:274px; width:28px; height:43px; background:#FF8FA3; border-radius:50%"></div>
+    <div class="cf" id="c75" style="left:343px; width:31px; height:18px; background:#FFFFFF; border-radius:50%"></div>
+    <div class="cf" id="c76" style="left:200px; width:27px; height:31px; background:#FF8FA3; border-radius:50%"></div>
+    <div class="cf" id="c77" style="left:461px; width:36px; height:56px; background:#FFFFFF; border-radius:2%"></div>
+    <div class="cf" id="c78" style="left:800px; width:32px; height:24px; background:#F2C14E; border-radius:50%"></div>
+    <div class="cf" id="c79" style="left:924px; width:29px; height:23px; background:#FF8FA3; border-radius:50%"></div>
+    <div class="cf" id="c80" style="left:142px; width:28px; height:38px; background:#FF8FA3; border-radius:50%"></div>
+    <div class="cf" id="c81" style="left:970px; width:26px; height:37px; background:#FF8FA3; border-radius:50%"></div>
+    <div class="cf" id="c82" style="left:77px; width:25px; height:12px; background:#F2C14E; border-radius:2%"></div>
+    <div class="cf" id="c83" style="left:225px; width:25px; height:16px; background:#FF8FA3; border-radius:50%"></div>
+    <div class="cf" id="c84" style="left:204px; width:31px; height:28px; background:#F2C14E; border-radius:50%"></div>
+    <div class="cf" id="c85" style="left:807px; width:33px; height:39px; background:#FF8FA3; border-radius:50%"></div>
+    <div class="cf" id="c86" style="left:923px; width:27px; height:16px; background:#D7192A; border-radius:2%"></div>
+    <div class="cf" id="c87" style="left:544px; width:22px; height:17px; background:#7A0C14; border-radius:2%"></div>
+    <div class="cf" id="c88" style="left:167px; width:35px; height:55px; background:#FF8FA3; border-radius:50%"></div>
+    <div class="cf" id="c89" style="left:200px; width:33px; height:22px; background:#FF8FA3; border-radius:2%"></div>
+    <div class="cf" id="c90" style="left:163px; width:24px; height:30px; background:#FFFFFF; border-radius:2%"></div>
+    <div class="cf" id="c91" style="left:496px; width:34px; height:45px; background:#FF8FA3; border-radius:50%"></div>
+    <div class="cf" id="c92" style="left:659px; width:28px; height:19px; background:#7A0C14; border-radius:50%"></div>
+    <div class="cf" id="c93" style="left:842px; width:28px; height:33px; background:#D7192A; border-radius:2%"></div>
+    <div class="cf" id="c94" style="left:418px; width:35px; height:20px; background:#D7192A; border-radius:2%"></div>
+    <div class="cf" id="c95" style="left:828px; width:35px; height:17px; background:#F2C14E; border-radius:50%"></div>
+    <div class="cf" id="c96" style="left:960px; width:23px; height:17px; background:#7A0C14; border-radius:2%"></div>
+    <div class="cf" id="c97" style="left:935px; width:23px; height:30px; background:#D7192A; border-radius:2%"></div>
+    <div class="cf" id="c98" style="left:145px; width:36px; height:41px; background:#FF8FA3; border-radius:50%"></div>
+    <div class="cf" id="c99" style="left:217px; width:32px; height:15px; background:#7A0C14; border-radius:50%"></div>
+    <div class="cf" id="c100" style="left:787px; width:24px; height:18px; background:#FF8FA3; border-radius:50%"></div>
+    <div class="cf" id="c101" style="left:43px; width:26px; height:14px; background:#F2C14E; border-radius:2%"></div>
+    <div class="cf" id="c102" style="left:54px; width:33px; height:41px; background:#FF8FA3; border-radius:2%"></div>
+    <div class="cf" id="c103" style="left:96px; width:33px; height:49px; background:#7A0C14; border-radius:50%"></div>
+    <div class="cf" id="c104" style="left:65px; width:23px; height:14px; background:#D7192A; border-radius:2%"></div>
+    <div class="cf" id="c105" style="left:688px; width:27px; height:30px; background:#7A0C14; border-radius:50%"></div>
+    <div class="cf" id="c106" style="left:415px; width:27px; height:40px; background:#D7192A; border-radius:50%"></div>
+    <div class="cf" id="c107" style="left:965px; width:35px; height:25px; background:#D7192A; border-radius:50%"></div>
+    <div class="cf" id="c108" style="left:969px; width:34px; height:17px; background:#7A0C14; border-radius:2%"></div>
+    <div class="cf" id="c109" style="left:232px; width:26px; height:29px; background:#FF8FA3; border-radius:50%"></div>
+    <div class="cf" id="c110" style="left:925px; width:33px; height:28px; background:#7A0C14; border-radius:2%"></div>
+    <div class="cf" id="c111" style="left:1017px; width:31px; height:14px; background:#FFFFFF; border-radius:2%"></div>
+    <div class="cf" id="c112" style="left:860px; width:34px; height:16px; background:#FF8FA3; border-radius:2%"></div>
+    <div class="cf" id="c113" style="left:127px; width:32px; height:37px; background:#FF8FA3; border-radius:2%"></div>
+    <div class="cf" id="c114" style="left:391px; width:35px; height:16px; background:#F2C14E; border-radius:50%"></div>
+    <div class="cf" id="c115" style="left:71px; width:28px; height:15px; background:#FF8FA3; border-radius:2%"></div>
+    <div class="cf" id="c116" style="left:41px; width:23px; height:31px; background:#D7192A; border-radius:2%"></div>
+    <div class="cf" id="c117" style="left:997px; width:28px; height:31px; background:#FFFFFF; border-radius:50%"></div>
+    <div class="cf" id="c118" style="left:530px; width:36px; height:38px; background:#D7192A; border-radius:50%"></div>
+    <div class="cf" id="c119" style="left:65px; width:23px; height:17px; background:#7A0C14; border-radius:2%"></div>
+    <div class="cf" id="c120" style="left:793px; width:30px; height:25px; background:#F2C14E; border-radius:2%"></div>
+    <div class="cf" id="c121" style="left:297px; width:24px; height:19px; background:#FFFFFF; border-radius:2%"></div>
+    <div class="cf" id="c122" style="left:763px; width:30px; height:24px; background:#FFFFFF; border-radius:50%"></div>
+    <div class="cf" id="c123" style="left:235px; width:22px; height:13px; background:#F2C14E; border-radius:50%"></div>
+    <div class="cf" id="c124" style="left:74px; width:26px; height:36px; background:#FFFFFF; border-radius:50%"></div>
+    <div class="cf" id="c125" style="left:470px; width:29px; height:38px; background:#FF8FA3; border-radius:2%"></div>
+    <div class="cf" id="c126" style="left:222px; width:22px; height:20px; background:#F2C14E; border-radius:2%"></div>
+    <div class="cf" id="c127" style="left:523px; width:20px; height:29px; background:#7A0C14; border-radius:2%"></div>
+    <div class="cf" id="c128" style="left:291px; width:23px; height:30px; background:#FFFFFF; border-radius:50%"></div>
+    <div class="cf" id="c129" style="left:869px; width:28px; height:25px; background:#FF8FA3; border-radius:2%"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#c0", { y: -148, x: 0, rotation: 0, opacity: 1 }, { y: 1519, x: -21, rotation: -619, duration: 1.89, ease: "power1.in", immediateRender: false }, 0.02);
+    tl.fromTo("#c1", { y: -246, x: 0, rotation: 0, opacity: 1 }, { y: 1793, x: -144, rotation: -402, duration: 2.10, ease: "power1.in", immediateRender: false }, 0.20);
+    tl.fromTo("#c2", { y: -110, x: 0, rotation: 0, opacity: 1 }, { y: 1552, x: 23, rotation: -449, duration: 2.06, ease: "power1.in", immediateRender: false }, 0.20);
+    tl.fromTo("#c3", { y: -89, x: 0, rotation: 0, opacity: 1 }, { y: 1733, x: 136, rotation: -199, duration: 2.00, ease: "power1.in", immediateRender: false }, 0.19);
+    tl.fromTo("#c4", { y: -100, x: 0, rotation: 0, opacity: 1 }, { y: 1644, x: 154, rotation: -550, duration: 2.02, ease: "power1.in", immediateRender: false }, 0.31);
+    tl.fromTo("#c5", { y: -92, x: 0, rotation: 0, opacity: 1 }, { y: 1787, x: 120, rotation: -268, duration: 1.63, ease: "power1.in", immediateRender: false }, 0.23);
+    tl.fromTo("#c6", { y: -156, x: 0, rotation: 0, opacity: 1 }, { y: 1832, x: -141, rotation: 290, duration: 2.27, ease: "power1.in", immediateRender: false }, 0.33);
+    tl.fromTo("#c7", { y: -53, x: 0, rotation: 0, opacity: 1 }, { y: 1678, x: 35, rotation: -9, duration: 2.31, ease: "power1.in", immediateRender: false }, 0.12);
+    tl.fromTo("#c8", { y: -223, x: 0, rotation: 0, opacity: 1 }, { y: 1701, x: -71, rotation: -523, duration: 2.33, ease: "power1.in", immediateRender: false }, 0.17);
+    tl.fromTo("#c9", { y: -221, x: 0, rotation: 0, opacity: 1 }, { y: 1616, x: -85, rotation: -22, duration: 2.37, ease: "power1.in", immediateRender: false }, 0.05);
+    tl.fromTo("#c10", { y: -232, x: 0, rotation: 0, opacity: 1 }, { y: 1930, x: 144, rotation: 223, duration: 2.09, ease: "power1.in", immediateRender: false }, 0.11);
+    tl.fromTo("#c11", { y: -154, x: 0, rotation: 0, opacity: 1 }, { y: 1700, x: -99, rotation: 698, duration: 1.92, ease: "power1.in", immediateRender: false }, 0.14);
+    tl.fromTo("#c12", { y: -51, x: 0, rotation: 0, opacity: 1 }, { y: 1807, x: -137, rotation: -421, duration: 2.05, ease: "power1.in", immediateRender: false }, 0.19);
+    tl.fromTo("#c13", { y: -153, x: 0, rotation: 0, opacity: 1 }, { y: 1989, x: -6, rotation: -271, duration: 1.98, ease: "power1.in", immediateRender: false }, 0.04);
+    tl.fromTo("#c14", { y: -51, x: 0, rotation: 0, opacity: 1 }, { y: 1681, x: 61, rotation: 596, duration: 2.01, ease: "power1.in", immediateRender: false }, 0.07);
+    tl.fromTo("#c15", { y: -182, x: 0, rotation: 0, opacity: 1 }, { y: 1611, x: 13, rotation: 4, duration: 2.01, ease: "power1.in", immediateRender: false }, 0.32);
+    tl.fromTo("#c16", { y: -210, x: 0, rotation: 0, opacity: 1 }, { y: 1759, x: -46, rotation: -678, duration: 2.25, ease: "power1.in", immediateRender: false }, 0.26);
+    tl.fromTo("#c17", { y: -43, x: 0, rotation: 0, opacity: 1 }, { y: 1978, x: -43, rotation: -403, duration: 1.96, ease: "power1.in", immediateRender: false }, 0.33);
+    tl.fromTo("#c18", { y: -84, x: 0, rotation: 0, opacity: 1 }, { y: 1542, x: 51, rotation: 590, duration: 1.98, ease: "power1.in", immediateRender: false }, 0.23);
+    tl.fromTo("#c19", { y: -84, x: 0, rotation: 0, opacity: 1 }, { y: 1986, x: -33, rotation: -142, duration: 2.23, ease: "power1.in", immediateRender: false }, 0.12);
+    tl.fromTo("#c20", { y: -83, x: 0, rotation: 0, opacity: 1 }, { y: 1573, x: 104, rotation: 692, duration: 1.72, ease: "power1.in", immediateRender: false }, 0.32);
+    tl.fromTo("#c21", { y: -117, x: 0, rotation: 0, opacity: 1 }, { y: 1763, x: 139, rotation: -95, duration: 1.61, ease: "power1.in", immediateRender: false }, 0.34);
+    tl.fromTo("#c22", { y: -131, x: 0, rotation: 0, opacity: 1 }, { y: 1630, x: -26, rotation: -531, duration: 1.83, ease: "power1.in", immediateRender: false }, 0.08);
+    tl.fromTo("#c23", { y: -231, x: 0, rotation: 0, opacity: 1 }, { y: 1576, x: 3, rotation: 537, duration: 2.26, ease: "power1.in", immediateRender: false }, 0.31);
+    tl.fromTo("#c24", { y: -234, x: 0, rotation: 0, opacity: 1 }, { y: 1531, x: 58, rotation: 44, duration: 1.71, ease: "power1.in", immediateRender: false }, 0.22);
+    tl.fromTo("#c25", { y: -238, x: 0, rotation: 0, opacity: 1 }, { y: 1726, x: -151, rotation: 567, duration: 1.75, ease: "power1.in", immediateRender: false }, 0.01);
+    tl.fromTo("#c26", { y: -143, x: 0, rotation: 0, opacity: 1 }, { y: 1739, x: 141, rotation: 287, duration: 2.15, ease: "power1.in", immediateRender: false }, 0.16);
+    tl.fromTo("#c27", { y: -233, x: 0, rotation: 0, opacity: 1 }, { y: 1721, x: -137, rotation: -373, duration: 2.27, ease: "power1.in", immediateRender: false }, 0.05);
+    tl.fromTo("#c28", { y: -47, x: 0, rotation: 0, opacity: 1 }, { y: 1610, x: 145, rotation: -147, duration: 1.71, ease: "power1.in", immediateRender: false }, 0.31);
+    tl.fromTo("#c29", { y: -167, x: 0, rotation: 0, opacity: 1 }, { y: 1678, x: -130, rotation: -193, duration: 2.40, ease: "power1.in", immediateRender: false }, 0.14);
+    tl.fromTo("#c30", { y: -49, x: 0, rotation: 0, opacity: 1 }, { y: 1556, x: 134, rotation: -391, duration: 2.01, ease: "power1.in", immediateRender: false }, 0.10);
+    tl.fromTo("#c31", { y: -73, x: 0, rotation: 0, opacity: 1 }, { y: 1838, x: 143, rotation: -135, duration: 2.20, ease: "power1.in", immediateRender: false }, 0.29);
+    tl.fromTo("#c32", { y: -220, x: 0, rotation: 0, opacity: 1 }, { y: 1948, x: -74, rotation: -696, duration: 1.82, ease: "power1.in", immediateRender: false }, 0.28);
+    tl.fromTo("#c33", { y: -257, x: 0, rotation: 0, opacity: 1 }, { y: 1997, x: -26, rotation: 598, duration: 1.81, ease: "power1.in", immediateRender: false }, 0.04);
+    tl.fromTo("#c34", { y: -55, x: 0, rotation: 0, opacity: 1 }, { y: 1814, x: 10, rotation: -424, duration: 1.81, ease: "power1.in", immediateRender: false }, 0.06);
+    tl.fromTo("#c35", { y: -149, x: 0, rotation: 0, opacity: 1 }, { y: 1989, x: 5, rotation: -366, duration: 1.63, ease: "power1.in", immediateRender: false }, 0.01);
+    tl.fromTo("#c36", { y: -213, x: 0, rotation: 0, opacity: 1 }, { y: 1615, x: -96, rotation: 550, duration: 2.38, ease: "power1.in", immediateRender: false }, 0.11);
+    tl.fromTo("#c37", { y: -66, x: 0, rotation: 0, opacity: 1 }, { y: 1715, x: -142, rotation: 238, duration: 1.61, ease: "power1.in", immediateRender: false }, 0.22);
+    tl.fromTo("#c38", { y: -219, x: 0, rotation: 0, opacity: 1 }, { y: 1635, x: -159, rotation: -196, duration: 2.15, ease: "power1.in", immediateRender: false }, 0.02);
+    tl.fromTo("#c39", { y: -186, x: 0, rotation: 0, opacity: 1 }, { y: 1542, x: -71, rotation: 225, duration: 1.77, ease: "power1.in", immediateRender: false }, 0.06);
+    tl.fromTo("#c40", { y: -255, x: 0, rotation: 0, opacity: 1 }, { y: 1652, x: -86, rotation: 123, duration: 1.92, ease: "power1.in", immediateRender: false }, 0.01);
+    tl.fromTo("#c41", { y: -151, x: 0, rotation: 0, opacity: 1 }, { y: 1642, x: 38, rotation: -512, duration: 2.21, ease: "power1.in", immediateRender: false }, 0.25);
+    tl.fromTo("#c42", { y: -135, x: 0, rotation: 0, opacity: 1 }, { y: 1906, x: -155, rotation: 269, duration: 2.33, ease: "power1.in", immediateRender: false }, 0.26);
+    tl.fromTo("#c43", { y: -181, x: 0, rotation: 0, opacity: 1 }, { y: 1552, x: 107, rotation: 84, duration: 1.62, ease: "power1.in", immediateRender: false }, 0.05);
+    tl.fromTo("#c44", { y: -95, x: 0, rotation: 0, opacity: 1 }, { y: 1751, x: 11, rotation: 229, duration: 1.60, ease: "power1.in", immediateRender: false }, 0.28);
+    tl.fromTo("#c45", { y: -209, x: 0, rotation: 0, opacity: 1 }, { y: 1825, x: -13, rotation: 498, duration: 1.79, ease: "power1.in", immediateRender: false }, 0.26);
+    tl.fromTo("#c46", { y: -204, x: 0, rotation: 0, opacity: 1 }, { y: 1872, x: -63, rotation: 98, duration: 1.66, ease: "power1.in", immediateRender: false }, 0.05);
+    tl.fromTo("#c47", { y: -146, x: 0, rotation: 0, opacity: 1 }, { y: 1732, x: -11, rotation: -549, duration: 2.14, ease: "power1.in", immediateRender: false }, 0.10);
+    tl.fromTo("#c48", { y: -149, x: 0, rotation: 0, opacity: 1 }, { y: 1997, x: 158, rotation: -163, duration: 1.83, ease: "power1.in", immediateRender: false }, 0.03);
+    tl.fromTo("#c49", { y: -181, x: 0, rotation: 0, opacity: 1 }, { y: 1802, x: 42, rotation: -317, duration: 2.20, ease: "power1.in", immediateRender: false }, 0.09);
+    tl.fromTo("#c50", { y: -152, x: 0, rotation: 0, opacity: 1 }, { y: 1725, x: -63, rotation: -517, duration: 1.62, ease: "power1.in", immediateRender: false }, 0.00);
+    tl.fromTo("#c51", { y: -234, x: 0, rotation: 0, opacity: 1 }, { y: 1963, x: 68, rotation: 578, duration: 2.20, ease: "power1.in", immediateRender: false }, 0.29);
+    tl.fromTo("#c52", { y: -199, x: 0, rotation: 0, opacity: 1 }, { y: 1524, x: -127, rotation: 482, duration: 1.89, ease: "power1.in", immediateRender: false }, 0.15);
+    tl.fromTo("#c53", { y: -178, x: 0, rotation: 0, opacity: 1 }, { y: 1978, x: 123, rotation: 449, duration: 2.01, ease: "power1.in", immediateRender: false }, 0.07);
+    tl.fromTo("#c54", { y: -99, x: 0, rotation: 0, opacity: 1 }, { y: 1725, x: 81, rotation: 208, duration: 2.18, ease: "power1.in", immediateRender: false }, 0.02);
+    tl.fromTo("#c55", { y: -194, x: 0, rotation: 0, opacity: 1 }, { y: 1870, x: 152, rotation: -345, duration: 1.98, ease: "power1.in", immediateRender: false }, 0.12);
+    tl.fromTo("#c56", { y: -214, x: 0, rotation: 0, opacity: 1 }, { y: 1953, x: -1, rotation: -403, duration: 1.73, ease: "power1.in", immediateRender: false }, 0.06);
+    tl.fromTo("#c57", { y: -138, x: 0, rotation: 0, opacity: 1 }, { y: 1660, x: -42, rotation: 445, duration: 1.80, ease: "power1.in", immediateRender: false }, 0.06);
+    tl.fromTo("#c58", { y: -201, x: 0, rotation: 0, opacity: 1 }, { y: 1876, x: -1, rotation: 107, duration: 2.20, ease: "power1.in", immediateRender: false }, 0.07);
+    tl.fromTo("#c59", { y: -172, x: 0, rotation: 0, opacity: 1 }, { y: 1723, x: 145, rotation: 502, duration: 1.82, ease: "power1.in", immediateRender: false }, 0.09);
+    tl.fromTo("#c60", { y: -56, x: 0, rotation: 0, opacity: 1 }, { y: 1913, x: 114, rotation: 680, duration: 1.60, ease: "power1.in", immediateRender: false }, 0.14);
+    tl.fromTo("#c61", { y: -118, x: 0, rotation: 0, opacity: 1 }, { y: 1882, x: -14, rotation: 74, duration: 2.35, ease: "power1.in", immediateRender: false }, 0.25);
+    tl.fromTo("#c62", { y: -144, x: 0, rotation: 0, opacity: 1 }, { y: 1719, x: 84, rotation: -577, duration: 2.37, ease: "power1.in", immediateRender: false }, 0.22);
+    tl.fromTo("#c63", { y: -142, x: 0, rotation: 0, opacity: 1 }, { y: 1998, x: -71, rotation: -264, duration: 2.23, ease: "power1.in", immediateRender: false }, 0.00);
+    tl.fromTo("#c64", { y: -117, x: 0, rotation: 0, opacity: 1 }, { y: 1528, x: -98, rotation: 554, duration: 1.62, ease: "power1.in", immediateRender: false }, 0.14);
+    tl.fromTo("#c65", { y: -186, x: 0, rotation: 0, opacity: 1 }, { y: 1710, x: 58, rotation: -435, duration: 1.78, ease: "power1.in", immediateRender: false }, 0.01);
+    tl.fromTo("#c66", { y: -80, x: 0, rotation: 0, opacity: 1 }, { y: 1615, x: -89, rotation: 375, duration: 2.38, ease: "power1.in", immediateRender: false }, 0.11);
+    tl.fromTo("#c67", { y: -248, x: 0, rotation: 0, opacity: 1 }, { y: 1797, x: 135, rotation: -642, duration: 1.99, ease: "power1.in", immediateRender: false }, 0.32);
+    tl.fromTo("#c68", { y: -66, x: 0, rotation: 0, opacity: 1 }, { y: 1866, x: 159, rotation: 621, duration: 1.91, ease: "power1.in", immediateRender: false }, 0.31);
+    tl.fromTo("#c69", { y: -75, x: 0, rotation: 0, opacity: 1 }, { y: 1992, x: -18, rotation: -563, duration: 1.85, ease: "power1.in", immediateRender: false }, 0.25);
+    tl.fromTo("#c70", { y: -192, x: 0, rotation: 0, opacity: 1 }, { y: 1902, x: -132, rotation: 296, duration: 1.90, ease: "power1.in", immediateRender: false }, 0.27);
+    tl.fromTo("#c71", { y: -121, x: 0, rotation: 0, opacity: 1 }, { y: 1624, x: 40, rotation: -137, duration: 2.19, ease: "power1.in", immediateRender: false }, 0.17);
+    tl.fromTo("#c72", { y: -127, x: 0, rotation: 0, opacity: 1 }, { y: 1681, x: -53, rotation: 653, duration: 1.76, ease: "power1.in", immediateRender: false }, 0.02);
+    tl.fromTo("#c73", { y: -58, x: 0, rotation: 0, opacity: 1 }, { y: 1817, x: 142, rotation: -685, duration: 1.60, ease: "power1.in", immediateRender: false }, 0.26);
+    tl.fromTo("#c74", { y: -231, x: 0, rotation: 0, opacity: 1 }, { y: 1748, x: -157, rotation: 621, duration: 2.33, ease: "power1.in", immediateRender: false }, 0.29);
+    tl.fromTo("#c75", { y: -88, x: 0, rotation: 0, opacity: 1 }, { y: 1798, x: 4, rotation: -156, duration: 2.29, ease: "power1.in", immediateRender: false }, 0.16);
+    tl.fromTo("#c76", { y: -237, x: 0, rotation: 0, opacity: 1 }, { y: 1536, x: 40, rotation: -420, duration: 1.73, ease: "power1.in", immediateRender: false }, 0.15);
+    tl.fromTo("#c77", { y: -64, x: 0, rotation: 0, opacity: 1 }, { y: 1617, x: 12, rotation: 394, duration: 1.71, ease: "power1.in", immediateRender: false }, 0.16);
+    tl.fromTo("#c78", { y: -216, x: 0, rotation: 0, opacity: 1 }, { y: 1624, x: -81, rotation: -499, duration: 1.90, ease: "power1.in", immediateRender: false }, 0.26);
+    tl.fromTo("#c79", { y: -209, x: 0, rotation: 0, opacity: 1 }, { y: 1904, x: 49, rotation: 707, duration: 2.39, ease: "power1.in", immediateRender: false }, 0.18);
+    tl.fromTo("#c80", { y: -234, x: 0, rotation: 0, opacity: 1 }, { y: 1595, x: 151, rotation: 120, duration: 1.63, ease: "power1.in", immediateRender: false }, 0.10);
+    tl.fromTo("#c81", { y: -259, x: 0, rotation: 0, opacity: 1 }, { y: 1819, x: 67, rotation: -216, duration: 2.22, ease: "power1.in", immediateRender: false }, 0.23);
+    tl.fromTo("#c82", { y: -215, x: 0, rotation: 0, opacity: 1 }, { y: 1506, x: -55, rotation: 257, duration: 2.08, ease: "power1.in", immediateRender: false }, 0.23);
+    tl.fromTo("#c83", { y: -173, x: 0, rotation: 0, opacity: 1 }, { y: 1775, x: 45, rotation: -589, duration: 1.65, ease: "power1.in", immediateRender: false }, 0.04);
+    tl.fromTo("#c84", { y: -96, x: 0, rotation: 0, opacity: 1 }, { y: 1942, x: -27, rotation: -694, duration: 1.93, ease: "power1.in", immediateRender: false }, 0.02);
+    tl.fromTo("#c85", { y: -62, x: 0, rotation: 0, opacity: 1 }, { y: 1712, x: 103, rotation: -135, duration: 1.76, ease: "power1.in", immediateRender: false }, 0.00);
+    tl.fromTo("#c86", { y: -60, x: 0, rotation: 0, opacity: 1 }, { y: 1545, x: 39, rotation: -186, duration: 2.04, ease: "power1.in", immediateRender: false }, 0.22);
+    tl.fromTo("#c87", { y: -152, x: 0, rotation: 0, opacity: 1 }, { y: 1902, x: 149, rotation: -436, duration: 2.34, ease: "power1.in", immediateRender: false }, 0.04);
+    tl.fromTo("#c88", { y: -175, x: 0, rotation: 0, opacity: 1 }, { y: 1952, x: 39, rotation: 467, duration: 1.64, ease: "power1.in", immediateRender: false }, 0.32);
+    tl.fromTo("#c89", { y: -212, x: 0, rotation: 0, opacity: 1 }, { y: 1700, x: 6, rotation: -168, duration: 2.26, ease: "power1.in", immediateRender: false }, 0.06);
+    tl.fromTo("#c90", { y: -112, x: 0, rotation: 0, opacity: 1 }, { y: 1834, x: -56, rotation: -159, duration: 2.31, ease: "power1.in", immediateRender: false }, 0.29);
+    tl.fromTo("#c91", { y: -115, x: 0, rotation: 0, opacity: 1 }, { y: 1723, x: -20, rotation: -686, duration: 2.07, ease: "power1.in", immediateRender: false }, 0.15);
+    tl.fromTo("#c92", { y: -172, x: 0, rotation: 0, opacity: 1 }, { y: 1534, x: -45, rotation: -194, duration: 2.27, ease: "power1.in", immediateRender: false }, 0.28);
+    tl.fromTo("#c93", { y: -89, x: 0, rotation: 0, opacity: 1 }, { y: 1756, x: -143, rotation: 6, duration: 1.67, ease: "power1.in", immediateRender: false }, 0.26);
+    tl.fromTo("#c94", { y: -152, x: 0, rotation: 0, opacity: 1 }, { y: 1978, x: 133, rotation: -482, duration: 1.75, ease: "power1.in", immediateRender: false }, 0.34);
+    tl.fromTo("#c95", { y: -200, x: 0, rotation: 0, opacity: 1 }, { y: 1908, x: -114, rotation: 3, duration: 1.73, ease: "power1.in", immediateRender: false }, 0.31);
+    tl.fromTo("#c96", { y: -220, x: 0, rotation: 0, opacity: 1 }, { y: 1581, x: 140, rotation: 259, duration: 1.86, ease: "power1.in", immediateRender: false }, 0.01);
+    tl.fromTo("#c97", { y: -68, x: 0, rotation: 0, opacity: 1 }, { y: 1778, x: 26, rotation: 551, duration: 2.11, ease: "power1.in", immediateRender: false }, 0.13);
+    tl.fromTo("#c98", { y: -133, x: 0, rotation: 0, opacity: 1 }, { y: 1680, x: 85, rotation: -83, duration: 1.81, ease: "power1.in", immediateRender: false }, 0.35);
+    tl.fromTo("#c99", { y: -69, x: 0, rotation: 0, opacity: 1 }, { y: 1964, x: 127, rotation: 336, duration: 1.85, ease: "power1.in", immediateRender: false }, 0.34);
+    tl.fromTo("#c100", { y: -231, x: 0, rotation: 0, opacity: 1 }, { y: 1614, x: 49, rotation: -688, duration: 2.01, ease: "power1.in", immediateRender: false }, 0.31);
+    tl.fromTo("#c101", { y: -231, x: 0, rotation: 0, opacity: 1 }, { y: 1683, x: 105, rotation: -492, duration: 1.93, ease: "power1.in", immediateRender: false }, 0.11);
+    tl.fromTo("#c102", { y: -114, x: 0, rotation: 0, opacity: 1 }, { y: 1635, x: 100, rotation: 673, duration: 1.65, ease: "power1.in", immediateRender: false }, 0.05);
+    tl.fromTo("#c103", { y: -152, x: 0, rotation: 0, opacity: 1 }, { y: 1583, x: -160, rotation: -631, duration: 2.08, ease: "power1.in", immediateRender: false }, 0.18);
+    tl.fromTo("#c104", { y: -217, x: 0, rotation: 0, opacity: 1 }, { y: 1707, x: 6, rotation: 205, duration: 2.09, ease: "power1.in", immediateRender: false }, 0.23);
+    tl.fromTo("#c105", { y: -41, x: 0, rotation: 0, opacity: 1 }, { y: 1862, x: -7, rotation: 55, duration: 1.65, ease: "power1.in", immediateRender: false }, 0.22);
+    tl.fromTo("#c106", { y: -202, x: 0, rotation: 0, opacity: 1 }, { y: 1822, x: -121, rotation: 563, duration: 1.74, ease: "power1.in", immediateRender: false }, 0.35);
+    tl.fromTo("#c107", { y: -109, x: 0, rotation: 0, opacity: 1 }, { y: 1959, x: 151, rotation: -294, duration: 2.11, ease: "power1.in", immediateRender: false }, 0.24);
+    tl.fromTo("#c108", { y: -75, x: 0, rotation: 0, opacity: 1 }, { y: 1601, x: -109, rotation: 598, duration: 1.74, ease: "power1.in", immediateRender: false }, 0.32);
+    tl.fromTo("#c109", { y: -259, x: 0, rotation: 0, opacity: 1 }, { y: 1513, x: 146, rotation: -383, duration: 1.98, ease: "power1.in", immediateRender: false }, 0.19);
+    tl.fromTo("#c110", { y: -253, x: 0, rotation: 0, opacity: 1 }, { y: 1556, x: 39, rotation: -487, duration: 2.05, ease: "power1.in", immediateRender: false }, 0.06);
+    tl.fromTo("#c111", { y: -246, x: 0, rotation: 0, opacity: 1 }, { y: 1795, x: -44, rotation: 457, duration: 2.16, ease: "power1.in", immediateRender: false }, 0.26);
+    tl.fromTo("#c112", { y: -253, x: 0, rotation: 0, opacity: 1 }, { y: 1975, x: 132, rotation: 365, duration: 1.80, ease: "power1.in", immediateRender: false }, 0.07);
+    tl.fromTo("#c113", { y: -118, x: 0, rotation: 0, opacity: 1 }, { y: 1647, x: -52, rotation: -344, duration: 1.71, ease: "power1.in", immediateRender: false }, 0.28);
+    tl.fromTo("#c114", { y: -155, x: 0, rotation: 0, opacity: 1 }, { y: 1644, x: 79, rotation: 416, duration: 2.22, ease: "power1.in", immediateRender: false }, 0.21);
+    tl.fromTo("#c115", { y: -70, x: 0, rotation: 0, opacity: 1 }, { y: 1545, x: 102, rotation: -475, duration: 2.03, ease: "power1.in", immediateRender: false }, 0.08);
+    tl.fromTo("#c116", { y: -107, x: 0, rotation: 0, opacity: 1 }, { y: 1913, x: 149, rotation: 133, duration: 1.88, ease: "power1.in", immediateRender: false }, 0.03);
+    tl.fromTo("#c117", { y: -209, x: 0, rotation: 0, opacity: 1 }, { y: 1583, x: 140, rotation: 384, duration: 2.25, ease: "power1.in", immediateRender: false }, 0.33);
+    tl.fromTo("#c118", { y: -173, x: 0, rotation: 0, opacity: 1 }, { y: 1945, x: -132, rotation: 559, duration: 1.88, ease: "power1.in", immediateRender: false }, 0.14);
+    tl.fromTo("#c119", { y: -209, x: 0, rotation: 0, opacity: 1 }, { y: 1730, x: 10, rotation: 366, duration: 1.90, ease: "power1.in", immediateRender: false }, 0.31);
+    tl.fromTo("#c120", { y: -138, x: 0, rotation: 0, opacity: 1 }, { y: 1662, x: -12, rotation: 272, duration: 2.29, ease: "power1.in", immediateRender: false }, 0.16);
+    tl.fromTo("#c121", { y: -78, x: 0, rotation: 0, opacity: 1 }, { y: 1809, x: 71, rotation: 684, duration: 1.81, ease: "power1.in", immediateRender: false }, 0.26);
+    tl.fromTo("#c122", { y: -50, x: 0, rotation: 0, opacity: 1 }, { y: 1997, x: -107, rotation: 227, duration: 2.36, ease: "power1.in", immediateRender: false }, 0.09);
+    tl.fromTo("#c123", { y: -120, x: 0, rotation: 0, opacity: 1 }, { y: 1553, x: -94, rotation: -161, duration: 1.95, ease: "power1.in", immediateRender: false }, 0.07);
+    tl.fromTo("#c124", { y: -127, x: 0, rotation: 0, opacity: 1 }, { y: 1702, x: 77, rotation: 588, duration: 1.97, ease: "power1.in", immediateRender: false }, 0.05);
+    tl.fromTo("#c125", { y: -67, x: 0, rotation: 0, opacity: 1 }, { y: 1821, x: 27, rotation: -391, duration: 2.13, ease: "power1.in", immediateRender: false }, 0.23);
+    tl.fromTo("#c126", { y: -172, x: 0, rotation: 0, opacity: 1 }, { y: 1856, x: -110, rotation: 503, duration: 2.32, ease: "power1.in", immediateRender: false }, 0.08);
+    tl.fromTo("#c127", { y: -258, x: 0, rotation: 0, opacity: 1 }, { y: 1916, x: 131, rotation: -567, duration: 2.32, ease: "power1.in", immediateRender: false }, 0.11);
+    tl.fromTo("#c128", { y: -141, x: 0, rotation: 0, opacity: 1 }, { y: 1859, x: 4, rotation: 201, duration: 1.68, ease: "power1.in", immediateRender: false }, 0.20);
+    tl.fromTo("#c129", { y: -147, x: 0, rotation: 0, opacity: 1 }, { y: 1966, x: 73, rotation: 164, duration: 2.39, ease: "power1.in", immediateRender: false }, 0.06);
+    window.__timelines["confetti"] = tl;
+  </script>
+</template>

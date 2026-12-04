@@ -1,0 +1,20 @@
+<template>
+  <style>
+    @font-face { font-family: 'Playfair Display'; font-weight: 600; src: url('assets/fonts/playfair-display-latin-600-normal.woff2') format('woff2'); } @font-face { font-family: 'Playfair Display'; font-weight: 700; src: url('assets/fonts/playfair-display-latin-700-normal.woff2') format('woff2'); } @font-face { font-family: 'Playfair Display'; font-weight: 900; src: url('assets/fonts/playfair-display-latin-900-normal.woff2') format('woff2'); }
+    #root { position: absolute; inset: 0; font-family: 'Playfair Display', Georgia, serif; }
+    .ink { color: #D7192A; font-weight: 700; -webkit-text-stroke: 10px #FFFFFF; paint-order: stroke fill; text-shadow: 0 10px 28px rgba(0,0,0,0.35); }
+
+  </style>
+  <div id="root" data-composition-id="band0" data-width="1080" data-height="1920">
+    <div id="t" style="position:absolute; left:60px; right:60px; top:70px; text-align:center">
+      <div class="ink" style="font-size:64px; line-height:1.15">Just got approved?</div>
+      <div class="ink" style="font-size:76px; line-height:1.2">Do these 4 things</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#t", { opacity: 0, scale: 0.85, y: -16 }, { opacity: 1, scale: 1, y: 0, duration: 0.35, ease: "back.out(1.8)", immediateRender: false }, 0.15);
+
+    tl.to("#root", { opacity: 0, duration: 0.15 }, 5.21);
+    window.__timelines["band0"] = tl;
+  </script>
+</template>

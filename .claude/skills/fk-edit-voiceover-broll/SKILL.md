@@ -1,0 +1,65 @@
+---
+name: fk-edit-voiceover-broll
+description: Edit a Finance Keem voiceover + b-roll reel — Hakeem's voice (new VO, or lines pulled from his old recordings) over clips from his B Roll / Authority library, with FK glass widgets on the numbers. Use when Hakeem asks for a voiceover reel, "use b-roll", "use my audio from X with b-roll", or a reel built from library footage with his voice. Load fk-reel first for the house rules.
+---
+
+# Voiceover & B-roll edits — Hakeem's defaults
+
+Read `fk-reel` first (house rules, brand, CTA, compliance, delivery). Everything below is the default for this style;
+his extra instructions for a given edit go on top.
+
+## What we have (reference edits)
+
+| Edit | Build | What Hakeem said |
+|---|---|---|
+| Vacation Referral (2026-11-29) | `video-editor/projects/vacation-referral-reel/edit/` (`plan.py`, `build_aroll.py`, `prep_inserts.py`, `build_hf.py`, `finish.sh`) | "Plenty of vacation b-roll and authority b-roll" → loved it; only change: **mute all b-roll** (now a rule) |
+| Same $1 Million v1–v2 (2026-11-27) | `video-editor/projects/same-million-reel/edit/` | v1 too many stills and repeated clips → **mostly video, few pictures**, **each clip once**, **cut on his words not a timer**, **widgets must not cover the pictures/people** (place per shot) |
+| Paycheck reel (2026-11-27) | `video-editor/projects/paycheck-reel/edit/` (`build_vo.py`) | Voice pulled from his other recordings works ("you can pull the audio from other clips") |
+| Content Examples 2 and 3 | `fk-reel/references/examples.md` | Process b-roll (doing the thing) or lifestyle b-roll, one setting per point, a cut every ~2.2–2.5 s |
+
+## Default edit (no direction needed) — Hakeem's spec, 2026-12-01
+
+**Voice**
+- **Assume he gives the audio.** Only when he says so, pull the voiceover from one of his published videos (grep
+  `video-editor/projects/clip-library/review/*.json` / the Transcripts folder, cut on word boundaries with `build_vo.py`,
+  level-match). His voice is the whole soundtrack.
+- **Always mute every b-roll clip.** No music unless he asks.
+
+**Picture**
+- **Every clip ≤ 2.5 s.** Cut on his words; a new clip at least every 2.5 s.
+- **No clip repeats within the video** (and prefer clips no earlier reel used; check other projects' `plan.py`).
+- **Clips match what the audio is saying, on the beat it's said**: "my family" → family clips; "I help people…" →
+  Authority (stage, panels, client meetings); money/retirement payoff → lifestyle/vacation. Search
+  `video-editor/broll-index.md` (`[Authority]`, `Top`) first. Literal > his real proof > aspirational.
+- Video first; stills only if nothing else fits. One grade on everything (`eq=contrast=1.04:saturation=1.06` + slight
+  warmth); HLG → bt709; H.264 `-g 30`.
+
+**Captions**: always on, **with a background** (`#20252D` box), Outfit (Deco), the important words highlighted in sage;
+2–4 words each.
+
+**Graphics: pick ONE option per video so it stays cohesive** (decide from the script):
+- **Option 1, full-screen graphics**: short full-screen animated clips (charcoal bg, big Outfit 800 numbers/icons),
+  **each ≤ 2.5 s**, cut in like any other clip. Best when the video is about one or two numbers or a simple idea.
+- **Option 2, glass cards**: FK glass widgets over the b-roll (compact ticker card or bold card), placed per shot so
+  they never cover people. Best when a number/comparison must stay up across several clips.
+- Keep graphics minimal either way; never mix both in one video. Say which option was used in the hand-off.
+
+**End**: CTA "COMMENT / PLAN" bold in glass over the last clip (or end card), face clear.
+**Length**: matches the audio (usually 45–75 s).
+
+## Checklist before delivering
+
+- [ ] Every clip ≤ 2.5 s and used once; none used in earlier reels unless the library ran out (say which).
+- [ ] Each clip matches the words over it; one graphics option only (full-screen OR glass cards).
+- [ ] All b-roll muted; the mix is built from `vo.wav` only.
+- [ ] Snapshot each shot: no card/caption over people.
+- [ ] Update `broll-index.md` + the B-Roll Index sheet if new files were reviewed.
+
+## Hakeem's notes (append new standing instructions here, dated)
+
+- 2026-11-29 — Mute all b-roll clips (voice only).
+- 2026-11-28 — Mostly videos, a few pictures if any; each clip only once; use clips not used before; cut to his words.
+- 2026-11-28 — Look at each frame for the best widget placement; never cover the pictures/people.
+- 2026-12-01 — Spec: clips ≤ 2.5 s, no repeats; captions always with a background + highlighted words, Deco font;
+  clips match the words on the beat; audio is given unless told to pull it from a published video; mute b-roll;
+  minimal graphics as full-screen clips ≤ 2.5 s OR glass cards, one option per video.

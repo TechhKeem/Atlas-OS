@@ -1,0 +1,60 @@
+---
+name: fk-edit-motivational
+description: Make a short Finance Keem motivational reel (7–15 s) — bold statement lines, a single held quote, or a hidden-word acronym over candid footage of Hakeem, with music. Use when Hakeem asks for an inspirational/motivational/short video, a quote video, a "text on screen" video, an acronym video, or says "general". Load fk-reel first for the house rules.
+---
+
+# Short motivational edits — Hakeem's defaults
+
+Read `fk-reel` first. These are his highest-replay formats: short, no voice, text does the work. Pick the template
+from his wording; extra instructions for one edit go on top.
+
+## What we have (reference edits)
+
+| Template | Edit | Build | What Hakeem said |
+|---|---|---|---|
+| A. Bold lines | "Paycheck Stops" (12 s) | `video-editor/projects/inspire-reel/edit/build_hf.py` | Theatrical music, lines that show separately; then **use clips not used before**; then **bold text centred across the width** |
+| B. Quote | "Retirement Is A Number" (10.6 s) | `video-editor/projects/quote-reel/edit/build_hf.py` | Modelled on his "Text on Screen" reel, which did great |
+| C. Acronym | PROTECTION / RETIRE / ABUNDANCE (7 s) | `video-editor/projects/acronym-reels/build.py` + `overlay.js` | Modelled on "Acronym", his #1 reel (11.2K views, ~8.6 plays per viewer); **dim the footage**, **text centred at the original size, may cover the face**, **never use the hidden word in its own lines** |
+
+## Which template
+
+- "inspirational / motivational, N seconds, lines" → **A**. "quote", "text on screen" → **B**. "acronym", a word to
+  spell → **C**. "general" → any of them, with a universal message (not about his business, no CTA).
+- Default when unclear: **C** (best performer), then B.
+
+## Default edit (no direction needed)
+
+**Footage**: candid shots of Hakeem not talking to camera (thinking, driving, working, walking, arms crossed, on
+stage), **clips no earlier reel used**, muted. A: one shot per line (5 × ~2.4 s, slow-mo 0.7×). B: one continuous
+shot, no cuts. C: 1–2 shots (a cut ~4 s in).
+
+**Text**
+- A: one statement per shot, Outfit 800 caps, white with a sage payoff word, each line sized to ~940 px, centred, soft
+  charcoal band behind, landing on a music hit; ends with a small "FK MANAGEMENT" mark.
+- B: one quote held the whole time, centred over the chest, Outfit 600/800 white with a dark stroke + charcoal scrim,
+  sage payoff words; write it as a reframe + open loop.
+- C: vertical acronym, initials Outfit 800 sage with a charcoal stroke, words Outfit 500 white; **96 px words, ~101 px
+  line pitch, block centred in the frame** (same size as the original; never shrink to fit); may cover his face;
+  footage dimmed (`curves=all='0/0 0.5/0.36 1/0.72'` + light vignette) and a soft charcoal blur behind the block;
+  6–13 lines; **the hidden word never appears inside the lines**; no punctuation.
+
+**Audio**: music is part of these formats: A theatrical (`video-editor/tools/theatrical.py`, hits on each line),
+B/C soft piano (`tools/soft_piano.py` + echo). −14 LUFS. No voice.
+
+**CTA**: none on screen (it breaks the loop). Suggest a pinned comment ("Follow for the money version of this") in the
+hand-off. Transcript JSON = the on-screen text + hidden word (Connie writes the caption from it).
+
+## Checklist before delivering
+
+- [ ] Clips unused in earlier reels; muted.
+- [ ] Text readable on a phone; A and B keep his face clear; C centred at full size.
+- [ ] Acronym check: initials spell the word; the word isn't one of the lines.
+- [ ] Loops cleanly (the last frame cuts back to the first without a jump in music).
+
+## Hakeem's notes (append new standing instructions here, dated)
+
+- 2026-11-29 — Use new videos that haven't been used; make the text bold, centred, across the width.
+- 2026-11-29 — "general" = a general inspirational video not tied to his business.
+- 2026-11-30 — Acronym: lower the brightness so the words stand out; text centred at the original size; may cover his face.
+- 2026-11-30 — Acronym: never use the acronym word in its own description.
+- 2026-12-01 — Approved these defaults as they are ("This is good").
