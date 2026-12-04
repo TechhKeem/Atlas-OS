@@ -13,7 +13,7 @@ SIZE = 96  # same text size as the original Acronym reel (line pitch ~101px at 1
 REELS = {
     "wealth": dict(words="Wake Early Act Learn Trust Habits".split(),
                    top=0, size=SIZE,
-                   shots=[("copy_813EE23A", 1.0, 4.2), ("IMG_3172", 0.2, 2.8)]),
+                   shots=[("IMG_7083", 5.0, 4.2), ("IMG_8830", 3.0, 2.8)]),
     "freedom": dict(words="Fear Robs Everyone Except Disciplined Obsessed Minds".split(),
                     top=0, size=SIZE,
                     shots=[("IMG_1998", 8.5, 4.2), ("IMG_2857", 4.0, 2.8)]),
