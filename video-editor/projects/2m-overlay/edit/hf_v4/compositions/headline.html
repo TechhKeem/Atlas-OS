@@ -1,0 +1,64 @@
+<template>
+  <style>
+    @font-face { font-family: 'Outfit'; font-weight: 800; src: url('assets/fonts/outfit-latin-800-normal.woff2') format('woff2'); }
+    #root { position: absolute; inset: 0; font-family: 'Outfit', sans-serif; color: #FFFFFF; }
+    .hl { color: #8FD6AE; } .co { color: #E8806F; }
+    .glass { background: linear-gradient(140deg, rgba(92,165,129,0.92), rgba(32,37,45,0.94)); border: 2px solid rgba(255,255,255,0.36); border-radius: 30px; box-shadow: 0 18px 44px rgba(0,0,0,0.35); }
+    .disc { font-weight: 400; font-size: 28px; line-height: 1.3; color: rgba(255,255,255,0.92); background: rgba(32,37,45,0.8); padding: 8px 16px; border-radius: 12px; display: inline-block; }
+
+    .beat { position: absolute; left: 70px; right: 70px; top: 190px; text-align: center; }
+    .ln { font-weight: 800; line-height: 1.02; letter-spacing: -0.01em; white-space: nowrap; text-transform: uppercase;
+          -webkit-text-stroke: 4px rgba(32,37,45,0.95); paint-order: stroke fill; text-shadow: 0 6px 22px rgba(0,0,0,0.6); }
+    .l2 { margin-top: 10px; }
+  </style>
+  <div id="root" data-composition-id="headline" data-width="1080" data-height="1920">
+    <div id="shade" style="position:absolute; left:0; right:0; top:0; height:500px; background:linear-gradient(to bottom, rgba(32,37,45,0.9) 0%, rgba(32,37,45,0.7) 60%, rgba(32,37,45,0) 100%)"></div>
+    <div class="beat" id="h0" style="opacity:0"><div class="ln l1">WHY THIS VIRAL</div><div class="ln l2">$2M MATH IS <span class="co">WRONG</span></div></div>
+    <div class="beat" id="h1" style="opacity:0"><div class="ln l1">REALITY CHECK</div><div class="ln l2">WATCH THE <span class="hl">ASSUMPTIONS</span></div></div>
+    <div class="beat" id="h2" style="opacity:0"><div class="ln l1"><span class="hl">4%</span> RULE = $80K/YEAR</div><div class="ln l2">FAIR START</div></div>
+    <div class="beat" id="h3" style="opacity:0"><div class="ln l1">RED FLAG #1</div><div class="ln l2"><span class="co">7% EVERY SINGLE YEAR</span></div></div>
+    <div class="beat" id="h4" style="opacity:0"><div class="ln l1">RED FLAG #2</div><div class="ln l2"><span class="co">NOT ONE DOWN YEAR</span></div></div>
+    <div class="beat" id="h5" style="opacity:0"><div class="ln l1">RED FLAG #3</div><div class="ln l2"><span class="co">SAME RETURN, EVERY YEAR</span></div></div>
+    <div class="beat" id="h6" style="opacity:0"><div class="ln l1">RESULT:</div><div class="ln l2"><span class="hl">$4.85M</span>... ON PAPER</div></div>
+    <div class="beat" id="h7" style="opacity:0"><div class="ln l1">HERE'S WHY</div><div class="ln l2">IT'S <span class="co">NOT LEGIT</span></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    document.querySelectorAll(".ln").forEach(el => { const max = el.classList.contains("l1") ? 88 : 68; let s = max;
+      el.style.fontSize = s + "px"; while (el.scrollWidth > 940 && s > 30) { s -= 2; el.style.fontSize = s + "px"; } });
+    tl.fromTo("#h0", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power3.out", immediateRender: false }, 0.00);
+    tl.to("#h0", { opacity: 0, duration: 0.12 }, 6.68);
+    tl.fromTo("#h1", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power3.out", immediateRender: false }, 6.80);
+    tl.to("#h1", { opacity: 0, duration: 0.12 }, 15.98);
+    tl.fromTo("#h2", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power3.out", immediateRender: false }, 16.20);
+    tl.to("#h2", { opacity: 0, duration: 0.12 }, 28.25);
+    tl.fromTo("#h3", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power3.out", immediateRender: false }, 28.37);
+    tl.to("#h3", { opacity: 0, duration: 0.12 }, 34.65);
+    tl.fromTo("#h4", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power3.out", immediateRender: false }, 34.77);
+    tl.to("#h4", { opacity: 0, duration: 0.12 }, 42.98);
+    tl.fromTo("#h5", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power3.out", immediateRender: false }, 43.10);
+    tl.to("#h5", { opacity: 0, duration: 0.12 }, 56.58);
+    tl.fromTo("#h6", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power3.out", immediateRender: false }, 56.70);
+    tl.to("#h6", { opacity: 0, duration: 0.12 }, 72.75);
+    tl.fromTo("#h7", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power3.out", immediateRender: false }, 72.87);
+    tl.to("#h7", { opacity: 0, duration: 0.12 }, 77.65);
+    tl.set("#shade", { opacity: 0 }, 0);
+    tl.set("#shade", { opacity: 1 }, 0.00);
+    tl.set("#shade", { opacity: 0 }, 6.80);
+    tl.set("#shade", { opacity: 1 }, 6.80);
+    tl.set("#shade", { opacity: 0 }, 16.10);
+    tl.set("#shade", { opacity: 1 }, 16.20);
+    tl.set("#shade", { opacity: 0 }, 28.37);
+    tl.set("#shade", { opacity: 1 }, 28.37);
+    tl.set("#shade", { opacity: 0 }, 34.77);
+    tl.set("#shade", { opacity: 1 }, 34.77);
+    tl.set("#shade", { opacity: 0 }, 43.10);
+    tl.set("#shade", { opacity: 1 }, 43.10);
+    tl.set("#shade", { opacity: 0 }, 56.70);
+    tl.set("#shade", { opacity: 1 }, 56.70);
+    tl.set("#shade", { opacity: 0 }, 72.87);
+    tl.set("#shade", { opacity: 1 }, 72.87);
+    tl.set("#shade", { opacity: 0 }, 77.77);
+    window.__timelines["headline"] = tl;
+  </script>
+</template>

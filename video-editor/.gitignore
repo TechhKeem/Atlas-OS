@@ -102,3 +102,8 @@ projects/deal-close-reel/edit/hf/.hyperframes/
 projects/deal-close-reel/edit/*.mp4
 projects/deal-close-reel/edit/*.wav
 projects/tsp-reel/work/*.jpg
+# 2M overlay: raw footage, cuts, renders
+projects/2m-overlay/raw/
+projects/2m-overlay/work/
+projects/2m-overlay/edit/hf_*/assets/
+projects/2m-overlay/edit/hf_*/.hyperframes/

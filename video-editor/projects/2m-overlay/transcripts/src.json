@@ -1,0 +1,1420 @@
+{
+"text": "Hey Brandon, how much would two million dollars last in retirement? Alright, so you have two million dollars invested, so let's follow the four percent rule, which means we're taking out four percent every year. Two million times four percent gives you eighty thousand dollars, which is about six thousand six hundred and sixty seven dollars a month before taxes. Now we'll increase that withdrawal by three percent every year to help keep with the rising costs. So year two, eighty thousand times one point oh three gives you eighty two thousand four hundred. For this example, let's assume your investments grow by seven percent each year and you take the money out at the end of the year. In year one, that's a hundred and forty thousand dollars of growth. Subtract your eighty thousand dollar withdrawal and you finish with two million sixty thousand dollars. Keep repeating that calculation. After five years, you've taken out about four hundred and twenty five thousand dollars and you still have roughly two point three two million dollars. After ten years, you've taken out nine hundred and seventeen thousand dollars and your balance would be two point six nine million dollars. After fifteen years, you've taken out one point four nine million and you still have three point one two million. Now take it all the way to thirty years. You've withdrawn three point eight one million and you still have four point eight five million invested. So you started with two million, took out money for thirty years, increased your withdrawals every year and still ended with more than twice your starting balance. Save this and follow me from our money math broken down simply.",
+"words": [
+{
+"text": "Hey",
+"start": 0.0,
+"end": 0.22
+},
+{
+"text": "Brandon,",
+"start": 0.22,
+"end": 0.4
+},
+{
+"text": "how",
+"start": 0.6,
+"end": 0.68
+},
+{
+"text": "much",
+"start": 0.68,
+"end": 0.9
+},
+{
+"text": "would",
+"start": 0.9,
+"end": 1.08
+},
+{
+"text": "two",
+"start": 1.08,
+"end": 1.24
+},
+{
+"text": "million",
+"start": 1.24,
+"end": 1.46
+},
+{
+"text": "dollars",
+"start": 1.46,
+"end": 1.82
+},
+{
+"text": "last",
+"start": 1.82,
+"end": 2.18
+},
+{
+"text": "in",
+"start": 2.18,
+"end": 2.36
+},
+{
+"text": "retirement?",
+"start": 2.36,
+"end": 2.76
+},
+{
+"text": "Alright,",
+"start": 3.16,
+"end": 3.26
+},
+{
+"text": "so",
+"start": 3.44,
+"end": 3.54
+},
+{
+"text": "you",
+"start": 3.54,
+"end": 3.62
+},
+{
+"text": "have",
+"start": 3.62,
+"end": 3.78
+},
+{
+"text": "two",
+"start": 3.78,
+"end": 3.94
+},
+{
+"text": "million",
+"start": 3.94,
+"end": 4.18
+},
+{
+"text": "dollars",
+"start": 4.18,
+"end": 4.46
+},
+{
+"text": "invested,",
+"start": 4.46,
+"end": 5.0
+},
+{
+"text": "so",
+"start": 5.26,
+"end": 5.3
+},
+{
+"text": "let's",
+"start": 5.3,
+"end": 5.52
+},
+{
+"text": "follow",
+"start": 5.52,
+"end": 5.72
+},
+{
+"text": "the",
+"start": 5.72,
+"end": 5.92
+},
+{
+"text": "four",
+"start": 5.92,
+"end": 6.08
+},
+{
+"text": "percent",
+"start": 6.08,
+"end": 6.48
+},
+{
+"text": "rule,",
+"start": 6.48,
+"end": 6.76
+},
+{
+"text": "which",
+"start": 6.94,
+"end": 6.96
+},
+{
+"text": "means",
+"start": 6.96,
+"end": 7.2
+},
+{
+"text": "we're",
+"start": 7.2,
+"end": 7.46
+},
+{
+"text": "taking",
+"start": 7.46,
+"end": 7.68
+},
+{
+"text": "out",
+"start": 7.68,
+"end": 7.88
+},
+{
+"text": "four",
+"start": 7.88,
+"end": 8.1
+},
+{
+"text": "percent",
+"start": 8.1,
+"end": 8.48
+},
+{
+"text": "every",
+"start": 8.48,
+"end": 8.88
+},
+{
+"text": "year.",
+"start": 8.88,
+"end": 9.18
+},
+{
+"text": "Two",
+"start": 9.46,
+"end": 9.56
+},
+{
+"text": "million",
+"start": 9.56,
+"end": 9.94
+},
+{
+"text": "times",
+"start": 9.94,
+"end": 10.24
+},
+{
+"text": "four",
+"start": 10.24,
+"end": 10.54
+},
+{
+"text": "percent",
+"start": 10.54,
+"end": 10.94
+},
+{
+"text": "gives",
+"start": 10.94,
+"end": 11.18
+},
+{
+"text": "you",
+"start": 11.18,
+"end": 11.42
+},
+{
+"text": "eighty",
+"start": 11.42,
+"end": 11.68
+},
+{
+"text": "thousand",
+"start": 11.68,
+"end": 12.14
+},
+{
+"text": "dollars,",
+"start": 12.14,
+"end": 12.56
+},
+{
+"text": "which",
+"start": 12.66,
+"end": 12.82
+},
+{
+"text": "is",
+"start": 12.82,
+"end": 12.98
+},
+{
+"text": "about",
+"start": 12.98,
+"end": 13.3
+},
+{
+"text": "six",
+"start": 13.3,
+"end": 13.56
+},
+{
+"text": "thousand",
+"start": 13.56,
+"end": 13.98
+},
+{
+"text": "six",
+"start": 13.98,
+"end": 14.24
+},
+{
+"text": "hundred",
+"start": 14.24,
+"end": 14.44
+},
+{
+"text": "and",
+"start": 14.44,
+"end": 14.72
+},
+{
+"text": "sixty",
+"start": 14.72,
+"end": 14.94
+},
+{
+"text": "seven",
+"start": 14.94,
+"end": 15.24
+},
+{
+"text": "dollars",
+"start": 15.24,
+"end": 15.5
+},
+{
+"text": "a",
+"start": 15.5,
+"end": 15.66
+},
+{
+"text": "month",
+"start": 15.66,
+"end": 15.86
+},
+{
+"text": "before",
+"start": 15.86,
+"end": 16.14
+},
+{
+"text": "taxes.",
+"start": 16.14,
+"end": 16.64
+},
+{
+"text": "Now",
+"start": 17.22,
+"end": 17.3
+},
+{
+"text": "we'll",
+"start": 17.3,
+"end": 17.62
+},
+{
+"text": "increase",
+"start": 17.62,
+"end": 17.88
+},
+{
+"text": "that",
+"start": 17.88,
+"end": 18.08
+},
+{
+"text": "withdrawal",
+"start": 18.08,
+"end": 18.42
+},
+{
+"text": "by",
+"start": 18.42,
+"end": 18.68
+},
+{
+"text": "three",
+"start": 18.68,
+"end": 18.94
+},
+{
+"text": "percent",
+"start": 18.94,
+"end": 19.28
+},
+{
+"text": "every",
+"start": 19.28,
+"end": 19.7
+},
+{
+"text": "year",
+"start": 19.7,
+"end": 19.9
+},
+{
+"text": "to",
+"start": 19.9,
+"end": 20.04
+},
+{
+"text": "help",
+"start": 20.04,
+"end": 20.22
+},
+{
+"text": "keep",
+"start": 20.22,
+"end": 20.44
+},
+{
+"text": "with",
+"start": 20.44,
+"end": 20.64
+},
+{
+"text": "the",
+"start": 20.64,
+"end": 20.8
+},
+{
+"text": "rising",
+"start": 20.8,
+"end": 21.04
+},
+{
+"text": "costs.",
+"start": 21.04,
+"end": 21.52
+},
+{
+"text": "So",
+"start": 21.9,
+"end": 21.92
+},
+{
+"text": "year",
+"start": 21.92,
+"end": 22.16
+},
+{
+"text": "two,",
+"start": 22.16,
+"end": 22.6
+},
+{
+"text": "eighty",
+"start": 22.96,
+"end": 23.12
+},
+{
+"text": "thousand",
+"start": 23.12,
+"end": 23.5
+},
+{
+"text": "times",
+"start": 23.5,
+"end": 23.8
+},
+{
+"text": "one",
+"start": 23.8,
+"end": 24.0
+},
+{
+"text": "point",
+"start": 24.0,
+"end": 24.3
+},
+{
+"text": "oh",
+"start": 24.3,
+"end": 24.52
+},
+{
+"text": "three",
+"start": 24.52,
+"end": 24.86
+},
+{
+"text": "gives",
+"start": 24.86,
+"end": 25.2
+},
+{
+"text": "you",
+"start": 25.2,
+"end": 25.44
+},
+{
+"text": "eighty",
+"start": 25.44,
+"end": 25.64
+},
+{
+"text": "two",
+"start": 25.64,
+"end": 25.84
+},
+{
+"text": "thousand",
+"start": 25.84,
+"end": 26.2
+},
+{
+"text": "four",
+"start": 26.2,
+"end": 26.5
+},
+{
+"text": "hundred.",
+"start": 26.5,
+"end": 26.82
+},
+{
+"text": "For",
+"start": 26.82,
+"end": 27.16
+},
+{
+"text": "this",
+"start": 27.16,
+"end": 27.38
+},
+{
+"text": "example,",
+"start": 27.38,
+"end": 27.94
+},
+{
+"text": "let's",
+"start": 28.14,
+"end": 28.46
+},
+{
+"text": "assume",
+"start": 28.46,
+"end": 28.66
+},
+{
+"text": "your",
+"start": 28.66,
+"end": 28.86
+},
+{
+"text": "investments",
+"start": 28.86,
+"end": 29.36
+},
+{
+"text": "grow",
+"start": 29.36,
+"end": 29.64
+},
+{
+"text": "by",
+"start": 29.64,
+"end": 29.86
+},
+{
+"text": "seven",
+"start": 29.86,
+"end": 30.16
+},
+{
+"text": "percent",
+"start": 30.16,
+"end": 30.52
+},
+{
+"text": "each",
+"start": 30.52,
+"end": 30.82
+},
+{
+"text": "year",
+"start": 30.82,
+"end": 31.06
+},
+{
+"text": "and",
+"start": 31.06,
+"end": 31.22
+},
+{
+"text": "you",
+"start": 31.22,
+"end": 31.32
+},
+{
+"text": "take",
+"start": 31.32,
+"end": 31.48
+},
+{
+"text": "the",
+"start": 31.48,
+"end": 31.62
+},
+{
+"text": "money",
+"start": 31.62,
+"end": 31.82
+},
+{
+"text": "out",
+"start": 31.82,
+"end": 32.04
+},
+{
+"text": "at",
+"start": 32.04,
+"end": 32.2
+},
+{
+"text": "the",
+"start": 32.2,
+"end": 32.38
+},
+{
+"text": "end",
+"start": 32.38,
+"end": 32.58
+},
+{
+"text": "of",
+"start": 32.58,
+"end": 32.74
+},
+{
+"text": "the",
+"start": 32.74,
+"end": 32.86
+},
+{
+"text": "year.",
+"start": 32.86,
+"end": 33.08
+},
+{
+"text": "In",
+"start": 33.26,
+"end": 33.32
+},
+{
+"text": "year",
+"start": 33.32,
+"end": 33.48
+},
+{
+"text": "one,",
+"start": 33.48,
+"end": 33.86
+},
+{
+"text": "that's",
+"start": 34.18,
+"end": 34.36
+},
+{
+"text": "a",
+"start": 34.36,
+"end": 34.46
+},
+{
+"text": "hundred",
+"start": 34.46,
+"end": 34.72
+},
+{
+"text": "and",
+"start": 34.72,
+"end": 34.98
+},
+{
+"text": "forty",
+"start": 34.98,
+"end": 35.14
+},
+{
+"text": "thousand",
+"start": 35.14,
+"end": 35.46
+},
+{
+"text": "dollars",
+"start": 35.46,
+"end": 35.68
+},
+{
+"text": "of",
+"start": 35.68,
+"end": 35.88
+},
+{
+"text": "growth.",
+"start": 35.88,
+"end": 36.18
+},
+{
+"text": "Subtract",
+"start": 36.44,
+"end": 36.88
+},
+{
+"text": "your",
+"start": 36.88,
+"end": 37.12
+},
+{
+"text": "eighty",
+"start": 37.12,
+"end": 37.36
+},
+{
+"text": "thousand",
+"start": 37.36,
+"end": 37.64
+},
+{
+"text": "dollar",
+"start": 37.64,
+"end": 37.9
+},
+{
+"text": "withdrawal",
+"start": 37.9,
+"end": 38.34
+},
+{
+"text": "and",
+"start": 38.34,
+"end": 38.66
+},
+{
+"text": "you",
+"start": 38.66,
+"end": 38.8
+},
+{
+"text": "finish",
+"start": 38.8,
+"end": 39.24
+},
+{
+"text": "with",
+"start": 39.24,
+"end": 39.66
+},
+{
+"text": "two",
+"start": 39.66,
+"end": 39.88
+},
+{
+"text": "million",
+"start": 39.88,
+"end": 40.22
+},
+{
+"text": "sixty",
+"start": 40.22,
+"end": 40.7
+},
+{
+"text": "thousand",
+"start": 40.7,
+"end": 41.08
+},
+{
+"text": "dollars.",
+"start": 41.08,
+"end": 41.5
+},
+{
+"text": "Keep",
+"start": 41.7,
+"end": 41.9
+},
+{
+"text": "repeating",
+"start": 41.9,
+"end": 42.24
+},
+{
+"text": "that",
+"start": 42.24,
+"end": 42.46
+},
+{
+"text": "calculation.",
+"start": 42.46,
+"end": 43.12
+},
+{
+"text": "After",
+"start": 43.3,
+"end": 43.48
+},
+{
+"text": "five",
+"start": 43.48,
+"end": 43.92
+},
+{
+"text": "years,",
+"start": 43.92,
+"end": 44.22
+},
+{
+"text": "you've",
+"start": 44.32,
+"end": 44.54
+},
+{
+"text": "taken",
+"start": 44.54,
+"end": 44.74
+},
+{
+"text": "out",
+"start": 44.74,
+"end": 44.98
+},
+{
+"text": "about",
+"start": 44.98,
+"end": 45.26
+},
+{
+"text": "four",
+"start": 45.26,
+"end": 45.42
+},
+{
+"text": "hundred",
+"start": 45.42,
+"end": 45.64
+},
+{
+"text": "and",
+"start": 45.64,
+"end": 45.86
+},
+{
+"text": "twenty",
+"start": 45.86,
+"end": 46.04
+},
+{
+"text": "five",
+"start": 46.04,
+"end": 46.24
+},
+{
+"text": "thousand",
+"start": 46.24,
+"end": 46.6
+},
+{
+"text": "dollars",
+"start": 46.6,
+"end": 46.88
+},
+{
+"text": "and",
+"start": 46.88,
+"end": 47.06
+},
+{
+"text": "you",
+"start": 47.06,
+"end": 47.18
+},
+{
+"text": "still",
+"start": 47.18,
+"end": 47.4
+},
+{
+"text": "have",
+"start": 47.4,
+"end": 47.7
+},
+{
+"text": "roughly",
+"start": 47.7,
+"end": 48.04
+},
+{
+"text": "two",
+"start": 48.04,
+"end": 48.28
+},
+{
+"text": "point",
+"start": 48.28,
+"end": 48.52
+},
+{
+"text": "three",
+"start": 48.52,
+"end": 48.8
+},
+{
+"text": "two",
+"start": 48.8,
+"end": 49.04
+},
+{
+"text": "million",
+"start": 49.04,
+"end": 49.28
+},
+{
+"text": "dollars.",
+"start": 49.28,
+"end": 49.76
+},
+{
+"text": "After",
+"start": 49.96,
+"end": 50.24
+},
+{
+"text": "ten",
+"start": 50.24,
+"end": 50.66
+},
+{
+"text": "years,",
+"start": 50.66,
+"end": 51.02
+},
+{
+"text": "you've",
+"start": 51.18,
+"end": 51.48
+},
+{
+"text": "taken",
+"start": 51.48,
+"end": 51.68
+},
+{
+"text": "out",
+"start": 51.68,
+"end": 51.98
+},
+{
+"text": "nine",
+"start": 51.98,
+"end": 52.16
+},
+{
+"text": "hundred",
+"start": 52.16,
+"end": 52.4
+},
+{
+"text": "and",
+"start": 52.4,
+"end": 52.72
+},
+{
+"text": "seventeen",
+"start": 52.72,
+"end": 53.02
+},
+{
+"text": "thousand",
+"start": 53.02,
+"end": 53.42
+},
+{
+"text": "dollars",
+"start": 53.42,
+"end": 53.76
+},
+{
+"text": "and",
+"start": 53.76,
+"end": 53.98
+},
+{
+"text": "your",
+"start": 53.98,
+"end": 54.12
+},
+{
+"text": "balance",
+"start": 54.12,
+"end": 54.56
+},
+{
+"text": "would",
+"start": 54.56,
+"end": 54.72
+},
+{
+"text": "be",
+"start": 54.72,
+"end": 54.86
+},
+{
+"text": "two",
+"start": 54.86,
+"end": 55.06
+},
+{
+"text": "point",
+"start": 55.06,
+"end": 55.3
+},
+{
+"text": "six",
+"start": 55.3,
+"end": 55.62
+},
+{
+"text": "nine",
+"start": 55.62,
+"end": 55.98
+},
+{
+"text": "million",
+"start": 55.98,
+"end": 56.38
+},
+{
+"text": "dollars.",
+"start": 56.38,
+"end": 56.82
+},
+{
+"text": "After",
+"start": 57.04,
+"end": 57.32
+},
+{
+"text": "fifteen",
+"start": 57.32,
+"end": 57.82
+},
+{
+"text": "years,",
+"start": 57.82,
+"end": 58.2
+},
+{
+"text": "you've",
+"start": 58.46,
+"end": 58.66
+},
+{
+"text": "taken",
+"start": 58.66,
+"end": 58.86
+},
+{
+"text": "out",
+"start": 58.86,
+"end": 59.1
+},
+{
+"text": "one",
+"start": 59.1,
+"end": 59.26
+},
+{
+"text": "point",
+"start": 59.26,
+"end": 59.52
+},
+{
+"text": "four",
+"start": 59.52,
+"end": 59.82
+},
+{
+"text": "nine",
+"start": 59.82,
+"end": 60.12
+},
+{
+"text": "million",
+"start": 60.12,
+"end": 60.4
+},
+{
+"text": "and",
+"start": 60.4,
+"end": 60.68
+},
+{
+"text": "you",
+"start": 60.68,
+"end": 60.8
+},
+{
+"text": "still",
+"start": 60.8,
+"end": 61.06
+},
+{
+"text": "have",
+"start": 61.06,
+"end": 61.44
+},
+{
+"text": "three",
+"start": 61.44,
+"end": 61.84
+},
+{
+"text": "point",
+"start": 61.84,
+"end": 62.08
+},
+{
+"text": "one",
+"start": 62.08,
+"end": 62.36
+},
+{
+"text": "two",
+"start": 62.36,
+"end": 62.58
+},
+{
+"text": "million.",
+"start": 62.58,
+"end": 62.92
+},
+{
+"text": "Now",
+"start": 63.22,
+"end": 63.48
+},
+{
+"text": "take",
+"start": 63.48,
+"end": 63.7
+},
+{
+"text": "it",
+"start": 63.7,
+"end": 63.84
+},
+{
+"text": "all",
+"start": 63.84,
+"end": 64.22
+},
+{
+"text": "the",
+"start": 64.22,
+"end": 64.4
+},
+{
+"text": "way",
+"start": 64.4,
+"end": 64.52
+},
+{
+"text": "to",
+"start": 64.52,
+"end": 64.72
+},
+{
+"text": "thirty",
+"start": 64.72,
+"end": 64.96
+},
+{
+"text": "years.",
+"start": 64.96,
+"end": 65.34
+},
+{
+"text": "You've",
+"start": 65.64,
+"end": 65.86
+},
+{
+"text": "withdrawn",
+"start": 65.86,
+"end": 66.24
+},
+{
+"text": "three",
+"start": 66.24,
+"end": 66.58
+},
+{
+"text": "point",
+"start": 66.58,
+"end": 66.9
+},
+{
+"text": "eight",
+"start": 66.9,
+"end": 67.14
+},
+{
+"text": "one",
+"start": 67.14,
+"end": 67.38
+},
+{
+"text": "million",
+"start": 67.38,
+"end": 67.72
+},
+{
+"text": "and",
+"start": 67.72,
+"end": 67.96
+},
+{
+"text": "you",
+"start": 67.96,
+"end": 68.04
+},
+{
+"text": "still",
+"start": 68.04,
+"end": 68.32
+},
+{
+"text": "have",
+"start": 68.32,
+"end": 68.7
+},
+{
+"text": "four",
+"start": 68.7,
+"end": 69.04
+},
+{
+"text": "point",
+"start": 69.04,
+"end": 69.38
+},
+{
+"text": "eight",
+"start": 69.38,
+"end": 69.66
+},
+{
+"text": "five",
+"start": 69.66,
+"end": 69.98
+},
+{
+"text": "million",
+"start": 69.98,
+"end": 70.36
+},
+{
+"text": "invested.",
+"start": 70.36,
+"end": 71.02
+},
+{
+"text": "So",
+"start": 71.38,
+"end": 71.44
+},
+{
+"text": "you",
+"start": 71.44,
+"end": 71.6
+},
+{
+"text": "started",
+"start": 71.6,
+"end": 71.94
+},
+{
+"text": "with",
+"start": 71.94,
+"end": 72.14
+},
+{
+"text": "two",
+"start": 72.14,
+"end": 72.34
+},
+{
+"text": "million,",
+"start": 72.34,
+"end": 72.68
+},
+{
+"text": "took",
+"start": 72.94,
+"end": 73.04
+},
+{
+"text": "out",
+"start": 73.04,
+"end": 73.3
+},
+{
+"text": "money",
+"start": 73.3,
+"end": 73.52
+},
+{
+"text": "for",
+"start": 73.52,
+"end": 73.74
+},
+{
+"text": "thirty",
+"start": 73.74,
+"end": 74.12
+},
+{
+"text": "years,",
+"start": 74.12,
+"end": 74.52
+},
+{
+"text": "increased",
+"start": 74.76,
+"end": 75.02
+},
+{
+"text": "your",
+"start": 75.02,
+"end": 75.2
+},
+{
+"text": "withdrawals",
+"start": 75.2,
+"end": 75.58
+},
+{
+"text": "every",
+"start": 75.58,
+"end": 76.08
+},
+{
+"text": "year",
+"start": 76.08,
+"end": 76.4
+},
+{
+"text": "and",
+"start": 76.4,
+"end": 76.68
+},
+{
+"text": "still",
+"start": 76.68,
+"end": 76.94
+},
+{
+"text": "ended",
+"start": 76.94,
+"end": 77.26
+},
+{
+"text": "with",
+"start": 77.26,
+"end": 77.52
+},
+{
+"text": "more",
+"start": 77.52,
+"end": 77.68
+},
+{
+"text": "than",
+"start": 77.68,
+"end": 77.9
+},
+{
+"text": "twice",
+"start": 77.9,
+"end": 78.2
+},
+{
+"text": "your",
+"start": 78.2,
+"end": 78.46
+},
+{
+"text": "starting",
+"start": 78.46,
+"end": 78.8
+},
+{
+"text": "balance.",
+"start": 78.8,
+"end": 79.32
+},
+{
+"text": "Save",
+"start": 79.7,
+"end": 79.88
+},
+{
+"text": "this",
+"start": 79.88,
+"end": 80.1
+},
+{
+"text": "and",
+"start": 80.1,
+"end": 80.32
+},
+{
+"text": "follow",
+"start": 80.32,
+"end": 80.58
+},
+{
+"text": "me",
+"start": 80.58,
+"end": 80.78
+},
+{
+"text": "from",
+"start": 80.78,
+"end": 81.0
+},
+{
+"text": "our",
+"start": 81.0,
+"end": 81.18
+},
+{
+"text": "money",
+"start": 81.18,
+"end": 81.38
+},
+{
+"text": "math",
+"start": 81.38,
+"end": 81.66
+},
+{
+"text": "broken",
+"start": 81.66,
+"end": 81.98
+},
+{
+"text": "down",
+"start": 81.98,
+"end": 82.24
+},
+{
+"text": "simply.",
+"start": 82.24,
+"end": 82.66
+}
+]
+}

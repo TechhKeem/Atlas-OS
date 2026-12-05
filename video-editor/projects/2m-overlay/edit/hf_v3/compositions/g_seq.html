@@ -1,0 +1,38 @@
+<template>
+  <style>
+    @font-face { font-family: 'Outfit'; font-weight: 800; src: url('assets/fonts/outfit-latin-800-normal.woff2') format('woff2'); }
+    #root { position: absolute; inset: 0; font-family: 'Outfit', sans-serif; color: #FFFFFF; }
+    .hl { color: #8FD6AE; } .co { color: #E8806F; }
+    .glass { background: linear-gradient(140deg, rgba(92,165,129,0.92), rgba(32,37,45,0.94)); border: 2px solid rgba(255,255,255,0.36); border-radius: 30px; box-shadow: 0 18px 44px rgba(0,0,0,0.35); }
+    .disc { font-weight: 400; font-size: 28px; line-height: 1.3; color: rgba(255,255,255,0.92); background: rgba(32,37,45,0.8); padding: 8px 16px; border-radius: 12px; display: inline-block; }
+
+    .tag { position: absolute; font-weight: 800; font-size: 32px; line-height: 1.05; text-shadow: 0 4px 14px rgba(0,0,0,0.6); }
+    .note { position: absolute; left: 60px; right: 60px; text-align: center; font-weight: 800; font-size: 36px; }
+  </style>
+  <div id="root" data-composition-id="g_seq" data-width="1080" data-height="1920">
+    <div style="position:absolute; inset:0; background:#20252D"></div>
+    <div style="position:absolute; left:0; right:0; top:230px; text-align:center; font-weight:800; font-size:64px; line-height:1.05">SAME <span class="hl">7%</span> AVERAGE.<br>DIFFERENT <span class="co">ORDER</span>.</div>
+    <svg width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute; inset:0"><line x1="140" x2="940" y1="1180" y2="1180" stroke="rgba(255,255,255,0.12)" stroke-width="2"/><text x="126" y="1190" text-anchor="end" font-family="Outfit" font-weight="700" font-size="28" fill="#C1C4C8">$0M</text><line x1="140" x2="940" y1="1053" y2="1053" stroke="rgba(255,255,255,0.12)" stroke-width="2"/><text x="126" y="1063" text-anchor="end" font-family="Outfit" font-weight="700" font-size="28" fill="#C1C4C8">$1M</text><line x1="140" x2="940" y1="926" y2="926" stroke="rgba(255,255,255,0.12)" stroke-width="2"/><text x="126" y="936" text-anchor="end" font-family="Outfit" font-weight="700" font-size="28" fill="#C1C4C8">$2M</text><line x1="140" x2="940" y1="799" y2="799" stroke="rgba(255,255,255,0.12)" stroke-width="2"/><text x="126" y="809" text-anchor="end" font-family="Outfit" font-weight="700" font-size="28" fill="#C1C4C8">$3M</text><line x1="140" x2="940" y1="672" y2="672" stroke="rgba(255,255,255,0.12)" stroke-width="2"/><text x="126" y="682" text-anchor="end" font-family="Outfit" font-weight="700" font-size="28" fill="#C1C4C8">$4M</text><line x1="140" x2="940" y1="545" y2="545" stroke="rgba(255,255,255,0.12)" stroke-width="2"/><text x="126" y="555" text-anchor="end" font-family="Outfit" font-weight="700" font-size="28" fill="#C1C4C8">$5M</text><text x="140" y="1224" text-anchor="middle" font-family="Outfit" font-weight="700" font-size="28" fill="#C1C4C8">YR 0</text><text x="407" y="1224" text-anchor="middle" font-family="Outfit" font-weight="700" font-size="28" fill="#C1C4C8">YR 10</text><text x="673" y="1224" text-anchor="middle" font-family="Outfit" font-weight="700" font-size="28" fill="#C1C4C8">YR 20</text><text x="940" y="1224" text-anchor="middle" font-family="Outfit" font-weight="700" font-size="28" fill="#C1C4C8">YR 30</text>
+      <path id="lf" d="M140.0,926.2 L166.7,918.5 L193.3,910.7 L220.0,902.6 L246.7,894.3 L273.3,885.7 L300.0,876.9 L326.7,867.8 L353.3,858.4 L380.0,848.8 L406.7,838.9 L433.3,828.6 L460.0,818.1 L486.7,807.2 L513.3,796.0 L540.0,784.5 L566.7,772.7 L593.3,760.4 L620.0,747.8 L646.7,734.9 L673.3,721.5 L700.0,707.8 L726.7,693.6 L753.3,679.0 L780.0,664.0 L806.7,648.5 L833.3,632.6 L860.0,616.1 L886.7,599.2 L913.3,581.8 L940.0,563.8" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-dasharray="18 14" stroke-linecap="round"/>
+      <path id="lr" d="M140.0,926.2 L166.7,987.1 L193.3,1026.5 L220.0,1052.6 L246.7,1067.5 L273.3,1065.4 L300.0,1050.9 L326.7,1050.1 L353.3,1063.9 L380.0,1058.1 L406.7,1058.0 L433.3,1049.7 L460.0,1054.6 L486.7,1077.9 L513.3,1079.5 L540.0,1082.8 L566.7,1090.8 L593.3,1094.7 L620.0,1112.3 L646.7,1116.0 L673.3,1126.8 L700.0,1142.5 L726.7,1154.6 L753.3,1171.5 L780.0,1180.0" fill="none" stroke="#E8806F" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="tag" id="tf" style="left:610px; top:456px; width:330px; text-align:right">THEIR MATH<br><span style="font-size:52px">$4.85M</span></div>
+    <div class="tag co" id="tr" style="left:520px; top:831px; width:400px; text-align:center">ROUGH YEARS FIRST<br><span style="font-size:52px">$0 AT YEAR 24</span></div>
+    <div class="note" id="n1" style="top:1245px">7% EVERY YEAR <span style="color:#C1C4C8">vs</span> <span class="co">-20%, -15%, -10% FIRST</span></div>
+    <div class="note" id="n2" style="top:1310px">PLUS <span class="hl">$80K/YEAR</span> COMING OUT, RISING 3%</div>
+    <div style="position:absolute; left:80px; right:80px; top:1372px; text-align:center"><span class="disc">Hypothetical: same 30 returns averaging 7%. Not investment advice.</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#root", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 0);
+    ["#lf", "#lr"].forEach(id => { const p = document.querySelector(id); const L = p.getTotalLength(); p.style.strokeDasharray = id === "#lf" ? "18 14" : L; if (id === "#lr") p.style.strokeDashoffset = L; });
+    tl.fromTo("#lf", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0.2);
+    tl.fromTo("#tf", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3 }, 0.6);
+    tl.to("#lr", { strokeDashoffset: 0, duration: 2.2, ease: "none" }, 3.96);
+    tl.fromTo("#n1", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 3.96);
+    tl.fromTo("#tr", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 6.16);
+    tl.fromTo("#n2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3 }, 8.30);
+    tl.to("#root", { opacity: 0, duration: 0.15 }, 10.83);
+    window.__timelines["g_seq"] = tl;
+  </script>
+</template>

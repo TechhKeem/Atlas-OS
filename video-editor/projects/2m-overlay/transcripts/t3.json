@@ -1,0 +1,825 @@
+{
+"text": "See if you had a if you have returns of if you have money in the stock market over the course of two years and the first year you had a return of 100 % meaning you doubled your money, but the second year you had a return of negative 100%. The average would be zero. However, the average of returns would be zero. However, we know that your balance would actually not be the same. It would be lower. It would be lower. than the original it will be lower than the starting point and this is because the average doesn't take into account the actuality of sequence of returns nor does it take into the nor does it take into the account the fact that we're pulling out money so when we pull our money on an up year yes that we call that profit but when we pull our money on a down year we call that taking a loss yes",
+"words": [
+{
+"text": "See",
+"start": 0.43,
+"end": 0.99
+},
+{
+"text": "if",
+"start": 0.99,
+"end": 1.25
+},
+{
+"text": "you",
+"start": 1.25,
+"end": 1.37
+},
+{
+"text": "had",
+"start": 1.37,
+"end": 1.47
+},
+{
+"text": "a",
+"start": 1.47,
+"end": 1.79
+},
+{
+"text": "if",
+"start": 3.49,
+"end": 4.29
+},
+{
+"text": "you",
+"start": 4.29,
+"end": 4.41
+},
+{
+"text": "have",
+"start": 4.41,
+"end": 4.59
+},
+{
+"text": "returns",
+"start": 4.59,
+"end": 5.17
+},
+{
+"text": "of",
+"start": 5.17,
+"end": 5.67
+},
+{
+"text": "if",
+"start": 5.67,
+"end": 7.43
+},
+{
+"text": "you",
+"start": 7.43,
+"end": 7.53
+},
+{
+"text": "have",
+"start": 7.53,
+"end": 7.65
+},
+{
+"text": "money",
+"start": 7.65,
+"end": 7.87
+},
+{
+"text": "in",
+"start": 7.87,
+"end": 7.99
+},
+{
+"text": "the",
+"start": 7.99,
+"end": 8.13
+},
+{
+"text": "stock",
+"start": 8.13,
+"end": 8.33
+},
+{
+"text": "market",
+"start": 8.33,
+"end": 8.63
+},
+{
+"text": "over",
+"start": 8.63,
+"end": 9.07
+},
+{
+"text": "the",
+"start": 9.07,
+"end": 9.21
+},
+{
+"text": "course",
+"start": 9.21,
+"end": 9.33
+},
+{
+"text": "of",
+"start": 9.33,
+"end": 9.55
+},
+{
+"text": "two",
+"start": 9.55,
+"end": 9.75
+},
+{
+"text": "years",
+"start": 9.75,
+"end": 10.05
+},
+{
+"text": "and",
+"start": 10.05,
+"end": 10.57
+},
+{
+"text": "the",
+"start": 10.57,
+"end": 10.73
+},
+{
+"text": "first",
+"start": 10.73,
+"end": 10.95
+},
+{
+"text": "year",
+"start": 10.95,
+"end": 11.19
+},
+{
+"text": "you",
+"start": 11.19,
+"end": 11.49
+},
+{
+"text": "had",
+"start": 11.49,
+"end": 11.59
+},
+{
+"text": "a",
+"start": 11.59,
+"end": 11.71
+},
+{
+"text": "return",
+"start": 11.71,
+"end": 11.97
+},
+{
+"text": "of",
+"start": 11.97,
+"end": 12.13
+},
+{
+"text": "100",
+"start": 12.13,
+"end": 12.41
+},
+{
+"text": "%",
+"start": 12.41,
+"end": 12.93
+},
+{
+"text": "meaning",
+"start": 12.93,
+"end": 13.21
+},
+{
+"text": "you",
+"start": 13.21,
+"end": 13.43
+},
+{
+"text": "doubled",
+"start": 13.43,
+"end": 13.61
+},
+{
+"text": "your",
+"start": 13.61,
+"end": 13.79
+},
+{
+"text": "money,",
+"start": 13.79,
+"end": 13.99
+},
+{
+"text": "but",
+"start": 13.99,
+"end": 14.45
+},
+{
+"text": "the",
+"start": 14.45,
+"end": 14.61
+},
+{
+"text": "second",
+"start": 14.61,
+"end": 14.83
+},
+{
+"text": "year",
+"start": 14.83,
+"end": 15.09
+},
+{
+"text": "you",
+"start": 15.09,
+"end": 15.53
+},
+{
+"text": "had",
+"start": 15.53,
+"end": 15.63
+},
+{
+"text": "a",
+"start": 15.63,
+"end": 15.75
+},
+{
+"text": "return",
+"start": 15.75,
+"end": 16.03
+},
+{
+"text": "of",
+"start": 16.03,
+"end": 16.23
+},
+{
+"text": "negative",
+"start": 16.23,
+"end": 16.65
+},
+{
+"text": "100%.",
+"start": 16.65,
+"end": 17.85
+},
+{
+"text": "The",
+"start": 17.85,
+"end": 18.45
+},
+{
+"text": "average",
+"start": 18.45,
+"end": 18.91
+},
+{
+"text": "would",
+"start": 18.91,
+"end": 19.15
+},
+{
+"text": "be",
+"start": 19.15,
+"end": 19.91
+},
+{
+"text": "zero.",
+"start": 19.91,
+"end": 20.59
+},
+{
+"text": "However,",
+"start": 21.69,
+"end": 22.05
+},
+{
+"text": "the",
+"start": 25.07,
+"end": 25.35
+},
+{
+"text": "average",
+"start": 25.35,
+"end": 25.65
+},
+{
+"text": "of",
+"start": 25.65,
+"end": 25.79
+},
+{
+"text": "returns",
+"start": 25.79,
+"end": 26.21
+},
+{
+"text": "would",
+"start": 26.21,
+"end": 26.49
+},
+{
+"text": "be",
+"start": 26.49,
+"end": 26.65
+},
+{
+"text": "zero.",
+"start": 26.65,
+"end": 27.11
+},
+{
+"text": "However,",
+"start": 27.47,
+"end": 27.97
+},
+{
+"text": "we",
+"start": 28.01,
+"end": 28.21
+},
+{
+"text": "know",
+"start": 28.21,
+"end": 28.57
+},
+{
+"text": "that",
+"start": 28.57,
+"end": 29.09
+},
+{
+"text": "your",
+"start": 29.09,
+"end": 29.21
+},
+{
+"text": "balance",
+"start": 29.21,
+"end": 29.73
+},
+{
+"text": "would",
+"start": 29.73,
+"end": 30.13
+},
+{
+"text": "actually",
+"start": 30.13,
+"end": 30.59
+},
+{
+"text": "not",
+"start": 30.59,
+"end": 30.91
+},
+{
+"text": "be",
+"start": 30.91,
+"end": 31.13
+},
+{
+"text": "the",
+"start": 31.13,
+"end": 31.37
+},
+{
+"text": "same.",
+"start": 31.37,
+"end": 31.69
+},
+{
+"text": "It",
+"start": 31.79,
+"end": 31.99
+},
+{
+"text": "would",
+"start": 31.99,
+"end": 32.15
+},
+{
+"text": "be",
+"start": 32.15,
+"end": 32.31
+},
+{
+"text": "lower.",
+"start": 32.31,
+"end": 32.81
+},
+{
+"text": "It",
+"start": 36.5,
+"end": 37.0
+},
+{
+"text": "would",
+"start": 37.0,
+"end": 37.16
+},
+{
+"text": "be",
+"start": 37.16,
+"end": 37.4
+},
+{
+"text": "lower.",
+"start": 37.4,
+"end": 37.58
+},
+{
+"text": "than",
+"start": 37.58,
+"end": 38.06
+},
+{
+"text": "the",
+"start": 38.06,
+"end": 38.26
+},
+{
+"text": "original",
+"start": 38.26,
+"end": 38.62
+},
+{
+"text": "it",
+"start": 38.62,
+"end": 39.76
+},
+{
+"text": "will",
+"start": 39.76,
+"end": 39.9
+},
+{
+"text": "be",
+"start": 39.9,
+"end": 40.12
+},
+{
+"text": "lower",
+"start": 40.12,
+"end": 40.4
+},
+{
+"text": "than",
+"start": 40.4,
+"end": 40.68
+},
+{
+"text": "the",
+"start": 40.68,
+"end": 40.84
+},
+{
+"text": "starting",
+"start": 40.84,
+"end": 41.1
+},
+{
+"text": "point",
+"start": 41.1,
+"end": 41.44
+},
+{
+"text": "and",
+"start": 41.44,
+"end": 42.12
+},
+{
+"text": "this",
+"start": 42.12,
+"end": 42.28
+},
+{
+"text": "is",
+"start": 42.28,
+"end": 42.42
+},
+{
+"text": "because",
+"start": 42.42,
+"end": 42.74
+},
+{
+"text": "the",
+"start": 42.74,
+"end": 43.14
+},
+{
+"text": "average",
+"start": 43.14,
+"end": 43.58
+},
+{
+"text": "doesn't",
+"start": 43.58,
+"end": 44.14
+},
+{
+"text": "take",
+"start": 44.14,
+"end": 44.36
+},
+{
+"text": "into",
+"start": 44.36,
+"end": 44.64
+},
+{
+"text": "account",
+"start": 44.64,
+"end": 45.06
+},
+{
+"text": "the",
+"start": 45.06,
+"end": 45.66
+},
+{
+"text": "actuality",
+"start": 45.66,
+"end": 46.4
+},
+{
+"text": "of",
+"start": 46.4,
+"end": 46.66
+},
+{
+"text": "sequence",
+"start": 46.66,
+"end": 47.12
+},
+{
+"text": "of",
+"start": 47.12,
+"end": 47.4
+},
+{
+"text": "returns",
+"start": 47.4,
+"end": 47.98
+},
+{
+"text": "nor",
+"start": 47.98,
+"end": 49.14
+},
+{
+"text": "does",
+"start": 49.14,
+"end": 49.52
+},
+{
+"text": "it",
+"start": 49.52,
+"end": 49.64
+},
+{
+"text": "take",
+"start": 49.64,
+"end": 49.86
+},
+{
+"text": "into",
+"start": 49.86,
+"end": 50.12
+},
+{
+"text": "the",
+"start": 50.12,
+"end": 50.56
+},
+{
+"text": "nor",
+"start": 50.56,
+"end": 51.32
+},
+{
+"text": "does",
+"start": 51.32,
+"end": 51.52
+},
+{
+"text": "it",
+"start": 51.52,
+"end": 51.64
+},
+{
+"text": "take",
+"start": 51.64,
+"end": 51.8
+},
+{
+"text": "into",
+"start": 51.8,
+"end": 51.98
+},
+{
+"text": "the",
+"start": 51.98,
+"end": 52.16
+},
+{
+"text": "account",
+"start": 52.16,
+"end": 52.54
+},
+{
+"text": "the",
+"start": 52.54,
+"end": 52.96
+},
+{
+"text": "fact",
+"start": 52.96,
+"end": 53.16
+},
+{
+"text": "that",
+"start": 53.16,
+"end": 53.3
+},
+{
+"text": "we're",
+"start": 53.3,
+"end": 53.54
+},
+{
+"text": "pulling",
+"start": 53.54,
+"end": 53.88
+},
+{
+"text": "out",
+"start": 53.88,
+"end": 54.24
+},
+{
+"text": "money",
+"start": 54.24,
+"end": 54.66
+},
+{
+"text": "so",
+"start": 54.66,
+"end": 55.36
+},
+{
+"text": "when",
+"start": 55.36,
+"end": 55.48
+},
+{
+"text": "we",
+"start": 55.48,
+"end": 55.64
+},
+{
+"text": "pull",
+"start": 55.64,
+"end": 55.86
+},
+{
+"text": "our",
+"start": 55.86,
+"end": 56.04
+},
+{
+"text": "money",
+"start": 56.04,
+"end": 56.26
+},
+{
+"text": "on",
+"start": 56.26,
+"end": 56.42
+},
+{
+"text": "an",
+"start": 56.42,
+"end": 56.58
+},
+{
+"text": "up",
+"start": 56.58,
+"end": 56.74
+},
+{
+"text": "year",
+"start": 56.74,
+"end": 57.0
+},
+{
+"text": "yes",
+"start": 57.0,
+"end": 57.5
+},
+{
+"text": "that",
+"start": 57.5,
+"end": 57.78
+},
+{
+"text": "we",
+"start": 57.78,
+"end": 57.92
+},
+{
+"text": "call",
+"start": 57.92,
+"end": 58.06
+},
+{
+"text": "that",
+"start": 58.06,
+"end": 58.2
+},
+{
+"text": "profit",
+"start": 58.2,
+"end": 58.64
+},
+{
+"text": "but",
+"start": 58.64,
+"end": 58.94
+},
+{
+"text": "when",
+"start": 58.94,
+"end": 59.08
+},
+{
+"text": "we",
+"start": 59.08,
+"end": 59.22
+},
+{
+"text": "pull",
+"start": 59.22,
+"end": 59.46
+},
+{
+"text": "our",
+"start": 59.46,
+"end": 59.64
+},
+{
+"text": "money",
+"start": 59.64,
+"end": 59.9
+},
+{
+"text": "on",
+"start": 59.9,
+"end": 60.14
+},
+{
+"text": "a",
+"start": 60.14,
+"end": 60.34
+},
+{
+"text": "down",
+"start": 60.34,
+"end": 60.66
+},
+{
+"text": "year",
+"start": 60.66,
+"end": 60.98
+},
+{
+"text": "we",
+"start": 60.98,
+"end": 61.64
+},
+{
+"text": "call",
+"start": 61.64,
+"end": 61.92
+},
+{
+"text": "that",
+"start": 61.92,
+"end": 62.12
+},
+{
+"text": "taking",
+"start": 62.12,
+"end": 62.42
+},
+{
+"text": "a",
+"start": 62.42,
+"end": 62.6
+},
+{
+"text": "loss",
+"start": 62.6,
+"end": 62.94
+},
+{
+"text": "yes",
+"start": 62.94,
+"end": 63.0
+}
+]
+}
