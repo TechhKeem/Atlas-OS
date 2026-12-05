@@ -1,0 +1,46 @@
+<template>
+  <style>
+    @font-face { font-family: 'Outfit'; font-weight: 800; src: url('assets/fonts/outfit-latin-800-normal.woff2') format('woff2'); }
+    #root { position: absolute; inset: 0; font-family: 'Outfit', sans-serif; color: #FFFFFF; }
+    .hl { color: #8FD6AE; }
+    .box { display: inline-block; background: #20252D; border-radius: 22px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+    .glass { background: linear-gradient(140deg, rgba(92,165,129,0.92), rgba(32,37,45,0.94)); border: 2px solid rgba(255,255,255,0.36); border-radius: 30px; box-shadow: 0 18px 44px rgba(0,0,0,0.35); }
+    .panel { position: absolute; left: 70px; right: 70px; top: 1290px; height: 440px; border-radius: 30px; background: rgba(32,37,45,0.82); border: 2px solid rgba(255,255,255,0.18); }
+    .lab { position: absolute; font-weight: 800; white-space: nowrap; }
+    .disc { position: absolute; left: 70px; right: 70px; top: 1742px; text-align: center; }
+    .disc span { font-weight: 400; font-size: 26px; line-height: 1.3; color: rgba(255,255,255,0.92); background: rgba(32,37,45,0.8); padding: 6px 14px; border-radius: 12px; display: inline-block; }
+    .chk { position: relative; width: 420px; height: 190px; border-radius: 20px; background: #F6F7F9; border: 4px solid #5CA581; box-shadow: 0 10px 26px rgba(0,0,0,0.35); }
+    .cbar { position: absolute; left: 26px; top: 26px; width: 80px; height: 26px; border-radius: 6px; background: #5CA581; }
+    .ctl { position: absolute; right: 26px; top: 20px; font-weight: 800; font-size: 30px; color: #20252D; letter-spacing: 0.08em; }
+    .camt { position: absolute; left: 26px; top: 76px; font-weight: 800; font-size: 64px; color: #20252D; }
+    .cline { position: absolute; right: 26px; bottom: 30px; width: 150px; height: 3px; background: #20252D; opacity: 0.5; }
+  </style>
+  <div id="root" data-composition-id="ill_paycheck" data-width="1080" data-height="1920">
+    <div class="panel" id="pn"></div>
+    <div id="jar" style="position:absolute; left:150px; top:1335px; width:250px; height:340px; border:6px solid #F6F7F9; border-radius:28px; overflow:hidden">
+      <div style="position:absolute; left:0; right:0; bottom:0; height:100%; background:rgba(143,214,174,0.35)"></div>
+      <div id="slice" style="position:absolute; left:0; right:0; top:0; height:34%; background:#5CA581; font-weight:800; font-size:30px; text-align:center; line-height:100px">A PORTION</div>
+      <div style="position:absolute; left:0; right:0; bottom:40px; text-align:center; font-weight:800; font-size:64px; color:#F6F7F9">TSP</div></div>
+    <div id="mv" style="position:absolute; left:156px; top:1341px; width:238px; height:112px; background:#5CA581; border-radius:14px; opacity:0"></div>
+    <div id="c3" style="position:absolute; left:536px; top:1352px; opacity:0"><div class="chk"><div class="cbar"></div><div class="cline"></div></div></div>
+    <div id="c2" style="position:absolute; left:518px; top:1376px; opacity:0"><div class="chk"><div class="cbar"></div><div class="cline"></div></div></div>
+    <div id="c1" style="position:absolute; left:500px; top:1400px; opacity:0"><div class="chk"><div class="cbar"></div><div class="ctl">PAYCHECK</div><div class="camt">FOR LIFE</div><div class="cline"></div></div></div>
+    <div class="lab" id="nm" style="left:500px; top:1620px; font-size:38px; opacity:0">NO MATTER THE <span class="hl">MARKET</span></div>
+    <div class="lab" id="nl" style="left:500px; top:1668px; font-size:38px; opacity:0">NO MATTER HOW <span class="hl">LONG</span></div>
+    <div class="disc"><span>Guarantees are subject to the claims-paying ability of the issuing insurer.</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.to("#root", { opacity: 0, duration: 0.15 }, 9.57);
+    tl.fromTo("#pn", { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power2.out" }, 0);
+    tl.set("#mv", { opacity: 1 }, 3.77);
+    tl.set("#slice", { opacity: 0 }, 3.77);
+    tl.to("#mv", { x: 360, y: 60, scaleX: 1.5, opacity: 0, duration: 0.6, ease: "power2.inOut" }, 3.77);
+    tl.fromTo("#c1", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }, 5.88);
+    tl.fromTo("#c2", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.25, immediateRender: false }, 7.85);
+    tl.fromTo("#c3", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.25, immediateRender: false }, 9.14);
+    tl.fromTo("#nm", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, 7.15);
+    tl.fromTo("#nl", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, 8.42);
+    window.__timelines["ill_paycheck"] = tl;
+  </script>
+</template>

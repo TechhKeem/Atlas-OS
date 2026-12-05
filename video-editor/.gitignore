@@ -77,3 +77,17 @@ projects/dont-do-this-reel/edit/snaps*/
 projects/dont-do-this-reel/edit/hf/.hyperframes/
 projects/dont-do-this-reel/edit/hf/assets/
 projects/clip-library/new-1205/
+projects/tsp-reel/raw/
+projects/tsp-reel/work/frames/
+projects/tsp-reel/edit/*.mp4
+projects/tsp-reel/edit/*.wav
+projects/tsp-reel/edit/*.log
+projects/tsp-reel/edit/hf/assets/
+projects/tsp-reel/edit/hf/.hyperframes/
+projects/tsp-reel/vo-edit/*.mp4
+projects/tsp-reel/vo-edit/*.wav
+projects/tsp-reel/vo-edit/*.log
+projects/tsp-reel/vo-edit/clips/
+projects/tsp-reel/vo-edit/hf/assets/
+projects/tsp-reel/vo-edit/hf/.hyperframes/
+projects/clip-library/new-1205b/

@@ -87,6 +87,32 @@ Two sections: **B Roll** (below) and **Authority** (further down). Source: Drive
 | Video 37s: 'How will you create income?' reel (montage + VO) ending 'comment PLAN, I'll reach out personally' | Talking (VO) | Video |  | Spoken Comment-PLAN CTA (26.2–32.5 s) | [copy_F6104414-1D56-4E9E-BDDA-E94F014DAE20.mov](https://drive.google.com/file/d/1u4D_KajuTQJY9N5j8NNwQ_VkBYSY2_LW/view) | 53.4 MB | Reviewed |
 | Video 10.7s: resort walkway from behind, bucket hat + striped shirt, palm trees | Lifestyle / Travel | Video |  | Vacation/retirement freedom, walk-away ending (no face: text can go anywhere) | IMG_3064.mov | 3.1 MB | Reviewed 2026-12-05 |
 | Video 3s: car selfie with his wife, kiss on the cheek | Family / Personal | Video |  | Personal/relationship moment, 'why I do this' (use sparingly) | 01cbd3a4c95b43aba440bdc214c98226.MP4 | 1.1 MB | Reviewed 2026-12-05 |
+| Video 98.8s: conference booth: laptop with live market chart, chatting with exhibitors (white tee, Morehouse shorts) | [Event] Networking / Working | Video | Yes | Investing/TSP/market lines (laptop chart ~20 s in); used in TSP VO | [IMG_9916.MOV](https://drive.google.com/file/d/1fOgdE92jaytpARPBirQJDwwL2F_aUBZw/view) | 291.8 MB | Reviewed 2026-12-05 |
+| Video 20.1s: conference expo floor: animated conversation with an exhibitor | [Event] Networking | Video | Yes | 'I talk to people every week', advising; used in TSP VO | [IMG_9908.MOV](https://drive.google.com/file/d/1KrpBUwIV338UzlErS0SfN8kaOo6G4S-y/view) | 59.7 MB | Reviewed 2026-12-05 |
+| Video 23.2s: conference selfie video with a speaker ('Success Has Receipts' tee) | [Event] Networking | Video | Yes | Community / proof he's in the room; used in TSP VO | [IMG_9895.MOV](https://drive.google.com/file/d/1I0JFvKWRAT98eTX4dlHhQv7yQNlg190v/view) | 68.7 MB | Reviewed 2026-12-05 |
+| Video 13.1s: selfie at conference stage, speaker crouched behind, pointing at camera | [Event] Networking | Video | Yes | 'Here's what no one's telling you' hook; used in TSP VO | [IMG_9892.MOV](https://drive.google.com/file/d/14HpXW2ZsVfOHhAs9GeFuA5RgtZIqe14Q/view) | 38.8 MB | Reviewed 2026-12-05 |
+| Video 21.6s: beach: wading into the ocean, wide shot, big sky | Lifestyle / Travel | Video |  | Retirement freedom, 'for life'; used in TSP VO | [IMG_9702.MOV](https://drive.google.com/file/d/1ta8iEyZzog9-SRw1TYIIGgVa9XSVhhe-/view) | 63.6 MB | Reviewed 2026-12-05 |
+| Video 15.6s: beach: sitting at the waterline, waves rolling in | Lifestyle / Travel | Video |  | Calm, retirement dream; used in TSP VO | [IMG_9705.MOV](https://drive.google.com/file/d/1URXXtBTxHVR5m-WBlz0wHaEJiZCBkB33/view) | 46.2 MB | Reviewed 2026-12-05 |
+| Video 7.7s: beach at golden hour, walking with a drink (vertical) | Lifestyle / Travel | Video |  | Payoff / 'paycheck for life'; used in TSP VO | [f30b755b48f0450eba8cba707c866fe1.MOV](https://drive.google.com/file/d/1I1UtesQPq-D3FCXJ22TTz7kQqkMkzDuE/view) | 15.6 MB | Reviewed 2026-12-05 |
+| Video 10.9s: Potomac river + Memorial Bridge, DC skyline, sun (no people) | Establishing / DC | Video |  | Government / federal / DC opener; used in TSP VO | [IMG_2200.MOV](https://drive.google.com/file/d/1RE_6gbrl80aeLnJqyaVk8Dc58yeGeg-D/view) | 15.6 MB | Reviewed 2026-12-05 |
+| Video 4.8s: DC waterfront, pushing the stroller (Eagles jersey) | Family / Lifestyle | Video |  | Provider, family, everyday; used in TSP VO | [c2e775dbd38e4add892719e79d90f42f.MOV](https://drive.google.com/file/d/1qp4s2wyk8fR0_ocpNHIEF94MoJ0Zdsjp/view) | 6.1 MB | Reviewed 2026-12-05 |
+| Video 6.4s: city plaza: grey vest suit, walking away | Portrait / Style | Video |  | Career / walk to work; used in TSP VO | [IMG_1535.MOV](https://drive.google.com/file/d/1A5SfCvUC-rNmInmhxwzz3Yvy9yHGJnIZ/view) | 9.3 MB | Reviewed 2026-12-05 |
+| Video 8.2s: city plaza: putting on quilted jacket, then walking away | Portrait / Style | Video |  | Exit / 'can't go back'; used in TSP VO | [IMG_1538.MOV](https://drive.google.com/file/d/1VVMN5dnBDMSGjstJLwDqCgkAP4Al9g-T/view) | 12.0 MB | Reviewed 2026-12-05 |
+| Video 12.1s: city plaza: with the stroller, quilted jacket | Family / Lifestyle | Video |  | Provider / family; used in TSP VO | [IMG_1549.MOV](https://drive.google.com/file/d/1PGYXVeqdGjxHwOXgDcvTK6czkFgbNU4v/view) | 17.6 MB | Reviewed 2026-12-05 |
+| Video 10.9s: boat deck on the river, white long-sleeve, drink, turns to the water | Lifestyle | Video |  | Reflective / 'window closed'; used in TSP VO | [IMG_0228.MOV](https://drive.google.com/file/d/15KRVNSh2AKGFXHvh6bWntaYnHpWlR8GN/view) | 32.0 MB | Reviewed 2026-12-05 |
+| Video 18.1s: walking the dog on a tree-lined park path | Lifestyle | Video |  | Long road / time / calm; used in TSP VO | [IMG_0258.MOV](https://drive.google.com/file/d/1cg3hFR2DzUawbR0xrQtYN0hsfshmbzHr/view) | 54.2 MB | Reviewed 2026-12-05 |
+| Video 9.0s: upscale mall/lobby, taupe outfit, adjusting watch | Portrait / Style | Video |  | Good salary / polished; used in TSP VO | [IMG_0265.MOV](https://drive.google.com/file/d/1Ea58HQyJaLC9zle9yvHmzJR2VXeBpN3Y/view) | 26.4 MB | Reviewed 2026-12-05 |
+| Video 6.1s: same lobby, outfit check from shoes up to face | Portrait / Style | Video |  | Outfit reveal, transition; used in TSP VO | [IMG_0268.MOV](https://drive.google.com/file/d/1C-_5S63Lg_QgGJuoqDNW5Tv8FxyPTi8Q/view) | 18.1 MB | Reviewed 2026-12-05 |
+| Video 12.6s: getting dressed at home: sneakers, then grey cardigan in the mirror | Lifestyle / Routine | Video |  | Morning routine / going to work; used in TSP VO | [IMG_0875.MOV](https://drive.google.com/file/d/1IPxvtneFkM3k0o7u6h8AqivpzWzsxGIQ/view) | 37.1 MB | Reviewed 2026-12-05 |
+| Video 10.7s: pink room: playing with his daughter, lifting her | Family | Video |  | Joy / 'the good part' / why I do this; used in TSP VO | [IMG_0977.MOV](https://drive.google.com/file/d/1xk_IQWjjMMK3-ayPtFg0TN0bslnKilVw/view) | 31.5 MB | Reviewed 2026-12-05 |
+| Video 10.9s: fountain plaza, bucket hat + floral shorts, talking to camera at the end | Lifestyle / Travel | Video |  | Vacation / casual; used in TSP VO | [IMG_1082.MOV](https://drive.google.com/file/d/1tNIrOuhenV7xAo_gpVpXoiKsvn2Sk_2R/view) | 32.1 MB | Reviewed 2026-12-05 |
+| Video 7.4s: red carpet, grey tux, walking toward camera | Event / Formal | Video |  | Milestone / celebration; used in TSP VO | [IMG_1822.MOV](https://drive.google.com/file/d/1yksbhhQfCGZ6SsNIsB5k0D_5ZnkuEk9c/view) | 10.4 MB | Reviewed 2026-12-05 |
+| Video 5.5s: floral event stage, pink shirt + white pants | Event / Lifestyle | Video |  | Light/fun beat; used in TSP VO | [IMG_2434.MOV](https://drive.google.com/file/d/1bAZUGjj4ffIbW0pF5cA_ZPNlsRvyetsz/view) | 16.6 MB | Reviewed 2026-12-05 |
+| Video 13.8s: bowling alley (neon), orange shirt, bowling a frame | Lifestyle / Fun | Video |  | Risk / chance / fun; used in TSP VO | [IMG_0095.MOV](https://drive.google.com/file/d/1p5UYZQgIA2il1TYf_AGyKHekG-QXULXi/view) | 41.7 MB | Reviewed 2026-12-05 |
+| Video 17.0s: bowling alley, walking up and rolling | Lifestyle / Fun | Video |  | Risk / chance; used in TSP VO | [IMG_0512.MOV](https://drive.google.com/file/d/1PBcAuEiRrmvJAfTBFsTCvB-nitJWoDCZ/view) | 50.1 MB | Reviewed 2026-12-05 |
+| Video 11.5s: bowling: rolling the ball, ball return | Lifestyle / Fun | Video |  | Market risk / gamble; used in TSP VO | [IMG_1315.MOV](https://drive.google.com/file/d/1D2IlOw3dADRJuHGc41dV31NmssVGjXdL/view) | 33.9 MB | Reviewed 2026-12-05 |
+| Video 12.9s: bowling, pink shirt, roll then walks to camera | Lifestyle / Fun | Video |  | 'Don't gamble'; used in TSP VO | [IMG_9290.MOV](https://drive.google.com/file/d/1W1GbpgpzFiYKwon_KPTwhMt5DAQlCW9W/view) | 38.0 MB | Reviewed 2026-12-05 |
+| Video 30.0s: compilation of IG clips (vineyard, boat deck, son, tower) with chefkeem watermark | Compilation | Video |  | Low use: has watermark/handles | [f2af5b365f344aa4b832513557267fa0.mp4](https://drive.google.com/file/d/1t3_lsrNiNMpRT3rMe_MSmNZsEPJeiAX3/view) | 24.3 MB | Reviewed 2026-12-05 |
 
 ## Authority folder
 
@@ -198,7 +224,7 @@ Source: Drive **Video Edits / Launch Video / Authority** (`1BYRJSmeyVnxPLpDtd0Xg
 
 ## Stills (carousel backgrounds)
 
-New B Roll photos uploaded 2026-12-05, grouped by shoot so similar pictures sit together (pick one per carousel, or run a whole group across slides). Sheet tab: **Stills (carousel backgrounds)**. "Space for text" says where the clean area is for slide copy; add the 60% charcoal gradient on that side (carousel rules).
+Photos uploaded to B Roll on 2026-12-05, grouped by shoot so similar pictures sit together (pick one per carousel, or run a whole group across slides). Sheet tab: **Stills (carousel backgrounds)**. "Space for text" says where the clean area is for slide copy; add the 60% charcoal gradient on that side (carousel rules).
 
 
 ### A · Studio tee shoot
@@ -315,6 +341,8 @@ Walking city streets (DC): with the stroller, with his daughter, from behind.
 | Walking with daughter by a statue, from behind | Portrait 3024x4032 | Sky + left | Legacy / 'for them' slide | [IMG_8281.heic](https://drive.google.com/file/d/1ybIteYEQd1SY57tO1rWIKB8Pt4SKWZM2/view) |
 | Walking away down a plaza | Portrait 3024x4032 | Top | 'The road ahead' slide | [IMG_1539.JPG](https://drive.google.com/file/d/17AA8LWuZfrGDCRdrLJ1V_mJyVeTn2oyu/view) |
 | From behind, orange beanie, city | Portrait 3024x4032 | Top + left | Anonymous/'everyday person' slide | [IMG_1191.JPG](https://drive.google.com/file/d/1gkaFwx6FoTPZ3-uZS7dO1PXc2dql8RCy/view) |
+| Grey vest suit, full body, brick plaza (same day as IMG_1535/1538/1549 videos) | Portrait 3024x4032 | Sides | Professional / career slide | [IMG_1532.JPG](https://drive.google.com/file/d/10u6q5stSe2zoWFaUpMTGa5P7q4OgUxMG/view) |
+| Sitting on a bench, quilted jacket, crossed legs | Portrait 3024x4032 | Top (sky/trees) | Relaxed / 'take a breath' slide | [IMG_1548.JPG](https://drive.google.com/file/d/126YvWlnkGDsU8n5ksoi5qhzo6RHQejwo/view) |
 
 ### M · Singles
 One-off shots with no close match.
@@ -325,3 +353,17 @@ One-off shots with no close match.
 | Resort walkway, palm trees, looking at phone | Portrait 3024x4032 | Sky (top) | Vacation/retirement slide | [IMG_3260.jpeg](https://drive.google.com/file/d/1uDg_mRbB6LaVbqbD4FeFyRL_Ph0mbyBd/view) |
 | Grey vest suit, checking cuff, grey wall | Portrait 3024x4032 | Right side | Polished/professional cover | [IMG_1524.JPG](https://drive.google.com/file/d/1QaEtxREjNp9x0pnEBjInQPwV9Kaf5L2g/view) |
 | Arms wide at a resort, bucket hat (square) | Square 1440x1440 | Top | Freedom/celebration slide | [BCC0D110-250A-4548-B2AE-63DBCACBBBC7.jpg](https://drive.google.com/file/d/1EV9TgZsW4X1QjqVLAHrcgWY1v4_D5c6l/view) |
+| From behind facing the Lincoln Memorial, DC | Portrait 3024x4032 | Huge sky (top half) | Federal / government / DC topics (TSP!) | [IMG_2201.JPG](https://drive.google.com/file/d/13Hp0Fa4j3Fag3Vi_ggT9EENWsG80AAL2/view) |
+| Pink shirt on the floral stage, looking down (pairs with IMG_2433) | Portrait 3024x4032 | Top (trees) | Event / spring slide | [IMG_2431.JPG](https://drive.google.com/file/d/1Z9NxvOx7xURETL9PEwouPfU6ETwwNkZJ/view) |
+| Cream outfit walking past modern building | Portrait 3024x4032 | Top + left | Lifestyle / 'freedom' slide | [IMG_6361.JPG](https://drive.google.com/file/d/12NzFdZb_HLbMF6CcMHSLWWebq6Vu7rRl/view) |
+
+### N · Vineyard (red overshirt)
+Winery/vineyard on a sunny winter day, red corduroy overshirt, white tee, navy joggers.
+
+| Shot | Orientation / size | Space for text | Best carousel use | File |
+|---|---|---|---|---|
+| Full body, looking off to the side, vine rows | Portrait 3024x4032 | Top (sky/vines) + right | Lifestyle / 'enjoy the journey' slide | [IMG_0360.JPG](https://drive.google.com/file/d/1Xu9LwSAh2CTaxGoZSsBY1YiQ5XsUApw6/view) |
+| Full body, hand in pocket, mid-talk | Portrait 3024x4032 | Top + sides | Friendly explainer slide | [IMG_0361.JPG](https://drive.google.com/file/d/1YnaufRfFCWWbCjJrxL-lbZesXXVcSVWc/view) |
+| Full body, hands together, smiling | Portrait 3024x4032 | Top + left | Intro / 'let me explain' slide | [IMG_0362.JPG](https://drive.google.com/file/d/1IkATYU6s9sXX4HpnXbltLuJ8ymO5ci0D/view) |
+| Close 3/4, big smile, hands clasped | Portrait 3024x4032 | Top band | Cover / CTA slide | [IMG_0363.JPG](https://drive.google.com/file/d/1N4O3kR2TEFVm91h4UznCpV0eeMVR2o0P/view) |
+| Wide: small figure, picnic tables, blue sky | Portrait 3024x4032 | Huge sky + right half | Text-heavy slide (lots of space) | [IMG_0367.JPG](https://drive.google.com/file/d/1j_1kswakCl0sS3p8kMsZfZ2mZfVKR3oY/view) |

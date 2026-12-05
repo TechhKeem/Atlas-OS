@@ -1,0 +1,30 @@
+<template>
+  <style>
+    @font-face { font-family: 'Outfit'; font-weight: 800; src: url('assets/fonts/outfit-latin-800-normal.woff2') format('woff2'); }
+    #root { position: absolute; inset: 0; font-family: 'Outfit', sans-serif; color: #FFFFFF; }
+    .hl { color: #8FD6AE; }
+    .box { display: inline-block; background: #20252D; border-radius: 22px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+    .glass { background: linear-gradient(140deg, rgba(92,165,129,0.92), rgba(32,37,45,0.94)); border: 2px solid rgba(255,255,255,0.36); border-radius: 30px; box-shadow: 0 18px 44px rgba(0,0,0,0.35); }
+    .panel { position: absolute; left: 70px; right: 70px; top: 1290px; height: 440px; border-radius: 30px; background: rgba(32,37,45,0.82); border: 2px solid rgba(255,255,255,0.18); }
+    .lab { position: absolute; font-weight: 800; white-space: nowrap; }
+    .disc { position: absolute; left: 70px; right: 70px; top: 1742px; text-align: center; }
+    .disc span { font-weight: 400; font-size: 26px; line-height: 1.3; color: rgba(255,255,255,0.92); background: rgba(32,37,45,0.8); padding: 6px 14px; border-radius: 12px; display: inline-block; }
+    .pw { position: absolute; left: 30px; right: 30px; top: 1540px; text-align: center; font-weight: 800; font-size: 112px; line-height: 1; color: #8FD6AE; -webkit-text-stroke: 4px #20252D; paint-order: stroke fill; text-shadow: 0 8px 24px rgba(0,0,0,0.45); white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="punch" data-width="1080" data-height="1920">
+    <div class="pw clip" id="pw0" data-start="10.787" data-duration="0.696" data-track-index="0">NOT PROTECTED</div>
+    <div class="pw clip" id="pw1" data-start="18.697" data-duration="1.2" data-track-index="0">WINDOW CLOSED</div>
+    <div class="pw clip" id="pw2" data-start="34.696" data-duration="1.2" data-track-index="0">DON'T GAMBLE</div>
+    <div class="pw clip" id="pw3" data-start="55.393" data-duration="1.2" data-track-index="0">DECADES SERVING</div>
+    <div class="pw clip" id="pw4" data-start="61.791" data-duration="1.2" data-track-index="0">5&ndash;10 YEARS OUT?</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#pw0", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2.4)" }, 10.787);
+    tl.fromTo("#pw1", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2.4)" }, 18.697);
+    tl.fromTo("#pw2", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2.4)" }, 34.696);
+    tl.fromTo("#pw3", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2.4)" }, 55.393);
+    tl.fromTo("#pw4", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2.4)" }, 61.791);
+    window.__timelines["punch"] = tl;
+  </script>
+</template>
