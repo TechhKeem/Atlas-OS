@@ -14,12 +14,13 @@ Every run you:
 
 ```bash
 export NODE_USE_ENV_PROXY=1          # Node's fetch goes through the session proxy
-node studio/studio.mjs check         # Content360 accounts + Runway health
-node studio/studio.mjs jobs          # claims the open jobs -> studio/work/jobs.json
+node studio/studio.mjs check         # Content360 answers; how many jobs are waiting
+node studio/studio.mjs jobs          # takes the waiting jobs -> studio/work/jobs.json
 ```
 
-- The proxy adds the credentials for `runway.financekeem.com` and `app.content360.io`. Never print a key or write one to a file.
-- If `check` fails for Runway, stop and say so in your final message. Do not make reels nobody can collect.
+- Connie's jobs wait in Content360 as `EDDY JOB` drafts; `jobs` takes them, and `done`/`fail` leave `EDDY DONE` drafts she collects in the evening. Drafts never post.
+- The proxy adds the Content360 key. Never print a key or write one to a file.
+- If `check` fails, stop and say so in your final message.
 - For editor setup (ffmpeg, Python venv, faster-whisper), follow `video-editor/README.md`.
 
 ## The jobs
