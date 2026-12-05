@@ -85,6 +85,8 @@ Two sections: **B Roll** (below) and **Authority** (further down). Source: Drive
 | Video 55s: life-insurance recruiting reel (montage) — not for retirement content | Recruiting | Video |  | Recruiting only | [copy_B159318D-A597-4401-B134-B91B2863BF3A.mov](https://drive.google.com/file/d/1jdoJOblVsWXCn8c7FXMKSYGqxaEj4oJY/view) | 73.8 MB | Reviewed |
 | Video 22s: headphones + cap, black tee, setting up / talking | Behind the scenes | Video |  | BTS | [copy_E643F530-C43D-45C0-AB9E-5C775F7094CB.mov](https://drive.google.com/file/d/1NUI9icgK4vGGSRdFDCFwLD5iMw_-PsN7/view) | 30.9 MB | Reviewed |
 | Video 37s: 'How will you create income?' reel (montage + VO) ending 'comment PLAN, I'll reach out personally' | Talking (VO) | Video |  | Spoken Comment-PLAN CTA (26.2–32.5 s) | [copy_F6104414-1D56-4E9E-BDDA-E94F014DAE20.mov](https://drive.google.com/file/d/1u4D_KajuTQJY9N5j8NNwQ_VkBYSY2_LW/view) | 53.4 MB | Reviewed |
+| Video 10.7s: resort walkway from behind, bucket hat + striped shirt, palm trees | Lifestyle / Travel | Video |  | Vacation/retirement freedom, walk-away ending (no face: text can go anywhere) | IMG_3064.mov | 3.1 MB | Reviewed 2026-12-05 |
+| Video 3s: car selfie with his wife, kiss on the cheek | Family / Personal | Video |  | Personal/relationship moment, 'why I do this' (use sparingly) | 01cbd3a4c95b43aba440bdc214c98226.MP4 | 1.1 MB | Reviewed 2026-12-05 |
 
 ## Authority folder
 
@@ -193,3 +195,133 @@ Source: Drive **Video Edits / Launch Video / Authority** (`1BYRJSmeyVnxPLpDtd0Xg
 | Video 11s: kitchen, white tee, making a drink | Lifestyle | Video |  | Morning / home routine | [copy_813EE23A-906E-42C7-8096-AE288D1862A7.mov](https://drive.google.com/file/d/1RVFjFluz3Mh4j4b9849--BEFkVaCqeck/view) | 15.9 MB | Reviewed |
 | Video 74s: day in the life — emails, kids planting seeds, prospecting, content, spreadsheet | Working / Family | Video |  | Literal laptop/email/spreadsheet + family | [copy_8A2EAFA9-C1B0-498F-8626-EEF7B4DDBB45.mov](https://drive.google.com/file/d/1ygt6QKom8rn_Rfxv7Cuy5faCLy73_wU-/view) | 115.7 MB | Reviewed |
 | Video 10s: rooftop interview setup, teal suit | [Event] Media | Video | Yes | Media day BTS | [ee82626cc0ef485ba801528277417083.mov](https://drive.google.com/file/d/1iEp9UrVz_0I67PAcjW9D5_okMfWst-3g/view) | 10.5 MB | Reviewed |
+
+## Stills (carousel backgrounds)
+
+New B Roll photos uploaded 2026-12-05, grouped by shoot so similar pictures sit together (pick one per carousel, or run a whole group across slides). Sheet tab: **Stills (carousel backgrounds)**. "Space for text" says where the clean area is for slide copy; add the 60% charcoal gradient on that side (carousel rules).
+
+
+### A · Studio tee shoot
+Cream backdrop studio session, black 'black business — there's an app for that' tee. Clean, even light; lots of empty wall.
+
+| Shot | Orientation / size | Space for text | Best carousel use | File |
+|---|---|---|---|---|
+| Smiling, hands open, mid-explain | Portrait 3024x4032 | Above head + both sides | 'Let me explain' slide, cover, friendly CTA | [IMG_0552.JPG](https://drive.google.com/file/d/1zQVTIC0V5vKFr6Au24l2wPj77FUfDjP_/view) |
+| Big smile, hands clasped, facing camera | Portrait 3024x4032 | Above head + sides | Cover / intro slide, 'I'm Finance Keem' | [IMG_0549.JPG](https://drive.google.com/file/d/1YUkiXdOlF1NBpWT0m7qCf-h-hkRUn0qK/view) |
+| Looking down at hands, thoughtful | Portrait 3024x4032 | Above head, left side | Reflective/question slide | [IMG_0551.JPG](https://drive.google.com/file/d/1Mlaj3xJywCSR-hotWby_EAmegqTSxHfE/view) |
+| Serious, rubbing hands, direct look | Portrait 3024x4032 | Above head, sides | Serious point, 'here's the truth' | [IMG_0560.JPG](https://drive.google.com/file/d/1Te9xnKoUAtaXaDThDDkxdE-VGE-3ekjU/view) |
+| Backwards cap, looking down | Portrait 3024x4032 | Left side | Moody/reflective slide | [IMG_0561.JPG](https://drive.google.com/file/d/10zDNPhwKeEfeSamp27BKvIG3TO4F3-K6/view) |
+| Full body, hands on cap, son at his feet | Portrait 3024x4032 | Sides | Family/legacy slide (full-body) | [IMG_0559.JPG](https://drive.google.com/file/d/1_1-8Gmg-yGouZG7pHrGEMJOJhLMeZNza/view) |
+| Holding laptop, smiling | Portrait 3024x4032 | Above head, right side | Planning / 'run the numbers' slide | [IMG_0558.JPG](https://drive.google.com/file/d/1vLJqd25bsubl2ZN1ay6lZCscMLKgE5q3/view) |
+| Holding laptop, side angle | Portrait 3024x4032 | Left side | Planning / tools slide | [IMG_0557.JPG](https://drive.google.com/file/d/1u-UdtcAR00MgqJkFhcxkOZqBWQkVop7C/view) |
+| Hands on head, shocked face | Portrait 3024x4032 | Above head, sides | Hook / surprising-stat slide | [IMG_0555.JPG](https://drive.google.com/file/d/1ItijtG48zkeX5j3cMNEtqm97lywwnkqQ/view) |
+| Pointing to the side, smirk | Portrait 3024x4032 | Right side (where he points) | 'Look at this' slide; point at text | [IMG_0553.JPG](https://drive.google.com/file/d/1PfZrZK67C3VaHJtpiKo2pdzIqC4-muBb/view) |
+| Holding a blue book, pointing at it | Portrait 3024x4032 | Above head | Resource/freebie slide, CTA | [IMG_0565.JPG](https://drive.google.com/file/d/1Kixb-hV75ab36pLw2_6Y4_dox1mG2_jI/view) |
+
+### B · Eagles stadium field
+On the Eagles field before a game, tan sweatsuit + green cap. Big stadium backdrop.
+
+| Shot | Orientation / size | Space for text | Best carousel use | File |
+|---|---|---|---|---|
+| Arms out, smiling, on the field | Portrait 3024x4032 | Top (stadium) | Lifestyle/celebration slide | [IMG_0917.JPG](https://drive.google.com/file/d/1XdTDNXSl-r6bepDz7QspbDO6UMCcjWHa/view) |
+| Arms crossed, confident | Portrait 3024x4032 | Top (stadium) | Confident cover / authority-lite | [IMG_0913.JPG](https://drive.google.com/file/d/1JWE-KGYn0fWR3azGGG4GzpDm6g1aadHW/view) |
+| From behind, 'GUESS' hoodie, looking at field | Portrait 3024x4032 | Top + right | Anonymous/'your future' slide | [IMG_0912.JPG](https://drive.google.com/file/d/1TZD3Dx0ZhCbA3BXHKN4F_oB8rIwFgsF3/view) |
+| With the Eagles mascot | Portrait 3024x4032 | Top | Fun/community slide (team logo: check before posting) | [IMG_0934.JPG](https://drive.google.com/file/d/13vCfZ7M3-6rMxAMinsODhjgOYYGcf0H9/view) |
+
+### C · Mall atrium
+Glass-roof mall atrium, tan outfit, leaning on the rail.
+
+| Shot | Orientation / size | Space for text | Best carousel use | File |
+|---|---|---|---|---|
+| Standing at the rail, full body | Portrait 3024x4032 | Top (glass roof) | Lifestyle slide | [IMG_0271.JPG](https://drive.google.com/file/d/1tQ9I2Ic5_--xaIqSbJx8otFQzGn02dHz/view) |
+| Leaning on rail, arms out, smiling | Portrait 3024x4032 | Top | Lifestyle / 'enjoy the money' slide | [IMG_0269.JPG](https://drive.google.com/file/d/1Bwu3Mf_XmaWw0VPqtlY6NHLc4J6ZQsTc/view) |
+
+### D · Neon rose wall
+'No Way Rosé' neon sign on a pink flower wall, rust shirt.
+
+| Shot | Orientation / size | Space for text | Best carousel use | File |
+|---|---|---|---|---|
+| Looking down, under the neon sign | Portrait 3024x4032 | Bottom third | Bold-color accent slide | [IMG_4597.jpeg](https://drive.google.com/file/d/1dvlnADH5rEJ3D5GxE0qmJAFJcztTCLIv/view) |
+| Facing camera, hand on chest | Portrait 3024x4032 | Bottom third | Bold-color accent slide | [IMG_4596.jpeg](https://drive.google.com/file/d/1YXg17OXip2vpJ0xx0_OF9dSgD5IKidtO/view) |
+| Walking toward the wall from behind | Portrait 1170x2080 | Top (ceiling) + bottom | Transition slide | [35757724-C0EF-4537-A9A1-46891A920FA1.JPG](https://drive.google.com/file/d/1DaZuFCqUUq9GdkJ65wi5IzSFJZXIEA9K/view) |
+| Close, under the neon | Portrait 1170x2080 | Bottom third | Accent slide (busy background: use gradient) | [1D9B40E6-CBFF-4ECE-93EE-30AA33456AB1.JPG](https://drive.google.com/file/d/13iQHRszsEh12-6sa0aK-T92ueFiM7-bN/view) |
+
+### E · Waterfront boat deck
+On a boat deck on the river (DC skyline), white long-sleeve, drink in hand.
+
+| Shot | Orientation / size | Space for text | Best carousel use | File |
+|---|---|---|---|---|
+| Leaning on rail, river behind | Portrait 3024x4032 | Sky (top) + left | Retirement-lifestyle slide | [IMG_0223.JPG](https://drive.google.com/file/d/19mydca4zp5esq3lzLYYFv1Ew3XWY90Eo/view) |
+| Sipping a drink, skyline | Portrait 3024x4032 | Sky (top) | Lifestyle / 'freedom' slide | [IMG_0227.JPG](https://drive.google.com/file/d/17CBM4Abvc4kXeJMhTM9bKdzrXTqnV0xV/view) |
+| Pointing out over the water | Portrait 3024x4032 | Sky + right | 'Where you're headed' slide | [IMG_0229.JPG](https://drive.google.com/file/d/10XB0dSP7gOEf-MPMHBffq9NEKTONVec9/view) |
+
+### F · Beach golden hour
+Beach at golden hour, white tee + shorts, calm water.
+
+| Shot | Orientation / size | Space for text | Best carousel use | File |
+|---|---|---|---|---|
+| Walking on the beach, golden light | Portrait 1170x2080 | Sky (top half) | Retirement/vacation cover | [715B03AE-855B-4D52-898F-1B0D2F42D330.JPG](https://drive.google.com/file/d/1qG7iDO7U8RVUHli43p0IaAj7osCnlszR/view) |
+| Standing, looking down, beach | Portrait 1170x2080 | Sky (top half) | Calm/reflective slide | [2C242819-24F5-4EB5-9F1E-E8A9AF2D938F.JPG](https://drive.google.com/file/d/1Q6dl4CuFn0brO1BToFIsHTZjUjbcwEG7/view) |
+| Standing facing camera, beach | Portrait 1170x2080 | Sky (top half) | Retirement-dream slide | [E0D8AD9F-E53B-4176-AB3C-5C349F5DBE72.JPG](https://drive.google.com/file/d/1kSbXKCpUhE4vwym1W2agqXr9-vId9f6k/view) |
+
+### G · Jet ski
+Riding a green jet ski on open water, blue sky.
+
+| Shot | Orientation / size | Space for text | Best carousel use | File |
+|---|---|---|---|---|
+| Jet ski far out, lots of sky and water | Portrait 3024x4032 | Huge sky (top 2/3) | Best text-heavy background in the batch | [IMG_2441.jpeg](https://drive.google.com/file/d/1XpHVUE4KDVrafKiEbOdO5K6PJAC-6IcL/view) |
+| Jet ski close, friend behind (square) | Square 1440x1440 | Sky (top) | Fun/lifestyle slide | [68032309-5E62-4F00-87AB-A119C5412C92.jpg](https://drive.google.com/file/d/1jRxLEQZA4Ta-GASAxbQpjnUOBgs1Hrp8/view) |
+
+### H · Black-tie event (grey tux)
+Grey tuxedo at a formal event; two black-and-white, two color.
+
+| Shot | Orientation / size | Space for text | Best carousel use | File |
+|---|---|---|---|---|
+| B&W, celebrating, glass raised | Portrait 1170x1689 | Right side | Celebration / milestone slide | [IMG_0190.jpeg](https://drive.google.com/file/d/1tJc6ReaTHMJMB0TDHjs3TczWFRxD1JIR/view) |
+| B&W, laughing with a friend | Portrait 1170x1708 | Left side | Community/celebration slide | [IMG_0189.heic](https://drive.google.com/file/d/1Tfgr1dVnycmlVJhTKgxaUHcelEmNFWqo/view) |
+| Color, glass in hand, dancing | Portrait 1170x1730 | Top | Celebration slide | [IMG_0185.heic](https://drive.google.com/file/d/1eLXlKLOehiRhyckeTjjQB9KDKzFr-h-W/view) |
+| Color, walking toward camera, sipping | Portrait 1170x1688 | Sides | Arrival / 'you made it' slide | [IMG_0177.heic](https://drive.google.com/file/d/1_bM9gxEq8ESwbMOvjgi9ehn0xoYXTe5z/view) |
+
+### I · Airport laptop
+Working on a laptop at the airport gate, yellow hoodie.
+
+| Shot | Orientation / size | Space for text | Best carousel use | File |
+|---|---|---|---|---|
+| Over-shoulder, charts on laptop | Portrait 3024x4032 | Top right | Market/investing slide | [IMG_3026.jpeg](https://drive.google.com/file/d/1xvrAGnCwApiqg8c_KF580RH-o7het70Q/view) |
+| Seated with laptop by the window | Portrait 3024x4032 | Top (window) | Working/planning slide | [IMG_3024.jpeg](https://drive.google.com/file/d/16GT-n9Xr2aR6YGHHcXivwjUy6qXcayUV/view) |
+
+### J · Family (green tees)
+With his wife and kids in matching green tees.
+
+| Shot | Orientation / size | Space for text | Best carousel use | File |
+|---|---|---|---|---|
+| Family close-up, kids in arms | Portrait 2316x3088 | Top | Family/legacy/insurance slide | [C5E28EAA-8479-4E30-8DE5-2D027EAE6A42.JPEG](https://drive.google.com/file/d/1uq9rbQxo_ElKQA-KlQu0aZls5RkOXjUd/view) |
+| Holding daughter, wife behind | Portrait 2316x3088 | Right side | Family/legacy slide | [07BDDF1A-2226-4AB1-B3F0-DDB4E71FB487.jpeg](https://drive.google.com/file/d/1cW34SXb9JIly2Uci2k7EpfKMoPzfFqZw/view) |
+
+### K · Striped sweater
+Cream striped sweater indoors (stone fireplace / grey wall).
+
+| Shot | Orientation / size | Space for text | Best carousel use | File |
+|---|---|---|---|---|
+| Holding a drink by the fireplace | Portrait 3024x4032 | Left side | Warm/casual slide | [IMG_2546.jpeg](https://drive.google.com/file/d/12kdvEZVpDFbVhcOv1pSEr3taU0vQvOss/view) |
+| Leaning on grey wall, smiling | Portrait 3024x4032 | Sides | Friendly intro slide | [IMG_2542.jpeg](https://drive.google.com/file/d/1ppeDPycEgduSV4Li2svo5osBkQwwxSeu/view) |
+
+### L · City walks
+Walking city streets (DC): with the stroller, with his daughter, from behind.
+
+| Shot | Orientation / size | Space for text | Best carousel use | File |
+|---|---|---|---|---|
+| Pushing the stroller, city street | Portrait 3024x4032 | Top (sky/building) | Family/provider slide | [IMG_1550.JPG](https://drive.google.com/file/d/1d9CDNfExJFT7oPkL815um4PLr2Ic50yi/view) |
+| Walking with daughter by a statue, from behind | Portrait 3024x4032 | Sky + left | Legacy / 'for them' slide | [IMG_8281.heic](https://drive.google.com/file/d/1ybIteYEQd1SY57tO1rWIKB8Pt4SKWZM2/view) |
+| Walking away down a plaza | Portrait 3024x4032 | Top | 'The road ahead' slide | [IMG_1539.JPG](https://drive.google.com/file/d/17AA8LWuZfrGDCRdrLJ1V_mJyVeTn2oyu/view) |
+| From behind, orange beanie, city | Portrait 3024x4032 | Top + left | Anonymous/'everyday person' slide | [IMG_1191.JPG](https://drive.google.com/file/d/1gkaFwx6FoTPZ3-uZS7dO1PXc2dql8RCy/view) |
+
+### M · Singles
+One-off shots with no close match.
+
+| Shot | Orientation / size | Space for text | Best carousel use | File |
+|---|---|---|---|---|
+| Pink outfit on a floral event stage, outdoors | Portrait 3024x4032 | Top (trees) | Event / spring slide | [IMG_2433.JPG](https://drive.google.com/file/d/1r1UHGrLfspN7OyQESOVvp0pgOiZ2Ob8w/view) |
+| Resort walkway, palm trees, looking at phone | Portrait 3024x4032 | Sky (top) | Vacation/retirement slide | [IMG_3260.jpeg](https://drive.google.com/file/d/1uDg_mRbB6LaVbqbD4FeFyRL_Ph0mbyBd/view) |
+| Grey vest suit, checking cuff, grey wall | Portrait 3024x4032 | Right side | Polished/professional cover | [IMG_1524.JPG](https://drive.google.com/file/d/1QaEtxREjNp9x0pnEBjInQPwV9Kaf5L2g/view) |
+| Arms wide at a resort, bucket hat (square) | Square 1440x1440 | Top | Freedom/celebration slide | [BCC0D110-250A-4548-B2AE-63DBCACBBBC7.jpg](https://drive.google.com/file/d/1EV9TgZsW4X1QjqVLAHrcgWY1v4_D5c6l/view) |
