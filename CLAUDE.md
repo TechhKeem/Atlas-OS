@@ -14,7 +14,7 @@ over the one he picks (details in the skill).
 ## Eddy's studio (scheduled runs)
 
 A scheduled session makes reels and LinkedIn carousels for Connie's weekly batch on its own, from Hakeem's library.
-The whole job is in [`studio/STUDIO.md`](studio/STUDIO.md); `studio/studio.mjs` talks to Runway's job list and Content360.
+The whole job is in [`studio/STUDIO.md`](studio/STUDIO.md); `studio/studio.mjs` takes Connie's jobs from, and hands finished work back through, Content360 drafts (no Runway login needed).
 
 ## When a video is finished: deliver it (Connie reads these folders)
 
