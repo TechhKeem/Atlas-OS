@@ -91,3 +91,13 @@ projects/tsp-reel/vo-edit/clips/
 projects/tsp-reel/vo-edit/hf/assets/
 projects/tsp-reel/vo-edit/hf/.hyperframes/
 projects/clip-library/new-1205b/
+
+# one-off friend edit + deal-close renders
+projects/friend-awe/raw/
+projects/friend-awe/render/
+projects/friend-awe/work/*.wav
+projects/friend-awe/work/*.jpg
+projects/deal-close-reel/edit/hf/assets/
+projects/deal-close-reel/edit/hf/.hyperframes/
+projects/deal-close-reel/edit/*.mp4
+projects/deal-close-reel/edit/*.wav

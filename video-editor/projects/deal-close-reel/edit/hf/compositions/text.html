@@ -1,0 +1,45 @@
+<template>
+  <style>
+    @font-face { font-family: 'Outfit'; font-weight: 800; src: url('assets/fonts/outfit-latin-800-normal.woff2') format('woff2'); }
+    #root { position:absolute; inset:0; font-family:'Outfit', sans-serif; color:#fff; }
+    #band { position:absolute; left:0; right:0; top:560px; height:800px; background: linear-gradient(to bottom, rgba(32,37,45,0) 0%, rgba(32,37,45,0.6) 28%, rgba(32,37,45,0.6) 72%, rgba(32,37,45,0) 100%); }
+    .blk { position:absolute; left:0; right:0; top:960px; transform: translateY(-50%); text-align:center; opacity:0; }
+    .ln { font-weight:800; line-height:0.98; letter-spacing:-0.01em; white-space:nowrap; text-shadow: 0 8px 36px rgba(0,0,0,0.45); }
+    .hl { color:#8FD6AE; }
+  </style>
+  <div id="root" data-composition-id="text" data-width="1080" data-height="1920">
+    <div id="band"></div>
+    <div class="blk" id="l0"><div class="ln" id="l0r0" style="font-size:120px">WHEN MY CLIENT</div><div class="ln hl" id="l0r1" style="font-size:120px">CLOSES A NEW DEAL</div></div>
+    <div class="blk" id="l1"><div class="ln" id="l1r0" style="font-size:120px">I CELEBRATE</div><div class="ln hl" id="l1r1" style="font-size:120px">LIKE IT'S MINE.</div></div>
+    <div class="blk" id="l2"><div class="ln" id="l2r0" style="font-size:120px">BECAUSE IT'S</div><div class="ln" id="l2r1" style="font-size:120px">NEVER JUST</div><div class="ln hl" id="l2r2" style="font-size:120px">A DEAL.</div></div>
+    <div class="blk" id="l3"><div class="ln" id="l3r0" style="font-size:120px">IT'S A FAMILY'S</div><div class="ln hl" id="l3r1" style="font-size:120px">FUTURE.</div></div>
+    <div class="blk" id="l4"><div class="ln" id="l4r0" style="font-size:120px">THAT FEELING</div><div class="ln hl" id="l4r1" style="font-size:120px">NEVER GETS OLD.</div></div>
+    <div style="position:absolute; left:0; right:0; top:1250px; text-align:center"><div id="mk" style="display:inline-block; font-weight:300; font-size:36px; letter-spacing:0.26em; color:#fff"><span style="font-weight:700; color:#8FD6AE">FK</span> MANAGEMENT</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#l0r0", { opacity: 0, y: 40, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power3.out", immediateRender: false }, 0.10);
+    tl.fromTo("#l0r1", { opacity: 0, y: 40, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power3.out", immediateRender: false }, 0.26);
+    tl.set("#l0", { opacity: 1 }, 0.00);
+    tl.to("#l0", { opacity: 0, scale: 1.06, filter: "blur(10px)", duration: 0.28, ease: "power2.in" }, 2.10);
+    tl.fromTo("#l1r0", { opacity: 0, y: 40, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power3.out", immediateRender: false }, 2.50);
+    tl.fromTo("#l1r1", { opacity: 0, y: 40, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power3.out", immediateRender: false }, 2.66);
+    tl.set("#l1", { opacity: 1 }, 2.40);
+    tl.to("#l1", { opacity: 0, scale: 1.06, filter: "blur(10px)", duration: 0.28, ease: "power2.in" }, 4.50);
+    tl.fromTo("#l2r0", { opacity: 0, y: 40, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power3.out", immediateRender: false }, 4.90);
+    tl.fromTo("#l2r1", { opacity: 0, y: 40, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power3.out", immediateRender: false }, 5.06);
+    tl.fromTo("#l2r2", { opacity: 0, y: 40, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power3.out", immediateRender: false }, 5.22);
+    tl.set("#l2", { opacity: 1 }, 4.80);
+    tl.to("#l2", { opacity: 0, scale: 1.06, filter: "blur(10px)", duration: 0.28, ease: "power2.in" }, 6.90);
+    tl.fromTo("#l3r0", { opacity: 0, y: 40, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power3.out", immediateRender: false }, 7.30);
+    tl.fromTo("#l3r1", { opacity: 0, y: 40, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power3.out", immediateRender: false }, 7.46);
+    tl.set("#l3", { opacity: 1 }, 7.20);
+    tl.to("#l3", { opacity: 0, scale: 1.06, filter: "blur(10px)", duration: 0.28, ease: "power2.in" }, 9.30);
+    tl.fromTo("#l4r0", { opacity: 0, y: 40, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power3.out", immediateRender: false }, 9.70);
+    tl.fromTo("#l4r1", { opacity: 0, y: 40, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power3.out", immediateRender: false }, 9.86);
+    tl.set("#l4", { opacity: 1 }, 9.60);
+    tl.fromTo("#mk", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 9.85);
+    document.querySelectorAll(".ln").forEach(el => { let z = 250; el.style.fontSize = z + "px"; while (el.scrollWidth > 940 && z > 60) { z -= 2; el.style.fontSize = z + "px"; } });
+    window.__timelines["text"] = tl;
+  </script>
+</template>
