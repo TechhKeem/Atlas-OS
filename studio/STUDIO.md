@@ -58,6 +58,9 @@ never loses earlier work.
    `video-editor/projects/studio/*/edit/project.md` and avoid repeats.
    - Topic meanings:
      - `retirement`: can I retire, the paycheck, Social Security
+     - `federal-retirement` (a core focus): federal employees and retirees: what to do with the TSP, the FERS 5% match,
+       the FERS pension and Social Security, leaving federal service. Never imply he works for or is endorsed by OPM, the TSP or
+       the government.
      - `million-dollar-baby`: parents, kids' future
      - `annuities`: income for life
      - `life-insurance`
