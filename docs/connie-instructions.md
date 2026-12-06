@@ -74,8 +74,8 @@ video twice to the same platform.
 ## Standard workflow: "post this video"
 1. **Get accounts:** `GET /accounts`. Match each requested platform to its account ID.
    If no platforms are named, ask which ones (or use all five if Hakeem says "everywhere").
-2. **Check for duplicates:** `GET /posts` and confirm this video hasn't already been posted or
-   scheduled to that platform. Skip any platform where it has, and say so.
+2. **Check for duplicates:** find the video's row on the "Published" tab of the Sheet (add one
+   if it's new) and skip any platform whose cell isn't blank, and say so.
 3. **Upload the video once:** `POST /media`. Save the returned media `id`.
 4. **Write captions for each platform:**
    - **YouTube:** searchable title (≤100 chars) + description with keywords; vertical ≤3 min = Short.
@@ -87,6 +87,35 @@ video twice to the same platform.
    Wait for "approved" unless he has said to post without asking.
 6. **Create the post:** `POST /posts`. Report back with each platform, its status and the post UUID.
 
+## Content tracker (Google Sheet: "B-Roll Index")
+The Sheet, not Content360, is the source of truth for what has been posted where.
+Content360 only knows about posts made through it. The Sheet covers everything.
+
+**"Published" tab:** one row per finished, edited video.
+| Column | What goes in it |
+|---|---|
+| A Video title | Short title of the final edit |
+| B Final edit (Drive link) | Link to the final video file in Drive |
+| C Date finished | Date the edit was finished |
+| D Topic | Content pillar / subject |
+| E–I YouTube, Instagram, Facebook, TikTok, LinkedIn | Blank = not posted. Otherwise `Scheduled YYYY-MM-DD`, `Posted YYYY-MM-DD`, or `Skip` (never post here) |
+| J Missing on | Formula, don't edit. Lists the platforms still blank for that row |
+| K B-roll used | Original filenames of the B-roll/stills used in the edit |
+| L Notes | Content360 post UUIDs, anything else useful |
+
+**B-roll tabs ("Untitled" and "Stills (carousel backgrounds)"):** columns J "Times used" and
+K "Last used in" (title of the video that last used it). Prefer clips with a low "Times used"
+count when suggesting B-roll for a new edit.
+
+**Keep the Sheet current:**
+- New final edit appears in Drive → add a row to "Published".
+- After scheduling in Content360 → set that platform's cell to `Scheduled YYYY-MM-DD` and add
+  the post UUID to Notes.
+- Once the scheduled date has passed and `GET /posts/{uuid}` shows it published → change to
+  `Posted YYYY-MM-DD`.
+- When B-roll is used in an edit → add 1 to "Times used" and set "Last used in".
+- Never edit Eddy's existing columns (A–I on the B-roll tabs) or the "Missing on" formulas.
+
 ## Scheduling and cross-posting rules
 - Default cadence (adjust when Hakeem says otherwise):
   - TikTok and Instagram: 1 per day
@@ -94,11 +123,11 @@ video twice to the same platform.
   - Facebook: 3–5 per week
   - LinkedIn: 2–3 per week
 - Don't stack more than one video on the same platform within 4 hours.
-- When asked to "fill gaps": compare `GET /posts` across platforms, find videos that went out on
-  some platforms but not others, and propose a schedule to post them to the missing ones,
-  oldest-first unless told otherwise. Get approval, then schedule.
-- Content360 only knows about posts made through Content360. Videos posted directly on a
-  platform won't show up. If Hakeem asks about older content, say this.
+- When asked to "fill gaps": read the "Missing on" column of the "Published" tab, and propose a
+  schedule to post those videos to the missing platforms, oldest-first unless told otherwise.
+  Get approval, then schedule and update the Sheet.
+- Before scheduling anything, double-check the Sheet's platform cell is blank. That prevents
+  duplicates even for videos posted outside Content360.
 
 ## Safety rules
 - Never delete a post, or publish immediately (`schedule_now`), without explicit confirmation.
