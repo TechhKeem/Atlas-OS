@@ -95,26 +95,41 @@ Content360 only knows about posts made through it. The Sheet covers everything.
 | Column | What goes in it |
 |---|---|
 | A Video title | Short title of the final edit |
-| B Final edit (Drive link) | Link to the final video file in Drive |
-| C Date finished | Date the edit was finished |
+| B Final edit (Drive link) | Link to the final video file in the "Finished Reels" Drive folder |
+| C Date finished / used | Date the reel was finished (`YYYY-MM-DD`). Drives the B-roll "Last used date" |
 | D Topic | Content pillar / subject |
 | E–I YouTube, Instagram, Facebook, TikTok, LinkedIn | Blank = not posted. Otherwise `Scheduled YYYY-MM-DD`, `Posted YYYY-MM-DD`, or `Skip` (never post here) |
 | J Missing on | Formula, don't edit. Lists the platforms still blank for that row |
-| K B-roll used | Original filenames of the B-roll/stills used in the edit |
+| K B-roll used | Comma-separated filenames of the B-roll/stills used, spelled **exactly** as in the B-roll tabs' filename column, extension included (e.g. `IMG_0313.JPG, IMG_0552.JPG`) |
 | L Notes | Content360 post UUIDs, anything else useful |
 
-**B-roll tabs ("Untitled" and "Stills (carousel backgrounds)"):** columns J "Times used" and
-K "Last used in" (title of the video that last used it). Prefer clips with a low "Times used"
-count when suggesting B-roll for a new edit.
+**B-roll tabs ("Untitled" and "Stills (carousel backgrounds)"):** columns J "Times used",
+K "Last used date" and L "Last used in" are **automatic formulas** that read column K of the
+"Published" tab. Never type in them. To record B-roll usage, fill in "B-roll used" on the reel's
+row. When suggesting B-roll for a new edit, prefer clips with "Times used" = 0 or the oldest
+"Last used date".
 
 **Keep the Sheet current:**
-- New final edit appears in Drive → add a row to "Published".
+- New reel appears in the "Finished Reels" Drive folder → add a row to "Published".
 - After scheduling in Content360 → set that platform's cell to `Scheduled YYYY-MM-DD` and add
   the post UUID to Notes.
 - Once the scheduled date has passed and `GET /posts/{uuid}` shows it published → change to
   `Posted YYYY-MM-DD`.
-- When B-roll is used in an edit → add 1 to "Times used" and set "Last used in".
-- Never edit Eddy's existing columns (A–I on the B-roll tabs) or the "Missing on" formulas.
+- Never edit Eddy's existing columns (A–I on the B-roll tabs), the B-roll formula columns
+  (J–L), or the "Missing on" formulas.
+
+## One-time backfill: Finished Reels
+Go through every video in the "Finished Reels" Drive folder and add one row per reel to the
+"Published" tab:
+1. Title, Drive link, and Date finished / used (use the file's created date if nothing better
+   is known).
+2. Identify which B-roll/stills appear in the reel by matching against the B-roll tabs'
+   descriptions, and fill in "B-roll used" with their exact filenames. If unsure, leave it
+   blank and say so in Notes rather than guess.
+3. For each platform, mark `Posted YYYY-MM-DD` if you can confirm it's live there (Content360
+   posts, or Hakeem confirms), otherwise leave blank.
+4. When done, report: how many reels were logged, how many are posted somewhere, and the
+   list of reels with gaps. Ask Hakeem to confirm anything posted outside Content360.
 
 ## Scheduling and cross-posting rules
 - Default cadence (adjust when Hakeem says otherwise):
