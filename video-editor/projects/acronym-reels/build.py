@@ -26,6 +26,9 @@ REELS = {
     "abundance": dict(words="Ambition Beats Uncertainty Never Doubt Action Now Creates Everything".split(),
                       top=0, size=SIZE,
                       shots=[("IMG_8813", 0.3, 4.2), ("copy_8A2EAFA9", 70.0, 2.8)]),
+    "impact": dict(words="Invest More Protect And Cherish Tomorrow".split(),
+                   top=0, size=SIZE,
+                   shots=[("IMG_2211", 4.0, 4.2), ("copy_3E093F54", 6.0, 2.8)]),
 }
 TONEMAP = "zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p"
 GRADE = "eq=contrast=1.04:saturation=1.06:gamma=1.02,colorbalance=rs=0.02:bs=-0.02"
