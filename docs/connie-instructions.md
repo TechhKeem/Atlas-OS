@@ -88,6 +88,9 @@ video twice to the same platform.
 6. **Create the post:** `POST /posts`. Report back with each platform, its status and the post UUID.
 
 ## Content tracker (Google Sheet: "B-Roll Index")
+Access it (and the "Finished Reels" Drive folder) through Eddy's Google connection.
+Start the Notes cell of every row you add with `Connie:` so your edits can be told apart from Eddy's.
+
 The Sheet, not Content360, is the source of truth for what has been posted where.
 Content360 only knows about posts made through it. The Sheet covers everything.
 
