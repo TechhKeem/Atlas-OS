@@ -128,8 +128,9 @@ The job goes back on the list and is set aside after 3 tries.
 ## Deliver and save
 
 - **Drive.** Upload each transcript JSON to the Drive **Transcripts** folder as `<Title>.transcript.json`, following
-  `CLAUDE.md`. Upload the video to **Finished Reels** only if it is ≤ 3 MB. Content360 already holds the full file, so
-  never block on this.
+  `CLAUDE.md`. Don't upload videos or slides: Runway copies every finished reel to **Finished Reels** and every
+  carousel to **Finished Carousels** at full quality from the media on your `EDDY DONE` draft, and Stacy sends Hakeem
+  the links. Always give carousels a `title` in the DONE report (it names their Drive folder).
 - **Commit the sources.** Commit each job's sources (`plan.py`, `build_*.py`, `SCRIPT.md`, `edit/project.md`), never
   renders, and push to branch `claude/studio`.
   - Revisions need these files later.
