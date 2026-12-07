@@ -36,10 +36,18 @@ never loses earlier work.
 
    | `spec.template` | Skill |
    |---|---|
-   | `talking-head` | `fk-edit-talking-head` |
    | `voiceover-broll` | `fk-edit-voiceover-broll` |
-   | `overlay` | `fk-edit-overlay` |
    | `motivational` | `fk-edit-motivational` |
+   | `overlay` | `fk-edit-overlay` |
+   | `talking-head` (older jobs only) | make it as `overlay` |
+
+   **Hakeem's weekly mix (2026-12-07):** one of each per day, three a day.
+   - `voiceover-broll`: take his voice from one of his talking-head recordings (cut the strongest lines on the topic)
+     and lay it over B Roll / Authority footage. Don't show the talking head itself.
+   - `motivational`: the short motivational style (bold lines, quote or acronym over candid footage of him).
+   - `overlay`: overlay + explain. Use a talking-head take of his where he explains or reacts, with headlines,
+     screenshots or logos over what he says (or a circulating money video he reacted to, if one is in his library).
+     If no take fits, make it as `voiceover-broll` instead and say so in `--notes`.
 
    Their rules are the rules here: Outfit (Deco) bold style, `#20252D` caption boxes, sage keyword, glass widgets,
    no music (motivational excepted), muted b-roll, captions never on his face, CTA "Comment PLAN" → free retirement quiz
