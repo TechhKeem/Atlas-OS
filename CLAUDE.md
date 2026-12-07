@@ -16,6 +16,12 @@ over the one he picks (details in the skill).
 A scheduled session makes reels and LinkedIn carousels for Connie's weekly batch on its own, from Hakeem's library.
 The whole job is in [`studio/STUDIO.md`](studio/STUDIO.md); `studio/studio.mjs` takes Connie's jobs from, and hands finished work back through, Content360 drafts (no Runway login needed).
 
+**Right now or the rotation (Hakeem, 2026-12-07).** When Hakeem asks Eddy (or Stacy or Connie) to create content, he
+means one of two things: make it **right now** so he can post it in the moment, or **add the topic/idea to the scheduled
+rotation**. If his words don't make it clear, ask one question before starting: "Is this for right now, or should I add
+it to the rotation?" Never guess. Right now: make it in this session and deliver it. Rotation: tell Stacy (her `eddy` tool,
+`when: "rotation"`) so it is made in its normal slot and goes into Connie's weekly batch.
+
 ## When a video is finished: deliver it (Connie reads these folders)
 
 Connie (Hakeem's content teammate in Runway) writes his captions, LinkedIn
