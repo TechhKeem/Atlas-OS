@@ -63,3 +63,5 @@ his extra instructions for a given edit go on top.
 - 2026-12-01 — Spec: clips ≤ 2.5 s, no repeats; captions always with a background + highlighted words, Deco font;
   clips match the words on the beat; audio is given unless told to pull it from a published video; mute b-roll;
   minimal graphics as full-screen clips ≤ 2.5 s OR glass cards, one option per video.
+- 2026-12-07 — Evergreen voiceover bank: `video-editor/voiceover-bank.md` (67 lines for both offers). Once he records
+  it (Drive: Launch Video / Voiceover Library), build new voiceovers by joining those lines; the file has the recipe.
