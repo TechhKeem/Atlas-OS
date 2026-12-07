@@ -52,8 +52,13 @@ same shape (what we have / default edit / checklist / Hakeem's notes).
 4. **Captions always on**, in a `#20252D` rounded box, white text, **one keyword per caption in sage `#5CA581`**; money
    words get the big bold "punch word" treatment (§4d).
    Titles / step labels use the same box style.
-5. **CTA is "Comment <WORD>"**, never "DM me" (comments boost reach). Freebie = the free retirement quiz at
-   **hello.financekeem.com**. Keyword is **PLAN** (Hakeem’s choice) unless he names another for a specific reel.
+5. **CTA is "Comment <WORD>"**, never "DM me" (comments boost reach). One CTA per reel, by who it is for (brand kit in
+   `CLAUDE.md`):
+   - **Retirement / federal / annuity reels:** Comment **PLAN** → the free retirement quiz at **hello.financekeem.com**.
+     Say "retirement quiz" on screen, not "annuity quiz".
+   - **Reels for mothers (Million Dollar Baby, protecting the kids, life insurance):** Comment **LIFE** → his calendar
+     at **booking.financekeem.com**. In the bold style the card reads "COMMENT / LIFE".
+   - Studio jobs: topics `million-dollar-baby` and `life-insurance` are LIFE; every other topic is PLAN.
 6. **Proof only from the approved list** (below). Never invent stats, clients, results or credentials.
 7. **Never cover Hakeem or the people with him** — not faces, not bodies. **Per shot**, look at that shot's frames on a
    pixel grid (`same-million-reel/edit/place/`) and pick where the text stack (title / glass card + caption) goes for
@@ -131,7 +136,7 @@ Target **55–75 s**, ~150–190 words. Write it before touching footage (or map
    or number ("download your last 3 statements", "$10,000 earns $1 vs $400").
 4. **One relatable/funny line** somewhere in the middle (the "Italy vs Illinois" moment).
 5. **CTA** — "Comment PLAN and I'll send you my free retirement quiz" (link is hello.financekeem.com — the
-   automation or Hakeem sends it). Show the freebie on screen (quiz card / page) while he says it.
+   automation or Hakeem sends it); for mothers, "Comment LIFE and I'll send you my calendar" (booking.financekeem.com). Show the freebie on screen (quiz card / page) while he says it.
 6. **Quotable closer** — one line people screenshot ("It's not about what you have, it's what it pays you").
 
 Teleprompter version = plain paragraphs (Hakeem reads from a teleprompter). Shooting notes go separately:
