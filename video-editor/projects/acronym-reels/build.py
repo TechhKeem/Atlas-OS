@@ -8,7 +8,11 @@ RAW = os.path.join(D, "..", "clip-library", "raw")
 TOOLS = os.path.join(D, "..", "..", "tools")
 W = os.path.join(D, "work"); os.makedirs(W, exist_ok=True); os.makedirs(os.path.join(D, "out"), exist_ok=True)
 DUR = 7.0
-SIZE = 96  # same text size as the original Acronym reel (line pitch ~101px at 1080x1920); block centred, may cover the face
+SIZE = 96  # starting size; overlay.js --fit scales the block to fill ~75% of the frame, centred (Hakeem, 2026-12-07)
+FIT = 0.75
+# The motivational intro (fk-edit-motivational, "The intro"): a thin band of footage on the first line opens to the
+# full frame by OPEN_S; the lines build one at a time underneath.
+OPEN_S, BAND = 3.8, 60
 
 REELS = {
     "wealth": dict(words="Wake Early Act Learn Trust Habits".split(),
@@ -29,9 +33,9 @@ REELS = {
 }
 TONEMAP = "zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p"
 GRADE = "eq=contrast=1.04:saturation=1.06:gamma=1.02,colorbalance=rs=0.02:bs=-0.02"
-# Acronym format: dim the footage so the words stand out (Hakeem, 2026-11-30). Pulls highlights down ~30%
-# and adds a light vignette; faces stay readable.
-DIM = "curves=all='0/0 0.5/0.36 1/0.72',vignette=angle=PI/5"
+# Acronym format: dim the footage so the words stand out (Hakeem, 2026-11-30), then 10% darker again (2026-12-07).
+# Pulls highlights down ~35% and adds a light vignette; faces stay readable.
+DIM = "curves=all='0/0 0.5/0.324 1/0.648',vignette=angle=PI/5"
 
 
 def run(cmd): subprocess.run(cmd, check=True)
@@ -78,17 +82,46 @@ def build(name):
     for k, (key, ss, dur, *z) in enumerate(c["shots"]):
         o = os.path.join(W, f"{name}_{k}.mp4"); prep_shot(key, ss, dur, o, *z); parts.append(o)
     lst = os.path.join(W, f"{name}.txt"); open(lst, "w").write("".join(f"file '{p}'\n" for p in parts))
-    png = os.path.join(W, f"{name}.png")
-    run(["node", os.path.join(D, "overlay.js"), png, str(c["top"]), str(c["size"]), *c["words"]])
+    out = os.path.join(D, "out", f"{name}.mp4")
     mus = os.path.join(W, "music.wav"); music(mus)
     gain = loudnorm_gain(mus)
-    out = os.path.join(D, "out", f"{name}.mp4")
-    run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-loop", "1", "-i", png, "-i", mus,
-         "-filter_complex", f"[0:v]{DIM}[d];[d][1:v]overlay=0:0:shortest=1,format=yuv420p[v];[2:a]volume={gain:.2f}dB,alimiter=limit=0.84:level=false[a]",
-         "-map", "[v]", "-map", "[a]", "-t", str(DUR), "-c:v", "libx264", "-crf", "18", "-preset", "slow", "-g", "30",
+    run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-i", mus,
+         "-filter_complex", f"[1:a]volume={gain:.2f}dB,alimiter=limit=0.84:level=false[a]", "-map", "0:v", "-map", "[a]",
+         "-t", str(DUR), "-c:v", "copy", "-c:a", "pcm_s16le", os.path.join(W, f"{name}_base.mkv")])
+    intro(os.path.join(W, f"{name}_base.mkv"), c["words"], c["size"], name, out)
+    print("wrote", out)
+
+
+def overlay_png(words, size, png, show=None):
+    args = ["node", os.path.join(D, "overlay.js"), png, "0", str(size), f"--fit={FIT}"] + ([f"--show={show}"] if show else []) + list(words)
+    return json.loads(subprocess.run(args, check=True, capture_output=True, text=True).stdout.strip().splitlines()[-1])
+
+
+def intro(base, words, size, name, out, dur=DUR):
+    """Dims the footage, opens it from a thin band on the first line, and builds the lines one at a time.
+    base: video (any length >= dur) with its audio already mixed. Reusable for any motivational reel."""
+    n = len(words)
+    pngs, geo = [], None
+    for k in range(1, n + 1):
+        png = os.path.join(W, f"{name}_l{k}.png"); g = overlay_png(words, size, png, k); geo = geo or g; pngs.append(png)
+    cy = geo["lines"][0]
+    top0, bot0 = cy - BAND // 2, cy + BAND // 2
+    # Line k (0-based) appears at step*k: the whole block is in before the last second.
+    step = min(1.0, max(0.25, (dur - 1.5) / max(1, n - 1)))
+    ins, chain, prev = ["-i", base], [f"[0:v]{DIM},format=yuv420p[v0]"], "v0"
+    ins += ["-f", "lavfi", "-i", f"color=black:s=1080x1920:r=30:d={dur}"] * 2
+    chain.append(f"[{prev}][1:v]overlay=x=0:y='{top0}*max(0,1-t/{OPEN_S})-1920':eval=frame[m1]")
+    chain.append(f"[m1][2:v]overlay=x=0:y='{bot0}+({1920 - bot0})*min(1,t/{OPEN_S})':eval=frame[m2]")
+    prev = "m2"
+    for k, png in enumerate(pngs):
+        ins += ["-loop", "1", "-t", str(dur), "-i", png]
+        end = step * (k + 1) if k < n - 1 else dur + 1
+        chain.append(f"[{prev}][{k + 3}:v]overlay=0:0:enable='between(t,{step * k:.3f},{end:.3f})'[t{k}]")
+        prev = f"t{k}"
+    run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(chain) + f";[{prev}]format=yuv420p[v]",
+         "-map", "[v]", "-map", "0:a?", "-t", str(dur), "-c:v", "libx264", "-crf", "18", "-preset", "slow", "-g", "30",
          "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
          "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out])
-    print("wrote", out)
 
 
 if __name__ == "__main__":
