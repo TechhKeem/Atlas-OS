@@ -25,7 +25,15 @@ node studio/studio.mjs jobs          # takes the waiting jobs -> studio/work/job
 
 ## The jobs
 
-Do them in this order: `revise` first, then `carousel`, then `reel`. Each job has `id`, `kind`, `spec` and `tries`.
+**Right now first.** A job with `spec.urgent: true` is something Hakeem asked for *right now* so he can post it in the
+moment; this run may have been started early just for it (the run's opening message then says so). Make every urgent job
+before anything else, and report each one with `done` the moment it is finished: Runway watches for it and sends Hakeem
+the link within minutes. Then carry on with the rest.
+
+Everything else is the rotation. A job with `spec.fromIdea` is an idea Hakeem added to the rotation; `spec.note` is what he
+wants it to say. Make it like any other job in its normal order.
+
+Then, in this order: `revise` first, then `carousel`, then `reel`. Each job has `id`, `kind`, `spec` and `tries`.
 
 Make as many as you can, **up to 5 reels per run**. Report each job the moment it is finished, so a later failure
 never loses earlier work.
