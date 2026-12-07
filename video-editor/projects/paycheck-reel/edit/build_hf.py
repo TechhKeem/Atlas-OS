@@ -9,7 +9,7 @@ import json, os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 HF = os.path.join(HERE, "hf")
 W, H, TOTAL = 1080, 1920, 44.5
-SAGE, SAGE_L, CHAR, SOFT, PLAT = "#5CA581", "#8FD6AE", "#20242D", "#F6F7F9", "#C1C4C8"
+SAGE, SAGE_L, CHAR, SOFT, PLAT = "#5CA581", "#8FD6AE", "#20252D", "#F6F7F9", "#C1C4C8"
 FONT = "'Outfit', sans-serif"
 words = json.load(open(os.path.join(HERE, "words_out.json")))
 
@@ -227,7 +227,7 @@ with open(os.path.join(HF, "index.html"), "w") as f:
       html, body {{ width: {W}px; height: {H}px; overflow: hidden; background: {CHAR}; }}
       #root {{ position: relative; width: 100%; height: 100%; font-family: {FONT}; background: {CHAR}; }}
       .shot {{ transform-origin: 50% 40%; }}
-      /* FK rule: charcoal #20242D at 60% on the text side, fading toward the subject */
+      /* FK rule: charcoal #20252D at 60% on the text side, fading toward the subject */
       #grad {{ position: absolute; inset: 0; z-index: 3; pointer-events: none;
                background: linear-gradient(to top, rgba(32,36,45,0.6) 0%, rgba(32,36,45,0.6) 48%, rgba(32,36,45,0.15) 70%, rgba(32,36,45,0) 80%); }}
       #gradEnd {{ position: absolute; inset: 0; z-index: 4; background: linear-gradient(to top, rgba(32,36,45,0.94) 0%, rgba(32,36,45,0.88) 40%, rgba(32,36,45,0.25) 64%, rgba(32,36,45,0.05) 80%); }}

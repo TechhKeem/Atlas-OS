@@ -54,7 +54,8 @@ same shape (what we have / default edit / checklist / Hakeem's notes).
    Titles / step labels use the same box style.
 5. **CTA is "Comment <WORD>"**, never "DM me" (comments boost reach). One CTA per reel, by who it is for (brand kit in
    `CLAUDE.md`):
-   - **Retirement / federal / annuity reels:** Comment **PLAN** → the free retirement quiz at **hello.financekeem.com**.
+   - **Retirement / federal / annuity reels** ("annuity" is only the internal topic name; on screen it is a "private
+     pension account", rule 8): Comment **PLAN** → the free retirement quiz at **hello.financekeem.com**.
      Call it the "Retirement Quiz", never the "annuity quiz".
    - **Reels for mothers (Million Dollar Baby = insuring mom with a convertible term policy with living benefits to
      protect the kids; protecting the kids; life insurance):** Comment **LIFE** → his calendar
@@ -73,8 +74,9 @@ same shape (what we have / default edit / checklist / Hakeem's notes).
    subject to the claims-paying ability of the issuing insurer." Flag the reel for compliance review in the
    hand-off message.
 9. **Render SDR** (`hyperframes render --sdr`); tone-map iPhone HLG clips to bt709 first.
-10. **Deliver** per `CLAUDE.md`: final → Finished Reels (`<Title>.mp4`; > ~3 MB → Hakeem uploads), transcript →
-    Transcripts (`<Title>.transcript.json`, application/json, no conversion).
+10. **Deliver** per `CLAUDE.md`. In a session with Hakeem: final → Finished Reels (`<Title>.mp4`; > ~3 MB → Hakeem
+    uploads), transcript → Transcripts (`<Title>.transcript.json`, application/json, no conversion). On a studio run
+    (`studio/STUDIO.md`): report with `studio.mjs done`; Runway copies the video to Drive, you upload only the transcript.
 
 ## Approved proof lines (for hooks, name cards, end cards)
 
@@ -88,7 +90,7 @@ same shape (what we have / default edit / checklist / Hakeem's notes).
 ## 0. Make it feel edited, not generated (Hakeem's review of "Same $1 Million" v1–v2)
 
 - **His face is the backbone when it exists.** Search the library for an on-camera take of the script (the transcripts in
-  `video-editor/projects/clip-library/review/*.json` make this a grep) before building a voice-over over stills.
+  Drive **Transcripts** folder and the `edit/transcripts/*.json` in `video-editor/projects/` make this a grep) before building a voice-over over stills.
 - **Prefer clips no earlier reel has used** (check the other projects' `plan.py` / `prep*.py`); Hakeem notices repeats
   across reels too.
 - **Every library clip appears once per reel.** If the material runs out, make an animation instead of repeating a clip.
@@ -184,7 +186,8 @@ Moved to `fk-edit-motivational` (templates A/B/C, references, Hakeem's notes).
   every shot's frames: if his face sits where the text would go, move the text (lower third / top band / other side)
   or shift the shot; never let it overlap eyes, nose or mouth.
 - Mockups of all options: `video-editor/projects/style-lab/mock.py` (renders panels on real frames).
-- **Captions = style A "punch word":** normal captions stay small (Outfit 600 ~48–52 px, `#20252D` box, white). On the few
+- **Captions = style A "punch word":** captions themselves follow the style skill (talking head since 2026-12-01: bold
+  Outfit 800 caps spanning the width, see `fk-edit-talking-head`). On the few
   money/payoff words (a place, a number, "income", "for life", the CTA keyword) the word appears **big under the caption
   line: Outfit 800 caps ~120–140 px, sage `#8FD6AE`, dark stroke (`-webkit-text-stroke: 3px #20252D; paint-order: stroke
   fill`) + soft shadow, no box**. Use it sparingly, about 3–6 times per minute, so it lands. Same face rule: if the punch

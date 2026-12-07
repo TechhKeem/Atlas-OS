@@ -58,11 +58,12 @@ never loses earlier work.
      If no take fits, make it as `voiceover-broll` instead and say so in `--notes`.
 
    Their rules are the rules here: Outfit (Deco) bold style, `#20252D` caption boxes, sage keyword, glass widgets,
-   no music (motivational excepted), muted b-roll, captions never on his face, CTA "Comment PLAN" → free retirement quiz
-   at hello.financekeem.com.
+   no music (motivational excepted), muted b-roll, captions never on his face. CTA by audience: retirement topics
+   "Comment PLAN" → the free Retirement Quiz at hello.financekeem.com; `million-dollar-baby` and `life-insurance`
+   (mothers) "Comment LIFE" → booking.financekeem.com.
 
 2. **Use only his library.** Use the **B Roll** and **Authority** folders, the transcripts of his old recordings
-   (`video-editor/projects/clip-library/review/*.json`, and the Drive **Transcripts** folder), his earlier voiceovers and
+   (the Drive **Transcripts** folder, and any `edit/transcripts/*.json` in `video-editor/projects/`), his earlier voiceovers and
    `video-editor/broll-index.md`.
    - New uploads in Drive are welcome when they fit, but never wait for new footage. The point is that he does not
      have to film for these.
