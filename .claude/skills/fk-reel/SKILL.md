@@ -55,8 +55,9 @@ same shape (what we have / default edit / checklist / Hakeem's notes).
 5. **CTA is "Comment <WORD>"**, never "DM me" (comments boost reach). One CTA per reel, by who it is for (brand kit in
    `CLAUDE.md`):
    - **Retirement / federal / annuity reels:** Comment **PLAN** → the free retirement quiz at **hello.financekeem.com**.
-     Say "retirement quiz" on screen, not "annuity quiz".
-   - **Reels for mothers (Million Dollar Baby, protecting the kids, life insurance):** Comment **LIFE** → his calendar
+     Call it the "Retirement Quiz", never the "annuity quiz".
+   - **Reels for mothers (Million Dollar Baby = insuring mom with a convertible term policy with living benefits to
+     protect the kids; protecting the kids; life insurance):** Comment **LIFE** → his calendar
      at **booking.financekeem.com**. In the bold style the card reads "COMMENT / LIFE".
    - Studio jobs: topics `million-dollar-baby` and `life-insurance` are LIFE; every other topic is PLAN.
 6. **Proof only from the approved list** (below). Never invent stats, clients, results or credentials.
