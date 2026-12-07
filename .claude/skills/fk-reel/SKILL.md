@@ -189,7 +189,7 @@ Moved to `fk-edit-motivational` (templates A/B/C, references, Hakeem's notes).
 - **Captions = style A "punch word":** captions themselves follow the style skill (talking head since 2026-12-01: bold
   Outfit 800 caps spanning the width, see `fk-edit-talking-head`). On the few
   money/payoff words (a place, a number, "income", "for life", the CTA keyword) the word appears **big under the caption
-  line: Outfit 800 caps ~120–140 px, sage `#8FD6AE`, dark stroke (`-webkit-text-stroke: 3px #20252D; paint-order: stroke
+  line: Outfit 800 caps ~120–140 px, sage `#5CA581`, dark stroke (`-webkit-text-stroke: 3px #20252D; paint-order: stroke
   fill`) + soft shadow, no box**. Use it sparingly, about 3–6 times per minute, so it lands. Same face rule: if the punch
   word would touch his face, move the whole caption stack lower.
 - **CTA = "bold in glass":** wide glass card in the top band (left/right ~90 px), small caps question ("KNOW SOMEONE

@@ -13,7 +13,7 @@ sys.path.insert(0, HERE)
 from shots import shots
 
 W, H = 1080, 1920
-SAGE, SAGE_L, CHAR, WHITE, PLAT, SOFT = "#5CA581", "#8FD6AE", "#20252D", "#FFFFFF", "#C1C4C8", "#F6F7F9"
+SAGE, SAGE_L, CHAR, WHITE, PLAT, SOFT = "#5CA581", "#5CA581", "#20252D", "#FFFFFF", "#C1C4C8", "#F6F7F9"
 FONT = "'Outfit', sans-serif"
 words = json.load(open(os.path.join(HERE, "words_out.json")))
 SEG = {}

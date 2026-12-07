@@ -8,7 +8,7 @@ import json, os, re
 
 E = os.path.dirname(os.path.abspath(__file__)); R = os.path.dirname(E); HF = os.path.join(E, "hf")
 WD, HT, TOTAL = 1080, 1920, 71.6
-SAGE, SAGE_L, CHAR, WHITE, BLUE = "#5CA581", "#8FD6AE", "#20252D", "#FFFFFF", "#7FA7D9"
+SAGE, SAGE_L, CHAR, WHITE, BLUE = "#5CA581", "#5CA581", "#20252D", "#FFFFFF", "#7FA7D9"
 FACE = "@font-face { font-family: 'Outfit'; font-weight: 800; src: url('assets/fonts/outfit-latin-800-normal.woff2') format('woff2'); }"
 BASE = f"""    {FACE}
     #root {{ position: absolute; inset: 0; font-family: 'Outfit', sans-serif; color: {WHITE}; }}

@@ -8,7 +8,7 @@ E = os.path.dirname(os.path.abspath(__file__)); HF = os.path.join(E, "hf"); sys.
 from plan import PIC, PUNCH, CAP_LIFT, W as words, st, en, wt, END0, TOTAL
 
 WD, HT = 1080, 1920
-SAGE, SAGE_L, CHAR, WHITE, PLAT, SOFT = "#5CA581", "#8FD6AE", "#20252D", "#FFFFFF", "#C1C4C8", "#F6F7F9"
+SAGE, SAGE_L, CHAR, WHITE, PLAT, SOFT = "#5CA581", "#5CA581", "#20252D", "#FFFFFF", "#C1C4C8", "#F6F7F9"
 FONT = "'Outfit', sans-serif"
 BASE_CSS = f"""
     #root {{ position: absolute; inset: 0; font-family: {FONT}; color: {WHITE}; }}

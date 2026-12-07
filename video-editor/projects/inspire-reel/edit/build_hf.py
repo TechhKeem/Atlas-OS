@@ -3,7 +3,7 @@ Text placed per shot where nobody is (see place). No voice; b-roll muted; music 
 import os
 E = os.path.dirname(os.path.abspath(__file__)); HF = os.path.join(E, "hf")
 WD, HT, TOTAL, SLOT = 1080, 1920, 12.0, 2.4
-SAGE_L, CHAR = "#8FD6AE", "#20252D"
+SAGE_L, CHAR = "#5CA581", "#20252D"
 # Bold block lines, each sized (Outfit 800, measured) to span ~940 px of the 1080 px width; keyword lines in sage.
 LINES = [[("ONE DAY,", 205, False)],
          [("YOUR PAYCHECK", 114, False), ("STOPS.", 240, True)],
@@ -21,7 +21,7 @@ for i, rows in enumerate(LINES):
     js.append(f'    tl.set("#l{i}", {{ opacity: 1 }}, {t0:.2f});')
     if i < len(LINES) - 1:
         js.append(f'    tl.to("#l{i}", {{ opacity: 0, scale: 1.06, filter: "blur(10px)", duration: 0.28, ease: "power2.in" }}, {t0 + SLOT - 0.3:.2f});')
-blocks.append('    <div style="position:absolute; left:0; right:0; top:1250px; text-align:center"><div id="mk" style="display:inline-block; font-weight:300; font-size:36px; letter-spacing:0.26em; color:#fff"><span style="font-weight:700; color:#8FD6AE">FK</span> MANAGEMENT</div></div>')
+blocks.append('    <div style="position:absolute; left:0; right:0; top:1250px; text-align:center"><div id="mk" style="display:inline-block; font-weight:300; font-size:36px; letter-spacing:0.26em; color:#fff"><span style="font-weight:700; color:#5CA581">FK</span> MANAGEMENT</div></div>')
 js.append('    tl.fromTo("#mk", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 9.85);')
 css = f"""    @font-face {{ font-family: 'Outfit'; font-weight: 800; src: url('assets/fonts/outfit-latin-800-normal.woff2') format('woff2'); }}
     #root {{ position:absolute; inset:0; font-family:'Outfit', sans-serif; color:#fff; }}

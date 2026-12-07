@@ -14,7 +14,7 @@ W, H = 1080, 1920
 TOTAL = 63.7
 S0, S1 = 6.9, 56.35          # STAGE window (characters on screen, Hakeem in bubble)
 END0 = 61.25
-SAGE, SAGE_D, SAGE_L, CHAR, SOFT, RED, SUN = "#5CA581", "#3B7F5E", "#8FD6AE", "#20242D", "#F6F7F9", "#E5574B", "#FFC83D"
+SAGE, SAGE_D, SAGE_L, CHAR, SOFT, RED, SUN = "#5CA581", "#3B7F5E", "#5CA581", "#20242D", "#F6F7F9", "#E5574B", "#FFC83D"
 FONT = "'Outfit', sans-serif"
 words = json.load(open(os.path.join(EDIT, "words_out.json")))
 PIP = dict(cx=540, cy=1500, r=205, face_x=540, face_y=760, scale=0.37)

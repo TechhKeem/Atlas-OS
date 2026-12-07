@@ -90,7 +90,7 @@ cut, that is fine; Connie only needs to know what he said.
 | Charcoal | `#20252D` | Caption/title boxes, gradients over photos, dark backgrounds |
 | White | `#FFFFFF` | Text on charcoal, logo plates |
 
-(Platinum `#C1C4C8` and soft white `#F6F7F9` are secondary tints only.) Older projects used `#20242D`; the brand
+(Platinum `#C1C4C8` and soft white `#F6F7F9` are secondary tints only.) Sage `#5CA581` is the only green: keywords, punch words and highlights all use it, never a lighter sage (Hakeem, 2026-12-07). Older projects used `#20242D`; the brand
 charcoal is `#20252D`.
 
 **Reel titles, step labels and captions:** Outfit (Deco) text in a `#20252D` rounded box so it reads on any footage;

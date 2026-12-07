@@ -9,7 +9,7 @@ css = """    #root { position:absolute; inset:0; font-family:'Outfit', sans-seri
     #q { position:absolute; left:90px; right:90px; top:1035px; text-align:center; color:#fff; font-weight:600; font-size:62px; line-height:1.13;
          letter-spacing:-0.005em; -webkit-text-stroke: 2.5px rgba(20,22,26,0.95); paint-order: stroke fill;
          text-shadow: 0 3px 14px rgba(0,0,0,0.55), 0 0 2px rgba(0,0,0,0.8); }
-    .hl { color:#8FD6AE; }
+    .hl { color:#5CA581; }
     #scrim { position:absolute; left:0; right:0; top:930px; height:520px;
              background: radial-gradient(60% 50% at 50% 50%, rgba(32,37,45,0.62) 0%, rgba(32,37,45,0.45) 55%, rgba(32,37,45,0) 100%); }"""
 for f in os.listdir(os.path.join(HF, "compositions")): os.remove(os.path.join(HF, "compositions", f))

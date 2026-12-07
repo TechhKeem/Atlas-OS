@@ -11,7 +11,7 @@ EDIT = os.path.dirname(HERE)
 HF = os.path.join(HERE, "hf")
 W, H = 1080, 1920
 TOTAL = 120.7
-SAGE, SAGE_D, SAGE_L, CHAR, SOFT, RED, SUN = "#5CA581", "#3B7F5E", "#8FD6AE", "#20242D", "#F6F7F9", "#F08A7E", "#FFC83D"
+SAGE, SAGE_D, SAGE_L, CHAR, SOFT, RED, SUN = "#5CA581", "#3B7F5E", "#5CA581", "#20242D", "#F6F7F9", "#F08A7E", "#FFC83D"
 FONT = "'Outfit', sans-serif"
 words = json.load(open(os.path.join(EDIT, "words_out.json")))
 

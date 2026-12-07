@@ -9,7 +9,7 @@ import json, os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 HF = os.path.join(HERE, "hf")
 W, H, TOTAL = 1080, 1920, 44.5
-SAGE, SAGE_L, CHAR, SOFT, PLAT = "#5CA581", "#8FD6AE", "#20252D", "#F6F7F9", "#C1C4C8"
+SAGE, SAGE_L, CHAR, SOFT, PLAT = "#5CA581", "#5CA581", "#20252D", "#F6F7F9", "#C1C4C8"
 FONT = "'Outfit', sans-serif"
 words = json.load(open(os.path.join(HERE, "words_out.json")))
 
@@ -126,7 +126,7 @@ eq_css = f"""
     .rule {{ height: 3px; background: rgba(255,255,255,0.5); margin: 10px 0 6px; transform-origin: left center; }}
     .res {{ display: flex; align-items: center; gap: 18px; font-size: 44px; font-weight: 600; padding: 14px 20px; border-radius: 24px; margin-top: 10px; height: 86px; overflow: hidden; box-sizing: border-box; }}
     .res i {{ font-style: normal; display: inline-flex; width: 58px; height: 58px; border-radius: 29px; align-items: center; justify-content: center; font-weight: 700; font-size: 40px; }}
-    .pos {{ background: rgba(143,214,174,0.22); }} .pos i {{ background: {SAGE_L}; color: {CHAR}; }}
+    .pos {{ background: rgba(92,165,129,0.22); }} .pos i {{ background: {SAGE_L}; color: {CHAR}; }}
     .neg {{ background: rgba(193,196,200,0.18); }} .neg i {{ background: {PLAT}; color: {CHAR}; }}"""
 add("math", s, 13.29, f'''    <div class="eq glass" id="eq">
       <div class="kick" id="ek">Can he retire? The math</div>

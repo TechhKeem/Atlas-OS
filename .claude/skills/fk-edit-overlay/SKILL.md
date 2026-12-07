@@ -35,7 +35,7 @@ an edit needs no extra direction. Anything Hakeem adds for one edit goes on top 
   point best.
 - **Captions: bold, inside the middle 80 % of the width** (x 108–972): Outfit 800, white on a `#20252D` box, the key
   word in sage; 2–4 words per caption; they sit in a band clear of his face and the overlay card.
-- Brand everywhere: Outfit (Deco; 800 for bold), sage `#5CA581` / light sage `#8FD6AE`, charcoal `#20252D`, white.
+- Brand everywhere: Outfit (Deco; 800 for bold), sage `#5CA581` (the only green; no light sage, Hakeem 2026-12-07), charcoal `#20252D`, white.
 
 **Cut**
 - **Sharp cuts, minimal dead space between words**: squeeze every pause to ~0.15–0.25 s, hard cuts only, cut retakes,
