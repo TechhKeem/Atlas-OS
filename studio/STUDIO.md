@@ -62,7 +62,11 @@ never loses earlier work.
      cut a voiceover from old recordings.
    - If nothing fits the template, build the nearest template that does and note it in `--notes`.
 
-3. **Pick a fresh angle.** Before choosing the hook, look at the titles of earlier studio reels in
+3. **Lean into what works.** If the job has `spec.learn`, read it first: it lists his best-performing reels from his
+   weekly insights, with their style and topic. Make this reel more like the top ones (the kind of hook, topic and
+   pace), without copying their words.
+
+4. **Pick a fresh angle.** Before choosing the hook, look at the titles of earlier studio reels in
    `video-editor/projects/studio/*/edit/project.md` and avoid repeats.
    - Topic meanings:
      - `retirement`: can I retire, the paycheck, Social Security
@@ -76,11 +80,11 @@ never loses earlier work.
      - `wealth-building`
    - Use only the approved proof lines from `fk-reel`. Hypothetical numbers carry the disclaimer.
 
-4. **Build it.** Make the project in `video-editor/projects/studio/<jobId>/`, following the pipeline in `fk-reel` §7.
+5. **Build it.** Make the project in `video-editor/projects/studio/<jobId>/`, following the pipeline in `fk-reel` §7.
    - Look at your snapshot frames; it ships only if it passes the skill's checklist.
    - Length is 20–45 s (motivational 7–15 s), 1080×1920.
 
-5. **Report it.**
+6. **Report it.**
 
    ```bash
    node studio/studio.mjs done <jobId> --files video-editor/projects/studio/<jobId>/edit/final.mp4 \
