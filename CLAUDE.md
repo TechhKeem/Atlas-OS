@@ -61,11 +61,14 @@ cut, that is fine; Connie only needs to know what he said.
 
 - **Mission:** FK Management guides retirees and millennial parents toward a secure financial future through proper
   alignment and protection.
-- **Audiences:** (1) pre-retirees and retirees, about 50 to 65, with a focus on federal government employees with a
+- **Pillars (GAP):** Guidance, Alignment, Protection.
+- **Audiences:** (1) pre-retirees and retirees, 50 and over, with a focus on federal government employees with a
   TSP; (2) millennial mothers, about 23 to 42, with young children, looking for protection and financial guidance.
-- **Offers:** (1) retire peacefully without worrying whether your money will run out or be lost in the market;
-  (2) mothers: peace of mind by protecting your children financially and creating a Million Dollar Baby.
-- **Calls to action (one per piece):** retirement → Comment **PLAN** (quiz, hello.financekeem.com); mothers → Comment
+- **Offers:** (1) retire peacefully without the worry of outliving your money and risking all of your savings in the
+  market; (2) mothers: peace of mind by protecting your children financially and creating a Million Dollar Baby.
+- **Million Dollar Baby (his meaning, not the industry's):** a convertible term life policy with living benefits that
+  insures the **mother** so her children are protected. Never show or say it as a policy on the child.
+- **Calls to action (one per piece):** retirement → Comment **PLAN** (the Retirement Quiz, hello.financekeem.com); mothers → Comment
   **LIFE** (calendar, booking.financekeem.com). Email and LinkedIn: give the link itself.
 - Never promise money "can't be lost" or "won't run out" without "depends on the product and the insurer's
   claims-paying ability". Runway's copy of this kit: `src/brand.js`.

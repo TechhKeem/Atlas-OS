@@ -73,7 +73,8 @@ never loses earlier work.
      - `federal-retirement` (a core focus): federal employees and retirees: what to do with the TSP, the FERS 5% match,
        the FERS pension and Social Security, leaving federal service. Never imply he works for or is endorsed by OPM, the TSP or
        the government.
-     - `million-dollar-baby`: parents, kids' future
+     - `million-dollar-baby`: mothers with young kids; his Million Dollar Baby = a convertible term policy with living
+       benefits that insures mom to protect the kids (never a policy on the child)
      - `annuities`: income for life
      - `life-insurance`
      - `faith-finance`
