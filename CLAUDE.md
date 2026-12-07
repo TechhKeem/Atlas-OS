@@ -6,7 +6,8 @@ The video editor lives in `video-editor/` (see `video-editor/README.md`).
 `fk-edit-voiceover-broll`, `fk-edit-talking-head` or `fk-edit-motivational` (each holds Hakeem's defaults for that style
 and a dated "Hakeem's notes" log; save new standing instructions there). `fk-reel` (`.claude/skills/fk-reel/`): script formula, format choice, b-roll
 rules, captions, glass widgets, CTA ("Comment PLAN" → free retirement quiz at hello.financekeem.com, or "Comment LIFE" → booking.financekeem.com for mothers; comment automation to be built internally later), approved proof
-lines. Default: **no music** unless Hakeem asks for it, and **every b-roll clip is muted** (voice only).
+lines. Default: **no music** unless Hakeem asks for it (motivational reels excepted: music is part of that format), and
+**every b-roll clip is muted** (voice only).
 Shorthand: **"general"** = a general inspirational video not tied to his business; **"overlay + explain"** = first
 research and send him the top circulating insurance/retirement/savings videos, then edit his recorded explanation
 over the one he picks (details in the skill).
@@ -32,10 +33,12 @@ subfolders for delivery:
 | Folder | Drive folder ID | What goes in it |
 |---|---|---|
 | **Finished Reels** | `1GCmBF_vTQfM2XN3jklL1fgN7HNKoXIoQ` | Every finished video, as `<Title>.mp4` |
+| **Finished Carousels** | `1AtQkW3mUETIqGVIVa7JrPU57XcAkvD5t` | Every finished carousel, a folder `<Title>/` of slide PNGs |
 | **Transcripts** | `18Yy4QwhEpjK4fpqKyfZ3Vrpy3MnRK2L3` | Every transcript, as `<Title>.transcript.json` (same title as the video) |
 | **Logos** | `1E_-GLiBbTI3HTWxmtnoknGegBbBCHYC_` | Brand logos to use on end cards, watermarks, carousels |
 
-As the last step of every finished edit:
+As the last step of every finished edit made in a session with Hakeem (studio runs follow `studio/STUDIO.md`:
+Runway copies their videos and carousels to Drive, so they upload only the transcript):
 
 - Upload `edit/final.mp4` to **Finished Reels** as `<Title>.mp4`. The Drive
   connector only uploads files up to ~3 MB per call, so for larger videos tell

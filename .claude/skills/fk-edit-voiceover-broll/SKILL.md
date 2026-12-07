@@ -21,7 +21,7 @@ his extra instructions for a given edit go on top.
 
 **Voice**
 - **Assume he gives the audio.** Only when he says so, pull the voiceover from one of his published videos (grep
-  `video-editor/projects/clip-library/review/*.json` / the Transcripts folder, cut on word boundaries with `build_vo.py`,
+  the Drive Transcripts folder / `video-editor/projects/*/edit/transcripts/*.json`, cut on word boundaries with `build_vo.py`,
   level-match). His voice is the whole soundtrack.
 - **Always mute every b-roll clip.** No music unless he asks.
 
