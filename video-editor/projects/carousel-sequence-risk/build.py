@@ -8,7 +8,7 @@ Numbers: $1M portfolio, 4% ($40K) withdrawn at the start of each year.
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SAGE, SAGE_L, CHAR, SOFT, RED = "#5CA581", "#8FD6AE", "#20252D", "#F6F7F9", "#F08A7E"
+SAGE, SAGE_L, CHAR, SOFT, RED = "#5CA581", "#5CA581", "#20252D", "#F6F7F9", "#F08A7E"
 
 BASE = f"""
 @font-face {{ font-family: 'Outfit'; font-weight: 300; src: url('fonts/outfit-latin-300-normal.woff2') format('woff2'); }}
@@ -34,7 +34,7 @@ html, body {{ width: 1080px; height: 1350px; overflow: hidden; background: {CHAR
 .kicker {{ font-weight: 700; font-size: 28px; letter-spacing: 0.22em; text-transform: uppercase; color: {SAGE_L}; }}
 .deco {{ font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 74px; line-height: 1.06; letter-spacing: -0.015em; color: #fff; }}
 .deco em {{ font-style: normal; background: linear-gradient(180deg, #FFFFFF 0%, {SAGE_L} 60%, {SAGE} 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }}
-.rule {{ position: relative; height: 3px; width: 120px; margin: 22px 0 20px; background: linear-gradient(90deg, {SAGE_L}, rgba(143,214,174,0)); }}
+.rule {{ position: relative; height: 3px; width: 120px; margin: 22px 0 20px; background: linear-gradient(90deg, {SAGE_L}, rgba(92,165,129,0)); }}
 .rule::after {{ content: ''; position: absolute; left: 130px; top: -4px; width: 10px; height: 10px; transform: rotate(45deg); background: {SAGE_L}; }}
 .desc {{ font-size: 35px; font-weight: 300; line-height: 1.3; color: rgba(255,255,255,0.93); }}
 .desc b {{ font-weight: 600; color: #fff; }}
@@ -56,7 +56,7 @@ html, body {{ width: 1080px; height: 1350px; overflow: hidden; background: {CHAR
 .tile .who {{ font-weight: 700; font-size: 26px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.75); }}
 .tile .seq {{ font-weight: 700; font-size: 32px; margin-top: 10px; }}
 .tile .end {{ font-weight: 700; font-size: 54px; letter-spacing: -0.02em; margin-top: 12px; }}
-.tile.good {{ border-color: rgba(143,214,174,0.6); }} .tile.bad {{ border-color: rgba(240,138,126,0.6); }}
+.tile.good {{ border-color: rgba(92,165,129,0.6); }} .tile.bad {{ border-color: rgba(240,138,126,0.6); }}
 .proof {{ position: absolute; left: 50px; top: 172px; width: 560px; transform: rotate(-2.5deg); transform-origin: left top; }}
 .proof img {{ display: block; width: 100%; border-radius: 22px; border: 2px solid rgba(255,255,255,0.55);
               box-shadow: 0 24px 60px rgba(0,0,0,0.55); }}

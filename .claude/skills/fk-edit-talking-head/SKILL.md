@@ -29,10 +29,10 @@ asks for headlines/logos/screenshots over it, also follow the "talking head + ov
 **Text** (map his face on a gridded frame first; nothing over eyes, nose, mouth)
 - Hook title: `#20252D` box, Outfit 600 ~50 px, sage keyword, in the band above his head, for the first line or two.
 - **Captions: bold, spanning the width of the screen.** Outfit 800 caps, 2–4 words per caption, each caption
-  auto-fit to ~940 px wide (cap ~96 px), white with the key word in sage `#8FD6AE`, charcoal stroke + soft charcoal band
+  auto-fit to ~940 px wide (cap ~96 px), white with the key word in sage `#5CA581`, charcoal stroke + soft charcoal band
   behind; placed in the band just below his chin (never over the face).
 - **Punch words (keep)**: 4–6 per minute on money/payoff words ("FREE $1,000", "90%", "$1M SHARES"): Outfit 800 caps ~128 px,
-  sage `#8FD6AE`, charcoal stroke, under the caption line (the caption steps aside when a punch word fires).
+  sage `#5CA581`, charcoal stroke, under the caption line (the caption steps aside when a punch word fires).
 - Bold glass card for a number he explains: one huge Outfit 800 value; captions drop to the lower third while it's up.
 - Proof inserts (headline, screenshot, screen recording) as full-screen cards; see `fk-edit-overlay`.
 - CTA: if he says it, "COMMENT / PLAN" bold in glass in the top band; if he ends without one and didn't ask for a CTA,

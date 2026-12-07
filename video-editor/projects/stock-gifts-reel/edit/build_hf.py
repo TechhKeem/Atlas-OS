@@ -8,7 +8,7 @@ import json, os, re
 
 E = os.path.dirname(os.path.abspath(__file__)); R = os.path.dirname(E); HF = os.path.join(E, "hf")
 WD, HT = 1080, 1920
-SAGE, SAGE_L, CHAR, WHITE, PLAT = "#5CA581", "#8FD6AE", "#20252D", "#FFFFFF", "#C1C4C8"
+SAGE, SAGE_L, CHAR, WHITE, PLAT = "#5CA581", "#5CA581", "#20252D", "#FFFFFF", "#C1C4C8"
 cuts = json.load(open(os.path.join(R, "work", "cuts.json")))
 TOTAL = round(cuts[-1]["start"] + cuts[-1]["src_out"] - cuts[-1]["src_in"], 3)
 

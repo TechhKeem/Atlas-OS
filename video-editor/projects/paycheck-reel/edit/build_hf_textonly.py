@@ -8,7 +8,7 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 HF = os.path.join(HERE, "hf")
 W, H, TOTAL = 1080, 1920, 31.0
-SAGE, SAGE_L, CHAR, SOFT, PLAT = "#5CA581", "#8FD6AE", "#20242D", "#F6F7F9", "#C1C4C8"
+SAGE, SAGE_L, CHAR, SOFT, PLAT = "#5CA581", "#5CA581", "#20242D", "#F6F7F9", "#C1C4C8"
 FONT = "'Outfit', sans-serif"
 
 # ---------------- background shots: (id, src, start, dur, kind, zoom from->to, y-drift px) ----------------

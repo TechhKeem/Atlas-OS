@@ -12,7 +12,7 @@ HF = os.path.join(HERE, "hf")
 W, H = 1080, 1920
 TOTAL = 48.6
 FOOT = 48.83
-SAGE, SAGE_L, CHAR, SOFT, SUN = "#5CA581", "#8FD6AE", "#20242D", "#F6F7F9", "#FFC83D"
+SAGE, SAGE_L, CHAR, SOFT, SUN = "#5CA581", "#5CA581", "#20242D", "#F6F7F9", "#FFC83D"
 FONT = "'Outfit', sans-serif"
 words = json.load(open(os.path.join(EDIT, "words_out.json")))
 
@@ -165,7 +165,7 @@ js = "\n".join(['    tl.fromTo("#f1bg", { clipPath: "circle(0% at 50% 50%)" }, {
                 '    tl.to("#f1bg", { opacity: 0, duration: 0.14, ease: "power2.in" }, 0.86);'])
 add("flash1", 3.85, 1.0, body, js, FCSS, z=9)
 
-body = f'''    <div class="fc" id="f2bg" style="background: radial-gradient(120% 80% at 50% 30%, #8FD6AE 0%, {SAGE} 50%, #2E6B4E 100%);">
+body = f'''    <div class="fc" id="f2bg" style="background: radial-gradient(120% 80% at 50% 30%, #5CA581 0%, {SAGE} 50%, #2E6B4E 100%);">
       <div class="sub" id="f2a" style="font-weight:600; margin:0 0 10px">Help me grow my business</div>
       <div style="color:#fff" id="f2i">{ICON["plane"]}</div>
       <div class="huge" id="f2t" style="font-size:150px">VACATION</div>
