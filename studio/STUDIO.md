@@ -36,10 +36,18 @@ never loses earlier work.
 
    | `spec.template` | Skill |
    |---|---|
-   | `talking-head` | `fk-edit-talking-head` |
    | `voiceover-broll` | `fk-edit-voiceover-broll` |
-   | `overlay` | `fk-edit-overlay` |
    | `motivational` | `fk-edit-motivational` |
+   | `overlay` | `fk-edit-overlay` |
+   | `talking-head` (older jobs only) | make it as `overlay` |
+
+   **Hakeem's weekly mix (2026-12-07):** one of each per day, three a day.
+   - `voiceover-broll`: take his voice from one of his talking-head recordings (cut the strongest lines on the topic)
+     and lay it over B Roll / Authority footage. Don't show the talking head itself.
+   - `motivational`: the short motivational style (bold lines, quote or acronym over candid footage of him).
+   - `overlay`: overlay + explain. Use a talking-head take of his where he explains or reacts, with headlines,
+     screenshots or logos over what he says (or a circulating money video he reacted to, if one is in his library).
+     If no take fits, make it as `voiceover-broll` instead and say so in `--notes`.
 
    Their rules are the rules here: Outfit (Deco) bold style, `#20252D` caption boxes, sage keyword, glass widgets,
    no music (motivational excepted), muted b-roll, captions never on his face, CTA "Comment PLAN" → free retirement quiz
@@ -54,10 +62,17 @@ never loses earlier work.
      cut a voiceover from old recordings.
    - If nothing fits the template, build the nearest template that does and note it in `--notes`.
 
-3. **Pick a fresh angle.** Before choosing the hook, look at the titles of earlier studio reels in
+3. **Lean into what works.** If the job has `spec.learn`, read it first: it lists his best-performing reels from his
+   weekly insights, with their style and topic. Make this reel more like the top ones (the kind of hook, topic and
+   pace), without copying their words.
+
+4. **Pick a fresh angle.** Before choosing the hook, look at the titles of earlier studio reels in
    `video-editor/projects/studio/*/edit/project.md` and avoid repeats.
    - Topic meanings:
      - `retirement`: can I retire, the paycheck, Social Security
+     - `federal-retirement` (a core focus): federal employees and retirees: what to do with the TSP, the FERS 5% match,
+       the FERS pension and Social Security, leaving federal service. Never imply he works for or is endorsed by OPM, the TSP or
+       the government.
      - `million-dollar-baby`: parents, kids' future
      - `annuities`: income for life
      - `life-insurance`
@@ -65,11 +80,11 @@ never loses earlier work.
      - `wealth-building`
    - Use only the approved proof lines from `fk-reel`. Hypothetical numbers carry the disclaimer.
 
-4. **Build it.** Make the project in `video-editor/projects/studio/<jobId>/`, following the pipeline in `fk-reel` §7.
+5. **Build it.** Make the project in `video-editor/projects/studio/<jobId>/`, following the pipeline in `fk-reel` §7.
    - Look at your snapshot frames; it ships only if it passes the skill's checklist.
    - Length is 20–45 s (motivational 7–15 s), 1080×1920.
 
-5. **Report it.**
+6. **Report it.**
 
    ```bash
    node studio/studio.mjs done <jobId> --files video-editor/projects/studio/<jobId>/edit/final.mp4 \
@@ -117,8 +132,9 @@ The job goes back on the list and is set aside after 3 tries.
 ## Deliver and save
 
 - **Drive.** Upload each transcript JSON to the Drive **Transcripts** folder as `<Title>.transcript.json`, following
-  `CLAUDE.md`. Upload the video to **Finished Reels** only if it is ≤ 3 MB. Content360 already holds the full file, so
-  never block on this.
+  `CLAUDE.md`. Don't upload videos or slides: Runway copies every finished reel to **Finished Reels** and every
+  carousel to **Finished Carousels** at full quality from the media on your `EDDY DONE` draft, and Stacy sends Hakeem
+  the links. Always give carousels a `title` in the DONE report (it names their Drive folder).
 - **Commit the sources.** Commit each job's sources (`plan.py`, `build_*.py`, `SCRIPT.md`, `edit/project.md`), never
   renders, and push to branch `claude/studio`.
   - Revisions need these files later.
