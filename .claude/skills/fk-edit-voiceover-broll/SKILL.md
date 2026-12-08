@@ -57,6 +57,9 @@ his extra instructions for a given edit go on top.
 
 ## Hakeem's notes (append new standing instructions here, dated)
 
+- **2026-12-08:** opening title box on screen from frame 0, in his manual-post look (fk-reel hard rule 11,
+  `tools/title_card.py`).
+
 - 2026-11-29 — Mute all b-roll clips (voice only).
 - 2026-11-28 — Mostly videos, a few pictures if any; each clip only once; use clips not used before; cut to his words.
 - 2026-11-28 — Look at each frame for the best widget placement; never cover the pictures/people.

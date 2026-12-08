@@ -53,6 +53,9 @@ hand-off. Transcript JSON = the on-screen text + hidden word (Connie writes the 
 
 ## Hakeem's notes (append new standing instructions here, dated)
 
+- **2026-12-08:** the first text must be fully on screen at frame 0 (fk-reel hard rule 11). Template A: line 1 has no
+  entrance animation and no fade from black; acronym and quote text are already up from frame 0 and count as the title.
+
 - 2026-11-29 — Use new videos that haven't been used; make the text bold, centred, across the width.
 - 2026-11-29 — "general" = a general inspirational video not tied to his business.
 - 2026-11-30 — Acronym: lower the brightness so the words stand out; text centred at the original size; may cover his face.

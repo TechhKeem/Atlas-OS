@@ -82,6 +82,9 @@ topic page. If only a news story exists, drop the pick or label it "article only
 
 ## Hakeem's notes (append new standing instructions here, dated)
 
+- **2026-12-08:** opening title box on screen from frame 0, in his manual-post look (fk-reel hard rule 11,
+  `tools/title_card.py`).
+
 - 2026-12-01 — Remove upward chart arrows from overlays (stock gifts).
 - 2026-12-01 — When a line is said twice, cut the second one.
 - 2026-12-01 — Overlay reels: bold full-width text; never cover the overlay or his face; illustrations retirees relate to.

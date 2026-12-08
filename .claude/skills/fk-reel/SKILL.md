@@ -72,6 +72,17 @@ same shape (what we have / default edit / checklist / Hakeem's notes).
 10. **Deliver** per `CLAUDE.md`: final → Finished Reels (`<Title>.mp4`; > ~3 MB → Hakeem uploads), transcript →
     Transcripts (`<Title>.transcript.json`, application/json, no conversion).
 
+11. **Opening title at frame 0 (Hakeem, 2026-12-08).** Every post shows a title text box from the very first frame
+    (on screen by 0.1 s, no fade, slide or blur entrance), so a scroller reads it before deciding to swipe. Look = his
+    manual posts: **solid black box, square corners, white Outfit 300, title case, 1–2 lines, centred at chest height
+    just under his chin** (box centre ~y 1330), inside the 3:4 profile-grid crop (y 240–1680) so it also shows on his
+    grid. Never over his face. Hold it through the hook (~3 s), then a 0.2 s fade. Tool:
+    `python video-editor/tools/title_card.py in.mp4 out.mp4 "Line one|Line two" [--y --size --hold]`.
+    **Write it to stop the scroll:** 3–7 words, conversational, a curiosity gap or a named thing people know; his best
+    performers are the model ("The Trick With Social Security" 11.1K, "I Finally Gave in Trump Accounts" 6.5K,
+    "Tracy Morgan Secret to NEVER LOSING HIS $200,000,000", "They Mad for What?", "YOU SCARED?"). One CAPS phrase max.
+    Acronym / quote / bold-line reels count when their text is fully on screen at frame 0 (no separate box).
+
 ## Approved proof lines (for hooks, name cards, end cards)
 
 - Licensed fiduciary
@@ -158,8 +169,8 @@ b-roll from a distinct setting so sections still feel different.
 
 ## 4. On-screen text (three layers, nothing more)
 
-1. **Title** (hook only, top third, ~y 300–520): `#20252D` box, white Outfit 600 ~56 px, 1–2 lines
-   ("Retirement Paycheck · 3 Steps"). Stays up through the hook.
+1. **Title**: the frame-0 opening title (hard rule 11: black box, Outfit 300, chest height, on screen from frame 0).
+   Stays up through the hook. (Older edits used a `#20252D` box, Outfit 600, top third.)
 2. **Step label** (same spot/style): "1. COVER THE BASICS" etc.; then "Comment PLAN" through the CTA.
 3. **Captions** (chest height, bottom of box at y ≈ 1220): 2–4 words, white Outfit 600 ~52 px in a `#20252D` box
    (~88–100 % opacity), keyword in `#5CA581`. Group at punctuation; never over the end card.

@@ -68,7 +68,7 @@ def mark(s): return re.sub(r"\[([^\]]+)\]", r'<span class="hl">\1</span>', s)
 a, b = 0.0, we(14) + 0.2
 add("title", a, b - a, f'    <div style="position:absolute; left:60px; right:110px; top:250px; text-align:center"><div id="tt" style="display:inline-block; background:{CHAR}; border-radius:22px; padding:16px 30px">'
     f'<div style="font-weight:600; font-size:50px; line-height:1.15">3 REAL FAMILIES.</div><div style="font-weight:800; font-size:50px; line-height:1.1; white-space:nowrap">{mark("[LIVING BENEFITS] PAID OUT.")}</div></div></div>',
-    f'    tl.fromTo("#tt", {{ opacity: 0, y: -14 }}, {{ opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }}, 0.05);\n    tl.to("#tt", {{ opacity: 0, duration: 0.15 }}, {b - a - 0.15:.2f});', z=7)
+    f'    tl.set("#tt", {{ opacity: 1 }}, 0);  // on screen from frame 0 (Hakeem, 2026-12-08)\n    tl.to("#tt", {{ opacity: 0, duration: 0.15 }}, {b - a - 0.15:.2f});', z=7)
 
 # 2. bold glass number cards in the top band (his cap starts at y ~585)
 CARDS = [("ca", ws(26) - 0.1, we(60), "AMANDA · NURSE · MOM OF 5", "$343,000", "TAX-FREE CHECK"),

@@ -53,6 +53,9 @@ how to end), ask up to 4 short questions before building; otherwise just build.
 
 ## Hakeem's notes (append new standing instructions here, dated)
 
+- **2026-12-08:** opening title box on screen from frame 0, in his manual-post look (fk-reel hard rule 11,
+  `tools/title_card.py`).
+
 - 2026-11-30 — Bold style is the default: punch words, bold glass cards, bold-in-glass CTA (small style-A captions replaced by full-width bold captions on 2026-12-01).
 - 2026-11-30 — Big card on screen → captions to the lower third. Never cover his face with captions or big text.
 - 2026-12-01 — Cut the second copy of a repeated line.

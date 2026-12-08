@@ -17,6 +17,8 @@ for i, rows in enumerate(LINES):
     inner = "".join(f'<div class="ln{" hl" if hl else ""}" id="l{i}r{k}" style="font-size:120px">{txt}</div>' for k, (txt, fs, hl) in enumerate(rows))
     blocks.append(f'    <div class="blk" id="l{i}">{inner}</div>')
     for k in range(len(rows)):
+        if i == 0:  # opening title is fully on screen from frame 0 (Hakeem, 2026-12-08)
+            js.append(f'    tl.set("#l{i}r{k}", {{ opacity: 1 }}, 0);'); continue
         js.append(f'    tl.fromTo("#l{i}r{k}", {{ opacity: 0, y: 40, filter: "blur(14px)" }}, {{ opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power3.out", immediateRender: false }}, {t0 + 0.1 + k * 0.16:.2f});')
     js.append(f'    tl.set("#l{i}", {{ opacity: 1 }}, {t0:.2f});')
     if i < len(LINES) - 1:
@@ -74,7 +76,6 @@ open(os.path.join(HF, "index.html"), "w").write(f"""<!doctype html>
     <script>
       const tl = gsap.timeline({{ paused: true }});
 {push}
-      tl.fromTo("#fadeout", {{ opacity: 1 }}, {{ opacity: 0, duration: 0.5, ease: "power2.out" }}, 0);
       window.__timelines["main"] = tl;
     </script>
   </body>
