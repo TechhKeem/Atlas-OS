@@ -245,6 +245,10 @@ plan" take, or splice one from another Voiceover Library recording (clean takes 
    `final.mp4` (H.264 CRF 18, bt709, faststart) + `final_phone.mp4` (720p) → send the phone copy to Hakeem.
 7. Deliver (Hard rule 10), write `edit/project.md`, commit sources (never renders/caches: see `video-editor/.gitignore`).
 
+**Talking-head camera moves (2026-12-09):** slow zoom-in + 3 s riser over the opening, slow push on reflective beats
+that snaps out on the realization, hard cuts to a closer shot (no gradual zooms) for the final explanation and CTA.
+Storytelling reels always; educational/CTA talking heads where the beats fit. Details: `fk-edit-talking-head`.
+
 ## Hand-off message
 
 Short: what the reel is, length, format used, which library shots, CTA keyword, anything needing his action
