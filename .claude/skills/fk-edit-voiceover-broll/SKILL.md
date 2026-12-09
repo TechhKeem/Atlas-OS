@@ -49,13 +49,17 @@ his extra instructions for a given edit go on top.
 
 ## Checklist before delivering
 
-- [ ] Every clip ≤ 2.5 s and used once; none used in earlier reels unless the library ran out (say which).
+- [ ] Every clip ≤ 2.5 s and used once; none in `tools/recent_broll.py` (last 25 reels); row added to `broll-usage.md`.
 - [ ] Each clip matches the words over it; one graphics option only (full-screen OR glass cards).
 - [ ] All b-roll muted; the mix is built from `vo.wav` only.
 - [ ] Snapshot each shot: no card/caption over people.
 - [ ] Update `broll-index.md` + the B-Roll Index sheet if new files were reviewed.
 
 ## Hakeem's notes (append new standing instructions here, dated)
+
+- **2026-12-09 (standard):** no b-roll clip used in any of the last 25 reels (fk-reel hard rule 12,
+  `tools/recent_broll.py`, log in `video-editor/broll-usage.md`). VO recordings now live in Drive **Voiceover Library**
+  (`11dgQqjFc4pSA4qJFlrIAW7uWWtURmPAh`).
 
 - **2026-12-08:** opening title box on screen from frame 0, in his manual-post look (fk-reel hard rule 11,
   `tools/title_card.py`).

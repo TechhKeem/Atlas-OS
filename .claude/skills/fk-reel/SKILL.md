@@ -83,6 +83,11 @@ same shape (what we have / default edit / checklist / Hakeem's notes).
     "Tracy Morgan Secret to NEVER LOSING HIS $200,000,000", "They Mad for What?", "YOU SCARED?"). One CAPS phrase max.
     Acronym / quote / bold-line reels count when their text is fully on screen at frame 0 (no separate box).
 
+12. **No b-roll from the last 25 reels (Hakeem, 2026-12-09, standard).** Before picking clips, run
+    `python video-editor/tools/recent_broll.py` (reads `video-editor/broll-usage.md`) and skip every key it lists; when
+    the edit is finished, add the reel's row (date, title, project, clip keys) at the top of `broll-usage.md`. If the
+    unused pool runs short, check Drive B Roll / Authority for new uploads first, then tell Hakeem instead of reusing.
+
 ## Approved proof lines (for hooks, name cards, end cards)
 
 - Licensed fiduciary
@@ -96,7 +101,7 @@ same shape (what we have / default edit / checklist / Hakeem's notes).
 
 - **His face is the backbone when it exists.** Search the library for an on-camera take of the script (the transcripts in
   `video-editor/projects/clip-library/review/*.json` make this a grep) before building a voice-over over stills.
-- **Prefer clips no earlier reel has used** (check the other projects' `plan.py` / `prep*.py`); Hakeem notices repeats
+- **Never reuse a clip from the last 25 reels** (hard rule 12, `tools/recent_broll.py`); Hakeem notices repeats
   across reels too.
 - **Every library clip appears once per reel.** If the material runs out, make an animation instead of repeating a clip.
 - **Cut on his words, not on a timer:** inserts start on the noun they illustrate, punch-ins land on emphasis words,

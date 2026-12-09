@@ -1,0 +1,39 @@
+# B-roll usage log
+
+Hakeem's standing rule (2026-12-09): **never use a b-roll clip that appeared in any of the last 25 reels.**
+Add one row per finished reel at the **top** (newest first). Clips = library keys (`IMG_1234`, `copy_ABCD1234`, the first
+8 characters of a hash name, `WSL-22`), space-separated; `-` when the reel had no library b-roll (it still counts toward
+the 25). Check before picking clips:
+
+```bash
+python video-editor/tools/recent_broll.py        # keys used in the last 25 reels (one per line)
+```
+
+| Date | Reel | Project | Clips |
+|---|---|---|---|
+| 2026-12-09 | The Paycheck You Can't Outlive | qa-reel | IMG_3554 IMG_4802 IMG_4768 IMG_3047 copy_528842DB IMG_3690 IMG_5197 IMG_2905 IMG_6163 88D8E05D IMG_2212 IMG_4774 IMG_4536 IMG_6240 IMG_3659 IMG_5202 IMG_6239 IMG_3192 IMG_8799 IMG_3175 |
+| 2026-12-06 | Acronym - Impact | acronym-reels | IMG_2211 copy_3E093F54 |
+| 2026-12-06 | LBIR TikTok Ad | lbir-ad | - |
+| 2026-12-05 | 2M Overlay - Simple Math Lies | 2m-overlay | - |
+| 2026-12-05 | 2M Overlay - Not Legit | 2m-overlay | - |
+| 2026-12-05 | 2M Overlay - Result First | 2m-overlay | - |
+| 2026-12-05 | 2M Overlay - The Average Lie | 2m-overlay | - |
+| 2026-12-05 | When My Client Closes | deal-close-reel | IMG_8833 IMG_8838 ee82626 IMG_6762 IMG_0634 |
+| 2026-12-05 | TSP Voiceover | tsp-reel | 01cbd3a4 73a3a05e IMG_0095 IMG_0228 IMG_0258 IMG_0265 IMG_0268 IMG_0512 IMG_0875 IMG_0977 IMG_1082 IMG_1315 IMG_1535 IMG_1538 IMG_1549 IMG_1822 IMG_2200 IMG_2434 IMG_3064 IMG_8737 IMG_8740 IMG_8802 IMG_9290 IMG_9702 IMG_9705 IMG_9892 IMG_9895 IMG_9908 IMG_9916 c2e775db f30b755b |
+| 2026-12-04 | Don't Do This | dont-do-this-reel | - |
+| 2026-12-03 | Tracy Morgan Overlay | tracy-overlay-reel | - |
+| 2026-12-03 | Stock Gifts | stock-gifts-reel | - |
+| 2026-12-03 | SS Overlay | ss-overlay-reel | - |
+| 2026-12-03 | Acronym - Abundance | acronym-reels | IMG_8813 copy_8A2EAFA9 |
+| 2026-12-03 | Acronym - Retire | acronym-reels | IMG_2990 |
+| 2026-12-03 | Acronym - Protection | acronym-reels | copy_74723B0B IMG_2881 |
+| 2026-12-03 | Acronym - Freedom | acronym-reels | IMG_1998 IMG_2857 |
+| 2026-12-03 | Acronym - Wealth | acronym-reels | IMG_7083 IMG_8830 |
+| 2026-11-30 | Quote reel | quote-reel | IMG_3294 |
+| 2026-11-29 | Inspire reel | inspire-reel | IMG_0635 IMG_2885 IMG_2886 IMG_3051 IMG_5362 IMG_6362 IMG_6409 IMG_7104 IMG_8362 |
+| 2026-11-29 | Vacation Referral | vacation-referral-reel | IMG_0635 IMG_1733 IMG_1734 IMG_2885 IMG_2903 IMG_2935 IMG_6399 IMG_7079 IMG_7104 IMG_8803 |
+| 2026-11-27 | Same $1 Million | same-million-reel | IMG_2942 IMG_2962 IMG_6408 WSL-22 WSL-6 |
+| 2026-11-27 | Paycheck reel | paycheck-reel | IMG_0985 IMG_6364 IMG_6425 IMG_7105 IMG_7358 IMG_8140 IMG_8718 IMG_8720 IMG_8752 IMG_8770 WSL-22 WSL-6 |
+| 2026-11-26 | Sequence explainer | sequence-explainer | - |
+| 2026-11-23 | Rewards Program | rewards-program | - |
+| 2026-11-19 | Coworker Retiring | coworker-retiring | - |
