@@ -53,6 +53,9 @@ hand-off. Transcript JSON = the on-screen text + hidden word (Connie writes the 
 
 ## Hakeem's notes (append new standing instructions here, dated)
 
+- **2026-12-09:** black-and-white open: footage grey at frame 0, full colour by 0.02 s, title stays in brand
+  colours (fk-reel hard rule 13; `tools/title_card.py` does it, else `tools/bw_open.py`).
+
 - **2026-12-08:** the first text must be fully on screen at frame 0 (fk-reel hard rule 11). Template A: line 1 has no
   entrance animation and no fade from black; acronym and quote text are already up from frame 0 and count as the title.
 

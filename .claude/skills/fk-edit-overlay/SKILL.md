@@ -82,6 +82,9 @@ topic page. If only a news story exists, drop the pick or label it "article only
 
 ## Hakeem's notes (append new standing instructions here, dated)
 
+- **2026-12-09:** black-and-white open: footage grey at frame 0, full colour by 0.02 s, title stays in brand
+  colours (fk-reel hard rule 13; `tools/title_card.py` does it, else `tools/bw_open.py`).
+
 - **2026-12-08:** opening title box on screen from frame 0, in his manual-post look (fk-reel hard rule 11,
   `tools/title_card.py`).
 

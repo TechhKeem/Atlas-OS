@@ -87,6 +87,12 @@ same shape (what we have / default edit / checklist / Hakeem's notes).
     `python video-editor/tools/recent_broll.py` (reads `video-editor/broll-usage.md`) and skip every key it lists; when
     the edit is finished, add the reel's row (date, title, project, clip keys) at the top of `broll-usage.md`. If the
     unused pool runs short, check Drive B Roll / Authority for new uploads first, then tell Hakeem instead of reusing.
+13. **Black-and-white open (Hakeem, 2026-12-09).** Every video with an opening title starts black and white: the
+    footage is grey at frame 0 and fades to full colour within 0.02 s (at 30 fps: frame 0 grey, frame 1 colour), so the
+    first frames look cohesive on his Instagram grid. The title keeps its brand colours (black box/white text, charcoal
+    box, sage keyword). `tools/title_card.py` does it automatically (grey under the title); for titles baked into a
+    render (HyperFrames, acronym/quote text) run `python video-editor/tools/bw_open.py final.mp4 out.mp4` as the last
+    step (keeps brand-sage pixels in colour). Rebuild the phone copy after.
 
 ## Approved proof lines (for hooks, name cards, end cards)
 

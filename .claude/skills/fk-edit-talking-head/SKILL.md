@@ -67,6 +67,9 @@ how to end), ask up to 4 short questions before building; otherwise just build.
 
 ## Hakeem's notes (append new standing instructions here, dated)
 
+- **2026-12-09:** black-and-white open: footage grey at frame 0, full colour by 0.02 s, title stays in brand
+  colours (fk-reel hard rule 13; `tools/title_card.py` does it, else `tools/bw_open.py`).
+
 - **2026-12-09 (brand edits, storytelling first, educational/CTA where they fit):** 1) slow zoom in over the first
   3 s with a rising sound effect to build curiosity; 2) when the story/point gets reflective, slowly zoom in, and on the
   realization quickly zoom out; 3) no gradual zooms on the final explanation and CTA: hard cut to a closer shot.

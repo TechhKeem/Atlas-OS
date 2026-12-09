@@ -57,6 +57,9 @@ his extra instructions for a given edit go on top.
 
 ## Hakeem's notes (append new standing instructions here, dated)
 
+- **2026-12-09:** black-and-white open: footage grey at frame 0, full colour by 0.02 s, title stays in brand
+  colours (fk-reel hard rule 13; `tools/title_card.py` does it, else `tools/bw_open.py`).
+
 - **2026-12-09 (standard):** no b-roll clip used in any of the last 25 reels (fk-reel hard rule 12,
   `tools/recent_broll.py`, log in `video-editor/broll-usage.md`). VO recordings now live in Drive **Voiceover Library**
   (`11dgQqjFc4pSA4qJFlrIAW7uWWtURmPAh`).
