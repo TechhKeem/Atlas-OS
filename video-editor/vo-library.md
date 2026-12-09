@@ -5,6 +5,10 @@ Hakeem's voice-only recordings for voiceover + b-roll reels. Drive folder **Voic
 **Voiceover Library**. Word-level transcripts: `video-editor/vo-library/<key>.json` (`{text, words:[{text,start,end}]}`,
 raw-file times).
 
+**CTA rule (2026-12-09):** every reel ends on the brand-kit CTA **Comment PLAN**, even when the recording says
+"DM me…" or another word. Use his own "Comment the word plan" take from the same file, or splice one from another
+recording (clean standalone takes: `retiring-traditional-advice` 98.76–100.14, `fed-rates-and-wars` 109.21–110.33).
+
 **Rotation rule:** when Hakeem asks for a voiceover reel without naming a recording, take the top **Ready** row below,
 build it with `fk-edit-voiceover-broll`, then mark it **Used** (date + reel title) and move it to the Used table. Every
 recording starts with a spoken slate ("This script, titled …"): always cut it. All are phone-on-the-desk takes (picture
@@ -27,8 +31,10 @@ news angle, the federal niche, the 5-step list, and the 4% rule (closest to Q&A 
 
 - **mothers-million-dollar-babies**: slate 0–4.3. "Locks in their insurance" said 3×; use the take at 39.5–46.2
   ("…insurability forever. Even if they get sick later in life, they are already covered."). Whisper hears "most
-  viable thing" (5–18 s); he likely says "most valuable": listen before captioning. CTA is **"DM me the word GROW"**
-  (91–94 s), not Comment PLAN: ask Hakeem which to use (no Comment PLAN take in this file). "Tax-free asset by 18" and
+  viable thing" (5–18 s); he likely says "most valuable": listen before captioning. CTA in the file is "DM me the word GROW"
+  (91–94 s): **drop it** (Hakeem 2026-12-09: keep the brand-kit CTA). End on "You didn't become a mother to leave your
+  child unprotected." (84.3–88.8), then splice **"Comment the word plan."** from `retiring-traditional-advice`
+  98.76–100.14 (same recording session, same room tone; match loudness). "Tax-free asset by 18" and
   "million dollar baby" need compliance wording (policy loans/withdrawals; illustrative).
 - **fed-rates-and-wars**: slate 0–6.9. "You build a wall between…" restarts: use the take at 71.3–75.9. "Your account
   can still grow…" restarts: use 97.1–103.0. Clean CTA "Comment the word plan and let's build that wall" (108–111.8).

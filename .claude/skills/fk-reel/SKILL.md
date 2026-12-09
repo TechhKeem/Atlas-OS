@@ -225,6 +225,10 @@ retirement quiz" + `hello.financekeem.com`, disclaimer ≥ 28 px held ≥ 4 s. F
 question viewers can answer in the comments ("James or Carol?") — it doubles as comment bait. If Hakeem never says the
 CTA in the source audio, keep it on screen only and suggest a 4 s re-record line in the hand-off.
 
+**2026-12-09 (Hakeem: "keep what's in my brand kit"):** the CTA is always **Comment PLAN**, even when a recording
+says "DM me the word …" or another keyword (GROW, pension). Drop the off-brand CTA audio; use his own "Comment the word
+plan" take, or splice one from another Voiceover Library recording (clean takes listed in `video-editor/vo-library.md`).
+
 ## 7. Pipeline (reuse `video-editor/projects/paycheck-reel/edit/`)
 
 1. Footage in → transcribe (`video-editor/tools/transcribe_local.py`, faster-whisper; `HF_HUB_DISABLE_XET=1`).
