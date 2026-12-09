@@ -61,6 +61,11 @@ his extra instructions for a given edit go on top.
   `tools/recent_broll.py`, log in `video-editor/broll-usage.md`). VO recordings now live in Drive **Voiceover Library**
   (`11dgQqjFc4pSA4qJFlrIAW7uWWtURmPAh`).
 
+- **2026-12-09 (rotation):** the Voiceover Library is indexed in `video-editor/vo-library.md` (+ Sheet B-Roll Index,
+  tab "Voiceover Library"; transcripts in `video-editor/vo-library/`). "Make a voiceover reel" with no recording named =
+  take the top **Ready** row, follow its cutting notes, then mark it Used. New uploads: download, transcribe, add rows
+  to both, slot them into the rotation alternating topics.
+
 - **2026-12-08:** opening title box on screen from frame 0, in his manual-post look (fk-reel hard rule 11,
   `tools/title_card.py`).
 

@@ -1,0 +1,925 @@
+{
+"text": "This script titled TSP Question Chain starting now. You have a TSP you've been contributing to your whole career, but do you actually know what happens to it when you separate from service? Most federal employees don't, and that gap in knowledge is costing them. Here's what no one tells you at the agency. Your TSP is exposed to market risk the moment you stop working. So what does that mean? It means that if the market drops 30 % the year you retire, your TSP drops with it, and you can't go back to work to make it up. So what do you do about it? You take a portion of that TSP and roll it into a private pension. No taxes, no penalties. And what does that give you? A guaranteed paycheck for life. Every single month, no matter what, no matter what the market does. So why isn't everyone doing this? Because nobody told them that they could. DM me the word plan, comment the word plan, comment the word plan, and let's talk about your TSP before it's too late.",
+"words": [
+{
+"text": "This",
+"start": 0.62,
+"end": 1.18
+},
+{
+"text": "script",
+"start": 1.18,
+"end": 1.52
+},
+{
+"text": "titled",
+"start": 1.52,
+"end": 2.34
+},
+{
+"text": "TSP",
+"start": 2.34,
+"end": 3.84
+},
+{
+"text": "Question",
+"start": 3.84,
+"end": 4.84
+},
+{
+"text": "Chain",
+"start": 4.84,
+"end": 5.32
+},
+{
+"text": "starting",
+"start": 5.32,
+"end": 7.24
+},
+{
+"text": "now.",
+"start": 7.24,
+"end": 7.84
+},
+{
+"text": "You",
+"start": 9.64,
+"end": 9.98
+},
+{
+"text": "have",
+"start": 9.98,
+"end": 10.14
+},
+{
+"text": "a",
+"start": 10.14,
+"end": 10.28
+},
+{
+"text": "TSP",
+"start": 10.28,
+"end": 10.68
+},
+{
+"text": "you've",
+"start": 10.68,
+"end": 11.02
+},
+{
+"text": "been",
+"start": 11.02,
+"end": 11.08
+},
+{
+"text": "contributing",
+"start": 11.08,
+"end": 11.46
+},
+{
+"text": "to",
+"start": 11.46,
+"end": 11.82
+},
+{
+"text": "your",
+"start": 11.82,
+"end": 12.26
+},
+{
+"text": "whole",
+"start": 12.26,
+"end": 12.68
+},
+{
+"text": "career,",
+"start": 12.68,
+"end": 13.22
+},
+{
+"text": "but",
+"start": 13.22,
+"end": 14.54
+},
+{
+"text": "do",
+"start": 14.54,
+"end": 14.64
+},
+{
+"text": "you",
+"start": 14.64,
+"end": 14.78
+},
+{
+"text": "actually",
+"start": 14.78,
+"end": 15.26
+},
+{
+"text": "know",
+"start": 15.26,
+"end": 15.5
+},
+{
+"text": "what",
+"start": 15.5,
+"end": 15.7
+},
+{
+"text": "happens",
+"start": 15.7,
+"end": 16.0
+},
+{
+"text": "to",
+"start": 16.0,
+"end": 16.22
+},
+{
+"text": "it",
+"start": 16.22,
+"end": 16.34
+},
+{
+"text": "when",
+"start": 16.34,
+"end": 16.48
+},
+{
+"text": "you",
+"start": 16.48,
+"end": 16.62
+},
+{
+"text": "separate",
+"start": 16.62,
+"end": 16.92
+},
+{
+"text": "from",
+"start": 16.92,
+"end": 17.2
+},
+{
+"text": "service?",
+"start": 17.2,
+"end": 17.7
+},
+{
+"text": "Most",
+"start": 19.2,
+"end": 19.4
+},
+{
+"text": "federal",
+"start": 19.4,
+"end": 19.72
+},
+{
+"text": "employees",
+"start": 19.72,
+"end": 20.28
+},
+{
+"text": "don't,",
+"start": 20.28,
+"end": 21.3
+},
+{
+"text": "and",
+"start": 21.74,
+"end": 22.24
+},
+{
+"text": "that",
+"start": 22.24,
+"end": 22.44
+},
+{
+"text": "gap",
+"start": 22.44,
+"end": 22.72
+},
+{
+"text": "in",
+"start": 22.72,
+"end": 23.06
+},
+{
+"text": "knowledge",
+"start": 23.06,
+"end": 23.4
+},
+{
+"text": "is",
+"start": 23.4,
+"end": 23.64
+},
+{
+"text": "costing",
+"start": 23.64,
+"end": 23.98
+},
+{
+"text": "them.",
+"start": 23.98,
+"end": 24.6
+},
+{
+"text": "Here's",
+"start": 29.59,
+"end": 29.93
+},
+{
+"text": "what",
+"start": 29.93,
+"end": 30.05
+},
+{
+"text": "no",
+"start": 30.05,
+"end": 30.25
+},
+{
+"text": "one",
+"start": 30.25,
+"end": 30.41
+},
+{
+"text": "tells",
+"start": 30.41,
+"end": 30.67
+},
+{
+"text": "you",
+"start": 30.67,
+"end": 30.83
+},
+{
+"text": "at",
+"start": 30.83,
+"end": 30.95
+},
+{
+"text": "the",
+"start": 30.95,
+"end": 31.09
+},
+{
+"text": "agency.",
+"start": 31.09,
+"end": 31.45
+},
+{
+"text": "Your",
+"start": 31.83,
+"end": 32.09
+},
+{
+"text": "TSP",
+"start": 32.09,
+"end": 32.49
+},
+{
+"text": "is",
+"start": 32.49,
+"end": 32.73
+},
+{
+"text": "exposed",
+"start": 32.73,
+"end": 33.35
+},
+{
+"text": "to",
+"start": 33.35,
+"end": 33.73
+},
+{
+"text": "market",
+"start": 33.73,
+"end": 33.93
+},
+{
+"text": "risk",
+"start": 33.93,
+"end": 37.35
+},
+{
+"text": "the",
+"start": 37.35,
+"end": 40.71
+},
+{
+"text": "moment",
+"start": 40.71,
+"end": 41.05
+},
+{
+"text": "you",
+"start": 41.05,
+"end": 41.27
+},
+{
+"text": "stop",
+"start": 41.27,
+"end": 41.53
+},
+{
+"text": "working.",
+"start": 41.53,
+"end": 41.91
+},
+{
+"text": "So",
+"start": 43.35,
+"end": 43.43
+},
+{
+"text": "what",
+"start": 43.43,
+"end": 43.57
+},
+{
+"text": "does",
+"start": 43.57,
+"end": 43.71
+},
+{
+"text": "that",
+"start": 43.71,
+"end": 43.85
+},
+{
+"text": "mean?",
+"start": 43.85,
+"end": 44.11
+},
+{
+"text": "It",
+"start": 45.33,
+"end": 45.41
+},
+{
+"text": "means",
+"start": 45.41,
+"end": 45.59
+},
+{
+"text": "that",
+"start": 45.59,
+"end": 45.77
+},
+{
+"text": "if",
+"start": 45.77,
+"end": 45.89
+},
+{
+"text": "the",
+"start": 45.89,
+"end": 46.05
+},
+{
+"text": "market",
+"start": 46.05,
+"end": 46.25
+},
+{
+"text": "drops",
+"start": 46.25,
+"end": 46.61
+},
+{
+"text": "30",
+"start": 46.61,
+"end": 47.01
+},
+{
+"text": "%",
+"start": 47.01,
+"end": 47.35
+},
+{
+"text": "the",
+"start": 47.35,
+"end": 47.67
+},
+{
+"text": "year",
+"start": 47.67,
+"end": 47.83
+},
+{
+"text": "you",
+"start": 47.83,
+"end": 48.03
+},
+{
+"text": "retire,",
+"start": 48.03,
+"end": 48.41
+},
+{
+"text": "your",
+"start": 49.27,
+"end": 49.43
+},
+{
+"text": "TSP",
+"start": 49.43,
+"end": 49.93
+},
+{
+"text": "drops",
+"start": 49.93,
+"end": 50.33
+},
+{
+"text": "with",
+"start": 50.33,
+"end": 50.57
+},
+{
+"text": "it,",
+"start": 50.57,
+"end": 51.07
+},
+{
+"text": "and",
+"start": 52.13,
+"end": 52.39
+},
+{
+"text": "you",
+"start": 52.39,
+"end": 52.51
+},
+{
+"text": "can't",
+"start": 52.51,
+"end": 52.89
+},
+{
+"text": "go",
+"start": 52.89,
+"end": 53.05
+},
+{
+"text": "back",
+"start": 53.05,
+"end": 53.35
+},
+{
+"text": "to",
+"start": 53.35,
+"end": 55.17
+},
+{
+"text": "work",
+"start": 55.17,
+"end": 55.41
+},
+{
+"text": "to",
+"start": 55.41,
+"end": 55.69
+},
+{
+"text": "make",
+"start": 55.69,
+"end": 55.83
+},
+{
+"text": "it",
+"start": 55.83,
+"end": 55.93
+},
+{
+"text": "up.",
+"start": 55.93,
+"end": 56.33
+},
+{
+"text": "So",
+"start": 57.11,
+"end": 57.43
+},
+{
+"text": "what",
+"start": 57.43,
+"end": 57.57
+},
+{
+"text": "do",
+"start": 57.57,
+"end": 57.71
+},
+{
+"text": "you",
+"start": 57.71,
+"end": 57.79
+},
+{
+"text": "do",
+"start": 57.79,
+"end": 57.95
+},
+{
+"text": "about",
+"start": 57.95,
+"end": 58.17
+},
+{
+"text": "it?",
+"start": 58.17,
+"end": 58.67
+},
+{
+"text": "You",
+"start": 59.45,
+"end": 59.75
+},
+{
+"text": "take",
+"start": 59.75,
+"end": 59.91
+},
+{
+"text": "a",
+"start": 59.91,
+"end": 60.13
+},
+{
+"text": "portion",
+"start": 60.13,
+"end": 60.43
+},
+{
+"text": "of",
+"start": 60.43,
+"end": 62.63
+},
+{
+"text": "that",
+"start": 62.63,
+"end": 62.77
+},
+{
+"text": "TSP",
+"start": 62.77,
+"end": 63.33
+},
+{
+"text": "and",
+"start": 63.33,
+"end": 63.95
+},
+{
+"text": "roll",
+"start": 63.95,
+"end": 64.19
+},
+{
+"text": "it",
+"start": 64.19,
+"end": 64.35
+},
+{
+"text": "into",
+"start": 64.35,
+"end": 64.53
+},
+{
+"text": "a",
+"start": 64.53,
+"end": 64.79
+},
+{
+"text": "private",
+"start": 64.79,
+"end": 65.01
+},
+{
+"text": "pension.",
+"start": 65.01,
+"end": 65.43
+},
+{
+"text": "No",
+"start": 65.99,
+"end": 66.07
+},
+{
+"text": "taxes,",
+"start": 66.07,
+"end": 66.53
+},
+{
+"text": "no",
+"start": 67.17,
+"end": 67.29
+},
+{
+"text": "penalties.",
+"start": 67.29,
+"end": 67.69
+},
+{
+"text": "And",
+"start": 69.19,
+"end": 69.33
+},
+{
+"text": "what",
+"start": 69.33,
+"end": 69.43
+},
+{
+"text": "does",
+"start": 69.43,
+"end": 69.57
+},
+{
+"text": "that",
+"start": 69.57,
+"end": 69.75
+},
+{
+"text": "give",
+"start": 69.75,
+"end": 69.93
+},
+{
+"text": "you?",
+"start": 69.93,
+"end": 70.31
+},
+{
+"text": "A",
+"start": 70.93,
+"end": 71.13
+},
+{
+"text": "guaranteed",
+"start": 71.13,
+"end": 71.53
+},
+{
+"text": "paycheck",
+"start": 71.53,
+"end": 71.91
+},
+{
+"text": "for",
+"start": 71.91,
+"end": 72.21
+},
+{
+"text": "life.",
+"start": 72.21,
+"end": 72.49
+},
+{
+"text": "Every",
+"start": 73.43,
+"end": 73.73
+},
+{
+"text": "single",
+"start": 73.73,
+"end": 74.07
+},
+{
+"text": "month,",
+"start": 74.07,
+"end": 74.49
+},
+{
+"text": "no",
+"start": 74.97,
+"end": 75.19
+},
+{
+"text": "matter",
+"start": 75.19,
+"end": 75.43
+},
+{
+"text": "what,",
+"start": 75.43,
+"end": 75.85
+},
+{
+"text": "no",
+"start": 76.33,
+"end": 76.73
+},
+{
+"text": "matter",
+"start": 76.73,
+"end": 76.89
+},
+{
+"text": "what",
+"start": 76.89,
+"end": 77.07
+},
+{
+"text": "the",
+"start": 77.07,
+"end": 77.19
+},
+{
+"text": "market",
+"start": 77.19,
+"end": 77.39
+},
+{
+"text": "does.",
+"start": 77.39,
+"end": 77.81
+},
+{
+"text": "So",
+"start": 79.65,
+"end": 79.87
+},
+{
+"text": "why",
+"start": 79.87,
+"end": 80.05
+},
+{
+"text": "isn't",
+"start": 80.05,
+"end": 80.25
+},
+{
+"text": "everyone",
+"start": 80.25,
+"end": 80.55
+},
+{
+"text": "doing",
+"start": 80.55,
+"end": 80.81
+},
+{
+"text": "this?",
+"start": 80.81,
+"end": 81.19
+},
+{
+"text": "Because",
+"start": 82.29,
+"end": 82.63
+},
+{
+"text": "nobody",
+"start": 82.63,
+"end": 83.37
+},
+{
+"text": "told",
+"start": 83.37,
+"end": 83.77
+},
+{
+"text": "them",
+"start": 83.77,
+"end": 83.95
+},
+{
+"text": "that",
+"start": 83.95,
+"end": 84.13
+},
+{
+"text": "they",
+"start": 84.13,
+"end": 84.31
+},
+{
+"text": "could.",
+"start": 84.31,
+"end": 84.75
+},
+{
+"text": "DM",
+"start": 85.43,
+"end": 85.87
+},
+{
+"text": "me",
+"start": 85.87,
+"end": 86.09
+},
+{
+"text": "the",
+"start": 86.09,
+"end": 86.21
+},
+{
+"text": "word",
+"start": 86.21,
+"end": 86.39
+},
+{
+"text": "plan,",
+"start": 86.39,
+"end": 86.89
+},
+{
+"text": "comment",
+"start": 87.69,
+"end": 88.29
+},
+{
+"text": "the",
+"start": 88.29,
+"end": 88.47
+},
+{
+"text": "word",
+"start": 88.47,
+"end": 88.65
+},
+{
+"text": "plan,",
+"start": 88.65,
+"end": 89.09
+},
+{
+"text": "comment",
+"start": 91.75,
+"end": 92.13
+},
+{
+"text": "the",
+"start": 92.13,
+"end": 92.33
+},
+{
+"text": "word",
+"start": 92.33,
+"end": 92.51
+},
+{
+"text": "plan,",
+"start": 92.51,
+"end": 92.91
+},
+{
+"text": "and",
+"start": 93.21,
+"end": 93.23
+},
+{
+"text": "let's",
+"start": 93.23,
+"end": 93.39
+},
+{
+"text": "talk",
+"start": 93.39,
+"end": 93.51
+},
+{
+"text": "about",
+"start": 93.51,
+"end": 93.75
+},
+{
+"text": "your",
+"start": 93.75,
+"end": 93.97
+},
+{
+"text": "TSP",
+"start": 93.97,
+"end": 94.53
+},
+{
+"text": "before",
+"start": 94.53,
+"end": 95.03
+},
+{
+"text": "it's",
+"start": 95.03,
+"end": 95.23
+},
+{
+"text": "too",
+"start": 95.23,
+"end": 95.37
+},
+{
+"text": "late.",
+"start": 95.37,
+"end": 95.55
+}
+]
+}
