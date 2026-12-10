@@ -92,11 +92,10 @@ use them in voiceover-broll reels.
    weekly insights, with their style and topic. Make this reel more like the top ones (the kind of hook, topic and
    pace), without copying their words.
 
-4. **Never repeat a voiceover from the last 30 reels** (Hakeem, 2026-12-10). `spec.avoid` lists the title and opening
-   words of the last 30 reels, newest first. Don't reuse any of those scripts or lines, and don't build the voiceover
-   from the same take and lines as any of them. Choose a different recording, different lines, or a newer Sunday line
-   (`VO <date> <n>` in the Voiceover Library). If every fitting line is used up, say so in `--notes`, and pass
-   `--transcript` with every reel so the list stays complete.
+4. **Rotate the main topic across the last 25 reels** (Hakeem, 2026-12-10). `spec.avoid` lists the titles of the last
+   25 reels, newest first. This reel's main topic (what it is about, e.g. "the FERS supplement", "we insure mom") must not
+   be one of theirs. Reusing and stitching his old voiceover lines into a new script is fine and encouraged; only the
+   topic must change. Pass `--transcript` with every reel.
 
 5. **Pick a fresh angle.** Before choosing the hook, look at the titles of earlier studio reels in
    `video-editor/projects/studio/*/edit/project.md` and avoid repeats.
