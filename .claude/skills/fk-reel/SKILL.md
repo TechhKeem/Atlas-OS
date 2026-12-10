@@ -197,7 +197,7 @@ b-roll from a distinct setting so sections still feel different.
 
 ## 4b / 4c. Short motivational formats (bold lines, quote, acronym)
 
-Moved to `fk-edit-motivational` (templates A/B/C, references, Hakeem's notes).
+Moved to `fk-edit-motivational` (templates A–G, references, Hakeem's notes). D–G added 2026-12-10 from his screenshots.
 
 ## 4d. Bold style (Hakeem's choices, 2026-11-30) — DEFAULT
 
