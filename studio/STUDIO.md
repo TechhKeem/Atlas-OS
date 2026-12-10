@@ -35,8 +35,25 @@ wants it to say. Make it like any other job in its normal order.
 
 Then, in this order: `revise` first, then `carousel`, then `reel`. Each job has `id`, `kind`, `spec` and `tries`.
 
-Make as many as you can, **up to 5 reels per run**. Report each job the moment it is finished, so a later failure
+Make as many as you can, **up to 6 reels per run** (Hakeem, 2026-12-10: 6 a day; 5 post, 1 is the spare). Report each job the moment it is finished, so a later failure
 never loses earlier work.
+
+### reel with `spec.template: flagship`: his recorded 3 PM reel
+
+Connie sends Hakeem these scripts on Sunday. He records each on camera and uploads it to Drive, **Launch Video /
+Voiceover Library** (`11dgQqjFc4pSA4qJFlrIAW7uWWtURmPAh`), named `spec.recording` (for example `Mon Dec 14 The FERS
+Supplement`). `spec.script` is what he was asked to say; `spec.postOn` is the day it posts.
+
+- Find the file whose name starts with `spec.recording`. **If it isn't there yet, skip the job:** don't `fail` it and don't
+  make it from the library. It comes back on a later run.
+- Edit it as a talking head (`fk-edit-talking-head`): open on the hook as a title card in big Outfit, cut it tight,
+  bold captions, glass number cards. Use his take, not the script's wording, for the captions.
+- CTA by topic, as below, unless `spec.cta` is `false` (then no CTA).
+- Title the reel `spec.title`. Report it with `done` like any reel.
+- Flagships don't count toward the 6 reels per run.
+
+Voiceover lines he records on Sunday land in the same folder as `VO <date> <n>`: add them to the voiceover bank and
+use them in voiceover-broll reels.
 
 ### reel: `spec.template`, `spec.topic`, `spec.angle?`
 
