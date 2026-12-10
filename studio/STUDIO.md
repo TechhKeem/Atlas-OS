@@ -113,11 +113,11 @@ use them in voiceover-broll reels.
      - `wealth-building`
    - Use only the approved proof lines from `fk-reel`. Hypothetical numbers carry the disclaimer.
 
-5. **Build it.** Make the project in `video-editor/projects/studio/<jobId>/`, following the pipeline in `fk-reel` §7.
+6. **Build it.** Make the project in `video-editor/projects/studio/<jobId>/`, following the pipeline in `fk-reel` §7.
    - Look at your snapshot frames; it ships only if it passes the skill's checklist.
    - Length is 20–45 s (motivational 7–15 s), 1080×1920.
 
-6. **Report it.**
+7. **Report it.**
 
    ```bash
    node studio/studio.mjs done <jobId> --files video-editor/projects/studio/<jobId>/edit/final.mp4 \
