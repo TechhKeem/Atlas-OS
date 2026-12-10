@@ -57,6 +57,10 @@ his extra instructions for a given edit go on top.
 
 ## Hakeem's notes (append new standing instructions here, dated)
 
+
+- **2026-12-10 (standard):** the Voiceover Bank is primarily voiceover material: build most bank reels as VO + b-roll +
+  FK animations (counters, comparisons, step cards, product explainers); graphics encouraged. Cuts land <= 0.2 s from the
+  words (speech-energy measured). Title = bold brand box (Outfit 800, charcoal, sage keyword) over the B&W cover.
 - **2026-12-09:** black-and-white open: footage grey at frame 0, full colour by 0.02 s, title stays in brand
   colours (fk-reel hard rule 13; `tools/title_card.py` does it, else `tools/bw_open.py`).
 

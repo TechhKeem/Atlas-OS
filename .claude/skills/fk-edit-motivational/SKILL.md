@@ -53,6 +53,8 @@ hand-off. Transcript JSON = the on-screen text + hidden word (Connie writes the 
 
 ## Hakeem's notes (append new standing instructions here, dated)
 
+
+- **2026-12-10 (standard):** when a separate title box is used, it is the bold brand title (charcoal box, Outfit 800, sage keyword).
 - **2026-12-09:** black-and-white open: footage grey at frame 0, full colour by 0.02 s, title stays in brand
   colours (fk-reel hard rule 13; `tools/title_card.py` does it, else `tools/bw_open.py`).
 

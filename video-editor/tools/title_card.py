@@ -1,5 +1,6 @@
 """Stamp Hakeem's opening title onto a finished reel: visible from frame 0 (no entrance animation), held through the
-hook, then a 0.2 s fade. Look matches his manual posts: solid black box, square corners, white Outfit 300, title case.
+hook, then a 0.2 s fade. Look (2026-12-10 standard): bold brand title, charcoal rounded box, white Outfit 800, *word* in
+sage; it stays in colour over the black-and-white first frame. TITLE_STYLE=light = old black box / Outfit 300.
 
 Usage: python tools/title_card.py in.mp4 out.mp4 "Line one|Line two" [--y 1330] [--size 76] [--hold 3.0]
 --y is the box centre. Default sits at chest height, just under his chin, and inside the 3:4 crop the Instagram
@@ -12,7 +13,7 @@ import argparse, json, os, subprocess, tempfile
 T = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser()
 ap.add_argument("src"); ap.add_argument("out"); ap.add_argument("title")
-ap.add_argument("--y", type=int, default=1330); ap.add_argument("--size", type=int, default=76)
+ap.add_argument("--y", type=int, default=1330); ap.add_argument("--size", type=int, default=84)
 ap.add_argument("--hold", type=float, default=3.0)
 ap.add_argument("--bw", type=float, default=0.02, help="black-and-white open length, s")
 ap.add_argument("--no-bw", action="store_true")

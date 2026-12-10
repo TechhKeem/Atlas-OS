@@ -12,8 +12,8 @@ python video-editor/tools/recent_broll.py        # keys used in the last 25 reel
 | Date | Reel | Project | Clips |
 |---|---|---|---|
 | 2026-12-10 | 3 Steps Before You Retire | bank-reels/steps | - |
-| 2026-12-10 | Your Balance Is Not a Paycheck | bank-reels/paycheck | - |
-| 2026-12-10 | Most Moms Forget This One Thing | bank-reels/moms | - |
+| 2026-12-10 | Your Balance Is Not a Paycheck | bank-reels/paycheck | IMG_5350 IMG_3689 IMG_3553 IMG_7658 IMG_3627 Video IMG_7662 IMG_4798 IMG_0636 IMG_6424 8660330f IMG_5203 |
+| 2026-12-10 | Most Moms Forget This One Thing | bank-reels/moms | 807b8277 IMG_3552 BB8EAAFF IMG_0017 2CB4BC85 IMG_7243 IMG_5969 5D3A1A8D IMG_5201 IMG_7983 |
 | 2026-12-09 | The Paycheck You Can't Outlive | qa-reel | IMG_3554 IMG_4802 IMG_4768 IMG_3047 copy_528842DB IMG_3690 IMG_5197 IMG_2905 IMG_6163 88D8E05D IMG_2212 IMG_4774 IMG_4536 IMG_6240 IMG_3659 IMG_5202 IMG_6239 IMG_3192 IMG_8799 IMG_3175 |
 | 2026-12-06 | Acronym - Impact | acronym-reels | IMG_2211 copy_3E093F54 |
 | 2026-12-06 | LBIR TikTok Ad | lbir-ad | - |

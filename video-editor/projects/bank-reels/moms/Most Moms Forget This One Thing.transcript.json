@@ -1,751 +1,753 @@
 {
  "title": "Most Moms Forget This One Thing",
- "text": "Moms, you take care of everybody. Who takes care of them if something happens to you? Most moms protect everything except one, the person the family depends on. Group coverage through work is a start, but it usually stays with the job and not with you. Life insurance isn't for you. It's for the people you love. A million dollar baby starts with protecting the mom. It's a convertible term policy on you with living benefits so your children are protected. Living benefits mean that this policy can help you while you're still here, not only after. convertible simply means you can change it to permanent coverage later without starting over. The best time to protect your family is while you're young and healthy. I help moms get the peace of mind that comes from knowing their kids are protected. Love them enough to plan. Comment the word plan.",
+ "version": "v2 2026-12-10 (from the final cut)",
+ "format": "voiceover + b-roll",
+ "text": "Moms, you take care of everybody. Who takes care of them if something happens to you? Most moms protect everything except one, the person the family depends on. Group coverage through work is a start, but it usually stays with the job and not with you. Life insurance isn't for you, it's for the people you love. A million -dollar baby starts with protecting the mom. It's a convertible term policy on you, with living benefits so your children are protected. Living benefits mean that this policy can help you while you're still here, not only after. Convertible simply means you could change it to permanent coverage later without starting over. The best time to protect your family is while you're young and healthy. I help moms get the peace of mind that comes from knowing their kids are protected. Love them enough to plan. Comment the word plan",
  "words": [
   {
    "text": "Moms,",
-   "start": 0.107,
-   "end": 0.587
+   "start": 0.0,
+   "end": 0.58
   },
   {
    "text": "you",
-   "start": 0.907,
-   "end": 1.007
+   "start": 0.9,
+   "end": 1.0
   },
   {
    "text": "take",
-   "start": 1.007,
-   "end": 1.227
+   "start": 1.0,
+   "end": 1.2
   },
   {
    "text": "care",
-   "start": 1.227,
-   "end": 1.347
+   "start": 1.2,
+   "end": 1.32
   },
   {
    "text": "of",
-   "start": 1.347,
-   "end": 1.527
+   "start": 1.32,
+   "end": 1.5
   },
   {
    "text": "everybody.",
-   "start": 1.527,
-   "end": 1.887
+   "start": 1.5,
+   "end": 1.86
   },
   {
    "text": "Who",
-   "start": 2.287,
-   "end": 2.467
+   "start": 2.3,
+   "end": 2.44
   },
   {
    "text": "takes",
-   "start": 2.467,
-   "end": 2.707
+   "start": 2.44,
+   "end": 2.7
   },
   {
    "text": "care",
-   "start": 2.707,
-   "end": 2.907
+   "start": 2.7,
+   "end": 2.88
   },
   {
    "text": "of",
-   "start": 2.907,
-   "end": 3.147
+   "start": 2.88,
+   "end": 3.14
   },
   {
    "text": "them",
-   "start": 3.147,
-   "end": 3.387
+   "start": 3.14,
+   "end": 3.34
   },
   {
    "text": "if",
-   "start": 3.387,
-   "end": 3.847
+   "start": 3.34,
+   "end": 3.82
   },
   {
    "text": "something",
-   "start": 3.847,
-   "end": 4.127
+   "start": 3.82,
+   "end": 4.12
   },
   {
    "text": "happens",
-   "start": 4.127,
-   "end": 4.487
+   "start": 4.12,
+   "end": 4.42
   },
   {
    "text": "to",
-   "start": 4.487,
-   "end": 4.787
+   "start": 4.42,
+   "end": 4.76
   },
   {
    "text": "you?",
-   "start": 4.787,
-   "end": 5.007
+   "start": 4.76,
+   "end": 5.02
   },
   {
    "text": "Most",
-   "start": 5.27,
-   "end": 5.63
+   "start": 5.48,
+   "end": 5.66
   },
   {
    "text": "moms",
-   "start": 5.63,
-   "end": 6.35
+   "start": 5.66,
+   "end": 6.0
   },
   {
    "text": "protect",
-   "start": 6.35,
-   "end": 6.85
+   "start": 6.0,
+   "end": 6.52
   },
   {
    "text": "everything",
-   "start": 6.85,
-   "end": 7.51
+   "start": 6.52,
+   "end": 7.14
   },
   {
    "text": "except",
-   "start": 7.51,
-   "end": 7.95
+   "start": 7.14,
+   "end": 7.6
   },
   {
    "text": "one,",
-   "start": 7.95,
-   "end": 8.37
+   "start": 7.6,
+   "end": 8.02
   },
   {
    "text": "the",
-   "start": 8.77,
-   "end": 8.99
+   "start": 8.5,
+   "end": 8.66
   },
   {
    "text": "person",
-   "start": 8.99,
-   "end": 9.35
+   "start": 8.66,
+   "end": 8.96
   },
   {
    "text": "the",
-   "start": 9.35,
-   "end": 9.59
+   "start": 8.96,
+   "end": 9.24
   },
   {
    "text": "family",
-   "start": 9.59,
-   "end": 9.91
+   "start": 9.24,
+   "end": 9.52
   },
   {
    "text": "depends",
-   "start": 9.91,
-   "end": 10.31
+   "start": 9.52,
+   "end": 9.94
   },
   {
    "text": "on.",
-   "start": 10.31,
-   "end": 11.05
+   "start": 9.94,
+   "end": 10.4
   },
   {
    "text": "Group",
-   "start": 11.283,
-   "end": 11.663
+   "start": 10.82,
+   "end": 11.02
   },
   {
    "text": "coverage",
-   "start": 11.663,
-   "end": 11.983
+   "start": 11.02,
+   "end": 11.36
   },
   {
    "text": "through",
-   "start": 11.983,
-   "end": 12.243
+   "start": 11.36,
+   "end": 11.6
   },
   {
    "text": "work",
-   "start": 12.243,
-   "end": 12.503
+   "start": 11.6,
+   "end": 11.88
   },
   {
    "text": "is",
-   "start": 12.503,
-   "end": 12.743
+   "start": 11.88,
+   "end": 12.12
   },
   {
    "text": "a",
-   "start": 12.743,
-   "end": 12.903
+   "start": 12.12,
+   "end": 12.3
   },
   {
    "text": "start,",
-   "start": 12.903,
-   "end": 13.163
+   "start": 12.3,
+   "end": 12.54
   },
   {
    "text": "but",
-   "start": 13.323,
-   "end": 13.583
+   "start": 12.76,
+   "end": 12.96
   },
   {
    "text": "it",
-   "start": 13.583,
-   "end": 13.783
+   "start": 12.96,
+   "end": 13.16
   },
   {
    "text": "usually",
-   "start": 13.783,
-   "end": 14.143
+   "start": 13.16,
+   "end": 13.54
   },
   {
    "text": "stays",
-   "start": 14.143,
-   "end": 14.603
+   "start": 13.54,
+   "end": 13.98
   },
   {
    "text": "with",
-   "start": 14.603,
-   "end": 14.803
+   "start": 13.98,
+   "end": 14.2
   },
   {
    "text": "the",
-   "start": 14.803,
-   "end": 15.043
+   "start": 14.2,
+   "end": 14.44
   },
   {
    "text": "job",
-   "start": 15.043,
-   "end": 15.383
+   "start": 14.44,
+   "end": 14.74
   },
   {
    "text": "and",
-   "start": 15.383,
-   "end": 15.683
+   "start": 14.74,
+   "end": 15.06
   },
   {
    "text": "not",
-   "start": 15.683,
-   "end": 15.963
+   "start": 15.06,
+   "end": 15.34
   },
   {
    "text": "with",
-   "start": 15.963,
-   "end": 16.343
+   "start": 15.34,
+   "end": 15.72
   },
   {
    "text": "you.",
-   "start": 16.343,
-   "end": 16.663
+   "start": 15.72,
+   "end": 16.0
   },
   {
    "text": "Life",
-   "start": 16.937,
-   "end": 17.237
+   "start": 16.42,
+   "end": 16.6
   },
   {
    "text": "insurance",
-   "start": 17.237,
-   "end": 17.717
+   "start": 16.6,
+   "end": 17.04
   },
   {
    "text": "isn't",
-   "start": 17.717,
-   "end": 18.257
+   "start": 17.04,
+   "end": 17.58
   },
   {
    "text": "for",
-   "start": 18.257,
-   "end": 18.597
+   "start": 17.58,
+   "end": 17.94
   },
   {
-   "text": "you.",
-   "start": 18.597,
-   "end": 18.937
+   "text": "you,",
+   "start": 17.94,
+   "end": 18.28
   },
   {
-   "text": "It's",
-   "start": 19.017,
-   "end": 19.517
+   "text": "it's",
+   "start": 18.5,
+   "end": 18.84
   },
   {
    "text": "for",
-   "start": 19.517,
-   "end": 19.777
+   "start": 18.84,
+   "end": 19.12
   },
   {
    "text": "the",
-   "start": 19.777,
-   "end": 20.037
+   "start": 19.12,
+   "end": 19.4
   },
   {
    "text": "people",
-   "start": 20.037,
-   "end": 20.277
+   "start": 19.4,
+   "end": 19.62
   },
   {
    "text": "you",
-   "start": 20.277,
-   "end": 20.557
+   "start": 19.62,
+   "end": 19.88
   },
   {
    "text": "love.",
-   "start": 20.557,
-   "end": 20.877
+   "start": 19.88,
+   "end": 20.18
   },
   {
    "text": "A",
-   "start": 21.137,
-   "end": 21.277
+   "start": 20.68,
+   "end": 20.9
   },
   {
    "text": "million",
-   "start": 21.277,
-   "end": 21.577
+   "start": 20.9,
+   "end": 21.12
   },
   {
-   "text": "dollar",
-   "start": 21.577,
-   "end": 21.837
+   "text": "-dollar",
+   "start": 21.12,
+   "end": 21.36
   },
   {
    "text": "baby",
-   "start": 21.837,
-   "end": 22.257
+   "start": 21.36,
+   "end": 21.8
   },
   {
    "text": "starts",
-   "start": 22.257,
-   "end": 22.937
+   "start": 21.8,
+   "end": 22.48
   },
   {
    "text": "with",
-   "start": 22.937,
-   "end": 23.297
+   "start": 22.48,
+   "end": 22.84
   },
   {
    "text": "protecting",
-   "start": 23.297,
-   "end": 23.797
+   "start": 22.84,
+   "end": 23.32
   },
   {
    "text": "the",
-   "start": 23.797,
-   "end": 24.277
+   "start": 23.32,
+   "end": 23.86
   },
   {
    "text": "mom.",
-   "start": 24.277,
-   "end": 24.537
+   "start": 23.86,
+   "end": 24.06
   },
   {
    "text": "It's",
-   "start": 24.79,
-   "end": 25.09
+   "start": 24.4,
+   "end": 24.62
   },
   {
    "text": "a",
-   "start": 25.09,
-   "end": 25.21
+   "start": 24.62,
+   "end": 24.76
   },
   {
    "text": "convertible",
-   "start": 25.21,
-   "end": 25.55
+   "start": 24.76,
+   "end": 25.12
   },
   {
    "text": "term",
-   "start": 25.55,
-   "end": 25.97
+   "start": 25.12,
+   "end": 25.54
   },
   {
    "text": "policy",
-   "start": 25.97,
-   "end": 26.53
+   "start": 25.54,
+   "end": 26.08
   },
   {
    "text": "on",
-   "start": 26.53,
-   "end": 27.05
+   "start": 26.08,
+   "end": 26.58
   },
   {
-   "text": "you",
-   "start": 27.05,
-   "end": 27.39
+   "text": "you,",
+   "start": 26.58,
+   "end": 26.96
   },
   {
    "text": "with",
-   "start": 27.39,
-   "end": 27.99
+   "start": 27.26,
+   "end": 27.56
   },
   {
    "text": "living",
-   "start": 27.99,
-   "end": 28.29
+   "start": 27.56,
+   "end": 27.84
   },
   {
    "text": "benefits",
-   "start": 28.29,
-   "end": 28.85
+   "start": 27.84,
+   "end": 28.4
   },
   {
    "text": "so",
-   "start": 28.85,
-   "end": 29.49
+   "start": 28.4,
+   "end": 28.92
   },
   {
    "text": "your",
-   "start": 29.49,
-   "end": 29.71
+   "start": 28.92,
+   "end": 29.14
   },
   {
    "text": "children",
-   "start": 29.71,
-   "end": 30.09
+   "start": 29.14,
+   "end": 29.54
   },
   {
    "text": "are",
-   "start": 30.09,
-   "end": 30.67
+   "start": 29.54,
+   "end": 30.14
   },
   {
    "text": "protected.",
-   "start": 30.67,
-   "end": 31.17
+   "start": 30.14,
+   "end": 30.62
   },
   {
    "text": "Living",
-   "start": 31.447,
-   "end": 31.727
+   "start": 31.04,
+   "end": 31.22
   },
   {
    "text": "benefits",
-   "start": 31.727,
-   "end": 32.207
+   "start": 31.22,
+   "end": 31.62
   },
   {
    "text": "mean",
-   "start": 32.207,
-   "end": 32.447
+   "start": 31.62,
+   "end": 31.94
   },
   {
    "text": "that",
-   "start": 32.447,
-   "end": 32.647
+   "start": 31.94,
+   "end": 32.12
   },
   {
    "text": "this",
-   "start": 32.647,
-   "end": 32.807
+   "start": 32.12,
+   "end": 32.28
   },
   {
    "text": "policy",
-   "start": 32.807,
-   "end": 33.247
+   "start": 32.28,
+   "end": 32.72
   },
   {
    "text": "can",
-   "start": 33.247,
-   "end": 33.507
+   "start": 32.72,
+   "end": 32.96
   },
   {
    "text": "help",
-   "start": 33.507,
-   "end": 33.667
+   "start": 32.96,
+   "end": 33.16
   },
   {
    "text": "you",
-   "start": 33.667,
-   "end": 33.887
+   "start": 33.16,
+   "end": 33.36
   },
   {
    "text": "while",
-   "start": 33.887,
-   "end": 34.087
+   "start": 33.36,
+   "end": 33.54
   },
   {
    "text": "you're",
-   "start": 34.087,
-   "end": 34.347
+   "start": 33.54,
+   "end": 33.8
   },
   {
    "text": "still",
-   "start": 34.347,
-   "end": 34.647
+   "start": 33.8,
+   "end": 34.12
   },
   {
    "text": "here,",
-   "start": 34.647,
-   "end": 35.187
+   "start": 34.12,
+   "end": 34.54
   },
   {
    "text": "not",
-   "start": 35.547,
-   "end": 35.867
+   "start": 34.82,
+   "end": 35.12
   },
   {
    "text": "only",
-   "start": 35.867,
-   "end": 36.227
+   "start": 35.12,
+   "end": 35.5
   },
   {
    "text": "after.",
-   "start": 36.227,
-   "end": 36.727
+   "start": 35.5,
+   "end": 36.0
   },
   {
-   "text": "convertible",
-   "start": 36.987,
-   "end": 37.887
+   "text": "Convertible",
+   "start": 36.56,
+   "end": 36.92
   },
   {
    "text": "simply",
-   "start": 38.307,
-   "end": 38.827
+   "start": 36.92,
+   "end": 37.3
   },
   {
    "text": "means",
-   "start": 38.827,
-   "end": 39.107
+   "start": 37.3,
+   "end": 37.56
   },
   {
    "text": "you",
-   "start": 39.107,
-   "end": 39.227
+   "start": 37.56,
+   "end": 37.7
   },
   {
-   "text": "can",
-   "start": 39.227,
-   "end": 39.367
+   "text": "could",
+   "start": 37.7,
+   "end": 37.82
   },
   {
    "text": "change",
-   "start": 39.367,
-   "end": 39.607
+   "start": 37.82,
+   "end": 38.08
   },
   {
    "text": "it",
-   "start": 39.607,
-   "end": 39.747
+   "start": 38.08,
+   "end": 38.22
   },
   {
    "text": "to",
-   "start": 39.747,
-   "end": 39.867
+   "start": 38.22,
+   "end": 38.36
   },
   {
    "text": "permanent",
-   "start": 39.867,
-   "end": 40.347
+   "start": 38.36,
+   "end": 38.82
   },
   {
    "text": "coverage",
-   "start": 40.347,
-   "end": 40.847
+   "start": 38.82,
+   "end": 39.3
   },
   {
    "text": "later",
-   "start": 40.847,
-   "end": 41.567
+   "start": 39.3,
+   "end": 39.98
   },
   {
    "text": "without",
-   "start": 41.567,
-   "end": 42.167
+   "start": 39.98,
+   "end": 40.56
   },
   {
    "text": "starting",
-   "start": 42.167,
-   "end": 42.687
+   "start": 40.56,
+   "end": 41.1
   },
   {
    "text": "over.",
-   "start": 42.687,
-   "end": 43.027
+   "start": 41.1,
+   "end": 41.42
   },
   {
    "text": "The",
-   "start": 43.29,
-   "end": 43.59
+   "start": 41.98,
+   "end": 42.2
   },
   {
    "text": "best",
-   "start": 43.59,
-   "end": 43.91
+   "start": 42.2,
+   "end": 42.46
   },
   {
    "text": "time",
-   "start": 43.91,
-   "end": 44.31
+   "start": 42.46,
+   "end": 42.84
   },
   {
    "text": "to",
-   "start": 44.31,
-   "end": 44.61
+   "start": 42.84,
+   "end": 43.14
   },
   {
    "text": "protect",
-   "start": 44.61,
-   "end": 44.93
+   "start": 43.14,
+   "end": 43.46
   },
   {
    "text": "your",
-   "start": 44.93,
-   "end": 45.19
+   "start": 43.46,
+   "end": 43.72
   },
   {
    "text": "family",
-   "start": 45.19,
-   "end": 45.57
+   "start": 43.72,
+   "end": 44.12
   },
   {
    "text": "is",
-   "start": 45.57,
-   "end": 46.09
+   "start": 44.12,
+   "end": 44.62
   },
   {
    "text": "while",
-   "start": 46.09,
-   "end": 46.27
+   "start": 44.62,
+   "end": 44.82
   },
   {
    "text": "you're",
-   "start": 46.27,
-   "end": 46.51
+   "start": 44.82,
+   "end": 45.06
   },
   {
    "text": "young",
-   "start": 46.51,
-   "end": 46.83
+   "start": 45.06,
+   "end": 45.36
   },
   {
    "text": "and",
-   "start": 46.83,
-   "end": 47.43
+   "start": 45.36,
+   "end": 45.98
   },
   {
    "text": "healthy.",
-   "start": 47.43,
-   "end": 47.91
+   "start": 45.98,
+   "end": 46.36
   },
   {
    "text": "I",
-   "start": 48.17,
-   "end": 48.29
+   "start": 46.64,
+   "end": 46.76
   },
   {
    "text": "help",
-   "start": 48.29,
-   "end": 48.47
+   "start": 46.76,
+   "end": 46.94
   },
   {
    "text": "moms",
-   "start": 48.47,
-   "end": 48.81
+   "start": 46.94,
+   "end": 47.26
   },
   {
    "text": "get",
-   "start": 48.81,
-   "end": 49.01
+   "start": 47.26,
+   "end": 47.5
   },
   {
    "text": "the",
-   "start": 49.01,
-   "end": 49.19
+   "start": 47.5,
+   "end": 47.68
   },
   {
    "text": "peace",
-   "start": 49.19,
-   "end": 49.35
+   "start": 47.68,
+   "end": 47.82
   },
   {
    "text": "of",
-   "start": 49.35,
-   "end": 49.57
+   "start": 47.82,
+   "end": 48.08
   },
   {
    "text": "mind",
-   "start": 49.57,
-   "end": 49.97
+   "start": 48.08,
+   "end": 48.44
   },
   {
    "text": "that",
-   "start": 49.97,
-   "end": 50.43
+   "start": 48.44,
+   "end": 48.88
   },
   {
    "text": "comes",
-   "start": 50.43,
-   "end": 50.77
+   "start": 48.88,
+   "end": 49.24
   },
   {
    "text": "from",
-   "start": 50.77,
-   "end": 51.09
+   "start": 49.24,
+   "end": 49.6
   },
   {
    "text": "knowing",
-   "start": 51.09,
-   "end": 51.37
+   "start": 49.6,
+   "end": 49.84
   },
   {
    "text": "their",
-   "start": 51.37,
-   "end": 51.69
+   "start": 49.84,
+   "end": 50.18
   },
   {
    "text": "kids",
-   "start": 51.69,
-   "end": 52.11
+   "start": 50.18,
+   "end": 50.6
   },
   {
    "text": "are",
-   "start": 52.11,
-   "end": 52.45
+   "start": 50.6,
+   "end": 50.92
   },
   {
    "text": "protected.",
-   "start": 52.45,
-   "end": 52.91
+   "start": 50.92,
+   "end": 51.44
   },
   {
    "text": "Love",
-   "start": 53.173,
-   "end": 53.633
+   "start": 51.92,
+   "end": 52.08
   },
   {
    "text": "them",
-   "start": 53.633,
-   "end": 53.993
+   "start": 52.08,
+   "end": 52.44
   },
   {
    "text": "enough",
-   "start": 53.993,
-   "end": 54.613
+   "start": 52.44,
+   "end": 53.06
   },
   {
    "text": "to",
-   "start": 54.613,
-   "end": 54.853
+   "start": 53.06,
+   "end": 53.3
   },
   {
    "text": "plan.",
-   "start": 54.853,
-   "end": 55.113
+   "start": 53.3,
+   "end": 53.58
   },
   {
    "text": "Comment",
-   "start": 55.36,
-   "end": 55.84
+   "start": 53.98,
+   "end": 54.24
   },
   {
    "text": "the",
-   "start": 55.84,
-   "end": 56.04
+   "start": 54.24,
+   "end": 54.44
   },
   {
    "text": "word",
-   "start": 56.04,
-   "end": 56.24
+   "start": 54.44,
+   "end": 54.62
   },
   {
-   "text": "plan.",
-   "start": 56.24,
-   "end": 56.74
+   "text": "plan",
+   "start": 54.62,
+   "end": 55.06
   }
  ]
 }

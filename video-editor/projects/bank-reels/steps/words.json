@@ -1,152 +1,152 @@
 [
  {
   "text": "The",
-  "start": 0.107,
-  "end": 0.287,
+  "start": 0.14,
+  "end": 0.32,
   "line": "HOOK-08"
  },
  {
   "text": "question",
-  "start": 0.287,
-  "end": 0.547,
+  "start": 0.32,
+  "end": 0.58,
   "line": "HOOK-08"
  },
  {
   "text": "isn't",
-  "start": 0.547,
-  "end": 0.807,
+  "start": 0.58,
+  "end": 0.84,
   "line": "HOOK-08"
  },
  {
   "text": "how",
-  "start": 0.807,
-  "end": 1.087,
+  "start": 0.84,
+  "end": 1.12,
   "line": "HOOK-08"
  },
  {
   "text": "much",
-  "start": 1.087,
-  "end": 1.327,
+  "start": 1.12,
+  "end": 1.36,
   "line": "HOOK-08"
  },
  {
   "text": "you",
-  "start": 1.327,
-  "end": 1.507,
+  "start": 1.36,
+  "end": 1.54,
   "line": "HOOK-08"
  },
  {
   "text": "save,",
-  "start": 1.507,
-  "end": 1.887,
+  "start": 1.54,
+  "end": 1.92,
   "line": "HOOK-08"
  },
  {
   "text": "it's",
-  "start": 2.167,
-  "end": 2.507,
+  "start": 2.133,
+  "end": 2.473,
   "line": "HOOK-08"
  },
  {
   "text": "how",
-  "start": 2.507,
-  "end": 2.767,
+  "start": 2.473,
+  "end": 2.733,
   "line": "HOOK-08"
  },
  {
   "text": "long",
-  "start": 2.767,
-  "end": 3.107,
+  "start": 2.733,
+  "end": 3.073,
   "line": "HOOK-08"
  },
  {
   "text": "it",
-  "start": 3.107,
-  "end": 3.327,
+  "start": 3.073,
+  "end": 3.293,
   "line": "HOOK-08"
  },
  {
   "text": "will",
-  "start": 3.327,
-  "end": 3.507,
+  "start": 3.293,
+  "end": 3.473,
   "line": "HOOK-08"
  },
  {
   "text": "last.",
-  "start": 3.507,
-  "end": 3.927,
+  "start": 3.473,
+  "end": 3.893,
   "line": "HOOK-08"
  },
  {
   "text": "I'm",
-  "start": 4.197,
-  "end": 4.317,
+  "start": 4.163,
+  "end": 4.283,
   "line": "AUTH-02"
  },
  {
   "text": "a",
-  "start": 4.317,
-  "end": 4.437,
+  "start": 4.283,
+  "end": 4.403,
   "line": "AUTH-02"
  },
  {
   "text": "licensed",
-  "start": 4.437,
-  "end": 4.697,
+  "start": 4.403,
+  "end": 4.663,
   "line": "AUTH-02"
  },
  {
   "text": "fiduciary.",
-  "start": 4.697,
-  "end": 5.437,
+  "start": 4.663,
+  "end": 5.403,
   "line": "AUTH-02"
  },
  {
   "text": "Since",
-  "start": 5.69,
-  "end": 5.87,
+  "start": 5.757,
+  "end": 5.937,
   "line": "AUTH-03"
  },
  {
   "text": "2020,",
-  "start": 5.87,
-  "end": 6.35,
+  "start": 5.937,
+  "end": 6.417,
   "line": "AUTH-03"
  },
  {
   "text": "I've",
-  "start": 6.51,
-  "end": 6.85,
+  "start": 6.577,
+  "end": 6.917,
   "line": "AUTH-03"
  },
  {
   "text": "helped",
-  "start": 6.85,
-  "end": 6.99,
+  "start": 6.917,
+  "end": 7.057,
   "line": "AUTH-03"
  },
  {
   "text": "over",
-  "start": 6.99,
-  "end": 7.21,
+  "start": 7.057,
+  "end": 7.277,
   "line": "AUTH-03"
  },
  {
   "text": "200",
-  "start": 7.21,
-  "end": 7.55,
+  "start": 7.277,
+  "end": 7.617,
   "line": "AUTH-03"
  },
  {
   "text": "families",
-  "start": 7.55,
-  "end": 8.03,
+  "start": 7.617,
+  "end": 8.097,
   "line": "AUTH-03"
  },
  {
   "text": "plan",
-  "start": 8.03,
-  "end": 8.63,
+  "start": 8.097,
+  "end": 8.267,
   "line": "AUTH-03"
  },
  {
@@ -163,488 +163,482 @@
  },
  {
   "text": "Step",
-  "start": 9.39,
-  "end": 9.87,
+  "start": 9.4,
+  "end": 9.837,
   "line": "STEP-01"
  },
  {
   "text": "1.",
-  "start": 9.87,
-  "end": 10.25,
+  "start": 9.837,
+  "end": 10.217,
   "line": "STEP-01"
  },
  {
   "text": "Know",
-  "start": 10.637,
-  "end": 10.757,
+  "start": 10.603,
+  "end": 10.723,
   "line": "STEP-01"
  },
  {
   "text": "exactly",
-  "start": 10.757,
-  "end": 11.277,
+  "start": 10.723,
+  "end": 11.243,
   "line": "STEP-01"
  },
  {
   "text": "what",
-  "start": 11.277,
-  "end": 11.477,
+  "start": 11.243,
+  "end": 11.443,
   "line": "STEP-01"
  },
  {
   "text": "you",
-  "start": 11.477,
-  "end": 11.577,
+  "start": 11.443,
+  "end": 11.543,
   "line": "STEP-01"
  },
  {
   "text": "have",
-  "start": 11.577,
-  "end": 11.917,
+  "start": 11.543,
+  "end": 11.883,
   "line": "STEP-01"
  },
  {
   "text": "and",
-  "start": 11.917,
-  "end": 12.437,
+  "start": 11.883,
+  "end": 12.067,
   "line": "STEP-01"
  },
  {
   "text": "where",
-  "start": 12.437,
-  "end": 12.637,
+  "start": 12.37,
+  "end": 12.57,
   "line": "STEP-01"
  },
  {
   "text": "it",
-  "start": 12.637,
-  "end": 12.757,
+  "start": 12.57,
+  "end": 12.69,
   "line": "STEP-01"
  },
  {
   "text": "is.",
-  "start": 12.757,
-  "end": 13.397,
+  "start": 12.69,
+  "end": 13.1,
   "line": "STEP-01"
  },
  {
   "text": "Step",
-  "start": 13.67,
-  "end": 13.76,
+  "start": 13.303,
+  "end": 13.393,
   "line": "STEP-02"
  },
  {
   "text": "two,",
-  "start": 13.76,
-  "end": 14.06,
+  "start": 13.393,
+  "end": 13.693,
   "line": "STEP-02"
  },
  {
   "text": "know",
-  "start": 14.42,
-  "end": 14.56,
+  "start": 14.053,
+  "end": 14.193,
   "line": "STEP-02"
  },
  {
   "text": "exactly",
-  "start": 14.56,
-  "end": 15.14,
+  "start": 14.193,
+  "end": 14.773,
   "line": "STEP-02"
  },
  {
   "text": "what",
-  "start": 15.14,
-  "end": 15.36,
+  "start": 14.773,
+  "end": 14.993,
   "line": "STEP-02"
  },
  {
   "text": "you",
-  "start": 15.36,
-  "end": 15.5,
+  "start": 14.993,
+  "end": 15.133,
   "line": "STEP-02"
  },
  {
   "text": "need",
-  "start": 15.5,
-  "end": 15.84,
+  "start": 15.133,
+  "end": 15.473,
   "line": "STEP-02"
  },
  {
   "text": "every",
-  "start": 16.133,
-  "end": 16.493,
+  "start": 15.833,
+  "end": 16.193,
   "line": "STEP-02"
  },
  {
   "text": "month.",
-  "start": 16.493,
-  "end": 16.993,
+  "start": 16.193,
+  "end": 16.693,
   "line": "STEP-02"
  },
  {
-  "text": "Step",
-  "start": 17.217,
-  "end": 17.717,
-  "line": "STEP-03"
- },
- {
   "text": "3.",
-  "start": 17.717,
-  "end": 18.057,
+  "start": 17.15,
+  "end": 17.49,
   "line": "STEP-03"
  },
  {
   "text": "Protect",
-  "start": 18.463,
-  "end": 18.523,
+  "start": 18.03,
+  "end": 18.09,
   "line": "STEP-03"
  },
  {
   "text": "it",
-  "start": 18.523,
-  "end": 19.063,
+  "start": 18.09,
+  "end": 18.63,
   "line": "STEP-03"
  },
  {
   "text": "before",
-  "start": 19.063,
-  "end": 19.563,
+  "start": 18.63,
+  "end": 19.13,
   "line": "STEP-03"
  },
  {
   "text": "you",
-  "start": 19.563,
-  "end": 20.063,
+  "start": 19.13,
+  "end": 19.63,
   "line": "STEP-03"
  },
  {
   "text": "try",
-  "start": 20.063,
-  "end": 20.223,
+  "start": 19.63,
+  "end": 19.79,
   "line": "STEP-03"
  },
  {
   "text": "to",
-  "start": 20.223,
-  "end": 20.343,
+  "start": 19.79,
+  "end": 19.91,
   "line": "STEP-03"
  },
  {
   "text": "grow",
-  "start": 20.343,
-  "end": 20.563,
+  "start": 19.91,
+  "end": 20.13,
   "line": "STEP-03"
  },
  {
   "text": "it.",
-  "start": 20.563,
-  "end": 21.103,
+  "start": 20.13,
+  "end": 20.4,
   "line": "STEP-03"
  },
  {
   "text": "A",
-  "start": 21.373,
-  "end": 21.433,
+  "start": 20.64,
+  "end": 20.7,
   "line": "STEP-04"
  },
  {
   "text": "plan",
-  "start": 21.433,
-  "end": 21.733,
+  "start": 20.7,
+  "end": 21.0,
   "line": "STEP-04"
  },
  {
   "text": "you",
-  "start": 21.733,
-  "end": 21.893,
+  "start": 21.0,
+  "end": 21.16,
   "line": "STEP-04"
  },
  {
   "text": "understand",
-  "start": 21.893,
-  "end": 22.413,
+  "start": 21.16,
+  "end": 21.68,
   "line": "STEP-04"
  },
  {
   "text": "beats",
-  "start": 22.413,
-  "end": 23.093,
+  "start": 21.68,
+  "end": 21.933,
   "line": "STEP-04"
  },
  {
   "text": "a",
-  "start": 23.093,
-  "end": 23.293,
+  "start": 22.293,
+  "end": 22.493,
   "line": "STEP-04"
  },
  {
   "text": "plan",
-  "start": 23.293,
-  "end": 23.653,
+  "start": 22.493,
+  "end": 22.853,
   "line": "STEP-04"
  },
  {
   "text": "you",
-  "start": 23.653,
-  "end": 23.993,
+  "start": 22.853,
+  "end": 23.193,
   "line": "STEP-04"
  },
  {
   "text": "just",
-  "start": 23.993,
-  "end": 24.193,
+  "start": 23.193,
+  "end": 23.393,
   "line": "STEP-04"
  },
  {
   "text": "hope",
-  "start": 24.193,
-  "end": 24.453,
+  "start": 23.393,
+  "end": 23.653,
   "line": "STEP-04"
  },
  {
   "text": "that",
-  "start": 24.453,
-  "end": 24.753,
+  "start": 23.653,
+  "end": 23.953,
   "line": "STEP-04"
  },
  {
   "text": "works.",
-  "start": 24.753,
-  "end": 25.153,
+  "start": 23.953,
+  "end": 24.353,
   "line": "STEP-04"
  },
  {
   "text": "Taxes,",
-  "start": 25.39,
-  "end": 25.95,
+  "start": 24.367,
+  "end": 24.883,
   "line": "TRUTH-08"
  },
  {
   "text": "inflation,",
-  "start": 26.343,
-  "end": 26.763,
+  "start": 25.443,
+  "end": 25.863,
   "line": "TRUTH-08"
  },
  {
   "text": "and",
-  "start": 27.15,
-  "end": 27.19,
+  "start": 26.383,
+  "end": 26.423,
   "line": "TRUTH-08"
  },
  {
   "text": "the",
-  "start": 27.19,
-  "end": 27.35,
+  "start": 26.423,
+  "end": 26.583,
   "line": "TRUTH-08"
  },
  {
   "text": "market",
-  "start": 27.35,
-  "end": 27.67,
+  "start": 26.583,
+  "end": 26.903,
   "line": "TRUTH-08"
  },
  {
   "text": "all",
-  "start": 27.67,
-  "end": 28.31,
+  "start": 26.903,
+  "end": 27.543,
   "line": "TRUTH-08"
  },
  {
   "text": "take",
-  "start": 28.31,
-  "end": 28.59,
+  "start": 27.543,
+  "end": 27.823,
   "line": "TRUTH-08"
  },
  {
   "text": "a",
-  "start": 28.59,
-  "end": 28.77,
+  "start": 27.823,
+  "end": 28.003,
   "line": "TRUTH-08"
  },
  {
   "text": "bite.",
-  "start": 28.77,
-  "end": 28.91,
+  "start": 28.003,
+  "end": 28.143,
   "line": "TRUTH-08"
  },
  {
   "text": "You",
-  "start": 29.303,
-  "end": 29.403,
+  "start": 28.503,
+  "end": 28.603,
   "line": "TRUTH-08"
  },
  {
   "text": "need",
-  "start": 29.403,
-  "end": 29.543,
+  "start": 28.603,
+  "end": 28.743,
   "line": "TRUTH-08"
  },
  {
   "text": "a",
-  "start": 29.543,
-  "end": 29.763,
+  "start": 28.743,
+  "end": 28.963,
   "line": "TRUTH-08"
  },
  {
   "text": "plan",
-  "start": 29.763,
-  "end": 29.983,
+  "start": 28.963,
+  "end": 29.183,
   "line": "TRUTH-08"
  },
  {
   "text": "for",
-  "start": 29.983,
-  "end": 30.403,
+  "start": 29.183,
+  "end": 29.603,
   "line": "TRUTH-08"
  },
  {
   "text": "each",
-  "start": 30.403,
-  "end": 30.643,
+  "start": 29.603,
+  "end": 29.843,
   "line": "TRUTH-08"
  },
  {
   "text": "one.",
-  "start": 30.643,
-  "end": 31.063,
+  "start": 29.843,
+  "end": 30.263,
   "line": "TRUTH-08"
  },
  {
   "text": "My",
-  "start": 31.32,
-  "end": 31.6,
+  "start": 30.587,
+  "end": 30.867,
   "line": "AUTH-06"
  },
  {
   "text": "job",
-  "start": 31.6,
-  "end": 32.06,
+  "start": 30.867,
+  "end": 31.327,
   "line": "AUTH-06"
  },
  {
   "text": "is",
-  "start": 32.06,
-  "end": 32.24,
+  "start": 31.327,
+  "end": 31.507,
   "line": "AUTH-06"
  },
  {
   "text": "simple.",
-  "start": 32.24,
-  "end": 32.52,
+  "start": 31.507,
+  "end": 31.787,
   "line": "AUTH-06"
  },
  {
   "text": "Guidance,",
-  "start": 32.92,
-  "end": 33.34,
+  "start": 32.32,
+  "end": 32.74,
   "line": "AUTH-06"
  },
  {
   "text": "alignment",
-  "start": 33.74,
-  "end": 34.06,
+  "start": 33.107,
+  "end": 33.427,
   "line": "AUTH-06"
  },
  {
   "text": "and",
-  "start": 34.06,
-  "end": 34.78,
+  "start": 33.427,
+  "end": 33.667,
   "line": "AUTH-06"
  },
  {
   "text": "protection.",
-  "start": 34.78,
-  "end": 35.2,
+  "start": 34.047,
+  "end": 34.467,
   "line": "AUTH-06"
  },
  {
   "text": "Retirement",
-  "start": 35.457,
-  "end": 35.737,
+  "start": 34.757,
+  "end": 35.037,
   "line": "CLOSE-04"
  },
  {
   "text": "on",
-  "start": 35.737,
-  "end": 36.077,
+  "start": 35.037,
+  "end": 35.377,
   "line": "CLOSE-04"
  },
  {
   "text": "purpose,",
-  "start": 36.077,
-  "end": 36.437,
+  "start": 35.377,
+  "end": 35.737,
   "line": "CLOSE-04"
  },
  {
   "text": "not",
-  "start": 36.557,
-  "end": 37.117,
+  "start": 35.857,
+  "end": 36.417,
   "line": "CLOSE-04"
  },
  {
   "text": "by",
-  "start": 37.117,
-  "end": 37.577,
+  "start": 36.417,
+  "end": 36.877,
   "line": "CLOSE-04"
  },
  {
   "text": "accident.",
-  "start": 37.577,
-  "end": 37.977,
+  "start": 36.877,
+  "end": 37.277,
   "line": "CLOSE-04"
  },
  {
   "text": "Comment",
-  "start": 38.22,
-  "end": 38.44,
+  "start": 37.72,
+  "end": 37.94,
   "line": "CTA"
  },
  {
   "text": "the",
-  "start": 38.44,
-  "end": 38.66,
+  "start": 37.94,
+  "end": 38.16,
   "line": "CTA"
  },
  {
   "text": "word",
-  "start": 38.66,
-  "end": 38.84,
+  "start": 38.16,
+  "end": 38.34,
   "line": "CTA"
  },
  {
   "text": "plan,",
-  "start": 38.84,
-  "end": 39.26,
+  "start": 38.34,
+  "end": 38.76,
   "line": "CTA"
  },
  {
   "text": "and",
-  "start": 39.653,
-  "end": 39.753,
+  "start": 39.22,
+  "end": 39.32,
   "line": "CTA"
  },
  {
   "text": "let's",
-  "start": 39.753,
-  "end": 39.993,
+  "start": 39.32,
+  "end": 39.56,
   "line": "CTA"
  },
  {
   "text": "map",
-  "start": 39.993,
-  "end": 40.153,
+  "start": 39.56,
+  "end": 39.72,
   "line": "CTA"
  },
  {
   "text": "yours",
-  "start": 40.153,
-  "end": 40.333,
+  "start": 39.72,
+  "end": 39.9,
   "line": "CTA"
  },
  {
   "text": "out",
-  "start": 40.333,
-  "end": 40.593,
+  "start": 39.9,
+  "end": 40.16,
   "line": "CTA"
  }
 ]

@@ -82,6 +82,8 @@ topic page. If only a news story exists, drop the pick or label it "article only
 
 ## Hakeem's notes (append new standing instructions here, dated)
 
+
+- **2026-12-10 (standard):** bold brand title on the black-and-white cover (charcoal box, Outfit 800, sage keyword); cuts <= 0.2 s from the words.
 - **2026-12-09:** black-and-white open: footage grey at frame 0, full colour by 0.02 s, title stays in brand
   colours (fk-reel hard rule 13; `tools/title_card.py` does it, else `tools/bw_open.py`).
 

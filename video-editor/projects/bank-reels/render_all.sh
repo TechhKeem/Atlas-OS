@@ -3,7 +3,7 @@
 set -uo pipefail
 cd "$(dirname "$0")"
 T=../../tools
-declare -A TITLE=([moms]="Most Moms Forget|This One Thing" [paycheck]="Your Balance Is Not|a Paycheck" [steps]="3 Steps Before|You Retire")
+declare -A TITLE=([moms]="Most Moms *Forget*|This One Thing" [paycheck]="Your Balance Is *Not*|a Paycheck" [steps]="*3 Steps* Before|You Retire")
 for r in ${ONLY:-moms paycheck steps}; do
   (cd $r/hf && npx --yes hyperframes@0.9.86 render --sdr -o ../render.mp4 > ../render.log 2>&1) || { echo "RENDER FAIL $r"; continue; }
   cd $r

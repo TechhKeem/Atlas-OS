@@ -72,7 +72,9 @@ same shape (what we have / default edit / checklist / Hakeem's notes).
 10. **Deliver** per `CLAUDE.md`: final → Finished Reels (`<Title>.mp4`; > ~3 MB → Hakeem uploads), transcript →
     Transcripts (`<Title>.transcript.json`, application/json, no conversion).
 
-11. **Opening title at frame 0 (Hakeem, 2026-12-08).** Every post shows a title text box from the very first frame
+11. **Opening title at frame 0 (Hakeem, 2026-12-08; bold since 2026-12-10).** **2026-12-10 standard: the title is BOLD
+    brand type so it pops off the black-and-white cover: charcoal `#20252D` rounded box, white Outfit 800, one keyword in sage
+    `#8FD6AE` (mark it `*word*` in the title_card.py text); it stays in colour while the footage is grey.** Earlier look: Every post shows a title text box from the very first frame
     (on screen by 0.1 s, no fade, slide or blur entrance), so a scroller reads it before deciding to swipe. Look = his
     manual posts: **solid black box, square corners, white Outfit 300, title case, 1–2 lines, centred at chest height
     just under his chin** (box centre ~y 1330), inside the 3:4 profile-grid crop (y 240–1680) so it also shows on his
@@ -87,6 +89,13 @@ same shape (what we have / default edit / checklist / Hakeem's notes).
     `python video-editor/tools/recent_broll.py` (reads `video-editor/broll-usage.md`) and skip every key it lists; when
     the edit is finished, add the reel's row (date, title, project, clip keys) at the top of `broll-usage.md`. If the
     unused pool runs short, check Drive B Roll / Authority for new uploads first, then tell Hakeem instead of reusing.
+14. **Cut tight (Hakeem, 2026-12-10, standard).** Every cut lands at most **0.2 s before the first word / after the last
+    word** of a piece, measured on the audio (speech energy), not on whisper end times (they stretch). Pauses inside a line
+    longer than 0.4 s are squeezed to 0.2 s each side. No prolonged dead space anywhere, including into the CTA.
+15. **Voiceover Bank = voiceover first (Hakeem, 2026-12-10, standard).** The bank recordings exist mainly to be used as
+    **voiceovers** (his voice over b-roll + animations), even though they're filmed to camera. When making several reels
+    from the bank, make most of them voiceover + b-roll; talking-head cuts are the exception. Graphics and animations are
+    encouraged on every bank video (own FK animations for numbers, steps, comparisons, product explainers).
 13. **Black-and-white open (Hakeem, 2026-12-09).** Every video with an opening title starts black and white: the
     footage is grey at frame 0 and fades to full colour within 0.02 s (at 30 fps: frame 0 grey, frame 1 colour), so the
     first frames look cohesive on his Instagram grid. The title keeps its brand colours (black box/white text, charcoal

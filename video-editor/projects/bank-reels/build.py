@@ -57,6 +57,30 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join
                 os.path.join(HF, "assets/aroll.mp4"), "-map", "[a]", "-ac", "1", "-ar", "48000", os.path.join(O, "vo.wav")], check=True)
 json.dump(words, open(os.path.join(O, "words.json"), "w"), indent=1)
 
+VO = R.get("vo", False); SHOTS = []   # (start, end, lid, cam, key, opt, is_gfx)
+if VO:   # voiceover version: replace the face video with b-roll shots cut to each line (bank audio stays as it is)
+    for lid, cam, a, b in lines:
+        sh = R["shots"][lid]; f0 = round(a * FPS); f1 = round(b * FPS)
+        for j, (key, opt) in enumerate(sh):
+            s0 = (f0 + (f1 - f0) * j // len(sh)) / FPS; s1 = (f0 + (f1 - f0) * (j + 1) // len(sh)) / FPS
+            SHOTS.append((s0, s1, lid, cam, key, opt, lid in R.get("gfx", {})))
+    ins, fc = [], []
+    for i, (s0, s1, lid, cam, key, opt, g) in enumerate(SHOTS):
+        d = s1 - s0 + (HOLD + t - C0 + 0.2 if i == len(SHOTS) - 1 else 0)
+        vid = os.path.join(D, f"work/broll/{key}.mp4")
+        if os.path.exists(vid):
+            ins += ["-ss", f"{opt:.3f}", "-t", f"{d:.3f}", "-i", vid]
+            fc.append(f"[{i}:v]setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=10,trim=duration={s1 - s0:.4f},setsar=1[s{i}]")
+        else:
+            ins += ["-loop", "1", "-framerate", "30", "-t", f"{d:.3f}", "-i", os.path.join(D, f"work/broll/{key}.jpg")]
+            fc.append(f"[{i}:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920:(iw-1080)*{opt}:(ih-1920)/2,fps=30,"
+                      f"trim=duration={s1 - s0:.4f},setsar=1,format=yuv420p[s{i}]")
+    fc.append("".join(f"[s{i}]" for i in range(len(SHOTS))) + f"concat=n={len(SHOTS)}:v=1:a=0[vc]")
+    fc.append(f"[vc]tpad=stop_mode=clone:stop_duration={TOTAL - C0 + 0.1:.3f},trim=duration={TOTAL:.3f},eq=contrast=1.04:saturation=1.05,format=yuv420p[v]")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(fc), "-map", "[v]", "-an", "-r", "30", "-c:v", "libx264", "-crf", "17",
+                    "-preset", "medium", "-g", "30", "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
+                    os.path.join(HF, "assets/aroll.mp4")], check=True)
+
 # level-match the CTA splice to the bank voice (different room/mic distance)
 def lufs(path, s, d):
     r = subprocess.run(["ffmpeg", "-hide_banner", "-ss", str(s), "-t", str(d), "-i", path, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
@@ -93,6 +117,19 @@ for i0, i1 in push_run:
     a, b = lines[i0][2], lines[i1][3]; end = min(1.12, 1.0 + 0.04 * (b - a))
     cam_js.append(f'tl.set("#aroll", {{ scale: 1.0 }}, {a:.3f});')
     cam_js.append(f'tl.to("#aroll", {{ scale: {end:.3f}, duration: {b - a:.3f}, ease: "none" }}, {a:.3f});')
+if VO:   # per shot: open zoom, reflective push, snap out on the realization, gentle drift otherwise; blur + dim behind graphics
+    cam_js = []
+    for i, (s0, s1, lid, cam, key, opt, g) in enumerate(SHOTS):
+        f = '"blur(16px) brightness(0.55)"' if g else '"blur(0px) brightness(1)"'
+        cam_js.append(f'tl.set("#aroll", {{ filter: {f} }}, {s0:.3f});')
+        if cam == "open": cam_js.append(f'tl.fromTo("#aroll", {{ scale: 1.0 }}, {{ scale: 1.10, duration: {min(3.0, s1 - s0):.2f}, ease: "sine.inOut", immediateRender: true }}, {s0:.3f});')
+        elif cam == "snap" and not g: cam_js.append(f'tl.fromTo("#aroll", {{ scale: 1.16 }}, {{ scale: 1.0, duration: 0.22, ease: "power4.out", immediateRender: false }}, {s0:.3f});')
+        elif g: cam_js.append(f'tl.set("#aroll", {{ scale: 1.08 }}, {s0:.3f});')
+        elif cam == "push": cam_js.append(f'tl.fromTo("#aroll", {{ scale: 1.0 }}, {{ scale: 1.10, duration: {s1 - s0:.3f}, ease: "none", immediateRender: false }}, {s0:.3f});')
+        else:
+            a0, a1 = (1.0, 1.07) if i % 2 else (1.07, 1.0)
+            cam_js.append(f'tl.fromTo("#aroll", {{ scale: {a0} }}, {{ scale: {a1}, duration: {s1 - s0:.3f}, ease: "none", immediateRender: false }}, {s0:.3f});')
+    cam_js.append(f'tl.set("#aroll", {{ filter: "blur(0px) brightness(1)" }}, {C0 - 0.01:.3f});')
 cam_js.append(f'tl.set("#aroll", {{ scale: 1.0 }}, {C0:.3f});')
 cam_js.append(f'tl.fromTo("#aroll", {{ filter: "blur(0px)" }}, {{ filter: "blur(22px)", duration: 0.25, immediateRender: false }}, {C0:.3f});')
 
@@ -157,7 +194,7 @@ cap_css = f"""    .cap {{ position: absolute; left: 50px; right: 50px; text-alig
     .cap b {{ color: {SAGE_L}; font-weight: 800; }}"""
 caps = []
 for k, (s0, d, txt, size) in enumerate(items):
-    top = 250 if s0 < 3.0 else 1325   # top band under the hook title, then just below the chin
+    top = (1560 if VO else 250) if s0 < 3.0 else (1420 if VO else 1325)   # top band under the hook title, then just below the chin
     caps.append(f'    <div class="cap clip" id="cap{k}" data-start="{s0:.3f}" data-duration="{d:.3f}" data-track-index="0" style="top:{top}px"><span style="font-size:{size}px">{txt}</span></div>')
 add("captions", 0, C0, "\n".join(caps), "\n".join(f'    tl.fromTo("#cap{k}", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.06 }}, {s0:.3f});' for k, (s0, *_x) in enumerate(items)), cap_css, z=7)
 
@@ -178,6 +215,12 @@ for k, (l0, l1, txt) in enumerate(R["disc"]):
     a = line_t(l0)[0]; b = line_t(l1)[1]
     add(f"disc{k}", a, b - a, f'    <div style="position:absolute; left:110px; right:110px; top:90px; text-align:center"><span class="disc" id="d">{txt}</span></div>',
         '    tl.fromTo("#d", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0);', z=8)
+
+# animated FK graphics (voiceover versions): middle band, b-roll blurred behind
+for lid, build_g in R.get("gfx", {}).items():
+    a, b = line_t(lid)
+    body, js, css = build_g(lambda w, lid=lid, a=a: word_t(lid, w) - a, b - a)
+    add(f"g_{lid.replace('-', '')}", a, b - a, body, js, css, z=6)
 
 # CTA: freeze frame darkened, bold COMMENT / PLAN glass card
 d = TOTAL - C0
@@ -212,7 +255,7 @@ open(os.path.join(HF, "index.html"), "w").write(f"""<!doctype html>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="{WD}" data-height="{HT}">
-      <video id="aroll" class="clip" src="assets/aroll.mp4" data-start="0" data-duration="{TOTAL}" data-track-index="0" muted playsinline style="position:absolute; left:0; top:0; width:{WD}px; height:{HT}px; object-fit:cover; transform-origin:50% 66%; z-index:1"></video>
+      <video id="aroll" class="clip" src="assets/aroll.mp4" data-start="0" data-duration="{TOTAL}" data-track-index="0" muted playsinline style="position:absolute; left:0; top:0; width:{WD}px; height:{HT}px; object-fit:cover; transform-origin:{"50% 50%" if VO else "50% 66%"}; z-index:1"></video>
 {hosts}
     </div>
     <script>

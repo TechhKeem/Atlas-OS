@@ -67,6 +67,10 @@ how to end), ask up to 4 short questions before building; otherwise just build.
 
 ## Hakeem's notes (append new standing instructions here, dated)
 
+
+- **2026-12-10 (standard):** bold brand title on the black-and-white cover (charcoal box, Outfit 800, sage keyword);
+  cuts <= 0.2 s before/after the words (speech energy, not whisper ends); bank-built talking heads get graphics and
+  animations; but bank content defaults to voiceover reels (fk-reel hard rule 15).
 - **2026-12-09:** black-and-white open: footage grey at frame 0, full colour by 0.02 s, title stays in brand
   colours (fk-reel hard rule 13; `tools/title_card.py` does it, else `tools/bw_open.py`).
 

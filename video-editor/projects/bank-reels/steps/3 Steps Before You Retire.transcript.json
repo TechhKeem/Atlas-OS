@@ -1,546 +1,553 @@
 {
  "title": "3 Steps Before You Retire",
- "text": "The question isn't how much you save, it's how long it will last. I'm a licensed fiduciary. Since 2020, I've helped over 200 families plan their future. Step 1. Know exactly what you have and where it is. Step two, know exactly what you need every month. Step 3. Protect it before you try to grow it. A plan you understand beats a plan you just hope that works. Taxes, inflation, and the market all take a bite. You need a plan for each one. My job is simple. Guidance, alignment and protection. Retirement on purpose, not by accident. Comment the word plan, and let's map yours out",
+ "version": "v2 2026-12-10 (from the final cut)",
+ "format": "talking head",
+ "text": "The question isn't how much you save, it's how long it will last. I'm a licensed fiduciary. Since 2020, I've helped over 200 families plan their future. Step one, know exactly what you have and where it is. Step two, know exactly what you need every month. Step three, protect it before you try to grow it. A plan you understand beats a plan you just hope that works. Taxes, inflation, and the market all take a bite. You need a plan for each one. My job is simple. Guidance, alignment, and protection. Retirement on purpose, not by accident. Comment the word plan and let's map yours out today.",
  "words": [
   {
    "text": "The",
-   "start": 0.107,
-   "end": 0.287
+   "start": 0.0,
+   "end": 0.3
   },
   {
    "text": "question",
-   "start": 0.287,
-   "end": 0.547
+   "start": 0.3,
+   "end": 0.6
   },
   {
    "text": "isn't",
-   "start": 0.547,
-   "end": 0.807
+   "start": 0.6,
+   "end": 0.94
   },
   {
    "text": "how",
-   "start": 0.807,
-   "end": 1.087
+   "start": 0.94,
+   "end": 1.14
   },
   {
    "text": "much",
-   "start": 1.087,
-   "end": 1.327
+   "start": 1.14,
+   "end": 1.36
   },
   {
    "text": "you",
-   "start": 1.327,
-   "end": 1.507
+   "start": 1.36,
+   "end": 1.56
   },
   {
    "text": "save,",
-   "start": 1.507,
-   "end": 1.887
+   "start": 1.56,
+   "end": 1.88
   },
   {
    "text": "it's",
-   "start": 2.167,
-   "end": 2.507
+   "start": 2.08,
+   "end": 2.52
   },
   {
    "text": "how",
-   "start": 2.507,
-   "end": 2.767
+   "start": 2.52,
+   "end": 2.74
   },
   {
    "text": "long",
-   "start": 2.767,
-   "end": 3.107
+   "start": 2.74,
+   "end": 3.08
   },
   {
    "text": "it",
-   "start": 3.107,
-   "end": 3.327
+   "start": 3.08,
+   "end": 3.32
   },
   {
    "text": "will",
-   "start": 3.327,
-   "end": 3.507
+   "start": 3.32,
+   "end": 3.48
   },
   {
    "text": "last.",
-   "start": 3.507,
-   "end": 3.927
+   "start": 3.48,
+   "end": 3.9
   },
   {
    "text": "I'm",
-   "start": 4.197,
-   "end": 4.317
+   "start": 4.22,
+   "end": 4.32
   },
   {
    "text": "a",
-   "start": 4.317,
-   "end": 4.437
+   "start": 4.32,
+   "end": 4.42
   },
   {
    "text": "licensed",
-   "start": 4.437,
-   "end": 4.697
+   "start": 4.42,
+   "end": 4.68
   },
   {
    "text": "fiduciary.",
-   "start": 4.697,
-   "end": 5.437
+   "start": 4.68,
+   "end": 5.44
   },
   {
    "text": "Since",
-   "start": 5.69,
-   "end": 5.87
+   "start": 5.8,
+   "end": 5.96
   },
   {
    "text": "2020,",
-   "start": 5.87,
-   "end": 6.35
+   "start": 5.96,
+   "end": 6.44
   },
   {
    "text": "I've",
-   "start": 6.51,
-   "end": 6.85
+   "start": 6.58,
+   "end": 6.92
   },
   {
    "text": "helped",
-   "start": 6.85,
-   "end": 6.99
+   "start": 6.92,
+   "end": 7.08
   },
   {
    "text": "over",
-   "start": 6.99,
-   "end": 7.21
+   "start": 7.08,
+   "end": 7.3
   },
   {
    "text": "200",
-   "start": 7.21,
-   "end": 7.55
+   "start": 7.3,
+   "end": 7.58
   },
   {
    "text": "families",
-   "start": 7.55,
-   "end": 8.03
+   "start": 7.58,
+   "end": 8.1
   },
   {
    "text": "plan",
-   "start": 8.03,
-   "end": 8.63
+   "start": 8.1,
+   "end": 8.64
   },
   {
    "text": "their",
-   "start": 8.63,
-   "end": 8.83
+   "start": 8.64,
+   "end": 8.84
   },
   {
    "text": "future.",
-   "start": 8.83,
-   "end": 9.13
+   "start": 8.84,
+   "end": 9.2
   },
   {
    "text": "Step",
-   "start": 9.39,
-   "end": 9.87
+   "start": 9.76,
+   "end": 9.86
   },
   {
-   "text": "1.",
-   "start": 9.87,
-   "end": 10.25
-  },
-  {
-   "text": "Know",
-   "start": 10.637,
-   "end": 10.757
-  },
-  {
-   "text": "exactly",
-   "start": 10.757,
-   "end": 11.277
-  },
-  {
-   "text": "what",
-   "start": 11.277,
-   "end": 11.477
-  },
-  {
-   "text": "you",
-   "start": 11.477,
-   "end": 11.577
-  },
-  {
-   "text": "have",
-   "start": 11.577,
-   "end": 11.917
-  },
-  {
-   "text": "and",
-   "start": 11.917,
-   "end": 12.437
-  },
-  {
-   "text": "where",
-   "start": 12.437,
-   "end": 12.637
-  },
-  {
-   "text": "it",
-   "start": 12.637,
-   "end": 12.757
-  },
-  {
-   "text": "is.",
-   "start": 12.757,
-   "end": 13.397
-  },
-  {
-   "text": "Step",
-   "start": 13.67,
-   "end": 13.76
-  },
-  {
-   "text": "two,",
-   "start": 13.76,
-   "end": 14.06
+   "text": "one,",
+   "start": 9.86,
+   "end": 10.2
   },
   {
    "text": "know",
-   "start": 14.42,
-   "end": 14.56
+   "start": 10.6,
+   "end": 10.74
   },
   {
    "text": "exactly",
-   "start": 14.56,
-   "end": 15.14
+   "start": 10.74,
+   "end": 11.24
   },
   {
    "text": "what",
-   "start": 15.14,
-   "end": 15.36
+   "start": 11.24,
+   "end": 11.44
   },
   {
    "text": "you",
-   "start": 15.36,
-   "end": 15.5
+   "start": 11.44,
+   "end": 11.56
   },
   {
-   "text": "need",
-   "start": 15.5,
-   "end": 15.84
+   "text": "have",
+   "start": 11.56,
+   "end": 11.94
   },
   {
-   "text": "every",
-   "start": 16.133,
-   "end": 16.493
+   "text": "and",
+   "start": 11.94,
+   "end": 12.38
   },
   {
-   "text": "month.",
-   "start": 16.493,
-   "end": 16.993
-  },
-  {
-   "text": "Step",
-   "start": 17.217,
-   "end": 17.717
-  },
-  {
-   "text": "3.",
-   "start": 17.717,
-   "end": 18.057
-  },
-  {
-   "text": "Protect",
-   "start": 18.463,
-   "end": 18.523
+   "text": "where",
+   "start": 12.38,
+   "end": 12.58
   },
   {
    "text": "it",
-   "start": 18.523,
-   "end": 19.063
+   "start": 12.58,
+   "end": 12.72
   },
   {
-   "text": "before",
-   "start": 19.063,
-   "end": 19.563
+   "text": "is.",
+   "start": 12.72,
+   "end": 13.06
   },
   {
-   "text": "you",
-   "start": 19.563,
-   "end": 20.063
+   "text": "Step",
+   "start": 13.14,
+   "end": 13.42
   },
   {
-   "text": "try",
-   "start": 20.063,
-   "end": 20.223
+   "text": "two,",
+   "start": 13.42,
+   "end": 13.72
   },
   {
-   "text": "to",
-   "start": 20.223,
-   "end": 20.343
+   "text": "know",
+   "start": 14.06,
+   "end": 14.22
   },
   {
-   "text": "grow",
-   "start": 20.343,
-   "end": 20.563
+   "text": "exactly",
+   "start": 14.22,
+   "end": 14.78
   },
   {
-   "text": "it.",
-   "start": 20.563,
-   "end": 21.103
-  },
-  {
-   "text": "A",
-   "start": 21.373,
-   "end": 21.433
-  },
-  {
-   "text": "plan",
-   "start": 21.433,
-   "end": 21.733
+   "text": "what",
+   "start": 14.78,
+   "end": 15.0
   },
   {
    "text": "you",
-   "start": 21.733,
-   "end": 21.893
-  },
-  {
-   "text": "understand",
-   "start": 21.893,
-   "end": 22.413
-  },
-  {
-   "text": "beats",
-   "start": 22.413,
-   "end": 23.093
-  },
-  {
-   "text": "a",
-   "start": 23.093,
-   "end": 23.293
-  },
-  {
-   "text": "plan",
-   "start": 23.293,
-   "end": 23.653
-  },
-  {
-   "text": "you",
-   "start": 23.653,
-   "end": 23.993
-  },
-  {
-   "text": "just",
-   "start": 23.993,
-   "end": 24.193
-  },
-  {
-   "text": "hope",
-   "start": 24.193,
-   "end": 24.453
-  },
-  {
-   "text": "that",
-   "start": 24.453,
-   "end": 24.753
-  },
-  {
-   "text": "works.",
-   "start": 24.753,
-   "end": 25.153
-  },
-  {
-   "text": "Taxes,",
-   "start": 25.39,
-   "end": 25.95
-  },
-  {
-   "text": "inflation,",
-   "start": 26.343,
-   "end": 26.763
-  },
-  {
-   "text": "and",
-   "start": 27.15,
-   "end": 27.19
-  },
-  {
-   "text": "the",
-   "start": 27.19,
-   "end": 27.35
-  },
-  {
-   "text": "market",
-   "start": 27.35,
-   "end": 27.67
-  },
-  {
-   "text": "all",
-   "start": 27.67,
-   "end": 28.31
-  },
-  {
-   "text": "take",
-   "start": 28.31,
-   "end": 28.59
-  },
-  {
-   "text": "a",
-   "start": 28.59,
-   "end": 28.77
-  },
-  {
-   "text": "bite.",
-   "start": 28.77,
-   "end": 28.91
-  },
-  {
-   "text": "You",
-   "start": 29.303,
-   "end": 29.403
+   "start": 15.0,
+   "end": 15.14
   },
   {
    "text": "need",
-   "start": 29.403,
-   "end": 29.543
+   "start": 15.14,
+   "end": 15.46
   },
   {
-   "text": "a",
-   "start": 29.543,
-   "end": 29.763
+   "text": "every",
+   "start": 15.46,
+   "end": 16.2
+  },
+  {
+   "text": "month.",
+   "start": 16.2,
+   "end": 16.74
+  },
+  {
+   "text": "Step",
+   "start": 17.04,
+   "end": 17.2
+  },
+  {
+   "text": "three,",
+   "start": 17.2,
+   "end": 17.48
+  },
+  {
+   "text": "protect",
+   "start": 17.88,
+   "end": 18.16
+  },
+  {
+   "text": "it",
+   "start": 18.16,
+   "end": 18.72
+  },
+  {
+   "text": "before",
+   "start": 18.72,
+   "end": 19.14
+  },
+  {
+   "text": "you",
+   "start": 19.14,
+   "end": 19.64
+  },
+  {
+   "text": "try",
+   "start": 19.64,
+   "end": 19.8
+  },
+  {
+   "text": "to",
+   "start": 19.8,
+   "end": 19.92
+  },
+  {
+   "text": "grow",
+   "start": 19.92,
+   "end": 20.14
+  },
+  {
+   "text": "it.",
+   "start": 20.14,
+   "end": 20.38
+  },
+  {
+   "text": "A",
+   "start": 20.62,
+   "end": 20.76
   },
   {
    "text": "plan",
-   "start": 29.763,
-   "end": 29.983
+   "start": 20.76,
+   "end": 21.02
   },
   {
-   "text": "for",
-   "start": 29.983,
-   "end": 30.403
+   "text": "you",
+   "start": 21.02,
+   "end": 21.18
   },
   {
-   "text": "each",
-   "start": 30.403,
-   "end": 30.643
+   "text": "understand",
+   "start": 21.18,
+   "end": 21.7
   },
   {
-   "text": "one.",
-   "start": 30.643,
-   "end": 31.063
+   "text": "beats",
+   "start": 21.7,
+   "end": 22.28
   },
   {
-   "text": "My",
-   "start": 31.32,
-   "end": 31.6
+   "text": "a",
+   "start": 22.28,
+   "end": 22.5
   },
   {
-   "text": "job",
-   "start": 31.6,
-   "end": 32.06
+   "text": "plan",
+   "start": 22.5,
+   "end": 22.84
   },
   {
-   "text": "is",
-   "start": 32.06,
-   "end": 32.24
+   "text": "you",
+   "start": 22.84,
+   "end": 23.22
   },
   {
-   "text": "simple.",
-   "start": 32.24,
-   "end": 32.52
+   "text": "just",
+   "start": 23.22,
+   "end": 23.4
   },
   {
-   "text": "Guidance,",
-   "start": 32.92,
-   "end": 33.34
+   "text": "hope",
+   "start": 23.4,
+   "end": 23.68
   },
   {
-   "text": "alignment",
-   "start": 33.74,
-   "end": 34.06
+   "text": "that",
+   "start": 23.68,
+   "end": 23.94
+  },
+  {
+   "text": "works.",
+   "start": 23.94,
+   "end": 24.32
+  },
+  {
+   "text": "Taxes,",
+   "start": 24.32,
+   "end": 24.96
+  },
+  {
+   "text": "inflation,",
+   "start": 25.44,
+   "end": 25.9
   },
   {
    "text": "and",
-   "start": 34.06,
-   "end": 34.78
-  },
-  {
-   "text": "protection.",
-   "start": 34.78,
-   "end": 35.2
-  },
-  {
-   "text": "Retirement",
-   "start": 35.457,
-   "end": 35.737
-  },
-  {
-   "text": "on",
-   "start": 35.737,
-   "end": 36.077
-  },
-  {
-   "text": "purpose,",
-   "start": 36.077,
-   "end": 36.437
-  },
-  {
-   "text": "not",
-   "start": 36.557,
-   "end": 37.117
-  },
-  {
-   "text": "by",
-   "start": 37.117,
-   "end": 37.577
-  },
-  {
-   "text": "accident.",
-   "start": 37.577,
-   "end": 37.977
-  },
-  {
-   "text": "Comment",
-   "start": 38.22,
-   "end": 38.44
+   "start": 26.22,
+   "end": 26.44
   },
   {
    "text": "the",
-   "start": 38.44,
-   "end": 38.66
+   "start": 26.44,
+   "end": 26.56
   },
   {
-   "text": "word",
-   "start": 38.66,
-   "end": 38.84
+   "text": "market",
+   "start": 26.56,
+   "end": 26.92
   },
   {
-   "text": "plan,",
-   "start": 38.84,
-   "end": 39.26
+   "text": "all",
+   "start": 26.92,
+   "end": 27.54
+  },
+  {
+   "text": "take",
+   "start": 27.54,
+   "end": 27.84
+  },
+  {
+   "text": "a",
+   "start": 27.84,
+   "end": 28.02
+  },
+  {
+   "text": "bite.",
+   "start": 28.02,
+   "end": 28.16
+  },
+  {
+   "text": "You",
+   "start": 28.58,
+   "end": 28.62
+  },
+  {
+   "text": "need",
+   "start": 28.62,
+   "end": 28.76
+  },
+  {
+   "text": "a",
+   "start": 28.76,
+   "end": 28.96
+  },
+  {
+   "text": "plan",
+   "start": 28.96,
+   "end": 29.18
+  },
+  {
+   "text": "for",
+   "start": 29.18,
+   "end": 29.58
+  },
+  {
+   "text": "each",
+   "start": 29.58,
+   "end": 29.86
+  },
+  {
+   "text": "one.",
+   "start": 29.86,
+   "end": 30.26
+  },
+  {
+   "text": "My",
+   "start": 30.68,
+   "end": 30.9
+  },
+  {
+   "text": "job",
+   "start": 30.9,
+   "end": 31.34
+  },
+  {
+   "text": "is",
+   "start": 31.34,
+   "end": 31.52
+  },
+  {
+   "text": "simple.",
+   "start": 31.52,
+   "end": 31.8
+  },
+  {
+   "text": "Guidance,",
+   "start": 32.32,
+   "end": 32.76
+  },
+  {
+   "text": "alignment,",
+   "start": 33.06,
+   "end": 33.44
   },
   {
    "text": "and",
-   "start": 39.653,
-   "end": 39.753
+   "start": 33.94,
+   "end": 34.06
+  },
+  {
+   "text": "protection.",
+   "start": 34.06,
+   "end": 34.48
+  },
+  {
+   "text": "Retirement",
+   "start": 34.92,
+   "end": 35.18
+  },
+  {
+   "text": "on",
+   "start": 35.18,
+   "end": 35.36
+  },
+  {
+   "text": "purpose,",
+   "start": 35.36,
+   "end": 35.74
+  },
+  {
+   "text": "not",
+   "start": 36.08,
+   "end": 36.44
+  },
+  {
+   "text": "by",
+   "start": 36.44,
+   "end": 36.88
+  },
+  {
+   "text": "accident.",
+   "start": 36.88,
+   "end": 37.3
+  },
+  {
+   "text": "Comment",
+   "start": 37.74,
+   "end": 37.96
+  },
+  {
+   "text": "the",
+   "start": 37.96,
+   "end": 38.16
+  },
+  {
+   "text": "word",
+   "start": 38.16,
+   "end": 38.36
+  },
+  {
+   "text": "plan",
+   "start": 38.36,
+   "end": 38.78
+  },
+  {
+   "text": "and",
+   "start": 38.78,
+   "end": 39.3
   },
   {
    "text": "let's",
-   "start": 39.753,
-   "end": 39.993
+   "start": 39.3,
+   "end": 39.52
   },
   {
    "text": "map",
-   "start": 39.993,
-   "end": 40.153
+   "start": 39.52,
+   "end": 39.72
   },
   {
    "text": "yours",
-   "start": 40.153,
-   "end": 40.333
+   "start": 39.72,
+   "end": 39.94
   },
   {
    "text": "out",
-   "start": 40.333,
-   "end": 40.593
+   "start": 39.94,
+   "end": 40.18
+  },
+  {
+   "text": "today.",
+   "start": 40.18,
+   "end": 40.42
   }
  ]
 }
