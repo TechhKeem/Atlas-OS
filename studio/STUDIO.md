@@ -92,7 +92,12 @@ use them in voiceover-broll reels.
    weekly insights, with their style and topic. Make this reel more like the top ones (the kind of hook, topic and
    pace), without copying their words.
 
-4. **Pick a fresh angle.** Before choosing the hook, look at the titles of earlier studio reels in
+4. **Rotate the main topic across the last 25 reels** (Hakeem, 2026-12-10). `spec.avoid` lists the titles of the last
+   25 reels, newest first. This reel's main topic (what it is about, e.g. "the FERS supplement", "we insure mom") must not
+   be one of theirs. Reusing and stitching his old voiceover lines into a new script is fine and encouraged; only the
+   topic must change. Pass `--transcript` with every reel.
+
+5. **Pick a fresh angle.** Before choosing the hook, look at the titles of earlier studio reels in
    `video-editor/projects/studio/*/edit/project.md` and avoid repeats.
    - Topic meanings:
      - `retirement`: can I retire, the paycheck, Social Security
@@ -107,11 +112,11 @@ use them in voiceover-broll reels.
      - `wealth-building`
    - Use only the approved proof lines from `fk-reel`. Hypothetical numbers carry the disclaimer.
 
-5. **Build it.** Make the project in `video-editor/projects/studio/<jobId>/`, following the pipeline in `fk-reel` §7.
+6. **Build it.** Make the project in `video-editor/projects/studio/<jobId>/`, following the pipeline in `fk-reel` §7.
    - Look at your snapshot frames; it ships only if it passes the skill's checklist.
    - Length is 20–45 s (motivational 7–15 s), 1080×1920.
 
-6. **Report it.**
+7. **Report it.**
 
    ```bash
    node studio/studio.mjs done <jobId> --files video-editor/projects/studio/<jobId>/edit/final.mp4 \
