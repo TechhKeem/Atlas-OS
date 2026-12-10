@@ -110,5 +110,112 @@ def build(name):
     print("wrote", out)
 
 
+# ---- 2026-12-10 standard (Hakeem): split-black open, acronym ~80% of the frame, words one at a time ----
+OPEN0, OPEN1 = 0.25, 1.55      # black doors (left/right halves) slide apart, revealing the footage little by little
+W0, W_END = 1.15, 4.6          # first word appears / last word appears; then the full acronym holds to the end
+TINT = "drawbox=x=0:y=0:w=iw:h=ih:color=black@0.30:t=fill"   # 30% black tint over the footage (2026-12-10)
+NEW = {"faith", "money", "belief", "power", "purpose"}
+
+
+def build2(name):
+    c = REELS[name]; words = c["words"]
+    parts = []
+    for k, (key, ss, dur, *z) in enumerate(c["shots"]):
+        o = os.path.join(W, f"{name}_{k}.mp4"); prep_shot(key, ss, dur, o, *z); parts.append(o)
+    lst = os.path.join(W, f"{name}.txt"); open(lst, "w").write("".join(f"file '{p}'\n" for p in parts))
+    pre = os.path.join(W, f"{name}2")
+    run(["node", os.path.join(D, "overlay2.js"), pre, *words])
+    mus = os.path.join(W, "music.wav"); music(mus); gain = loudnorm_gain(mus)
+    n = len(words); step = (W_END - W0) / max(1, n - 1)
+    ins = ["-f", "concat", "-safe", "0", "-i", lst, "-i", mus]
+    layers = [f"{pre}_scrim.png"] + [f"{pre}_w{k}.png" for k in range(n)] + [f"{pre}_init.png"]
+    for L in layers: ins += ["-loop", "1", "-t", str(DUR), "-framerate", "30", "-i", L]
+    ease = lambda T0, T1: f"(1-cos(PI*min(1,max(0,(t-{T0})/{T1 - T0}))))/2"
+    fc = [f"[0:v]{TINT}[d]"]
+    # scrim fades in with the doors; words fade in one at a time (0.18 s each)
+    fc.append(f"[2:v]format=rgba,fade=t=in:st={OPEN0}:d=0.6:alpha=1[l0]")
+    cur = "d"; idx = 0
+    fc.append(f"[{cur}][l0]overlay=0:0[o0]"); cur = "o0"
+    for k in range(n):
+        t = W0 + k * step
+        fc.append(f"[{3 + k}:v]format=rgba,fade=t=in:st={t:.3f}:d=0.18:alpha=1[w{k}]")
+        fc.append(f"[{cur}][w{k}]overlay=0:0[o{k + 1}]"); cur = f"o{k + 1}"
+    # black doors: two half-frame panels that slide out left and right
+    fc.append(f"color=c=black:s=540x1920:r=30:d={DUR}[dl];color=c=black:s=540x1920:r=30:d={DUR}[dr]")
+    fc.append(f"[{cur}][dl]overlay=x='-540*{ease(OPEN0, OPEN1)}':y=0[dd];[dd][dr]overlay=x='540+540*{ease(OPEN0, OPEN1)}':y=0[ee]")
+    # sage initials sit on top of everything from frame 0 (the hidden word reads on the black cover)
+    fc.append(f"[ee][{3 + n}:v]overlay=0:0,format=yuv420p[v]")
+    fc.append(f"[1:a]volume={gain:.2f}dB,alimiter=limit=0.84:level=false[a]")
+    out = os.path.join(D, "out", f"{name}.mp4")
+    run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]", "-t", str(DUR),
+         "-c:v", "libx264", "-crf", "18", "-preset", "slow", "-g", "30", "-pix_fmt", "yuv420p", "-color_primaries", "bt709",
+         "-color_trc", "bt709", "-colorspace", "bt709", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out])
+    print("wrote", out)
+
+# ---- v3: Hakeem's posted LEGACY acronym is the model (2026-12-10) ----
+DUR3 = 8.0
+STEP3 = 1.0          # one line per second, hard cut, line 1 on screen from frame 0
+OPEN3 = 3.8          # window opens from the first word out to the full frame (linear), like LEGACY
+SHOTS3 = {           # 8 s versions of the v1/v2 shot lists (same clips, same in-points)
+    "faith":   [("IMG_3172", 0.5, 5.2), ("667FF3E9", 0.1, 2.8)],
+    "money":   [("IMG_8837", 0.2, 5.2), ("a410c7cc", 1.0, 2.8)],
+    "belief":  [("IMG_0641", 0.3, 4.2), ("IMG_5659", 1.0, 3.8)],
+    "power":   [("cb891ef8", 0.0, 4.8), ("copy_E643F530", 2.5, 3.2)],
+    "purpose": [("IMG_8829", 0.2, 5.2), ("IMG_2191", 0.5, 2.8)],
+}
+
+
+def build3(name):
+    import json
+    c = REELS[name]; words = c["words"]; n = len(words)
+    parts = []
+    for k, (key, ss, dur, *z) in enumerate(SHOTS3[name]):
+        o = os.path.join(W, f"{name}_3_{k}.mp4"); prep_shot(key, ss, dur, o, *z); parts.append(o)
+    lst = os.path.join(W, f"{name}3.txt"); open(lst, "w").write("".join(f"file '{p}'\n" for p in parts))
+    pre = os.path.join(W, f"{name}3")
+    info = json.loads(subprocess.run(["node", os.path.join(D, "overlay3.js"), pre, *words], check=True,
+                                     capture_output=True, text=True).stdout.strip().splitlines()[-1])
+    x0, y0, x1, y1 = info["box"]; x0 -= 4; x1 += 24
+    mus = os.path.join(W, "music8.wav"); music8(mus); gain = loudnorm_gain(mus)
+    ins = ["-f", "concat", "-safe", "0", "-i", lst, "-i", mus]
+    for k in range(n): ins += ["-loop", "1", "-t", str(DUR3), "-framerate", "30", "-i", f"{pre}_l{k}.png"]
+    p = f"min(1,T/{OPEN3})"
+    # black frame with a window that grows from the first word's box to the full frame
+    top, bot = f"{y0}*(1-{p})", f"{y1}+{1920 - y1}*{p}"
+    left, right = f"{x0}*(1-{p})", f"{x1}+{1080 - x1}*{p}"
+    win = f"between(X,{left},{right})*between(Y,{top},{bot})"
+    fc = [f"[0:v]{TINT},hue=s=0:enable='lt(t,0.034)',format=rgba[f]",
+          f"color=c=black:s=1080x1920:r=30:d={DUR3},format=gray,geq=lum='255*{win}'[m]",
+          "[f][m]alphamerge[fa]",
+          f"color=c=black:s=1080x1920:r=30:d={DUR3}[bk]",
+          "[bk][fa]overlay=0:0:shortest=1[d]"]
+    cur = "d"
+    for k in range(n):
+        t = k * STEP3
+        fc.append(f"[{cur}][{2 + k}:v]overlay=0:0:enable='gte(t,{t:.3f})'[o{k}]"); cur = f"o{k}"
+    fc.append(f"[{cur}]format=yuv420p[v]")
+    fc.append(f"[1:a]volume={gain:.2f}dB,alimiter=limit=0.84:level=false[a]")
+    out = os.path.join(D, "out", f"{name}.mp4")
+    run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]", "-t", str(DUR3),
+         "-c:v", "libx264", "-crf", "18", "-preset", "slow", "-g", "30", "-pix_fmt", "yuv420p", "-color_primaries", "bt709",
+         "-color_trc", "bt709", "-colorspace", "bt709", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out])
+    print("wrote", out, info)
+
+
+def music8(out):
+    if os.path.exists(out): return
+    raw = os.path.join(W, "piano_raw8.wav")
+    run([sys.executable, os.path.join(TOOLS, "soft_piano.py"), raw, str(DUR3 + 2), "72"])
+    run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-af",
+         f"lowpass=f=5200,aecho=0.8:0.6:60|120:0.25|0.15,afade=t=in:d=0.15,afade=t=out:st={DUR3-0.8}:d=0.8,atrim=0:{DUR3}",
+         out])
+
+
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["--v3"]:
+        for n in (sys.argv[2:] or sorted(NEW)): build3(n)
+        sys.exit()
+    if sys.argv[1:2] == ["--v2"]:
+        for n in (sys.argv[2:] or sorted(NEW)): build2(n)
+        sys.exit()
     for n in (sys.argv[1:] or REELS): build(n)

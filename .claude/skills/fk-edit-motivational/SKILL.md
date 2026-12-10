@@ -14,7 +14,7 @@ from his wording; extra instructions for one edit go on top.
 |---|---|---|---|
 | A. Bold lines | "Paycheck Stops" (12 s) | `video-editor/projects/inspire-reel/edit/build_hf.py` | Theatrical music, lines that show separately; then **use clips not used before**; then **bold text centred across the width** |
 | B. Quote | "Retirement Is A Number" (10.6 s) | `video-editor/projects/quote-reel/edit/build_hf.py` | Modelled on his "Text on Screen" reel, which did great |
-| C. Acronym | PROTECTION / RETIRE / ABUNDANCE (7 s) | `video-editor/projects/acronym-reels/build.py` + `overlay.js` | Modelled on "Acronym", his #1 reel (11.2K views, ~8.6 plays per viewer); **dim the footage**, **text centred at the original size, may cover the face**, **never use the hidden word in its own lines** |
+| C. Acronym | LEGACY (his own post, 2026-12-10) is the model; FAITH / MONEY / BELIEF / POWER / PURPOSE (8 s) | `video-editor/projects/acronym-reels/build.py --v3` + `overlay3.js` | **Styled like his LEGACY / "Habits" (WEALTH) acronym**: left-aligned stack, sage initials in a fixed column; see the 2026-12-10 acronym note below. **Never use the hidden word in its own lines** |
 | D. "btw" stack | (template, 2026-12-10) | to build: copy `acronym-reels` (overlay.js text block) | Ref `refs/D-btw-stack.png` (160K likes): one run-on sentence that starts "btw", 2–3 words per line, ~12 lines |
 | E. Question + reply rule | (template, 2026-12-10) | same | Ref `refs/E-question-prompt.png` (3.2K comments on 1.8K likes): "From X to X / How are you right now? / \"Using GIFs only\"" |
 | F. Volume list | (template, 2026-12-10) | same | Ref `refs/F-volume-list.png` (14K saves, 9K shares): "<name> did <big number>. you saw <small number>." ×4–5, then a 2-line payoff |
@@ -83,6 +83,14 @@ black-and-white first frame. Write the words for his audience (money, family, fa
 
 ## Hakeem's notes (append new standing instructions here, dated)
 
+- **2026-12-10 (standard, acronym reels):** style every acronym like his posted LEGACY acronym (reference copy:
+  `video-editor/projects/reference-examples/legacy-posted.mp4`):
+  1. **Split black open:** frame 0 is black except a window around the first word; the window grows out to the full
+     frame over ~3.8 s, showing the video little by little (frame 0 footage in black and white).
+  2. **Acronym ~80% of the frame:** left-aligned stack at x 140, longest line ~800 px wide, vertically centred;
+     Outfit 600 white words, sage `#5CA581` initials in a fixed column, soft charcoal shadow.
+  3. **One word at a time:** line 1 on screen from frame 0, then one new line every 1.0 s (hard cut).
+  4. **30% black tint** over the footage (no curves dim). 8 s total, soft piano, no voice.
 
 - **2026-12-10 (standard):** when a separate title box is used, it is the bold brand title (charcoal box, Outfit 800, sage keyword).
 - **2026-12-09:** black-and-white open: footage grey at frame 0, full colour by 0.02 s, title stays in brand
