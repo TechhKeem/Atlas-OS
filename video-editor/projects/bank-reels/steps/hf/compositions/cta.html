@@ -1,0 +1,27 @@
+<template>
+  <style>
+    @font-face { font-family: 'Outfit'; font-weight: 800; src: url('assets/fonts/outfit-latin-800-normal.woff2') format('woff2'); }
+    #root { position: absolute; inset: 0; font-family: 'Outfit', sans-serif; color: #FFFFFF; }
+    .glass { background: linear-gradient(140deg, rgba(92,165,129,0.92), rgba(32,37,45,0.95)); border: 2px solid rgba(255,255,255,0.36); backdrop-filter: blur(20px); border-radius: 34px; box-shadow: 0 20px 50px rgba(0,0,0,0.35); }
+    .disc { font-weight: 400; font-size: 28px; line-height: 1.3; color: rgba(255,255,255,0.92); display: inline-block; background: rgba(32,37,45,0.82); padding: 8px 16px; border-radius: 12px; }
+
+  </style>
+  <div id="root" data-composition-id="cta" data-width="1080" data-height="1920">
+    <div id="dim" style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(32,37,45,0.86) 0%, rgba(32,37,45,0.55) 55%, rgba(32,37,45,0.86) 100%)"></div>
+    <div id="card" class="glass" style="position:absolute; left:90px; right:90px; top:330px; padding:48px 40px 44px; text-align:center">
+      <div style="font-weight:600; font-size:32px; letter-spacing:0.16em; color:#8FD6AE">WHICH STEP ARE YOU ON?</div>
+      <div style="font-weight:800; font-size:96px; line-height:1; margin-top:26px">COMMENT</div>
+      <div style="font-weight:800; font-size:230px; line-height:0.95; color:#8FD6AE; -webkit-text-stroke: 3px #20252D; paint-order: stroke fill">PLAN</div>
+      <div style="font-weight:400; font-size:36px; margin-top:22px">for my free retirement quiz</div>
+      <div style="font-weight:600; font-size:34px; margin-top:8px; color:#8FD6AE">hello.financekeem.com</div>
+    </div>
+    <div style="position:absolute; left:110px; right:110px; top:1120px; text-align:center"><span class="disc" id="cd">For educational purposes only. Not investment, tax or legal advice. Insurance products are subject to underwriting.</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#dim", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0);
+    tl.fromTo("#card", { opacity: 0, scale: 0.9, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(1.7)" }, 0.05);
+    tl.fromTo("#cd", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.3);
+    window.__timelines["cta"] = tl;
+  </script>
+</template>

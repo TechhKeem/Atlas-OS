@@ -1,0 +1,7 @@
+video-editor/projects/bank-reels/raw/
+video-editor/projects/bank-reels/work/seg/
+video-editor/projects/bank-reels/*/snaps/
+video-editor/projects/bank-reels/*/hf/assets/
+video-editor/projects/bank-reels/*.log
+video-editor/projects/bank-reels/*/*.log
+video-editor/projects/bank-reels/work/*.jpg

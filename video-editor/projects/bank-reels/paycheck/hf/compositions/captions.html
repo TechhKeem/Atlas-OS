@@ -1,0 +1,138 @@
+<template>
+  <style>
+    @font-face { font-family: 'Outfit'; font-weight: 800; src: url('assets/fonts/outfit-latin-800-normal.woff2') format('woff2'); }
+    #root { position: absolute; inset: 0; font-family: 'Outfit', sans-serif; color: #FFFFFF; }
+    .glass { background: linear-gradient(140deg, rgba(92,165,129,0.92), rgba(32,37,45,0.95)); border: 2px solid rgba(255,255,255,0.36); backdrop-filter: blur(20px); border-radius: 34px; box-shadow: 0 20px 50px rgba(0,0,0,0.35); }
+    .disc { font-weight: 400; font-size: 28px; line-height: 1.3; color: rgba(255,255,255,0.92); display: inline-block; background: rgba(32,37,45,0.82); padding: 8px 16px; border-radius: 12px; }
+    .cap { position: absolute; left: 50px; right: 50px; text-align: center; }
+    .cap span { display: inline-block; padding: 6px 22px 10px; border-radius: 20px; background: rgba(32,37,45,0.55); font-weight: 800; line-height: 1.05;
+                 color: #FFFFFF; -webkit-text-stroke: 3px #20252D; paint-order: stroke fill; text-shadow: 0 6px 18px rgba(0,0,0,0.45); letter-spacing: 0.01em; }
+    .cap b { color: #8FD6AE; font-weight: 800; }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div class="cap clip" id="cap0" data-start="0.113" data-duration="0.600" data-track-index="0" style="top:250px"><span style="font-size:89px">IF YOU'RE WITHIN</span></div>
+    <div class="cap clip" id="cap1" data-start="0.713" data-duration="0.700" data-track-index="0" style="top:250px"><span style="font-size:96px"><b>10</b> YEARS OF</span></div>
+    <div class="cap clip" id="cap2" data-start="1.413" data-duration="0.827" data-track-index="0" style="top:250px"><span style="font-size:96px"><b>RETIREMENT,</b></span></div>
+    <div class="cap clip" id="cap3" data-start="2.240" data-duration="1.107" data-track-index="0" style="top:250px"><span style="font-size:94px">STOP SCROLLING.</span></div>
+    <div class="cap clip" id="cap4" data-start="3.347" data-duration="0.780" data-track-index="0" style="top:1325px"><span style="font-size:83px">MOST PEOPLE SPEND</span></div>
+    <div class="cap clip" id="cap5" data-start="4.127" data-duration="0.900" data-track-index="0" style="top:1325px"><span style="font-size:94px"><b>30</b> YEARS SAVING</span></div>
+    <div class="cap clip" id="cap6" data-start="5.027" data-duration="1.020" data-track-index="0" style="top:1325px"><span style="font-size:96px">AND ALMOST NO</span></div>
+    <div class="cap clip" id="cap7" data-start="6.047" data-duration="1.000" data-track-index="0" style="top:1325px"><span style="font-size:89px">TIME <b>PLANNING</b> ON</span></div>
+    <div class="cap clip" id="cap8" data-start="7.047" data-duration="0.520" data-track-index="0" style="top:1325px"><span style="font-size:96px">HOW TO SPEND</span></div>
+    <div class="cap clip" id="cap9" data-start="7.567" data-duration="0.893" data-track-index="0" style="top:1325px"><span style="font-size:96px">IT.</span></div>
+    <div class="cap clip" id="cap10" data-start="8.460" data-duration="1.440" data-track-index="0" style="top:1325px"><span style="font-size:71px"><b>RETIREMENT</b> ISN'T ONE</span></div>
+    <div class="cap clip" id="cap11" data-start="9.900" data-duration="1.027" data-track-index="0" style="top:1325px"><span style="font-size:96px">FINISH LINE.</span></div>
+    <div class="cap clip" id="cap12" data-start="10.927" data-duration="0.500" data-track-index="0" style="top:1325px"><span style="font-size:96px">IT COULD BE</span></div>
+    <div class="cap clip" id="cap13" data-start="11.427" data-duration="0.720" data-track-index="0" style="top:1325px"><span style="font-size:96px">20 OR <b>30</b></span></div>
+    <div class="cap clip" id="cap14" data-start="12.147" data-duration="1.480" data-track-index="0" style="top:1325px"><span style="font-size:79px">YEARS OF <b>PAYCHECKS</b></span></div>
+    <div class="cap clip" id="cap15" data-start="13.627" data-duration="0.960" data-track-index="0" style="top:1325px"><span style="font-size:96px">YOU HAVE TO</span></div>
+    <div class="cap clip" id="cap16" data-start="14.587" data-duration="1.296" data-track-index="0" style="top:1325px"><span style="font-size:71px">CREATE FOR YOURSELF.</span></div>
+    <div class="cap clip" id="cap17" data-start="15.883" data-duration="0.980" data-track-index="0" style="top:1325px"><span style="font-size:79px">WHEN YOUR <b>PAYCHECK</b></span></div>
+    <div class="cap clip" id="cap18" data-start="16.863" data-duration="0.867" data-track-index="0" style="top:1325px"><span style="font-size:96px">STOPS,</span></div>
+    <div class="cap clip" id="cap19" data-start="17.730" data-duration="1.513" data-track-index="0" style="top:1325px"><span style="font-size:89px">THE <b>BILLS</b> DON'T.</span></div>
+    <div class="cap clip" id="cap20" data-start="19.243" data-duration="0.420" data-track-index="0" style="top:1325px"><span style="font-size:96px">THE FEAR I</span></div>
+    <div class="cap clip" id="cap21" data-start="19.663" data-duration="0.460" data-track-index="0" style="top:1325px"><span style="font-size:96px">HEAR THE MOST</span></div>
+    <div class="cap clip" id="cap22" data-start="20.123" data-duration="0.894" data-track-index="0" style="top:1325px"><span style="font-size:96px">IS SIMPLE.</span></div>
+    <div class="cap clip" id="cap23" data-start="21.017" data-duration="0.680" data-track-index="0" style="top:1325px"><span style="font-size:96px">WHAT IF I</span></div>
+    <div class="cap clip" id="cap24" data-start="21.697" data-duration="1.133" data-track-index="0" style="top:1325px"><span style="font-size:83px"><b>OUTLIVE</b> MY MONEY?</span></div>
+    <div class="cap clip" id="cap25" data-start="22.830" data-duration="0.640" data-track-index="0" style="top:1325px"><span style="font-size:89px">MOST PEOPLE KNOW</span></div>
+    <div class="cap clip" id="cap26" data-start="23.470" data-duration="1.027" data-track-index="0" style="top:1325px"><span style="font-size:96px">THEIR <b>BALANCE.</b></span></div>
+    <div class="cap clip" id="cap27" data-start="24.497" data-duration="1.300" data-track-index="0" style="top:1325px"><span style="font-size:96px">VERY FEW KNOW</span></div>
+    <div class="cap clip" id="cap28" data-start="25.797" data-duration="0.420" data-track-index="0" style="top:1325px"><span style="font-size:96px">WHAT IT WILL</span></div>
+    <div class="cap clip" id="cap29" data-start="26.217" data-duration="0.980" data-track-index="0" style="top:1325px"><span style="font-size:96px">PAY THEM EVERY</span></div>
+    <div class="cap clip" id="cap30" data-start="27.197" data-duration="0.610" data-track-index="0" style="top:1325px"><span style="font-size:96px"><b>MONTH.</b></span></div>
+    <div class="cap clip" id="cap31" data-start="27.807" data-duration="1.080" data-track-index="0" style="top:1325px"><span style="font-size:89px">KNOW YOUR <b>INCOME</b></span></div>
+    <div class="cap clip" id="cap32" data-start="28.887" data-duration="1.640" data-track-index="0" style="top:1325px"><span style="font-size:83px">NUMBER BEFORE YOU</span></div>
+    <div class="cap clip" id="cap33" data-start="30.527" data-duration="0.660" data-track-index="0" style="top:1325px"><span style="font-size:83px">PICK A <b>RETIREMENT</b></span></div>
+    <div class="cap clip" id="cap34" data-start="31.187" data-duration="0.706" data-track-index="0" style="top:1325px"><span style="font-size:96px">DATE.</span></div>
+    <div class="cap clip" id="cap35" data-start="31.893" data-duration="0.620" data-track-index="0" style="top:1325px"><span style="font-size:89px">NOT EVERY DOLLAR</span></div>
+    <div class="cap clip" id="cap36" data-start="32.513" data-duration="0.560" data-track-index="0" style="top:1325px"><span style="font-size:96px">NEEDS TO BE</span></div>
+    <div class="cap clip" id="cap37" data-start="33.073" data-duration="0.540" data-track-index="0" style="top:1325px"><span style="font-size:96px">IN THE <b>MARKET</b></span></div>
+    <div class="cap clip" id="cap38" data-start="33.613" data-duration="1.380" data-track-index="0" style="top:1325px"><span style="font-size:83px">WHEN YOU'RE CLOSE</span></div>
+    <div class="cap clip" id="cap39" data-start="34.993" data-duration="0.944" data-track-index="0" style="top:1325px"><span style="font-size:96px">TO <b>RETIREMENT.</b></span></div>
+    <div class="cap clip" id="cap40" data-start="35.937" data-duration="0.950" data-track-index="0" style="top:1325px"><span style="font-size:83px">TURN YOUR <b>SAVINGS</b></span></div>
+    <div class="cap clip" id="cap41" data-start="36.887" data-duration="1.020" data-track-index="0" style="top:1325px"><span style="font-size:94px">INTO A <b>PAYCHECK</b></span></div>
+    <div class="cap clip" id="cap42" data-start="37.907" data-duration="1.320" data-track-index="0" style="top:1325px"><span style="font-size:96px">YOU COUNT ON,</span></div>
+    <div class="cap clip" id="cap43" data-start="39.227" data-duration="1.060" data-track-index="0" style="top:1325px"><span style="font-size:96px">NOT A <b>BALANCE</b></span></div>
+    <div class="cap clip" id="cap44" data-start="40.287" data-duration="0.700" data-track-index="0" style="top:1325px"><span style="font-size:96px">YOU WATCH GO</span></div>
+    <div class="cap clip" id="cap45" data-start="40.987" data-duration="1.486" data-track-index="0" style="top:1325px"><span style="font-size:96px">UP AND DOWN.</span></div>
+    <div class="cap clip" id="cap46" data-start="42.473" data-duration="0.800" data-track-index="0" style="top:1325px"><span style="font-size:83px">A PRIVATE <b>PENSION</b></span></div>
+    <div class="cap clip" id="cap47" data-start="43.273" data-duration="1.000" data-track-index="0" style="top:1325px"><span style="font-size:89px">ACCOUNT CAN TURN</span></div>
+    <div class="cap clip" id="cap48" data-start="44.273" data-duration="0.620" data-track-index="0" style="top:1325px"><span style="font-size:96px">PARTS OF YOUR</span></div>
+    <div class="cap clip" id="cap49" data-start="44.893" data-duration="1.967" data-track-index="0" style="top:1325px"><span style="font-size:71px"><b>SAVINGS</b> INTO INCOME.</span></div>
+    <div class="cap clip" id="cap50" data-start="46.860" data-duration="0.840" data-track-index="0" style="top:1325px"><span style="font-size:89px">HOW MUCH DEPENDS</span></div>
+    <div class="cap clip" id="cap51" data-start="47.700" data-duration="0.960" data-track-index="0" style="top:1325px"><span style="font-size:96px">ON THE PRODUCT</span></div>
+    <div class="cap clip" id="cap52" data-start="48.660" data-duration="1.567" data-track-index="0" style="top:1325px"><span style="font-size:89px">AND THE <b>INSURER.</b></span></div>
+    <div class="cap clip" id="cap53" data-start="50.227" data-duration="0.940" data-track-index="0" style="top:1325px"><span style="font-size:94px">THIS IS EXACTLY</span></div>
+    <div class="cap clip" id="cap54" data-start="51.167" data-duration="0.500" data-track-index="0" style="top:1325px"><span style="font-size:96px">WHAT I HELP</span></div>
+    <div class="cap clip" id="cap55" data-start="51.667" data-duration="1.643" data-track-index="0" style="top:1325px"><span style="font-size:96px"><b>FAMILIES</b> DO.</span></div>
+    <div class="cap clip" id="cap56" data-start="53.310" data-duration="0.660" data-track-index="0" style="top:1325px"><span style="font-size:96px">IT'S NOT ABOUT</span></div>
+    <div class="cap clip" id="cap57" data-start="53.970" data-duration="1.107" data-track-index="0" style="top:1325px"><span style="font-size:96px">WHAT YOU HAVE.</span></div>
+    <div class="cap clip" id="cap58" data-start="55.077" data-duration="0.940" data-track-index="0" style="top:1325px"><span style="font-size:96px">IT'S WHAT IT</span></div>
+    <div class="cap clip" id="cap59" data-start="56.017" data-duration="1.633" data-track-index="0" style="top:1325px"><span style="font-size:96px">DOES FOR YOU.</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#cap0", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 0.113);
+    tl.fromTo("#cap1", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 0.713);
+    tl.fromTo("#cap2", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 1.413);
+    tl.fromTo("#cap3", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 2.240);
+    tl.fromTo("#cap4", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 3.347);
+    tl.fromTo("#cap5", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 4.127);
+    tl.fromTo("#cap6", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 5.027);
+    tl.fromTo("#cap7", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 6.047);
+    tl.fromTo("#cap8", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 7.047);
+    tl.fromTo("#cap9", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 7.567);
+    tl.fromTo("#cap10", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 8.460);
+    tl.fromTo("#cap11", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 9.900);
+    tl.fromTo("#cap12", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 10.927);
+    tl.fromTo("#cap13", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 11.427);
+    tl.fromTo("#cap14", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 12.147);
+    tl.fromTo("#cap15", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 13.627);
+    tl.fromTo("#cap16", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 14.587);
+    tl.fromTo("#cap17", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 15.883);
+    tl.fromTo("#cap18", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 16.863);
+    tl.fromTo("#cap19", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 17.730);
+    tl.fromTo("#cap20", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 19.243);
+    tl.fromTo("#cap21", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 19.663);
+    tl.fromTo("#cap22", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 20.123);
+    tl.fromTo("#cap23", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 21.017);
+    tl.fromTo("#cap24", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 21.697);
+    tl.fromTo("#cap25", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 22.830);
+    tl.fromTo("#cap26", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 23.470);
+    tl.fromTo("#cap27", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 24.497);
+    tl.fromTo("#cap28", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 25.797);
+    tl.fromTo("#cap29", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 26.217);
+    tl.fromTo("#cap30", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 27.197);
+    tl.fromTo("#cap31", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 27.807);
+    tl.fromTo("#cap32", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 28.887);
+    tl.fromTo("#cap33", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 30.527);
+    tl.fromTo("#cap34", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 31.187);
+    tl.fromTo("#cap35", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 31.893);
+    tl.fromTo("#cap36", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 32.513);
+    tl.fromTo("#cap37", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 33.073);
+    tl.fromTo("#cap38", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 33.613);
+    tl.fromTo("#cap39", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 34.993);
+    tl.fromTo("#cap40", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 35.937);
+    tl.fromTo("#cap41", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 36.887);
+    tl.fromTo("#cap42", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 37.907);
+    tl.fromTo("#cap43", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 39.227);
+    tl.fromTo("#cap44", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 40.287);
+    tl.fromTo("#cap45", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 40.987);
+    tl.fromTo("#cap46", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 42.473);
+    tl.fromTo("#cap47", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 43.273);
+    tl.fromTo("#cap48", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 44.273);
+    tl.fromTo("#cap49", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 44.893);
+    tl.fromTo("#cap50", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 46.860);
+    tl.fromTo("#cap51", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 47.700);
+    tl.fromTo("#cap52", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 48.660);
+    tl.fromTo("#cap53", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 50.227);
+    tl.fromTo("#cap54", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 51.167);
+    tl.fromTo("#cap55", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 51.667);
+    tl.fromTo("#cap56", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 53.310);
+    tl.fromTo("#cap57", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 53.970);
+    tl.fromTo("#cap58", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 55.077);
+    tl.fromTo("#cap59", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 56.017);
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

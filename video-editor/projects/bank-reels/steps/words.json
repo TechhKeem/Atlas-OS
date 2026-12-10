@@ -1,0 +1,650 @@
+[
+ {
+  "text": "The",
+  "start": 0.107,
+  "end": 0.287,
+  "line": "HOOK-08"
+ },
+ {
+  "text": "question",
+  "start": 0.287,
+  "end": 0.547,
+  "line": "HOOK-08"
+ },
+ {
+  "text": "isn't",
+  "start": 0.547,
+  "end": 0.807,
+  "line": "HOOK-08"
+ },
+ {
+  "text": "how",
+  "start": 0.807,
+  "end": 1.087,
+  "line": "HOOK-08"
+ },
+ {
+  "text": "much",
+  "start": 1.087,
+  "end": 1.327,
+  "line": "HOOK-08"
+ },
+ {
+  "text": "you",
+  "start": 1.327,
+  "end": 1.507,
+  "line": "HOOK-08"
+ },
+ {
+  "text": "save,",
+  "start": 1.507,
+  "end": 1.887,
+  "line": "HOOK-08"
+ },
+ {
+  "text": "it's",
+  "start": 2.167,
+  "end": 2.507,
+  "line": "HOOK-08"
+ },
+ {
+  "text": "how",
+  "start": 2.507,
+  "end": 2.767,
+  "line": "HOOK-08"
+ },
+ {
+  "text": "long",
+  "start": 2.767,
+  "end": 3.107,
+  "line": "HOOK-08"
+ },
+ {
+  "text": "it",
+  "start": 3.107,
+  "end": 3.327,
+  "line": "HOOK-08"
+ },
+ {
+  "text": "will",
+  "start": 3.327,
+  "end": 3.507,
+  "line": "HOOK-08"
+ },
+ {
+  "text": "last.",
+  "start": 3.507,
+  "end": 3.927,
+  "line": "HOOK-08"
+ },
+ {
+  "text": "I'm",
+  "start": 4.197,
+  "end": 4.317,
+  "line": "AUTH-02"
+ },
+ {
+  "text": "a",
+  "start": 4.317,
+  "end": 4.437,
+  "line": "AUTH-02"
+ },
+ {
+  "text": "licensed",
+  "start": 4.437,
+  "end": 4.697,
+  "line": "AUTH-02"
+ },
+ {
+  "text": "fiduciary.",
+  "start": 4.697,
+  "end": 5.437,
+  "line": "AUTH-02"
+ },
+ {
+  "text": "Since",
+  "start": 5.69,
+  "end": 5.87,
+  "line": "AUTH-03"
+ },
+ {
+  "text": "2020,",
+  "start": 5.87,
+  "end": 6.35,
+  "line": "AUTH-03"
+ },
+ {
+  "text": "I've",
+  "start": 6.51,
+  "end": 6.85,
+  "line": "AUTH-03"
+ },
+ {
+  "text": "helped",
+  "start": 6.85,
+  "end": 6.99,
+  "line": "AUTH-03"
+ },
+ {
+  "text": "over",
+  "start": 6.99,
+  "end": 7.21,
+  "line": "AUTH-03"
+ },
+ {
+  "text": "200",
+  "start": 7.21,
+  "end": 7.55,
+  "line": "AUTH-03"
+ },
+ {
+  "text": "families",
+  "start": 7.55,
+  "end": 8.03,
+  "line": "AUTH-03"
+ },
+ {
+  "text": "plan",
+  "start": 8.03,
+  "end": 8.63,
+  "line": "AUTH-03"
+ },
+ {
+  "text": "their",
+  "start": 8.63,
+  "end": 8.83,
+  "line": "AUTH-03"
+ },
+ {
+  "text": "future.",
+  "start": 8.83,
+  "end": 9.13,
+  "line": "AUTH-03"
+ },
+ {
+  "text": "Step",
+  "start": 9.39,
+  "end": 9.87,
+  "line": "STEP-01"
+ },
+ {
+  "text": "1.",
+  "start": 9.87,
+  "end": 10.25,
+  "line": "STEP-01"
+ },
+ {
+  "text": "Know",
+  "start": 10.637,
+  "end": 10.757,
+  "line": "STEP-01"
+ },
+ {
+  "text": "exactly",
+  "start": 10.757,
+  "end": 11.277,
+  "line": "STEP-01"
+ },
+ {
+  "text": "what",
+  "start": 11.277,
+  "end": 11.477,
+  "line": "STEP-01"
+ },
+ {
+  "text": "you",
+  "start": 11.477,
+  "end": 11.577,
+  "line": "STEP-01"
+ },
+ {
+  "text": "have",
+  "start": 11.577,
+  "end": 11.917,
+  "line": "STEP-01"
+ },
+ {
+  "text": "and",
+  "start": 11.917,
+  "end": 12.437,
+  "line": "STEP-01"
+ },
+ {
+  "text": "where",
+  "start": 12.437,
+  "end": 12.637,
+  "line": "STEP-01"
+ },
+ {
+  "text": "it",
+  "start": 12.637,
+  "end": 12.757,
+  "line": "STEP-01"
+ },
+ {
+  "text": "is.",
+  "start": 12.757,
+  "end": 13.397,
+  "line": "STEP-01"
+ },
+ {
+  "text": "Step",
+  "start": 13.677,
+  "end": 14.117,
+  "line": "STEP-02"
+ },
+ {
+  "text": "2.",
+  "start": 14.117,
+  "end": 15.017,
+  "line": "STEP-02"
+ },
+ {
+  "text": "Know",
+  "start": 15.39,
+  "end": 15.53,
+  "line": "STEP-02"
+ },
+ {
+  "text": "what",
+  "start": 15.53,
+  "end": 15.65,
+  "line": "STEP-02"
+ },
+ {
+  "text": "you",
+  "start": 15.65,
+  "end": 15.79,
+  "line": "STEP-02"
+ },
+ {
+  "text": "actually",
+  "start": 15.79,
+  "end": 16.25,
+  "line": "STEP-02"
+ },
+ {
+  "text": "need",
+  "start": 16.25,
+  "end": 16.67,
+  "line": "STEP-02"
+ },
+ {
+  "text": "every",
+  "start": 16.67,
+  "end": 17.27,
+  "line": "STEP-02"
+ },
+ {
+  "text": "month.",
+  "start": 17.27,
+  "end": 17.81,
+  "line": "STEP-02"
+ },
+ {
+  "text": "Step",
+  "start": 18.083,
+  "end": 18.583,
+  "line": "STEP-03"
+ },
+ {
+  "text": "3.",
+  "start": 18.583,
+  "end": 18.923,
+  "line": "STEP-03"
+ },
+ {
+  "text": "Protect",
+  "start": 19.33,
+  "end": 19.39,
+  "line": "STEP-03"
+ },
+ {
+  "text": "it",
+  "start": 19.39,
+  "end": 19.93,
+  "line": "STEP-03"
+ },
+ {
+  "text": "before",
+  "start": 19.93,
+  "end": 20.43,
+  "line": "STEP-03"
+ },
+ {
+  "text": "you",
+  "start": 20.43,
+  "end": 20.93,
+  "line": "STEP-03"
+ },
+ {
+  "text": "try",
+  "start": 20.93,
+  "end": 21.09,
+  "line": "STEP-03"
+ },
+ {
+  "text": "to",
+  "start": 21.09,
+  "end": 21.21,
+  "line": "STEP-03"
+ },
+ {
+  "text": "grow",
+  "start": 21.21,
+  "end": 21.43,
+  "line": "STEP-03"
+ },
+ {
+  "text": "it.",
+  "start": 21.43,
+  "end": 21.97,
+  "line": "STEP-03"
+ },
+ {
+  "text": "A",
+  "start": 22.24,
+  "end": 22.3,
+  "line": "STEP-04"
+ },
+ {
+  "text": "plan",
+  "start": 22.3,
+  "end": 22.6,
+  "line": "STEP-04"
+ },
+ {
+  "text": "you",
+  "start": 22.6,
+  "end": 22.76,
+  "line": "STEP-04"
+ },
+ {
+  "text": "understand",
+  "start": 22.76,
+  "end": 23.28,
+  "line": "STEP-04"
+ },
+ {
+  "text": "beats",
+  "start": 23.28,
+  "end": 23.96,
+  "line": "STEP-04"
+ },
+ {
+  "text": "a",
+  "start": 23.96,
+  "end": 24.16,
+  "line": "STEP-04"
+ },
+ {
+  "text": "plan",
+  "start": 24.16,
+  "end": 24.52,
+  "line": "STEP-04"
+ },
+ {
+  "text": "you",
+  "start": 24.52,
+  "end": 24.86,
+  "line": "STEP-04"
+ },
+ {
+  "text": "just",
+  "start": 24.86,
+  "end": 25.06,
+  "line": "STEP-04"
+ },
+ {
+  "text": "hope",
+  "start": 25.06,
+  "end": 25.32,
+  "line": "STEP-04"
+ },
+ {
+  "text": "that",
+  "start": 25.32,
+  "end": 25.62,
+  "line": "STEP-04"
+ },
+ {
+  "text": "works.",
+  "start": 25.62,
+  "end": 26.02,
+  "line": "STEP-04"
+ },
+ {
+  "text": "Taxes,",
+  "start": 26.257,
+  "end": 26.817,
+  "line": "TRUTH-08"
+ },
+ {
+  "text": "inflation,",
+  "start": 27.21,
+  "end": 27.63,
+  "line": "TRUTH-08"
+ },
+ {
+  "text": "and",
+  "start": 28.017,
+  "end": 28.057,
+  "line": "TRUTH-08"
+ },
+ {
+  "text": "the",
+  "start": 28.057,
+  "end": 28.217,
+  "line": "TRUTH-08"
+ },
+ {
+  "text": "market",
+  "start": 28.217,
+  "end": 28.537,
+  "line": "TRUTH-08"
+ },
+ {
+  "text": "all",
+  "start": 28.537,
+  "end": 29.177,
+  "line": "TRUTH-08"
+ },
+ {
+  "text": "take",
+  "start": 29.177,
+  "end": 29.457,
+  "line": "TRUTH-08"
+ },
+ {
+  "text": "a",
+  "start": 29.457,
+  "end": 29.637,
+  "line": "TRUTH-08"
+ },
+ {
+  "text": "bite.",
+  "start": 29.637,
+  "end": 29.777,
+  "line": "TRUTH-08"
+ },
+ {
+  "text": "You",
+  "start": 30.17,
+  "end": 30.27,
+  "line": "TRUTH-08"
+ },
+ {
+  "text": "need",
+  "start": 30.27,
+  "end": 30.41,
+  "line": "TRUTH-08"
+ },
+ {
+  "text": "a",
+  "start": 30.41,
+  "end": 30.63,
+  "line": "TRUTH-08"
+ },
+ {
+  "text": "plan",
+  "start": 30.63,
+  "end": 30.85,
+  "line": "TRUTH-08"
+ },
+ {
+  "text": "for",
+  "start": 30.85,
+  "end": 31.27,
+  "line": "TRUTH-08"
+ },
+ {
+  "text": "each",
+  "start": 31.27,
+  "end": 31.51,
+  "line": "TRUTH-08"
+ },
+ {
+  "text": "one.",
+  "start": 31.51,
+  "end": 31.93,
+  "line": "TRUTH-08"
+ },
+ {
+  "text": "My",
+  "start": 32.187,
+  "end": 32.467,
+  "line": "AUTH-06"
+ },
+ {
+  "text": "job",
+  "start": 32.467,
+  "end": 32.927,
+  "line": "AUTH-06"
+ },
+ {
+  "text": "is",
+  "start": 32.927,
+  "end": 33.107,
+  "line": "AUTH-06"
+ },
+ {
+  "text": "simple.",
+  "start": 33.107,
+  "end": 33.387,
+  "line": "AUTH-06"
+ },
+ {
+  "text": "Guidance,",
+  "start": 33.787,
+  "end": 34.207,
+  "line": "AUTH-06"
+ },
+ {
+  "text": "alignment",
+  "start": 34.607,
+  "end": 34.927,
+  "line": "AUTH-06"
+ },
+ {
+  "text": "and",
+  "start": 34.927,
+  "end": 35.647,
+  "line": "AUTH-06"
+ },
+ {
+  "text": "protection.",
+  "start": 35.647,
+  "end": 36.067,
+  "line": "AUTH-06"
+ },
+ {
+  "text": "Retirement",
+  "start": 36.323,
+  "end": 36.603,
+  "line": "CLOSE-04"
+ },
+ {
+  "text": "on",
+  "start": 36.603,
+  "end": 36.943,
+  "line": "CLOSE-04"
+ },
+ {
+  "text": "purpose,",
+  "start": 36.943,
+  "end": 37.303,
+  "line": "CLOSE-04"
+ },
+ {
+  "text": "not",
+  "start": 37.423,
+  "end": 37.983,
+  "line": "CLOSE-04"
+ },
+ {
+  "text": "by",
+  "start": 37.983,
+  "end": 38.443,
+  "line": "CLOSE-04"
+ },
+ {
+  "text": "accident.",
+  "start": 38.443,
+  "end": 38.843,
+  "line": "CLOSE-04"
+ },
+ {
+  "text": "Comment",
+  "start": 39.087,
+  "end": 39.307,
+  "line": "CTA"
+ },
+ {
+  "text": "the",
+  "start": 39.307,
+  "end": 39.527,
+  "line": "CTA"
+ },
+ {
+  "text": "word",
+  "start": 39.527,
+  "end": 39.707,
+  "line": "CTA"
+ },
+ {
+  "text": "plan,",
+  "start": 39.707,
+  "end": 40.127,
+  "line": "CTA"
+ },
+ {
+  "text": "and",
+  "start": 40.52,
+  "end": 40.62,
+  "line": "CTA"
+ },
+ {
+  "text": "let's",
+  "start": 40.62,
+  "end": 40.86,
+  "line": "CTA"
+ },
+ {
+  "text": "map",
+  "start": 40.86,
+  "end": 41.02,
+  "line": "CTA"
+ },
+ {
+  "text": "yours",
+  "start": 41.02,
+  "end": 41.2,
+  "line": "CTA"
+ },
+ {
+  "text": "out",
+  "start": 41.2,
+  "end": 41.46,
+  "line": "CTA"
+ }
+]
