@@ -18,7 +18,7 @@ python video-editor/tools/recent_broll.py        # keys used in the last 25 reel
 | 2026-12-05 | 2M Overlay - Not Legit | 2m-overlay | - |
 | 2026-12-05 | 2M Overlay - Result First | 2m-overlay | - |
 | 2026-12-05 | 2M Overlay - The Average Lie | 2m-overlay | - |
-| 2026-12-05 | When My Client Closes | deal-close-reel | IMG_8833 IMG_8838 ee82626 IMG_6762 IMG_0634 |
+| 2026-12-05 | When My Client Closes | deal-close-reel | IMG_8833 IMG_8838 ee82626c IMG_6762 IMG_0634 |
 | 2026-12-05 | TSP Voiceover | tsp-reel | 01cbd3a4 73a3a05e IMG_0095 IMG_0228 IMG_0258 IMG_0265 IMG_0268 IMG_0512 IMG_0875 IMG_0977 IMG_1082 IMG_1315 IMG_1535 IMG_1538 IMG_1549 IMG_1822 IMG_2200 IMG_2434 IMG_3064 IMG_8737 IMG_8740 IMG_8802 IMG_9290 IMG_9702 IMG_9705 IMG_9892 IMG_9895 IMG_9908 IMG_9916 c2e775db f30b755b |
 | 2026-12-04 | Don't Do This | dont-do-this-reel | - |
 | 2026-12-03 | Tracy Morgan Overlay | tracy-overlay-reel | - |

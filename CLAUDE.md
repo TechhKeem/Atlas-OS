@@ -115,5 +115,7 @@ Both folders live inside **Video Edits / Launch Video**. Use them whenever an ed
 - The shot index (B Roll + Authority; Authority rows tagged `[Authority]` in Category, strongest marked `Top`) lives in two places: the Google Sheet **B-Roll Index** in Launch Video (ID `1Y11wfNZjpcsWvLU9L5Y5SdPh96V_7r2rXbWJsr97E8c`) and `video-editor/broll-index.md`. Search it first when picking b-roll; update both when new files are reviewed. The Drive connector cannot rename or move Hakeem's files, so the index is the naming layer.
 - **Voiceover Library** (`11dgQqjFc4pSA4qJFlrIAW7uWWtURmPAh`, his voice-only recordings) is indexed with a rotation in
   `video-editor/vo-library.md` (+ Sheet tab "Voiceover Library"). Voiceover reel with no recording named = top Ready row.
+  The original line bank (8 files, 63 line IDs) is in `video-editor/vo-library/bank-lines.tsv` (+ tab "VO Bank Lines").
+  After every reel, log usage per the "Usage tracking" steps in `vo-library.md` (incl. Sheet tab "B-roll Usage").
 - **Never reuse b-roll from the last 25 reels** (Hakeem's standard): check `python video-editor/tools/recent_broll.py` before picking, and log each finished reel's clips at the top of `video-editor/broll-usage.md`.
 - HEIC photos: convert to JPG with ffmpeg before use. iPhone .MOV is fine (HEVC); re-encode to H.264 with `-g 30` before putting it in a HyperFrames project.

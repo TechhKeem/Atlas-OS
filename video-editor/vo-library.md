@@ -18,11 +18,11 @@ is the ceiling), so use the audio only.
 
 | # | Key | Script title (his slate) | Drive file | Raw | Est. cut | Topic | Suggested frame-0 title | Status |
 |---|---|---|---|---|---|---|---|---|
-| 1 | `mothers-million-dollar-babies` | Mother's Million Dollar Babies | IMG_3784.MOV `1UJvZf9u6R6hEgXvEBm3_YaDRwS84lDXK` | 97.5 s | ~50 s | Child life policy: insurability locked in, cash value by 18, living + death benefits | The Million Dollar Baby Policy | Ready |
-| 2 | `fed-rates-and-wars` | Fed Rates and Wars Affecting Your Retirement | IMG_3786.MOV `1zedtnWZ2KG5Aj_c4W77tQ9Agz8Ag_34Q` | 112.9 s | ~55 s | Rate hikes hit bonds, wars spike volatility; build a wall with guaranteed income | How the Fed Shrinks Your 401(k) | Ready |
-| 3 | `tsp-question-chain` | TSP Question Chain | IMG_3783.MOV `1qyudH8mxrg5UMuDa0rf3N38zXsUxQaT9` | 96.1 s | ~45 s | Federal employees: TSP market risk at separation; roll a portion into a private pension | What Happens to Your TSP When You Leave | Ready |
-| 4 | `bulletproof-retirement-blueprint` | The Bulletproof Retirement Blueprint | IMG_3787.MOV `1Ws1B_fALDuVXE36Wkah1RbeiV3G2TzKC` | 160.2 s | ~70 s | 5 steps: income gap, private pension, investments as legacy, living benefits, tax-free legacy | The Bulletproof Retirement Blueprint | Ready |
-| 5 | `retiring-traditional-advice` | Retiring with Traditional Advice, Still Worried | IMG_3785.MOV `1h-_cu_4fsVa9EUQ9QsVL-Ev9LZwjz9AY` | 105.9 s | ~50 s | 4% rule + sequence-of-returns risk; guaranteed income layer | The 4% Rule Isn't Safe | Ready |
+| 1 | `mothers-million-dollar-babies` | Mother's Million Dollar Babies | Mothers Million Dollar Baby.MOV (was IMG_3784) `1UJvZf9u6R6hEgXvEBm3_YaDRwS84lDXK` | 97.5 s | ~50 s | Child life policy: insurability locked in, cash value by 18, living + death benefits | The Million Dollar Baby Policy | Ready |
+| 2 | `fed-rates-and-wars` | Fed Rates and Wars Affecting Your Retirement | Fed Rates & Wars affecting retirement .MOV (was IMG_3786) `1zedtnWZ2KG5Aj_c4W77tQ9Agz8Ag_34Q` | 112.9 s | ~55 s | Rate hikes hit bonds, wars spike volatility; build a wall with guaranteed income | How the Fed Shrinks Your 401(k) | Ready |
+| 3 | `tsp-question-chain` | TSP Question Chain | TSP.MOV (was IMG_3783) `1qyudH8mxrg5UMuDa0rf3N38zXsUxQaT9` | 96.1 s | ~45 s | Federal employees: TSP market risk at separation; roll a portion into a private pension | What Happens to Your TSP When You Leave | Ready |
+| 4 | `bulletproof-retirement-blueprint` | The Bulletproof Retirement Blueprint | BRB Blueprint.MOV (was IMG_3787) `1Ws1B_fALDuVXE36Wkah1RbeiV3G2TzKC` | 160.2 s | ~70 s | 5 steps: income gap, private pension, investments as legacy, living benefits, tax-free legacy | The Bulletproof Retirement Blueprint | Ready |
+| 5 | `retiring-traditional-advice` | Retiring with Traditional Advice, Still Worried | Retire w/ Traditional Advice.MOV (was IMG_3785) `1h-_cu_4fsVa9EUQ9QsVL-Ev9LZwjz9AY` | 105.9 s | ~50 s | 4% rule + sequence-of-returns risk; guaranteed income layer | The 4% Rule Isn't Safe | Ready |
 
 Order logic: alternate topics. Q&A (just used) was "private pension paycheck", so the child policy goes first, then the
 news angle, the federal niche, the 5-step list, and the 4% rule (closest to Q&A and the sequence-risk carousel) last.
@@ -53,6 +53,34 @@ news angle, the federal niche, the 5-step list, and the 4% rule (closest to Q&A 
   "No more watching the market…" said twice: use 87.4–92.0. CTA: use the last "Comment the word plan and let's build the
   layer that removes the worry" (100–105). "You pay out the same amount" is a slip for "it pays you": cut to "A private
   pension that pays out to you … the same amount every month for life regardless of what the market does".
+
+## Voiceover Bank (original line bank, to camera, indexed 2026-12-10)
+
+Eight recordings of short reusable lines (hooks, connectors, authority, CTAs, plan steps). Every line has an ID,
+best/alt take times and usage columns in `vo-library/bank-lines.tsv` and the Sheet tab **VO Bank Lines**.
+Transcripts: `vo-library/bank-*.json`. They're filmed to camera (1080x1920), so lines work as talking-head inserts too.
+None had been used in a reel as of 2026-12-10.
+
+| Bank | Lines | Raw | Drive ID |
+|---|---|---|---|
+| Connectors | CON-01..06 | 35.7 s | `1AAOGgagyN5oy36LqxcY8XNFd2FIYhIGh` |
+| Who I help | HELP-01..04 | 35.5 s | `1IGoLQbHjddbYj_uSkL2rQbedAhujYuft` |
+| Authority | AUTH-01..06 | 58.8 s | `1zH0LJBoWv6J8du6LTDvWwvNwWeYYtFub` |
+| Mom protection | MOM-01..06 | 75.4 s | `1ypxsAr6LQifBQq4nsuBfYSY7dj940-2R` |
+| The Close | CLOSE-01..07 | 86.0 s | `1noRqJs_B8zq796eF7b486pe40b3lxg0d` |
+| Retirement truths | TRUTH-01..08 | 110.1 s | `1PAdqOT0nlV3KIg7CDuFrHFuXz_FT58Gi` |
+| Hooks | HOOK-01..12 | 122.7 s | `1SVKU7QQctTOQxGqjo3bZk5MUwdVy-kms` |
+| Plan steps & products | STEP-01..14 | 162.4 s | `1h52EExLq4OnrbIbY8aus9jzNhqw-8klS` |
+
+Pick the least-used line that fits; skip any line used in the last 25 reels.
+
+## Usage tracking (do this after every finished reel)
+
+1. Script used: set Status = Used, Times used +1, Last used, Used in on the Sheet tab **Voiceover Library** and in the table below.
+2. Bank lines used: update Times used / Last used / Used in for each line ID in `vo-library/bank-lines.tsv` and the **VO Bank Lines** tab.
+3. B-roll: add the reel at the top of `broll-usage.md` AND as row 2 of the Sheet tab **B-roll Usage** (Date, Reel, Project,
+   space-separated 8-char clip keys; `copy_` files use `copy_` + 8). The shot index (tab "Untitled") fills Times used /
+   Last used date / Last used in automatically from that tab.
 
 ## Used
 

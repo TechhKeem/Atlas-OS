@@ -78,3 +78,6 @@ his extra instructions for a given edit go on top.
 - 2026-12-01 — Spec: clips ≤ 2.5 s, no repeats; captions always with a background + highlighted words, Deco font;
   clips match the words on the beat; audio is given unless told to pull it from a published video; mute b-roll;
   minimal graphics as full-screen clips ≤ 2.5 s OR glass cards, one option per video.
+- **2026-12-10 (bank + usage tracking):** the original Voiceover Bank (8 to-camera line banks, 63 line IDs) is indexed in
+  `video-editor/vo-library.md` + `vo-library/bank-lines.tsv` (Sheet tab "VO Bank Lines"). After every reel follow the
+  "Usage tracking" steps in `vo-library.md`: VO tabs + the Sheet's "B-roll Usage" tab (the shot index counts uses from it).
