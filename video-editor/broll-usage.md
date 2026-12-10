@@ -11,6 +11,11 @@ python video-editor/tools/recent_broll.py        # keys used in the last 25 reel
 
 | Date | Reel | Project | Clips |
 |---|---|---|---|
+| 2026-12-10 | Acronym - Purpose | acronym-reels | IMG_8829 IMG_2191 |
+| 2026-12-10 | Acronym - Belief | acronym-reels | IMG_0641 IMG_5659 |
+| 2026-12-10 | Acronym - Power | acronym-reels | cb891ef8 copy_E643F530 |
+| 2026-12-10 | Acronym - Faith | acronym-reels | IMG_3172 667FF3E9 |
+| 2026-12-10 | Acronym - Money | acronym-reels | IMG_8837 a410c7cc |
 | 2026-12-10 | 3 Steps Before You Retire | bank-reels/steps | - |
 | 2026-12-10 | Your Balance Is Not a Paycheck | bank-reels/paycheck | IMG_5350 IMG_3689 IMG_3553 IMG_7658 IMG_3627 Video IMG_7662 IMG_4798 IMG_0636 IMG_6424 8660330f IMG_5203 |
 | 2026-12-10 | Most Moms Forget This One Thing | bank-reels/moms | 807b8277 IMG_3552 BB8EAAFF IMG_0017 2CB4BC85 IMG_7243 IMG_5969 5D3A1A8D IMG_5201 IMG_7983 |

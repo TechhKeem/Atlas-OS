@@ -36,6 +36,8 @@ As the last step of every finished edit:
   **Transcripts** as `<Title>.transcript.json`, content type `application/json`,
   no conversion to a Google Doc.
 - Tell Hakeem in one line what is in each folder.
+- Add the finished reel to the bottom of the posting rotation: `video-editor/reel-rotation.md` + Sheet tab "Reel Rotation"
+  (B-Roll Index), status Ready; mark Posted with the date when he posts it.
 
 **Logos folder contents** (all 2000×2000 PNG, wordmark "FK | MANAGEMENT"):
 

@@ -29,6 +29,22 @@ REELS = {
     "impact": dict(words="Invest More Protect And Cherish Tomorrow".split(),
                    top=0, size=SIZE,
                    shots=[("IMG_2211", 4.0, 4.2), ("copy_3E093F54", 6.0, 2.8)]),
+    # 2026-12-10 batch (Hakeem's words: Faith, Money, Belief, Power, Purpose)
+    "faith": dict(words="Fearless Action In Trusting Him".split(),
+                  top=0, size=SIZE,
+                  shots=[("IMG_3172", 0.5, 4.2), ("667FF3E9", 0.1, 2.8)]),
+    "money": dict(words="Mindset Over Noise Every Year".split(),
+                  top=0, size=SIZE,
+                  shots=[("IMG_8837", 0.2, 4.2), ("a410c7cc", 1.0, 2.8)]),
+    "belief": dict(words="Bold Expectation Leads Into Extraordinary Futures".split(),
+                   top=0, size=SIZE,
+                   shots=[("IMG_0641", 0.3, 4.2), ("IMG_5659", 1.0, 2.8)]),
+    "power": dict(words="Patience Outlasts What Everyone Rushes".split(),
+                  top=0, size=SIZE,
+                  shots=[("cb891ef8", 0.0, 3.9), ("copy_E643F530", 2.5, 3.1)]),
+    "purpose": dict(words="Pray Understand Rise Plan Own Serve Elevate".split(),
+                    top=0, size=SIZE,
+                    shots=[("IMG_8829", 0.2, 4.2), ("IMG_2191", 0.5, 2.8)]),
 }
 TONEMAP = "zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p"
 GRADE = "eq=contrast=1.04:saturation=1.06:gamma=1.02,colorbalance=rs=0.02:bs=-0.02"
