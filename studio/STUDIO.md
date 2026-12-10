@@ -49,6 +49,9 @@ Supplement`). `spec.script` is what he was asked to say; `spec.postOn` is the da
 - Edit it as a talking head (`fk-edit-talking-head`): open on the hook as a title card in big Outfit, cut it tight,
   bold captions, glass number cards. Use his take, not the script's wording, for the captions.
 - CTA by topic, as below, unless `spec.cta` is `false` (then no CTA).
+- **Series** (`spec.series`, `spec.part`): the opening title card reads the series and part in big Outfit
+  (e.g. `THE TSP SERIES · PART 2`, with the hook under it), and the last 2 seconds before the CTA show
+  `PART 3 NEXT WEEK`. Hakeem says the part on camera too.
 - Title the reel `spec.title`. Report it with `done` like any reel.
 - Flagships don't count toward the 6 reels per run.
 
