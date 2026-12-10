@@ -2141,59 +2141,59 @@
   "src": "bank-plan-steps",
   "pieces": [
    [
-    5.31,
-    6.95
+    14.17,
+    16.56
    ],
    [
-    10.99,
-    13.77
+    16.84,
+    17.98
    ]
   ],
   "words": [
    {
     "text": "Step",
-    "start": 5.41,
-    "end": 5.85
+    "start": 14.27,
+    "end": 14.36
    },
    {
-    "text": "2.",
-    "start": 5.85,
-    "end": 6.75
+    "text": "two,",
+    "start": 14.36,
+    "end": 14.66
    },
    {
-    "text": "Know",
-    "start": 11.19,
-    "end": 11.33
+    "text": "know",
+    "start": 15.02,
+    "end": 15.16
+   },
+   {
+    "text": "exactly",
+    "start": 15.16,
+    "end": 15.74
    },
    {
     "text": "what",
-    "start": 11.33,
-    "end": 11.45
+    "start": 15.74,
+    "end": 15.96
    },
    {
     "text": "you",
-    "start": 11.45,
-    "end": 11.59
-   },
-   {
-    "text": "actually",
-    "start": 11.59,
-    "end": 12.05
+    "start": 15.96,
+    "end": 16.1
    },
    {
     "text": "need",
-    "start": 12.05,
-    "end": 12.47
+    "start": 16.1,
+    "end": 16.44
    },
    {
     "text": "every",
-    "start": 12.47,
-    "end": 13.07
+    "start": 17.0,
+    "end": 17.36
    },
    {
     "text": "month.",
-    "start": 13.07,
-    "end": 13.61
+    "start": 17.36,
+    "end": 17.86
    }
   ]
  },

@@ -1,64 +1,64 @@
 ID	Category	Line	Bank file	Best take (s)	Alt take (s)	Times used	Last used	Used in	Notes
-CON-01	Connector	Here's the thing.	bank-connectors	3.56-4.22	1.20-2.26	0
-CON-02	Connector	Let me show you.	bank-connectors	8.70-9.70	6.58-7.70	0
-CON-03	Connector	And here's why that matters.	bank-connectors	15.76-17.00	12.00-14.54	0
-CON-04	Connector	So what do you do?	bank-connectors	21.70-22.58	19.54-20.42	0
-CON-05	Connector	Think about it for a second.	bank-connectors	26.50-27.92	24.32-25.60	0
-CON-06	Connector	It's simpler than you think.	bank-connectors	33.09-34.73	30.93-32.11	0
+CON-01	Connector	Here's the thing.	bank-connectors	3.56-4.22	1.20-2.26	0			
+CON-02	Connector	Let me show you.	bank-connectors	8.70-9.70	6.58-7.70	0			
+CON-03	Connector	And here's why that matters.	bank-connectors	15.76-17.00	12.00-14.54	0			
+CON-04	Connector	So what do you do?	bank-connectors	21.70-22.58	19.54-20.42	0			
+CON-05	Connector	Think about it for a second.	bank-connectors	26.50-27.92	24.32-25.60	0			
+CON-06	Connector	It's simpler than you think.	bank-connectors	33.09-34.73	30.93-32.11	0			
 HELP-01	Who I help	You don't have to figure this out alone.	bank-who-i-help	0.75-2.51		0			Pre-CTA bridge
-HELP-02	Who I help	This is exactly what I help families do.	bank-who-i-help	8.06-10.86		0
+HELP-02	Who I help	This is exactly what I help families do.	bank-who-i-help	8.06-10.86		1	2026-12-10	Your Balance Is Not a Paycheck	
 HELP-03	Who I help	I help people retire peacefully without the worry of outliving their money or risking everything in the market.	bank-who-i-help	14.94-25.79		0			Long pauses inside; squeeze
-HELP-04	Who I help	I help moms get the peace of mind that comes from knowing their kids are protected.	bank-who-i-help	28.27-33.01		0
+HELP-04	Who I help	I help moms get the peace of mind that comes from knowing their kids are protected.	bank-who-i-help	28.27-33.01		1	2026-12-10	Most Moms Forget This One Thing	
 AUTH-01	Authority	I'm Hakeem Hooker, but you also know me as Finance Keem.	bank-authority	5.10-7.96	0.66-3.98 (aka Finance Keem)	0			Pair with Authority b-roll
-AUTH-02	Authority	I'm a licensed fiduciary.	bank-authority	13.33-14.57	10.61-12.17	0			Approved proof line
-AUTH-03	Authority	Since 2020, I've helped over 200 families plan their future.	bank-authority	21.39-24.83	15.73-19.85	0			Approved proof line
-AUTH-04	Authority	I own FK Management. This is what I do every single day.	bank-authority	29.45-34.13	25.85-29.45	0
+AUTH-02	Authority	I'm a licensed fiduciary.	bank-authority	13.33-14.57	10.61-12.17	1	2026-12-10	3 Steps Before You Retire	Approved proof line
+AUTH-03	Authority	Since 2020, I've helped over 200 families plan their future.	bank-authority	21.39-24.83	15.73-19.85	1	2026-12-10	3 Steps Before You Retire	Approved proof line
+AUTH-04	Authority	I own FK Management. This is what I do every single day.	bank-authority	29.45-34.13	25.85-29.45	0			
 AUTH-05	Authority	I've spoken on panels and at conferences about exactly this.	bank-authority	43.46-47.20	37.36-42.30	0			Pair with Authority conference clips
-AUTH-06	Authority	My job is simple. Guidance, alignment and protection.	bank-authority	53.52-57.80	48.28-52.30	0			4 takes; whisper times after 57.8 s unreliable, snap to silence
+AUTH-06	Authority	My job is simple. Guidance, alignment and protection.	bank-authority	53.52-57.80	48.28-52.30	1	2026-12-10	3 Steps Before You Retire	4 takes; whisper times after 57.8 s unreliable, snap to silence
 MOM-01	Mom protection	If something happened to you tomorrow, would your kids be okay financially?	bank-mom-protection	1.07-5.13		0			Hook
-MOM-02	Mom protection	Most moms protect everything except one, the person the family depends on.	bank-mom-protection	11.87-17.95	18.71-24.55 (starts "See,")	0
-MOM-03	Mom protection	Group coverage through work is a start, but it usually stays with the job and not with you.	bank-mom-protection	35.55-40.93	28.93-34.15	0			Skip the false start at 26.8 s
-MOM-04	Mom protection	Life insurance isn't for you. It's for the people you love.	bank-mom-protection	47.37-51.31	42.61-46.07	0
-MOM-05	Mom protection	The best time to protect your family is while you're young and healthy.	bank-mom-protection	57.59-62.21	52.93-56.81	0
-MOM-06	Mom protection	Peace of mind isn't a luxury when you have little ones counting on you.	bank-mom-protection	63.67-67.39		0
-CLOSE-01	The close	Guidance, alignment and protection, that's the plan.	bank-the-close	6.61-9.77	0.91-5.19	0
-CLOSE-02	The close	It's not about what you have. It's what it does for you.	bank-the-close	36.71-41.23		0			First take breaks off ("It's what.")
-CLOSE-03	The close	Protect it first, then grow it.	bank-the-close	46.45-48.51	42.67-45.67	0
-CLOSE-04	The close	Retirement on purpose, not by accident.	bank-the-close	53.89-56.41	49.83-52.37	0
-CLOSE-05	The close	Your career built it. Your plan should protect it.	bank-the-close	62.33-65.59	57.39-61.45	0
-CLOSE-06	The close	Your kids will never remember the policy, but they'll remember that they were okay.	bank-the-close	73.95-77.93	67.77-72.37	0
-CLOSE-07	The close	Love them enough to plan.	bank-the-close	83.14-85.08	80.34-81.54	0
-TRUTH-01	Retirement truths	Most people spend 30 years saving and almost no time planning on how to spend it.	bank-retirement-truths	7.48-12.34	0.30-6.44	0			Hook
-TRUTH-02	Retirement truths	Retirement isn't one finish line. It could be 20 or 30 years of paychecks you have to create for yourself.	bank-retirement-truths	23.66-30.94	13.54-20.02	0
-TRUTH-03	Retirement truths	The fear I hear the most is simple. What if I outlive my money?	bank-retirement-truths	34.81-38.29	39.79-44.05 (starts "You know,")	0
-TRUTH-04	Retirement truths	A bad year in the market hits different when you're about to retire.	bank-retirement-truths	52.23-56.07	47.61-50.63	0
-TRUTH-05	Retirement truths	When your paycheck stops, the bills don't.	bank-retirement-truths	62.85-66.07	59.03-61.33	0
-TRUTH-06	Retirement truths	Your TSP is a great start, but a balance isn't a plan.	bank-retirement-truths	68.49-72.67	74.17-78.31 ("the plan")	0			Federal
-TRUTH-07	Retirement truths	Most people know their balance. Very few know what it will pay them every month.	bank-retirement-truths	81.83-86.59		0
-TRUTH-08	Retirement truths	Taxes, inflation, and the market all take a bite. You need a plan for each one.	bank-retirement-truths	102.79-108.93	89.39-100.75	0
-HOOK-01	Hook	Nobody talks about this part about money, so I will.	bank-hooks	5.47-8.23	1.07-4.35	0
-HOOK-02	Hook	If nobody ever explained this to you, this is for you.	bank-hooks	14.66-18.18	10.36-13.62	0
-HOOK-03	Hook	Most people find this out too late, but you won't.	bank-hooks	23.40-26.76	19.70-22.94	0
-HOOK-04	Hook	This is the conversation I have with families every single week.	bank-hooks	32.32-36.06	27.78-31.32	0
+MOM-02	Mom protection	Most moms protect everything except one, the person the family depends on.	bank-mom-protection	11.87-17.95	"18.71-24.55 (starts ""See,"")"	1	2026-12-10	Most Moms Forget This One Thing	
+MOM-03	Mom protection	Group coverage through work is a start, but it usually stays with the job and not with you.	bank-mom-protection	35.55-40.93	28.93-34.15	1	2026-12-10	Most Moms Forget This One Thing	Skip the false start at 26.8 s
+MOM-04	Mom protection	Life insurance isn't for you. It's for the people you love.	bank-mom-protection	47.37-51.31	42.61-46.07	1	2026-12-10	Most Moms Forget This One Thing	
+MOM-05	Mom protection	The best time to protect your family is while you're young and healthy.	bank-mom-protection	57.59-62.21	52.93-56.81	1	2026-12-10	Most Moms Forget This One Thing	
+MOM-06	Mom protection	Peace of mind isn't a luxury when you have little ones counting on you.	bank-mom-protection	63.67-67.39		0			
+CLOSE-01	The close	Guidance, alignment and protection, that's the plan.	bank-the-close	6.61-9.77	0.91-5.19	0			
+CLOSE-02	The close	It's not about what you have. It's what it does for you.	bank-the-close	36.71-41.23		1	2026-12-10	Your Balance Is Not a Paycheck	"First take breaks off (""It's what."")"
+CLOSE-03	The close	Protect it first, then grow it.	bank-the-close	46.45-48.51	42.67-45.67	0			
+CLOSE-04	The close	Retirement on purpose, not by accident.	bank-the-close	53.89-56.41	49.83-52.37	1	2026-12-10	3 Steps Before You Retire	
+CLOSE-05	The close	Your career built it. Your plan should protect it.	bank-the-close	62.33-65.59	57.39-61.45	0			
+CLOSE-06	The close	Your kids will never remember the policy, but they'll remember that they were okay.	bank-the-close	73.95-77.93	67.77-72.37	0			
+CLOSE-07	The close	Love them enough to plan.	bank-the-close	83.14-85.08	80.34-81.54	1	2026-12-10	Most Moms Forget This One Thing	
+TRUTH-01	Retirement truths	Most people spend 30 years saving and almost no time planning on how to spend it.	bank-retirement-truths	7.48-12.34	0.30-6.44	1	2026-12-10	Your Balance Is Not a Paycheck	Hook
+TRUTH-02	Retirement truths	Retirement isn't one finish line. It could be 20 or 30 years of paychecks you have to create for yourself.	bank-retirement-truths	23.66-30.94	13.54-20.02	1	2026-12-10	Your Balance Is Not a Paycheck	
+TRUTH-03	Retirement truths	The fear I hear the most is simple. What if I outlive my money?	bank-retirement-truths	34.81-38.29	"39.79-44.05 (starts ""You know,"")"	1	2026-12-10	Your Balance Is Not a Paycheck	
+TRUTH-04	Retirement truths	A bad year in the market hits different when you're about to retire.	bank-retirement-truths	52.23-56.07	47.61-50.63	0			
+TRUTH-05	Retirement truths	When your paycheck stops, the bills don't.	bank-retirement-truths	62.85-66.07	59.03-61.33	1	2026-12-10	Your Balance Is Not a Paycheck	
+TRUTH-06	Retirement truths	Your TSP is a great start, but a balance isn't a plan.	bank-retirement-truths	68.49-72.67	"74.17-78.31 (""the plan"")"	0			Federal
+TRUTH-07	Retirement truths	Most people know their balance. Very few know what it will pay them every month.	bank-retirement-truths	81.83-86.59		1	2026-12-10	Your Balance Is Not a Paycheck	
+TRUTH-08	Retirement truths	Taxes, inflation, and the market all take a bite. You need a plan for each one.	bank-retirement-truths	102.79-108.93	89.39-100.75	1	2026-12-10	3 Steps Before You Retire	
+HOOK-01	Hook	Nobody talks about this part about money, so I will.	bank-hooks	5.47-8.23	1.07-4.35	0			
+HOOK-02	Hook	If nobody ever explained this to you, this is for you.	bank-hooks	14.66-18.18	10.36-13.62	0			
+HOOK-03	Hook	Most people find this out too late, but you won't.	bank-hooks	23.40-26.76	19.70-22.94	0			
+HOOK-04	Hook	This is the conversation I have with families every single week.	bank-hooks	32.32-36.06	27.78-31.32	0			
 HOOK-05	Hook	Save this one. You're going to want it later.	bank-hooks	43.04-45.34	39.62-41.60	0			Can also close
-HOOK-06	Hook	If you're within 10 years of retirement, stop scrolling.	bank-hooks	51.58-54.56	47.58-50.38	0
-HOOK-07	Hook	Federal employees, this one is for you.	bank-hooks	60.56-63.02	57.12-59.34 ("this is for you")	0			Federal
-HOOK-08	Hook	The question isn't how much you save, it's how long it will last.	bank-hooks	70.14-73.96	64.52-69.38	0
+HOOK-06	Hook	If you're within 10 years of retirement, stop scrolling.	bank-hooks	51.58-54.56	47.58-50.38	1	2026-12-10	Your Balance Is Not a Paycheck	
+HOOK-07	Hook	Federal employees, this one is for you.	bank-hooks	60.56-63.02	"57.12-59.34 (""this is for you"")"	0			Federal
+HOOK-08	Hook	The question isn't how much you save, it's how long it will last.	bank-hooks	70.14-73.96	64.52-69.38	1	2026-12-10	3 Steps Before You Retire	
 HOOK-09	Hook	Your career built your savings, but your plan has to protect it.	bank-hooks	80.58-84.42	76.48-80.06	0			Near-duplicate of CLOSE-05; don't use both in one reel
-HOOK-10	Hook	Moms, you take care of everybody. Who takes care of them if something happens to you?	bank-hooks	92.94-98.04	86.40-91.70	0			Mom
+HOOK-10	Hook	Moms, you take care of everybody. Who takes care of them if something happens to you?	bank-hooks	92.94-98.04	86.40-91.70	1	2026-12-10	Most Moms Forget This One Thing	Mom
 HOOK-11	Hook	If you have little ones at home, listen to this.	bank-hooks	105.56-108.42	102.02-104.38	0			Mom
 HOOK-12	Hook	Covering yourself is part of loving your kids.	bank-hooks	114.75-117.13		0			Mom; works as a close
-STEP-01	Plan steps	Step 1. Know exactly what you have and where it is.	bank-plan-steps	0.69-4.73		0
-STEP-02	Plan steps	Step 2. Know what you actually need every month.	bank-plan-steps	5.41-13.61		0			Long pause after "Step 2" (~6-11 s): squeeze
-STEP-03	Plan steps	Step 3. Protect it before you try to grow it.	bank-plan-steps	23.65-27.67	18.80-23.65	0
-STEP-04	Plan steps	A plan you understand beats a plan you just hope that works.	bank-plan-steps	36.74-40.52	32.10-35.78	0
-STEP-05	Plan steps	Write down what you have, what you owe, and who depends on you. That's where every plan starts.	bank-plan-steps	42.76-49.88		0
-STEP-06	Plan steps	Turn your savings into a paycheck you count on, not a balance you watch go up and down.	bank-plan-steps	52.87-59.14	60.02-66.36	0
-STEP-07	Plan steps	Not every dollar needs to be in the market when you're close to retirement.	bank-plan-steps	68.86-72.64		0
-STEP-08	Plan steps	Know your income number before you pick a retirement date.	bank-plan-steps	82.24-86.06	76.98-81.50	0
-STEP-09	Plan steps	A private pension account can turn parts of your savings into income. How much depends on the product and the insurer.	bank-plan-steps	87.94-95.86		0			Built-in compliance line
-STEP-10	Plan steps	A million dollar baby starts with protecting the mom.	bank-plan-steps	108.67-112.07	103.60-106.97	0			Pairs with Mother's Million Dollar Babies
-STEP-11	Plan steps	It's a convertible term policy on you with living benefits so your children are protected.	bank-plan-steps	115.29-121.67		0
-STEP-12	Plan steps	Living benefits mean that this policy can help you while you're still here, not only after.	bank-plan-steps	127.58-132.86		0
-STEP-13	Plan steps	Convertible simply means you can change it to permanent coverage later without starting over.	bank-plan-steps	140.60-146.76		0			Restart at 135 s: start on "convertible simply"
-STEP-14	Plan steps	You protect them by protecting yourself.	bank-plan-steps	158.41-161.23	153.45-156.43	0
+STEP-01	Plan steps	Step 1. Know exactly what you have and where it is.	bank-plan-steps	0.69-4.73		1	2026-12-10	3 Steps Before You Retire	
+STEP-02	Plan steps	Step 2. Know exactly what you need every month.	bank-plan-steps	14.17-17.98		1	2026-12-10	3 Steps Before You Retire	Fixed 2026-12-10: the 5.4-13.6 s take says 'Step one' by mistake; use 14.2-18.0
+STEP-03	Plan steps	Step 3. Protect it before you try to grow it.	bank-plan-steps	23.65-27.67	18.80-23.65	1	2026-12-10	3 Steps Before You Retire	
+STEP-04	Plan steps	A plan you understand beats a plan you just hope that works.	bank-plan-steps	36.74-40.52	32.10-35.78	1	2026-12-10	3 Steps Before You Retire	
+STEP-05	Plan steps	Write down what you have, what you owe, and who depends on you. That's where every plan starts.	bank-plan-steps	42.76-49.88		0			
+STEP-06	Plan steps	Turn your savings into a paycheck you count on, not a balance you watch go up and down.	bank-plan-steps	52.87-59.14	60.02-66.36	1	2026-12-10	Your Balance Is Not a Paycheck	
+STEP-07	Plan steps	Not every dollar needs to be in the market when you're close to retirement.	bank-plan-steps	68.86-72.64		1	2026-12-10	Your Balance Is Not a Paycheck	
+STEP-08	Plan steps	Know your income number before you pick a retirement date.	bank-plan-steps	82.24-86.06	76.98-81.50	1	2026-12-10	Your Balance Is Not a Paycheck	
+STEP-09	Plan steps	A private pension account can turn parts of your savings into income. How much depends on the product and the insurer.	bank-plan-steps	87.94-95.86		1	2026-12-10	Your Balance Is Not a Paycheck	Built-in compliance line
+STEP-10	Plan steps	A million dollar baby starts with protecting the mom.	bank-plan-steps	108.67-112.07	103.60-106.97	1	2026-12-10	Most Moms Forget This One Thing	Pairs with Mother's Million Dollar Babies
+STEP-11	Plan steps	It's a convertible term policy on you with living benefits so your children are protected.	bank-plan-steps	115.29-121.67		1	2026-12-10	Most Moms Forget This One Thing	
+STEP-12	Plan steps	Living benefits mean that this policy can help you while you're still here, not only after.	bank-plan-steps	127.58-132.86		1	2026-12-10	Most Moms Forget This One Thing	
+STEP-13	Plan steps	Convertible simply means you can change it to permanent coverage later without starting over.	bank-plan-steps	140.60-146.76		1	2026-12-10	Most Moms Forget This One Thing	"Restart at 135 s: start on ""convertible simply"""
+STEP-14	Plan steps	You protect them by protecting yourself.	bank-plan-steps	158.41-161.23	153.45-156.43	0			

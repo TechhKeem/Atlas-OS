@@ -170,7 +170,7 @@ for k, (lid, (wd, txt)) in enumerate(R["punch"].items()):
 # step labels (reel "steps")
 for k, (lid, txt) in enumerate(R.get("steps", {}).items()):
     a, b = line_t(lid); num, rest = txt.split(" · ")
-    add(f"step{k}", a, b - a, f'    <div style="position:absolute; left:60px; right:60px; top:230px; text-align:center"><div id="s" class="glass" style="display:inline-block; padding:18px 36px; border-radius:28px; font-weight:800; font-size:58px; letter-spacing:0.02em"><span style="color:{SAGE_L}">STEP {num}</span> · {rest}</div></div>',
+    add(f"step{k}", a, b - a, f'    <div style="position:absolute; left:60px; right:60px; top:230px; text-align:center"><div id="s" class="glass" style="display:inline-block; padding:18px 36px; border-radius:28px; font-weight:800; font-size:46px; letter-spacing:0.02em; white-space:nowrap"><span style="color:{SAGE_L}">STEP {num}</span> · {rest}</div></div>',
         '    tl.fromTo("#s", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0);', z=8)
 
 # disclaimers (top band, small)
