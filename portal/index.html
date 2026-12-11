@@ -74,6 +74,11 @@ section.view{display:none;padding-block:20px 40px}section.view.on{display:block}
 .filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
 .filters button{flex:none;border-radius:99px;min-height:40px;padding:6px 14px;border:1px solid var(--line);background:var(--card);font-weight:500}
 .filters button[aria-pressed=true]{background:var(--char);color:#fff;border-color:var(--char)}
+:root[data-theme=dark] .filters button[aria-pressed=true]{background:var(--sage);color:var(--char);border-color:var(--sage)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .filters button[aria-pressed=true]{background:var(--sage);color:var(--char);border-color:var(--sage)}}
+.finder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px);gap:10px;margin-bottom:12px}
+@media(max-width:560px){.finder{grid-template-columns:minmax(0,1fr)}}
+select{width:100%;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 12px;font-size:16px}
 /* tabs */
 nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
 nav.tabs a{display:grid;justify-items:center;gap:2px;padding:6px 2px;color:var(--mute);text-decoration:none;font-size:12px;font-weight:500;border-radius:12px;min-height:48px}
@@ -210,6 +215,10 @@ td.n,th.n{text-align:right}
 <!-- CONTENT -->
 <section class="view" id="v-content">
  <div class="row" style="margin-bottom:14px;justify-content:flex-end"><button class="btn pri" type="button" id="newIdea2">+ New idea</button></div>
+ <div class="finder">
+  <div><label for="cq" class="sr">Search posts</label><input type="search" id="cq" placeholder="Search posts: TSP, moms, FERS…"></div>
+  <div><label for="cplat" class="sr">Platform</label><select id="cplat"><option value="">All platforms</option><option>Instagram</option><option>TikTok</option><option>YouTube</option><option>Facebook</option><option>LinkedIn</option></select></div>
+ </div>
  <div class="filters" role="group" aria-label="Filter">
   <button type="button" data-f="all" aria-pressed="true">All</button>
   <button type="button" data-f="review" aria-pressed="false">Waiting on me</button>
@@ -400,9 +409,13 @@ function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clea
 
 let filter='all',showDone=false;
 function renderContent(){
- const list=pieces.filter(p=>filter==='all'||p.status===filter||(filter==='review'&&p.status==='changes'));
+ const q=$('#cq').value.trim().toLowerCase(),pl=$('#cplat').value;
+ const list=pieces.filter(p=>(filter==='all'||p.status===filter||(filter==='review'&&p.status==='changes'))
+  &&(!pl||String(p.plat||'').includes(pl))
+  &&(!q||[p.title,p.style,p.kind,p.caption,p.plat,p.day,p.notes,p.hook].join(' ').toLowerCase().includes(q)));
  const days=[...new Set(list.map(p=>p.day))];
- $('#cal').innerHTML=days.length?days.map(d=>`<div class="daylbl">${esc(d)}</div>${list.filter(p=>p.day===d).map(item).join('')}`).join(''):'<p class="mute" style="margin-top:20px">Nothing here right now.</p>';
+ const narrowed=q||pl||filter!=='all';
+ $('#cal').innerHTML=(narrowed?`<p class="mute small" style="margin-top:14px">${list.length} post${list.length===1?'':'s'}${pl?' on '+esc(pl):''}${q?` matching "${esc(q)}"`:''}</p>`:'')+(days.length?days.map(d=>`<div class="daylbl">${esc(d)}</div>${list.filter(p=>p.day===d).map(item).join('')}`).join(''):`<p class="mute" style="margin-top:20px">${narrowed?'No posts match. Try another word or platform.':'Nothing here right now.'}</p>`);
 }
 function renderHome(){
  const q=pieces.filter(p=>p.status==='review');
@@ -569,6 +582,7 @@ document.addEventListener('change',e=>{
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSheet();closePrompter()}});
 $('#newIdea').onclick=newIdea;$('#newIdea2').onclick=newIdea;
 $('#q').oninput=renderClips;
+$('#cq').oninput=renderContent;$('#cplat').onchange=renderContent;
 $('#prefForm').onsubmit=e=>{e.preventDefault();const v=$('#prefIn').value.trim();if(!v)return;$('#prefIn').value='';addPref(v)};
 
 // teleprompter
