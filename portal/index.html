@@ -118,6 +118,7 @@ ol.plan{margin:8px 0 0;padding-left:20px}ol.plan li{margin:4px 0}
 .funnel .bar i{display:block;height:100%;background:var(--sage);border-radius:8px}
 .funnel .fr:first-child .bar i{background:var(--char)}
 :root[data-theme=dark] .funnel .fr:first-child .bar i{background:var(--plat)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .funnel .fr:first-child .bar i{background:var(--plat)}}
 .funnel b{text-align:right;font-size:18px}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
@@ -258,6 +259,11 @@ td.n,th.n{text-align:right}
  <div class="row" style="margin-bottom:14px">
   <div class="seg" role="group" aria-label="Period"><button type="button" data-p="7" aria-pressed="false">7 days</button><button type="button" data-p="30" aria-pressed="true">30 days</button></div>
  </div>
+ <div class="finder">
+  <div><label for="rq" class="sr">Search results</label><input type="search" id="rq" placeholder="Search posts and leads: TSP, Denise, LIFE…"></div>
+  <div><label for="rplat" class="sr">Platform</label><select id="rplat"><option value="">All platforms</option><option>Instagram</option><option>TikTok</option><option>YouTube</option><option>Facebook</option><option>LinkedIn</option></select></div>
+ </div>
+ <p class="mute small" id="rNarrow" hidden style="margin:-2px 0 12px"></p>
  <div class="card" id="track" hidden style="margin-bottom:16px"></div>
  <div class="glass" style="margin-bottom:16px">
   <div class="row between"><p>Booked calls from content</p><span class="chip" style="background:#ffffff26;border-color:#ffffff55;color:#fff">Sample numbers</span></div>
@@ -343,10 +349,10 @@ const call=(fn,...a)=>new Promise((res,rej)=>google.script.run.withSuccessHandle
 const url=u=>/^https:\/\//.test(u||'')?u:'';
 let voice=[],bankLines=0,usage=[],notes=[];
 let pieces=[
- {id:'p1',day:'Mon Dec 7',time:'12:00 PM',kind:'Reel',style:'Voiceover + b-roll',title:'Your coworker just retired. Now what?',hook:'YOUR COWORKER JUST RETIRED',kw:'PLAN',cap:'Ask yourself one question',status:'posted',plat:'Instagram, TikTok',cta:'PLAN',views:4200,leads:31,calls:3},
- {id:'p2',day:'Tue Dec 8',time:'9:00 AM',kind:'Carousel',style:'LinkedIn carousel',title:'Sequence of returns risk',hook:'THE RISK NOBODY EXPLAINS',kw:'RISK',cap:'',status:'posted',plat:'LinkedIn',cta:'PLAN',views:2650,leads:12,calls:2},
- {id:'p3',day:'Wed Dec 9',time:'12:00 PM',kind:'Reel',style:'Talking head',title:'Million Dollar Baby, explained',hook:'PROTECT THEM FIRST',kw:'LIFE',cap:'It starts with',status:'posted',plat:'Instagram, TikTok',cta:'LIFE',views:6900,leads:44,calls:3},
- {id:'p4',day:'Thu Dec 10',time:'7:00 AM',kind:'Reel',style:'Motivational',title:'Plan like you mean it',hook:'PLAN LIKE YOU MEAN IT',kw:'MEAN',cap:'Every day you',status:'posted',plat:'Instagram, TikTok',cta:'',views:3100,leads:0,calls:0},
+ {id:'p1',day:'Mon Dec 7',time:'12:00 PM',kind:'Reel',style:'Voiceover + b-roll',title:'Your coworker just retired. Now what?',hook:'YOUR COWORKER JUST RETIRED',kw:'PLAN',cap:'Ask yourself one question',status:'posted',plat:'Instagram, TikTok',cta:'PLAN',views:4200,comments:52,leads:31,clicks:14,calls:3},
+ {id:'p2',day:'Tue Dec 8',time:'9:00 AM',kind:'Carousel',style:'LinkedIn carousel',title:'Sequence of returns risk',hook:'THE RISK NOBODY EXPLAINS',kw:'RISK',cap:'',status:'posted',plat:'LinkedIn',cta:'PLAN',views:2650,comments:18,leads:12,clicks:9,calls:2},
+ {id:'p3',day:'Wed Dec 9',time:'12:00 PM',kind:'Reel',style:'Talking head',title:'Million Dollar Baby, explained',hook:'PROTECT THEM FIRST',kw:'LIFE',cap:'It starts with',status:'posted',plat:'Instagram, TikTok',cta:'LIFE',views:6900,comments:71,leads:44,clicks:22,calls:3},
+ {id:'p4',day:'Thu Dec 10',time:'7:00 AM',kind:'Reel',style:'Motivational',title:'Plan like you mean it',hook:'PLAN LIKE YOU MEAN IT',kw:'MEAN',cap:'Every day you',status:'posted',plat:'Instagram, TikTok',cta:'',views:3100,comments:22,leads:0,clicks:0,calls:0},
  {id:'p5',day:'Fri Dec 11',time:'6:00 PM',kind:'Reel',style:'Overlay + explain',title:'3 TSP mistakes near retirement',hook:'3 TSP MISTAKES',kw:'TSP',cap:'Mistake number one',status:'scheduled',plat:'Instagram, TikTok, YouTube',cta:'PLAN'},
  {id:'p6',day:'Mon Dec 14',time:'3:00 PM',kind:'Reel',style:'Talking head · flagship',title:'The FERS Supplement',hook:'THE TSP SERIES · PART 2',kw:'FERS',cap:'Retiring before 62?',status:'review',plat:'Instagram, TikTok, YouTube',cta:'PLAN',
   caption:'Retiring before 62 as a federal employee? The FERS Supplement can bridge the gap until Social Security, but it has rules most people find out too late. Comment PLAN and I\'ll send you the free retirement quiz.',
@@ -517,14 +523,22 @@ function renderClips(){
 let period=30;
 function renderResults(){
  const k=period===30?1:.31;
- const f=[['Views',Math.round(16850*k)],['Comments',Math.round(214*k)],['Leads (DM sent)',Math.round(112*k)],['Link clicks',Math.round(58*k)],['Calls booked',Math.round(9*k)]];
- const max=f[0][1];
- $('#funnel').innerHTML=f.map(([l,v],i)=>`<div class="fr"><span class="small">${l}</span><div class="bar"><i style="width:${i?Math.max(4,v/f[1][1]*100*.9):100}%"></i></div><b>${v.toLocaleString()}</b></div>`).join('')+'<p class="mute small">Bars after Views are scaled to Comments so the small steps stay visible.</p>';
+ const q=$('#rq').value.trim().toLowerCase(),pl=$('#rplat').value;
+ const hit=p=>(!pl||String(p.plat||'').includes(pl))&&(!q||[p.title,p.style,p.kind,p.plat,p.cta].join(' ').toLowerCase().includes(q));
+ const posted=pieces.filter(p=>p.status==='posted'&&p.views!=null);
+ const shown=posted.filter(hit);
+ const leadsShown=leadRows.filter(r=>{const post=posted.find(p=>p.title.startsWith(r[2]));
+  return (!pl||(post&&String(post.plat).includes(pl)))&&(!q||r.join(' ').toLowerCase().includes(q)||(post&&hit(post)));});
+ const sum=key=>Math.round(shown.reduce((a,p)=>a+(p[key]||0),0)*k);
+ const f=[['Views',sum('views')],['Comments',sum('comments')],['Leads (DM sent)',sum('leads')],['Link clicks',sum('clicks')],['Calls booked',sum('calls')]];
+ const nr=$('#rNarrow');nr.hidden=!(q||pl);
+ nr.textContent=`Showing ${shown.length} post${shown.length===1?'':'s'} and ${leadsShown.length} lead${leadsShown.length===1?'':'s'}${pl?' on '+pl:''}${q?` matching "${q}"`:''}.`;
+ $('#funnel').innerHTML=f.map(([l,v],i)=>`<div class="fr"><span class="small">${l}</span><div class="bar"><i style="width:${!v?0:i?Math.max(4,v/(f[1][1]||1)*100*.9):100}%"></i></div><b>${v.toLocaleString()}</b></div>`).join('')+'<p class="mute small">Bars after Views are scaled to Comments so the small steps stay visible.</p>';
  $('#rBooked').textContent=f[4][1];$('#rBookedSub').textContent=`from ${f[2][1]} "Comment PLAN / LIFE" leads`;
- const top=pieces.filter(p=>p.status==='posted'&&p.views!=null).sort((a,b)=>b.leads-a.leads);
+ const top=shown.slice().sort((a,b)=>b.leads-a.leads);
  renderTrack();
- $('#top').innerHTML=top.length?top.map(p=>`<tr><td data-l="Post">${esc(p.title)}</td><td class="n" data-l="Views">${Math.round(p.views*k).toLocaleString()}</td><td class="n" data-l="Leads">${Math.round(p.leads*k)}</td><td class="n" data-l="Calls">${Math.round(p.calls*k)}</td></tr>`).join(''):'<tr><td colspan="4" class="mute">Stats arrive once your social accounts are connected.</td></tr>';
- $('#leads').innerHTML=leadRows.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${['Name','Keyword','From post','Status'][i]}">${esc(c)}</td>`).join('')}</tr>`).join('');
+ $('#top').innerHTML=top.length?top.map(p=>`<tr><td data-l="Post">${esc(p.title)}</td><td class="n" data-l="Views">${Math.round(p.views*k).toLocaleString()}</td><td class="n" data-l="Leads">${Math.round(p.leads*k)}</td><td class="n" data-l="Calls">${Math.round(p.calls*k)}</td></tr>`).join(''):(posted.length?'<tr><td colspan="4" class="mute">No posts match. Try another word or platform.</td></tr>':'<tr><td colspan="4" class="mute">Stats arrive once your social accounts are connected.</td></tr>');
+ $('#leads').innerHTML=leadsShown.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${['Name','Keyword','From post','Status'][i]}">${esc(c)}</td>`).join('')}</tr>`).join('')||'<tr><td colspan="4" class="mute">No leads match.</td></tr>';
 }
 function addPref(t){
  if(LIVE){call('addNote',t).then(n=>{notes=n;prefs=n.map(x=>x[1]);renderPrefs();toast('Preference saved to your sheet')}).catch(()=>toast('Could not save. Try again.'));return}
@@ -532,11 +546,12 @@ function addPref(t){
 }
 function renderTrack(){
  const tr=$('#track');tr.hidden=!LIVE;if(!LIVE)return;
- const pub=pieces.filter(p=>p.id.startsWith('pub'));
+ const q=$('#rq').value.trim().toLowerCase();
+ const pub=pieces.filter(p=>p.id.startsWith('pub')&&(!q||String(p.title).toLowerCase().includes(q)));
  tr.innerHTML='<h3>Posting tracker</h3><p class="mute small" style="margin:4px 0 8px">From the Published tab: where each finished video still needs to go.</p>'+
   (pub.length?`<div class="scroll"><table class="stack"><thead><tr><th>Video</th><th>Finished</th><th>Missing on</th></tr></thead><tbody>${pub.map(p=>`<tr><td data-l="Video">${esc(p.title)}</td><td data-l="Finished">${esc(p.day)}</td><td data-l="Missing on">${esc(p.missing||'Posted everywhere')}</td></tr>`).join('')}</tbody></table></div>`:'<p>No videos are logged in Published yet.</p>')+
   '<h3 style="margin-top:18px">B-roll used lately</h3>'+
-  (usage.length?`<div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Reel</th><th>Clips</th></tr></thead><tbody>${usage.slice(0,10).map(u=>`<tr><td data-l="Date">${esc(u[0])}</td><td data-l="Reel">${esc(u[1])}</td><td data-l="Clips">${esc(u[3])}</td></tr>`).join('')}</tbody></table></div>`:'<p class="mute">None logged yet.</p>');
+  (usage.length?`<div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Reel</th><th>Clips</th></tr></thead><tbody>${usage.filter(u=>!q||u.join(' ').toLowerCase().includes(q)).slice(0,10).map(u=>`<tr><td data-l="Date">${esc(u[0])}</td><td data-l="Reel">${esc(u[1])}</td><td data-l="Clips">${esc(u[3])}</td></tr>`).join('')}</tbody></table></div>`:'<p class="mute">None logged yet.</p>');
 }
 function renderPrefs(){
  if(LIVE&&!prefs.length){$('#prefs').innerHTML='<p class="mute small">No portal preferences yet. Your house rules live in the editing skills; rules you add here are saved to the Portal Notes tab.</p>';$('#prefN').textContent='0';return}
@@ -582,7 +597,7 @@ document.addEventListener('change',e=>{
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSheet();closePrompter()}});
 $('#newIdea').onclick=newIdea;$('#newIdea2').onclick=newIdea;
 $('#q').oninput=renderClips;
-$('#cq').oninput=renderContent;$('#cplat').onchange=renderContent;
+$('#cq').oninput=renderContent;$('#rq').oninput=renderResults;$('#rplat').onchange=renderResults;$('#cplat').onchange=renderContent;
 $('#prefForm').onsubmit=e=>{e.preventDefault();const v=$('#prefIn').value.trim();if(!v)return;$('#prefIn').value='';addPref(v)};
 
 // teleprompter
