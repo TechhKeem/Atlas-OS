@@ -1,0 +1,46 @@
+# FK Retirement Paycheck (prototype)
+
+A working first version of the retirement planning app for FK Management client meetings.
+One client's numbers flow through every screen.
+
+## Screens
+
+1. **Client's numbers**: about them (name, employer type, birth year, retirement age), income for life
+   (Social Security at full retirement age, pension, COLA yes/no), savings (investments, amount into the
+   Private Pension Account, its monthly payout, inflation rider yes/no), monthly budget (take-home pay,
+   must-pay bills, paycheck goal).
+2. **Retirement paycheck**: today's take-home pay next to the retirement paycheck, % of Expenses Covered
+   for Life, where each dollar comes from, and every year from retirement to 95.
+3. **Compare plans**: Traditional (invest it all, take 4% a year) vs the Bulletproof Retirement Blueprint
+   (part into a Private Pension Account), on real market history 1928–2025 or a steady average.
+4. **Present to client**: full-screen meeting mode (arrow keys move between slides, Esc exits).
+
+Clients are saved in the browser (localStorage) only. Nothing is sent anywhere.
+
+## Run it
+
+```bash
+cd retirement-app && python3 -m http.server 8080
+```
+
+Then open http://localhost:8080/.
+
+## Calculation engine (`engine/`)
+
+- `history.js`: actual real returns of a 60/40 portfolio (60% S&P 500 with dividends, 40% 10-year
+  Treasury) and CPI inflation, 1928–2025, from Aswath Damodaran, NYU Stern (`histretSP.xls`, Aug 2026).
+- `socialSecurity.js`: full retirement age by birth year and the SSA claiming-age adjustments
+  (5/9% a month for the first 36 months early, 5/12% beyond, 8% a year delayed credits to 70).
+- `plan.js`: the year-by-year projection in today's dollars. Social Security rises with inflation; a
+  pension or Private Pension payout without a COLA/rider is fixed in dollars and loses value to actual
+  inflation. Withdrawals are either a % of each year's balance or whatever fills the gap to the goal.
+
+```bash
+npm test
+```
+
+## Not built yet
+
+- Real carrier products (payout rates, surrender schedules, rider fees) in place of the typed-in payout.
+- Taxes, RMDs, spouse/survivor benefits, statement upload, logins and a shared database.
+- Compliance review of names, disclosures and method before any client sees it.

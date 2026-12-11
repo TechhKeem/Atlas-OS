@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FK Retirement Paycheck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="shell">
+  <nav class="side" aria-label="Main">
+    <div class="brand"><b>FK</b> MANAGEMENT</div>
+    <div class="client-pick">
+      <label for="clientSelect">Client</label>
+      <select id="clientSelect"></select>
+      <button type="button" id="newClient" class="ghost">+ New client</button>
+    </div>
+    <a href="#numbers" data-route="numbers">1 · Client's numbers</a>
+    <a href="#paycheck" data-route="paycheck">2 · Retirement paycheck</a>
+    <a href="#compare" data-route="compare">3 · Compare plans</a>
+    <a href="#meeting" data-route="meeting" class="present">Present to client</a>
+    <p class="side-note">Saved in this browser only. Hypothetical illustrations, not carrier illustrations or investment advice.</p>
+  </nav>
+  <main id="view" tabindex="-1"></main>
+</div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,323 @@
+import { compare, SAMPLE_CLIENT, DEFAULT_MARKET } from './engine/plan.js';
+import { LAST_YEAR, FIRST_YEAR } from './engine/history.js';
+
+// ---------- Saved clients (this browser only) ----------
+const KEY = 'fk-retirement-clients-v1';
+const blankMarket = () => ({ ...DEFAULT_MARKET });
+function load() {
+  try {
+    const d = JSON.parse(localStorage.getItem(KEY));
+    if (d && d.clients && d.clients.length) return d;
+  } catch { /* start fresh */ }
+  return { current: 'sample', clients: [{ id: 'sample', ...SAMPLE_CLIENT, market: blankMarket() }] };
+}
+let db = load();
+const save = () => localStorage.setItem(KEY, JSON.stringify(db));
+const current = () => db.clients.find((c) => c.id === db.current) || db.clients[0];
+
+// ---------- Helpers ----------
+const $ = (sel, root = document) => root.querySelector(sel);
+const money = (n) => '$' + Math.round(n).toLocaleString('en-US');
+const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
+const C = { ss: '#20252D', pension: '#6B7480', ppa: '#5CA581', inv: '#C1C4C8', short: '#D9822B' };
+const DISCLOSURE = "Hypothetical example for illustration only, in today's dollars. Not a carrier illustration or investment advice. A Private Pension Account is an annuity contract issued by an insurance company; its guarantees depend on the insurer's claims-paying ability, and fees and early-withdrawal charges may apply. Use the payout from a current carrier quote.";
+const MARKET_NOTE = 'Market returns: a balanced portfolio of 60% S&P 500 (dividends included) and 40% 10-year US Treasury bonds, rebalanced yearly, after inflation, using actual annual returns 1928–2025 from Aswath Damodaran, NYU Stern (dataset updated Aug 2026). Payouts without an inflation rider are shown losing value to actual inflation. Years after 2025 use the average growth and 2.5% inflation. Past performance does not guarantee future results; fees and taxes are not included.';
+
+const EMPLOYERS = {
+  private: { label: 'Private company', accounts: '401(k), IRA, brokerage', pension: 'Company pension, if any' },
+  federal: { label: 'Federal government', accounts: 'TSP, IRA, brokerage', pension: 'FERS or CSRS pension' },
+  state: { label: 'State or local government', accounts: '457(b), 401(a), IRA', pension: 'State or city pension' },
+  teacher: { label: 'Teacher or school', accounts: '403(b), 457(b), IRA', pension: 'State teachers pension' },
+  military: { label: 'Military', accounts: 'TSP, IRA, brokerage', pension: 'Military retirement pay' },
+  self: { label: 'Self-employed', accounts: 'Solo 401(k), SEP IRA, brokerage', pension: 'Pension, if any' },
+};
+
+function result() {
+  const c = current();
+  return compare(c, c.market);
+}
+
+// ---------- Chart ----------
+function chart(rows, { bills, scaleMax, dark = false, height = 280, strip = true }) {
+  const W = 640, axis = 56, top = 10, H = height, n = rows.length;
+  const plotW = W - axis - 4, bw = plotW / n, gap = Math.min(3, bw * 0.2);
+  const y = (v) => top + H - (v / scaleMax) * H;
+  const text = dark ? '#C1C4C8' : '#4A515C', grid = dark ? 'rgba(255,255,255,0.12)' : '#ECEEF0';
+  let s = '';
+  for (let t = 0; t <= scaleMax; t += 2000) {
+    s += `<line x1="${axis}" x2="${W}" y1="${y(t)}" y2="${y(t)}" stroke="${grid}"/>`;
+    s += `<text x="${axis - 8}" y="${y(t) + 4}" text-anchor="end" font-size="11" fill="${text}">${money(t)}</text>`;
+  }
+  rows.forEach((r, i) => {
+    const x = axis + 2 + i * bw, w = bw - gap;
+    let acc = 0;
+    const seg = (v, fill) => { if (v <= 0) return ''; const h = (v / scaleMax) * H; const out = `<rect x="${x}" y="${y(acc) - h}" width="${w}" height="${h}" fill="${fill}"/>`; acc += v; return out; };
+    const src = r.sources;
+    s += `<g><title>Age ${r.age}${r.year ? ' (' + r.year + ')' : ''}: ${money(r.income)}/mo</title>`;
+    s += seg(src.ss, dark ? '#FFFFFF' : C.ss) + seg(src.pension, C.pension) + seg(src.ppa || 0, C.ppa) + seg(r.fromInvestments, dark ? '#C1C4C8' : C.inv);
+    if (r.shortfall > 0) s += `<rect x="${x}" y="${y(bills)}" width="${w}" height="${y(acc) - y(bills)}" fill="url(#hatch)"/>`;
+    s += '</g>';
+    if (r.age % 5 === 0) s += `<text x="${x + w / 2}" y="${top + H + 16}" text-anchor="middle" font-size="11" fill="${text}">${r.age}</text>`;
+    if (strip) {
+      const hist = r.kind === 'history', fill = !hist && r.kind !== 'drop' ? (dark ? 'rgba(255,255,255,0.1)' : '#EEF0F2') : r.ret >= 0 ? '#DCEFE5' : '#FBE3CF';
+      const fg = !hist && r.kind !== 'drop' ? text : r.ret >= 0 ? '#2F6B4E' : '#8A3A12';
+      const sy = top + H + 24;
+      s += `<g><title>Age ${r.age}${r.year ? ' (' + r.year + ')' : ''}: ${r.ret > 0 ? '+' : ''}${r.ret}% after inflation${hist ? ', actual' : r.kind === 'drop' ? ', your extra drop' : ', assumed average'}</title><rect x="${x}" y="${sy}" width="${w}" height="34" rx="3" fill="${fill}"/><text x="${x + w / 2}" y="${sy + 17}" transform="rotate(-90 ${x + w / 2} ${sy + 17})" text-anchor="middle" dominant-baseline="middle" font-size="9" font-weight="600" fill="${fg}">${r.ret > 0 ? '+' : ''}${Math.round(r.ret)}%</text></g>`;
+      if (r.age % 5 === 0 && r.year) s += `<text x="${x + w / 2}" y="${sy + 48}" text-anchor="middle" font-size="10" fill="${text}">${r.year}</text>`;
+    }
+  });
+  s += `<line x1="${axis}" x2="${W}" y1="${y(bills)}" y2="${y(bills)}" stroke="${dark ? '#FFFFFF' : '#20252D'}" stroke-width="2" stroke-dasharray="6 5"/>`;
+  const totalH = top + H + (strip ? 78 : 24);
+  return `<svg viewBox="0 0 ${W} ${totalH}" role="img" aria-label="Monthly income by age"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="6" fill="${C.short}"/></pattern></defs>${s}</svg>`;
+}
+const scaleFor = (...plans) => Math.max(8000, Math.ceil(Math.max(...plans.flatMap((p) => p.rows.map((r) => Math.max(r.income, r.guaranteed)))) / 2000) * 2000);
+
+const legend = (dark) => `<div class="legend"${dark ? ' style="color:#DDE0E3"' : ''}>
+  <span><i class="sw" style="background:${dark ? '#fff' : C.ss}"></i>Social Security</span>
+  <span><i class="sw" style="background:${C.pension}"></i>Pension</span>
+  <span><i class="sw" style="background:${C.ppa}"></i>Private Pension Account</span>
+  <span><i class="sw" style="background:${dark ? '#C1C4C8' : C.inv}"></i>From investments</span>
+  <span><i class="sw" style="background:repeating-linear-gradient(45deg,${C.short} 0 3px,transparent 3px 6px)"></i>Short of must-pay bills</span>
+  <span><i style="width:18px;border-top:2px dashed currentColor;display:inline-block"></i>Must-pay bills</span></div>`;
+
+// ---------- Page 1: Client's numbers ----------
+const FIELDS = {
+  income: [
+    ['ssAtFra', 'Social Security at full retirement age', '/mo', 50, () => 'From their SSA statement (my Social Security)'],
+    ['pension', 'Pension, if any', '/mo', 50, (c) => EMPLOYERS[c.employer].pension, 'pensionCola', 'Rises with inflation (COLA)'],
+  ],
+  savings: [
+    ['invest', 'Investment accounts', 'total', 10000, (c) => EMPLOYERS[c.employer].accounts],
+    ['ppaAmount', 'Into Private Pension Account', 'total', 10000, (c, r) => (r.ppaAmountCapped ? 'More than they have: capped at ' + money(c.invest) : 'Moved from investments')],
+    ['ppaPayout', 'Private Pension payout', '/mo', 10, (c, r) => (r.client.ppaAmount > 0 ? 'Payout rate ' + r.payoutRatePct.toFixed(1) + '% a year, from the carrier quote' : 'Enter an amount first'), 'ppaCola', 'Payout rises with inflation (rider)'],
+  ],
+  budget: [
+    ['takeHome', 'Take-home pay today', '/mo', 50, () => 'From a recent pay stub'],
+    ['bills', 'Must-pay bills in retirement', '/mo', 50, () => 'Housing, food, insurance, health'],
+    ['goal', 'Paycheck goal', '/mo', 50, (c, r) => (r.replacementPct ? r.replacementPct + '% of take-home pay' : 'Bills plus nice-to-haves')],
+  ],
+};
+
+function fieldHtml(c, r, [k, label, unit, step, note, toggle, toggleLabel]) {
+  const warn = k === 'ppaAmount' && r.ppaAmountCapped;
+  return `<label class="field"><span>${label}</span>
+    <span class="money${warn ? ' warn' : ''}">$<input type="number" min="0" step="${step}" value="${c[k]}" data-k="${k}" aria-label="${label}"><small>${unit}</small></span>
+    <span class="note${warn ? ' warn' : ''}" data-note="${k}">${esc(note(c, r))}</span></label>
+    ${toggle ? `<label class="check"><input type="checkbox" data-k="${toggle}"${c[toggle] ? ' checked' : ''}>${toggleLabel}</label>` : ''}`;
+}
+
+function summaryHtml(r) {
+  const t = r.traditional.summary, b = r.blueprint.summary;
+  return `<div style="flex:1 1 200px"><div class="lbl">Guaranteed income today</div><div class="big">${money(t.guaranteedFirstYear)}/mo</div><div class="lbl">${t.coveredPct}% of must-pay bills</div></div>
+    <div aria-hidden="true" style="font-size:28px;color:var(--sage)">→</div>
+    <div style="flex:1 1 200px"><div class="lbl">With the Private Pension Account</div><div class="big sage">${money(b.guaranteedFirstYear)}/mo</div><div class="lbl">${b.coveredPct}% of must-pay bills</div></div>
+    <a class="btn primary" href="#paycheck" style="margin-left:auto;min-height:52px;font-size:17px">See their retirement paycheck →</a>`;
+}
+
+function renderNumbers(view) {
+  const c = current(), r = result();
+  const ages = Array.from({ length: 9 }, (_, i) => 62 + i);
+  view.innerHTML = `
+  <div class="head"><div><div class="kicker">Step 1 of 3</div><h1>Client's numbers</h1>
+    <p class="lede">Type in their figures from statements, their Social Security estimate and a pay stub. Every screen uses these numbers.</p></div>
+    <button type="button" class="btn" id="resetSample">Use sample household</button></div>
+  <div class="grid3">
+    <section class="card"><div><h2>About them</h2><div class="sub">Who the plan is for</div></div>
+      <label class="field"><span>Name</span><input class="text-input" data-k="name" value="${esc(c.name)}"></label>
+      <label class="field"><span>Where their paycheck comes from</span><select class="text-input" data-k="employer">${Object.entries(EMPLOYERS).map(([k, e]) => `<option value="${k}"${k === c.employer ? ' selected' : ''}>${e.label}</option>`).join('')}</select></label>
+      <div class="row" style="gap:12px">
+        <label class="field" style="flex:1"><span>Born in</span><input class="text-input" type="number" data-k="birthYear" value="${c.birthYear}" min="1930" max="2000"></label>
+        <label class="field" style="flex:1"><span>Retires at</span><select class="text-input" data-k="retireAge">${ages.map((a) => `<option${a === c.retireAge ? ' selected' : ''}>${a}</option>`).join('')}</select></label>
+      </div>
+    </section>
+    <section class="card"><div><h2>Income for life</h2><div class="sub">What they already have coming</div></div>
+      ${FIELDS.income.map((f) => fieldHtml(c, r, f)).join('')}
+      <div class="note" data-note="ssAt">Social Security if they claim at ${c.retireAge}: <b>${money(r.client.ss)}/mo</b></div>
+    </section>
+    <section class="card accent"><div><h2>Savings</h2><div class="sub">Investments, and what moves into the Private Pension Account</div></div>
+      ${FIELDS.savings.map((f) => fieldHtml(c, r, f)).join('')}
+    </section>
+    <section class="card"><div><h2>Monthly budget</h2><div class="sub">Today's paycheck and what retirement costs</div></div>
+      ${FIELDS.budget.map((f) => fieldHtml(c, r, f)).join('')}
+    </section>
+  </div>
+  <div class="summary" id="sum">${summaryHtml(r)}</div>
+  <p class="fine">${DISCLOSURE}</p>`;
+
+  const refresh = () => {
+    const c2 = current(), r2 = result();
+    $('#sum', view).innerHTML = summaryHtml(r2);
+    for (const list of Object.values(FIELDS)) for (const f of list) {
+      const el = view.querySelector(`[data-note="${f[0]}"]`);
+      el.textContent = f[4](c2, r2);
+    }
+    view.querySelector('[data-note="ssAt"]').innerHTML = `Social Security if they claim at ${c2.retireAge}: <b>${money(r2.client.ss)}/mo</b>`;
+    const capped = r2.ppaAmountCapped, box = view.querySelector('[data-k="ppaAmount"]').parentElement;
+    box.classList.toggle('warn', capped);
+    view.querySelector('[data-note="ppaAmount"]').classList.toggle('warn', capped);
+    renderClientList();
+  };
+  view.addEventListener('input', (e) => {
+    const k = e.target.dataset.k;
+    if (!k) return;
+    const c2 = current();
+    if (e.target.type === 'checkbox') c2[k] = e.target.checked;
+    else if (k === 'name' || k === 'employer') c2[k] = e.target.value;
+    else c2[k] = e.target.value === '' ? 0 : Math.max(0, Number(e.target.value));
+    save();
+    refresh();
+  });
+  view.addEventListener('change', (e) => { if (e.target.tagName === 'SELECT') { const k = e.target.dataset.k; current()[k] = k === 'retireAge' ? Number(e.target.value) : e.target.value; save(); render(); } });
+  $('#resetSample', view).onclick = () => { const c2 = current(); Object.assign(c2, SAMPLE_CLIENT, { name: c2.id === 'sample' ? SAMPLE_CLIENT.name : c2.name }); save(); render(); };
+}
+
+// ---------- Page 2: Retirement paycheck ----------
+function renderPaycheck(view) {
+  const c = current(), r = result(), b = r.blueprint, first = b.rows[0], last = b.rows[b.rows.length - 1];
+  const parts = [['Social Security', first.sources.ss, C.ss], ['Pension', first.sources.pension, C.pension], ['Private Pension Account', first.sources.ppa, C.ppa], ['From investments (4% a year)', first.fromInvestments, C.inv]].filter((p) => p[1] > 0);
+  const pct = c.takeHome ? Math.round((first.income / c.takeHome) * 100) : null;
+  const fades = b.summary.coveredPctLastYear < b.summary.coveredPct;
+  view.innerHTML = `
+  <div class="head"><div><div class="kicker">Step 2 of 3 · ${esc(c.name)}</div><h1>Their retirement paycheck</h1>
+    <p class="lede">What all their income sources pay together each month once work stops, with the Private Pension Account, in today's dollars.</p></div>
+    <a class="btn dark" href="#meeting">Present to client</a></div>
+  <div class="tiles">
+    <div class="tile"><div class="lbl">Take-home pay today</div><div class="val">${money(c.takeHome)}</div><div class="note">per month</div></div>
+    <div class="tile"><div class="lbl">Retirement paycheck at ${c.retireAge}</div><div class="val">${money(first.income)}</div><div class="note">${pct ? pct + '% of today\'s take-home pay' : ''}</div></div>
+    <div class="tile hero"><div class="lbl">% of Expenses Covered for Life</div><div class="val">${b.summary.coveredPct}%</div><div class="lbl">Must-pay bills paid by guaranteed income</div></div>
+    <div class="tile"><div class="lbl">Guaranteed income</div><div class="val">${money(b.summary.guaranteedFirstYear)}</div><div class="note">Social Security, pension, Private Pension</div></div>
+  </div>
+  ${fades ? `<div class="alert"><b>Inflation check:</b> some of their guaranteed income is fixed in dollars, so it buys less each year. By ${last.age}, guaranteed income covers <b>${b.summary.coveredPctLastYear}%</b> of today's must-pay bills, down from ${b.summary.coveredPct}%. A payout with an inflation rider, or keeping more invested, closes that gap.</div>` : ''}
+  <section class="card"><h2>Where each month's paycheck comes from at ${c.retireAge}</h2>
+    <div style="display:flex;height:56px;border-radius:14px;overflow:hidden">${parts.map(([n, v, col]) => `<div title="${n}: ${money(v)}" style="width:${(v / first.income) * 100}%;background:${col};color:${col === C.inv || col === C.ppa ? '#20252D' : '#fff'};display:flex;align-items:center;padding:0 14px;font-weight:700;white-space:nowrap;overflow:hidden">${money(v)}</div>`).join('')}</div>
+    <div class="legend">${parts.map(([n, v, col]) => `<span><i class="sw" style="background:${col}"></i>${n}: ${money(v)}</span>`).join('')}</div>
+  </section>
+  <section class="card"><h2>Every year from ${c.retireAge} to 95</h2>
+    <div class="note">Market: ${c.market.start ? 'actual history from ' + c.market.start : 'steady ' + c.market.growth + '% a year'}. Change it on Compare plans.</div>
+    ${legend(false)}<div class="chart">${chart(b.rows, { bills: c.bills, scaleMax: scaleFor(b) })}</div>
+  </section>
+  <p class="fine">${DISCLOSURE} ${MARKET_NOTE}</p>`;
+}
+
+// ---------- Page 3: Compare plans ----------
+const PRESETS = [[0, 'Steady average', 'Same return every year'], [1966, 'Retire into 1966', 'Slow growth, high inflation'], [1973, 'Retire into 1973', 'Crash right after retiring'], [2000, 'Retire into 2000', 'Dot-com crash, then 2008'], [2008, 'Retire into 2008', 'Financial crisis, then recovery'], [1982, 'Retire into 1982', 'Strong bull market']];
+
+function panelHtml(kind, plan, c, r, scaleMax, dark) {
+  const s = plan.summary, m = c.market, pct = m.method === 'pct';
+  const bad = pct ? s.yearsBelowBills > 0 : s.investmentsRanOutAt !== null;
+  const res = s.yearsBelowBills ? `Below must-pay bills in ${s.yearsBelowBills} of ${s.years} years` : kind === 'bp' ? 'Must-pay bills covered every year' : `Income swings from ${money(s.lowest)} to ${money(s.highest)}/mo`;
+  const how = kind === 'bp'
+    ? `${money(r.client.ppaAmount)} goes into a Private Pension Account paying ${money(r.client.ppaPayout)} a month for life${c.ppaCola ? ', rising with inflation' : ' (a level payout)'}. ${money(c.invest - r.client.ppaAmount)} stays invested${pct ? ', and they take out ' + m.rate + '% of its balance each year.' : ' to top income up to ' + money(c.goal) + '.'}`
+    : `All ${money(c.invest)} stays in the market. ${pct ? 'Each year they take out ' + m.rate + '% of the balance, so income rises and falls with the market.' : 'Withdrawals keep a steady ' + money(c.goal) + ' a month until the money runs out.'}`;
+  return `<div class="panel ${kind}"><div class="k">${kind === 'bp' ? 'Bulletproof Retirement Blueprint' : 'Traditional'}</div>
+    <h3>${kind === 'bp' ? 'Private Pension Account + investments' : 'Invest it all and withdraw'}</h3>
+    ${dark ? '' : `<div class="note" style="font-size:14px">${how}</div>`}
+    <div class="result ${bad || s.yearsBelowBills ? 'bad' : 'good'}">${res}</div>
+    <div class="chart">${chart(plan.rows, { bills: c.bills, scaleMax, dark, strip: !dark, height: dark ? 220 : 280 })}</div>
+    ${dark ? '' : `<div class="tiles">
+      <div class="tile"><div class="lbl">Guaranteed Income for Life</div><div class="val" style="font-size:24px">${money(s.guaranteedFirstYear)}/mo</div></div>
+      <div class="tile"><div class="lbl">% of Expenses Covered for Life</div><div class="val" style="font-size:24px">${s.coveredPct}%${s.coveredPctLastYear < s.coveredPct ? ` <span style="font-size:14px;font-weight:600;color:var(--warn)">→ ${s.coveredPctLastYear}% by 95</span>` : ''}</div><div class="note">of ${money(c.bills)}/mo must-pay bills</div></div>
+      <div class="tile"><div class="lbl">${pct ? 'Lowest monthly income' : 'Investments last'}</div><div class="val" style="font-size:24px">${pct ? money(s.lowest) : s.investmentsRanOutAt ? 'to ' + s.investmentsRanOutAt : 'past 95'}</div></div></div>`}
+  </div>`;
+}
+
+function renderCompare(view) {
+  const c = current(), r = result(), m = c.market;
+  const scaleMax = scaleFor(r.traditional, r.blueprint);
+  const years = []; for (let y = LAST_YEAR; y >= FIRST_YEAR; y--) years.push(y);
+  view.innerHTML = `
+  <div class="head"><div><div class="kicker">Step 3 of 3 · ${esc(c.name)} · ${money(c.invest)} saved</div><h1>Traditional retirement vs the Bulletproof Retirement Blueprint</h1></div>
+    <a class="btn" href="#numbers">← Edit client's numbers</a></div>
+  <details class="settings"${sessionStorage.getItem('fk-settings-open') ? ' open' : ''}><summary>Scenario settings
+    <span class="chip">${m.start ? 'Real markets from ' + m.start : 'Steady ' + m.growth + '% a year'}</span>
+    <span class="chip">${m.method === 'pct' ? m.rate + '% withdrawals' : 'Steady ' + money(c.goal)}</span>
+    <span class="chip">${m.drop ? 'Extra ' + m.drop + '% drop at ' + m.dropAge : 'No extra drop'}</span>
+    <span class="chip">${c.ppaCola ? 'Payout rises with inflation' : 'Level payout'}</span></summary>
+    <div class="body">
+      <div class="row"><b style="font-size:13px">Market returns</b>
+        ${PRESETS.map(([v, l, note]) => `<button type="button" class="pill" data-start="${v}" title="${note}" aria-pressed="${v === m.start}">${l}</button>`).join('')}
+        <label class="row" style="margin-left:auto;font-size:13px;font-weight:600">Any start year <select class="pill" id="anyYear">${years.map((y) => `<option${y === m.start ? ' selected' : ''}>${y}</option>`).join('')}</select></label></div>
+      <div class="row">
+        <label class="slider">Average growth (steady and future years): ${m.growth}%<input type="range" min="0" max="8" step="0.5" value="${m.growth}" data-m="growth"></label>
+        <label class="slider">Extra one-year drop: ${m.drop}%<input type="range" min="0" max="50" step="1" value="${m.drop}" data-m="drop"></label>
+        <label class="slider">In the year they turn ${m.dropAge ?? c.retireAge}<input type="range" min="${c.retireAge}" max="90" step="1" value="${m.dropAge ?? c.retireAge}" data-m="dropAge"></label>
+        <div class="row"><b style="font-size:13px">Money out of investments</b>
+          <button type="button" class="pill" data-method="pct" aria-pressed="${m.method === 'pct'}">${m.rate}% of each year's balance</button>
+          <button type="button" class="pill" data-method="fixed" aria-pressed="${m.method === 'fixed'}">Steady ${money(c.goal)} paycheck</button></div>
+      </div>
+    </div></details>
+  ${legend(false)}
+  <div class="panels">${panelHtml('trad', r.traditional, c, r, scaleMax)}${panelHtml('bp', r.blueprint, c, r, scaleMax)}</div>
+  <p class="fine">${MARKET_NOTE} With the percentage method, each year's withdrawal is that percentage of the balance at the start of the year. ${DISCLOSURE}</p>`;
+
+  const set = (patch) => { Object.assign(current().market, patch); save(); render(); };
+  $('details', view).addEventListener('toggle', (e) => (e.target.open ? sessionStorage.setItem('fk-settings-open', '1') : sessionStorage.removeItem('fk-settings-open')));
+  view.querySelectorAll('[data-start]').forEach((b) => (b.onclick = () => set({ start: Number(b.dataset.start) })));
+  view.querySelectorAll('[data-method]').forEach((b) => (b.onclick = () => set({ method: b.dataset.method })));
+  $('#anyYear', view).onchange = (e) => set({ start: Number(e.target.value) });
+  view.querySelectorAll('[data-m]').forEach((inp) => (inp.onchange = () => set({ [inp.dataset.m]: Number(inp.value) })));
+}
+
+// ---------- Meeting mode ----------
+let slide = 1;
+function renderMeeting(view) {
+  const c = current(), r = result(), b = r.blueprint, first = b.rows[0], m = c.market;
+  const total = first.income;
+  const parts = [['Social Security', first.sources.ss, '#FFFFFF', '#20252D'], ['Pension', first.sources.pension, C.pension, '#fff'], ['Private Pension Account', first.sources.ppa, C.ppa, '#20252D'], ['Investments', first.fromInvestments, C.inv, '#20252D']].filter((p) => p[1] > 0);
+  const pct = c.takeHome ? Math.round((total / c.takeHome) * 100) : null;
+  const slides = [
+    () => `<div class="eyebrow">Today</div><div class="huge">You take home ${money(c.takeHome)} a month.</div><div class="say">Let's make sure a paycheck keeps coming after work stops.</div>`,
+    () => `<div class="eyebrow">Your retirement paycheck, from ${c.retireAge}</div><div class="huge">${money(total)}<span style="font-size:40px;font-weight:500"> a month</span></div>
+      ${pct ? `<div class="say">That's ${pct}% of what you take home today.</div>` : ''}
+      <div class="stack">${parts.map(([n, v, bg, fg]) => `<div style="width:${(v / total) * 100}%;background:${bg};color:${fg}">${money(v)}</div>`).join('')}</div>
+      <div style="display:flex;margin-top:12px;font-size:18px;color:#DDE0E3">${parts.map(([n, v]) => `<div style="width:${(v / total) * 100}%">${n}</div>`).join('')}</div>`,
+    () => `<div class="eyebrow">Your must-pay bills, paid by guaranteed income</div><div class="huge">${b.summary.coveredPct}% of Expenses Covered for Life.</div>
+      <div class="say">Social Security${first.sources.pension ? ', your pension' : ''} and your Private Pension Account pay ${money(b.summary.guaranteedFirstYear)} a month. Your must-pay bills are ${money(c.bills)}.${b.summary.coveredPctLastYear < b.summary.coveredPct ? ` Part of that income is fixed in dollars, so we'll plan for rising prices too.` : ''}</div>`,
+    () => `<div class="row" style="justify-content:space-between;align-items:flex-end"><div><div class="eyebrow">What if you retire into a rough decade?</div><div class="huge" style="font-size:44px">${m.start ? 'Real market returns, starting ' + m.start : 'A steady ' + m.growth + '% every year'}</div></div>
+      <div class="row">${[[1966, 'Retire into 1966'], [2000, 'Retire into 2000'], [2008, 'Retire into 2008'], [0, 'Steady average']].map(([v, l]) => `<button type="button" class="pill" data-start="${v}" aria-pressed="${v === m.start}">${l}</button>`).join('')}</div></div>
+      <div class="panels">${panelHtml('trad', r.traditional, c, r, scaleFor(r.traditional, r.blueprint), true)}${panelHtml('bp', r.blueprint, c, r, scaleFor(r.traditional, r.blueprint), true)}</div>
+      <div style="margin-top:14px">${legend(true)}</div>`,
+    () => `<div class="eyebrow">Your next step</div><div class="huge">Pick the Private Pension option that fits you.</div>
+      <div class="row" style="margin-top:36px"><a class="btn primary" style="min-height:60px;font-size:20px;color:#20252D" href="https://booking.financekeem.com" target="_blank" rel="noopener">Book our follow-up</a></div>`,
+  ];
+  slide = Math.min(Math.max(1, slide), slides.length);
+  view.innerHTML = `<div class="meeting" role="dialog" aria-label="Meeting mode">
+    <div class="top"><div class="brand" style="font-size:22px;margin:0"><b>FK</b> MANAGEMENT</div><div style="color:#C1C4C8">${esc(c.name)} · Retirement plan review</div><a class="btn" href="#paycheck" style="background:transparent;color:#fff;border-color:rgba(255,255,255,0.3)">Exit meeting mode</a></div>
+    <div class="stage">${slides[slide - 1]()}</div>
+    <div class="bottom"><p class="fine">${slide === 4 ? MARKET_NOTE + ' ' : ''}Hypothetical example in today's dollars. Not a carrier illustration or investment advice. A Private Pension Account is an annuity contract issued by an insurance company; its guarantees depend on the insurer's claims-paying ability.</p>
+      <div class="nav"><button type="button" id="prev" aria-label="Previous slide">‹</button><div class="dots">${slides.map((_, i) => `<i class="${i + 1 === slide ? 'on' : ''}"></i>`).join('')}</div><button type="button" id="next" class="next" aria-label="Next slide">›</button></div></div></div>`;
+  $('#prev', view).onclick = () => { slide--; render(); };
+  $('#next', view).onclick = () => { slide++; render(); };
+  view.querySelectorAll('[data-start]').forEach((btn) => (btn.onclick = () => { current().market.start = Number(btn.dataset.start); save(); render(); }));
+}
+document.addEventListener('keydown', (e) => {
+  if (route() !== 'meeting') return;
+  if (e.key === 'ArrowRight') { slide++; render(); }
+  if (e.key === 'ArrowLeft') { slide--; render(); }
+  if (e.key === 'Escape') location.hash = '#paycheck';
+});
+
+// ---------- Shell ----------
+function renderClientList() {
+  const sel = $('#clientSelect');
+  sel.innerHTML = db.clients.map((c) => `<option value="${c.id}"${c.id === db.current ? ' selected' : ''}>${esc(c.name || 'Unnamed client')}</option>`).join('');
+}
+$('#clientSelect').onchange = (e) => { db.current = e.target.value; save(); render(); };
+$('#newClient').onclick = () => {
+  const id = 'c' + Date.now();
+  db.clients.push({ id, ...SAMPLE_CLIENT, name: 'New client', ss: 0, ssAtFra: 0, pension: 0, invest: 0, ppaAmount: 0, ppaPayout: 0, takeHome: 0, bills: 0, goal: 0, market: blankMarket() });
+  db.current = id; save(); location.hash = '#numbers'; render();
+};
+
+const route = () => (location.hash.slice(1) || 'numbers');
+function render() {
+  const view = $('#view');
+  const r = route();
+  view.replaceWith(view.cloneNode(false)); // drop old listeners
+  const fresh = $('#view');
+  document.querySelectorAll('.side a[data-route]').forEach((a) => a.classList.toggle('on', a.dataset.route === r));
+  renderClientList();
+  ({ numbers: renderNumbers, paycheck: renderPaycheck, compare: renderCompare, meeting: renderMeeting }[r] || renderNumbers)(fresh);
+}
+window.addEventListener('hashchange', () => { if (route() === 'meeting') slide = 1; render(); });
+render();
