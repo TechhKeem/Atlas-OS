@@ -11,6 +11,8 @@ python video-editor/tools/recent_broll.py        # keys used in the last 25 reel
 
 | Date | Reel | Project | Clips |
 |---|---|---|---|
+| 2026-12-11 | Your Retirement Number Isn't a Guess | remakes-401k-number | - |
+| 2026-12-11 | Your 401(k) Just Changed | remakes-401k-number | - |
 | 2026-12-10 | Acronym - Purpose | acronym-reels | IMG_8829 IMG_2191 |
 | 2026-12-10 | Acronym - Belief | acronym-reels | IMG_0641 IMG_5659 |
 | 2026-12-10 | Acronym - Power | acronym-reels | cb891ef8 copy_E643F530 |
