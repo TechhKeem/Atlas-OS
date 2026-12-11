@@ -7,7 +7,11 @@ const blankMarket = () => ({ ...DEFAULT_MARKET });
 function load() {
   try {
     const d = JSON.parse(localStorage.getItem(KEY));
-    if (d && d.clients && d.clients.length) return d;
+    if (d && d.clients && d.clients.length) {
+      // Older saved clients get any fields added since.
+      d.clients = d.clients.map((c) => ({ ...SAMPLE_CLIENT, ...c, market: { ...DEFAULT_MARKET, ...c.market } }));
+      return d;
+    }
   } catch { /* start fresh */ }
   return { current: 'sample', clients: [{ id: 'sample', ...SAMPLE_CLIENT, market: blankMarket() }] };
 }
@@ -23,6 +27,7 @@ const money = (n) => '$' + Math.round(n).toLocaleString('en-US');
 const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
 const C = { ss: '#20252D', pension: '#6B7480', ppa: '#5CA581', inv: '#C1C4C8', short: '#D9822B' };
 const DISCLOSURE = "Hypothetical example for illustration only, in today's dollars. Not a carrier illustration or investment advice. A Private Pension Account is an annuity contract issued by an insurance company; its guarantees depend on the insurer's claims-paying ability, and fees and early-withdrawal charges may apply. Use the payout from a current carrier quote.";
+const TAX_NOTE = 'Taxes are estimates using 2026 federal brackets and standard deductions (plus the extra amount for people 65 and over), the IRS formula for taxable Social Security, and a flat state rate on income other than Social Security. Not included: the temporary senior deduction, capital gains, Medicare surcharges and local taxes. Not tax advice.';
 const MARKET_NOTE = 'Market returns: a balanced portfolio of 60% S&P 500 (dividends included) and 40% 10-year US Treasury bonds, rebalanced yearly, after inflation, using actual annual returns 1928–2025 from Aswath Damodaran, NYU Stern (dataset updated Aug 2026). Payouts without an inflation rider are shown losing value to actual inflation. Years after 2025 use the average growth and 2.5% inflation. Past performance does not guarantee future results; fees and taxes are not included.';
 
 const EMPLOYERS = {
@@ -92,25 +97,32 @@ const FIELDS = {
     ['invest', 'Investment accounts', 'total', 10000, (c) => EMPLOYERS[c.employer].accounts],
     ['ppaAmount', 'Into Private Pension Account', 'total', 10000, (c, r) => (r.ppaAmountCapped ? 'More than they have: capped at ' + money(c.invest) : 'Moved from investments')],
     ['ppaPayout', 'Private Pension payout', '/mo', 10, (c, r) => (r.client.ppaAmount > 0 ? 'Payout rate ' + r.payoutRatePct.toFixed(1) + '% a year, from the carrier quote' : 'Enter an amount first'), 'ppaCola', 'Payout rises with inflation (rider)'],
+    ['pretaxPct', 'Share in pre-tax accounts', '%', 5, () => '401(k), TSP, traditional IRA: taxed when withdrawn', 'ppaPretax', 'Private Pension bought with pre-tax money (IRA rollover)'],
   ],
   budget: [
     ['takeHome', 'Take-home pay today', '/mo', 50, () => 'From a recent pay stub'],
     ['bills', 'Must-pay bills in retirement', '/mo', 50, () => 'Housing, food, insurance, health'],
-    ['goal', 'Paycheck goal', '/mo', 50, (c, r) => (r.replacementPct ? r.replacementPct + '% of take-home pay' : 'Bills plus nice-to-haves')],
+    ['goal', 'Paycheck goal, after taxes', '/mo', 50, (c, r) => (r.replacementPct ? r.replacementPct + '% of take-home pay' : 'Bills plus nice-to-haves')],
   ],
 };
 
 function fieldHtml(c, r, [k, label, unit, step, note, toggle, toggleLabel]) {
   const warn = k === 'ppaAmount' && r.ppaAmountCapped;
   return `<label class="field"><span>${label}</span>
-    <span class="money${warn ? ' warn' : ''}">$<input type="number" min="0" step="${step}" value="${c[k]}" data-k="${k}" aria-label="${label}"><small>${unit}</small></span>
+    <span class="money${warn ? ' warn' : ''}">${unit === '%' ? '' : '$'}<input type="number" min="0" step="${step}" value="${c[k]}" data-k="${k}" aria-label="${label}"><small>${unit}</small></span>
     <span class="note${warn ? ' warn' : ''}" data-note="${k}">${esc(note(c, r))}</span></label>
     ${toggle ? `<label class="check"><input type="checkbox" data-k="${toggle}"${c[toggle] ? ' checked' : ''}>${toggleLabel}</label>` : ''}`;
 }
 
+const basisWord = (c) => (c.market.basis === 'before' ? 'before taxes' : 'after taxes');
+const basisToggle = (c) => `<div class="row" role="group" aria-label="Show income"><button type="button" class="pill" data-basis="after" aria-pressed="${c.market.basis !== 'before'}">After taxes</button><button type="button" class="pill" data-basis="before" aria-pressed="${c.market.basis === 'before'}">Before taxes</button></div>`;
+function wireBasis(view) {
+  view.querySelectorAll('[data-basis]').forEach((b) => (b.onclick = () => { current().market.basis = b.dataset.basis; save(); render(); }));
+}
+
 function summaryHtml(r) {
   const t = r.traditional.summary, b = r.blueprint.summary;
-  return `<div style="flex:1 1 200px"><div class="lbl">Guaranteed income today</div><div class="big">${money(t.guaranteedFirstYear)}/mo</div><div class="lbl">${t.coveredPct}% of must-pay bills</div></div>
+  return `<div style="flex:1 1 200px"><div class="lbl">Guaranteed income today, ${basisWord(current())}</div><div class="big">${money(t.guaranteedFirstYear)}/mo</div><div class="lbl">${t.coveredPct}% of must-pay bills</div></div>
     <div aria-hidden="true" style="font-size:28px;color:var(--sage)">→</div>
     <div style="flex:1 1 200px"><div class="lbl">With the Private Pension Account</div><div class="big sage">${money(b.guaranteedFirstYear)}/mo</div><div class="lbl">${b.coveredPct}% of must-pay bills</div></div>
     <a class="btn primary" href="#paycheck" style="margin-left:auto;min-height:52px;font-size:17px">See their retirement paycheck →</a>`;
@@ -131,6 +143,10 @@ function renderNumbers(view) {
         <label class="field" style="flex:1"><span>Born in</span><input class="text-input" type="number" data-k="birthYear" value="${c.birthYear}" min="1930" max="2000"></label>
         <label class="field" style="flex:1"><span>Retires at</span><select class="text-input" data-k="retireAge">${ages.map((a) => `<option${a === c.retireAge ? ' selected' : ''}>${a}</option>`).join('')}</select></label>
       </div>
+      <div class="row" style="gap:12px">
+        <label class="field" style="flex:1.4"><span>Files taxes as</span><select class="text-input" data-k="filing"><option value="joint"${c.filing === 'joint' ? ' selected' : ''}>Married, jointly</option><option value="single"${c.filing === 'single' ? ' selected' : ''}>Single</option></select></label>
+        <label class="field" style="flex:1"><span>State tax</span><span class="money" style="min-height:46px;font-size:17px"><input type="number" min="0" max="15" step="0.25" value="${c.stateTax}" data-k="stateTax" aria-label="State income tax rate" style="font-size:17px"><small>%</small></span></label>
+      </div>
     </section>
     <section class="card"><div><h2>Income for life</h2><div class="sub">What they already have coming</div></div>
       ${FIELDS.income.map((f) => fieldHtml(c, r, f)).join('')}
@@ -144,7 +160,7 @@ function renderNumbers(view) {
     </section>
   </div>
   <div class="summary" id="sum">${summaryHtml(r)}</div>
-  <p class="fine">${DISCLOSURE}</p>`;
+  <p class="fine">${DISCLOSURE} ${TAX_NOTE}</p>`;
 
   const refresh = () => {
     const c2 = current(), r2 = result();
@@ -178,27 +194,30 @@ function renderPaycheck(view) {
   const c = current(), r = result(), b = r.blueprint, first = b.rows[0], last = b.rows[b.rows.length - 1];
   const parts = [['Social Security', first.sources.ss, C.ss], ['Pension', first.sources.pension, C.pension], ['Private Pension Account', first.sources.ppa, C.ppa], ['From investments (4% a year)', first.fromInvestments, C.inv]].filter((p) => p[1] > 0);
   const pct = c.takeHome ? Math.round((first.income / c.takeHome) * 100) : null;
+  const after = c.market.basis !== 'before';
   const fades = b.summary.coveredPctLastYear < b.summary.coveredPct;
   view.innerHTML = `
   <div class="head"><div><div class="kicker">Step 2 of 3 · ${esc(c.name)}</div><h1>Their retirement paycheck</h1>
     <p class="lede">What all their income sources pay together each month once work stops, with the Private Pension Account, in today's dollars.</p></div>
-    <a class="btn dark" href="#meeting">Present to client</a></div>
+    <div class="row">${basisToggle(c)}<a class="btn dark" href="#meeting">Present to client</a></div></div>
   <div class="tiles">
     <div class="tile"><div class="lbl">Take-home pay today</div><div class="val">${money(c.takeHome)}</div><div class="note">per month</div></div>
-    <div class="tile"><div class="lbl">Retirement paycheck at ${c.retireAge}</div><div class="val">${money(first.income)}</div><div class="note">${pct ? pct + '% of today\'s take-home pay' : ''}</div></div>
+    <div class="tile"><div class="lbl">Retirement paycheck at ${c.retireAge}, ${basisWord(c)}</div><div class="val">${money(first.income)}</div><div class="note">${pct ? pct + '% of today\'s take-home pay' : ''}</div></div>
     <div class="tile hero"><div class="lbl">% of Expenses Covered for Life</div><div class="val">${b.summary.coveredPct}%</div><div class="lbl">Must-pay bills paid by guaranteed income</div></div>
-    <div class="tile"><div class="lbl">Guaranteed income</div><div class="val">${money(b.summary.guaranteedFirstYear)}</div><div class="note">Social Security, pension, Private Pension</div></div>
+    <div class="tile"><div class="lbl">Estimated taxes at ${c.retireAge}</div><div class="val">${money(first.tax)}</div><div class="note">${first.taxRatePct.toFixed(1)}% of income · federal ${c.stateTax ? '+ ' + c.stateTax + '% state' : 'only'}</div></div>
   </div>
   ${fades ? `<div class="alert"><b>Inflation check:</b> some of their guaranteed income is fixed in dollars, so it buys less each year. By ${last.age}, guaranteed income covers <b>${b.summary.coveredPctLastYear}%</b> of today's must-pay bills, down from ${b.summary.coveredPct}%. A payout with an inflation rider, or keeping more invested, closes that gap.</div>` : ''}
   <section class="card"><h2>Where each month's paycheck comes from at ${c.retireAge}</h2>
     <div style="display:flex;height:56px;border-radius:14px;overflow:hidden">${parts.map(([n, v, col]) => `<div title="${n}: ${money(v)}" style="width:${(v / first.income) * 100}%;background:${col};color:${col === C.inv || col === C.ppa ? '#20252D' : '#fff'};display:flex;align-items:center;padding:0 14px;font-weight:700;white-space:nowrap;overflow:hidden">${money(v)}</div>`).join('')}</div>
     <div class="legend">${parts.map(([n, v, col]) => `<span><i class="sw" style="background:${col}"></i>${n}: ${money(v)}</span>`).join('')}</div>
+    <div class="note">${after ? `Each amount is after its share of the ${money(first.tax)} a month in estimated taxes.` : `Before ${money(first.tax)} a month in estimated taxes.`} ${b.summary.rmdFromAge ? `Required minimum distributions from pre-tax accounts raise withdrawals from age ${b.summary.rmdFromAge}.` : ''}</div>
   </section>
   <section class="card"><h2>Every year from ${c.retireAge} to 95</h2>
     <div class="note">Market: ${c.market.start ? 'actual history from ' + c.market.start : 'steady ' + c.market.growth + '% a year'}. Change it on Compare plans.</div>
     ${legend(false)}<div class="chart">${chart(b.rows, { bills: c.bills, scaleMax: scaleFor(b) })}</div>
   </section>
-  <p class="fine">${DISCLOSURE} ${MARKET_NOTE}</p>`;
+  <p class="fine">${DISCLOSURE} ${MARKET_NOTE} ${TAX_NOTE}</p>`;
+  wireBasis(view);
 }
 
 // ---------- Page 3: Compare plans ----------
@@ -217,7 +236,7 @@ function panelHtml(kind, plan, c, r, scaleMax, dark) {
     <div class="result ${bad || s.yearsBelowBills ? 'bad' : 'good'}">${res}</div>
     <div class="chart">${chart(plan.rows, { bills: c.bills, scaleMax, dark, strip: !dark, height: dark ? 220 : 280 })}</div>
     ${dark ? '' : `<div class="tiles">
-      <div class="tile"><div class="lbl">Guaranteed Income for Life</div><div class="val" style="font-size:24px">${money(s.guaranteedFirstYear)}/mo</div></div>
+      <div class="tile"><div class="lbl">Guaranteed Income for Life, ${basisWord(c)}</div><div class="val" style="font-size:24px">${money(s.guaranteedFirstYear)}/mo</div></div>
       <div class="tile"><div class="lbl">% of Expenses Covered for Life</div><div class="val" style="font-size:24px">${s.coveredPct}%${s.coveredPctLastYear < s.coveredPct ? ` <span style="font-size:14px;font-weight:600;color:var(--warn)">→ ${s.coveredPctLastYear}% by 95</span>` : ''}</div><div class="note">of ${money(c.bills)}/mo must-pay bills</div></div>
       <div class="tile"><div class="lbl">${pct ? 'Lowest monthly income' : 'Investments last'}</div><div class="val" style="font-size:24px">${pct ? money(s.lowest) : s.investmentsRanOutAt ? 'to ' + s.investmentsRanOutAt : 'past 95'}</div></div></div>`}
   </div>`;
@@ -229,12 +248,13 @@ function renderCompare(view) {
   const years = []; for (let y = LAST_YEAR; y >= FIRST_YEAR; y--) years.push(y);
   view.innerHTML = `
   <div class="head"><div><div class="kicker">Step 3 of 3 · ${esc(c.name)} · ${money(c.invest)} saved</div><h1>Traditional retirement vs the Bulletproof Retirement Blueprint</h1></div>
-    <a class="btn" href="#numbers">← Edit client's numbers</a></div>
+    <div class="row">${basisToggle(c)}<a class="btn" href="#numbers">← Edit client's numbers</a></div></div>
   <details class="settings"${safeSession('get') ? ' open' : ''}><summary>Scenario settings
     <span class="chip">${m.start ? 'Real markets from ' + m.start : 'Steady ' + m.growth + '% a year'}</span>
     <span class="chip">${m.method === 'pct' ? m.rate + '% withdrawals' : 'Steady ' + money(c.goal)}</span>
     <span class="chip">${m.drop ? 'Extra ' + m.drop + '% drop at ' + m.dropAge : 'No extra drop'}</span>
-    <span class="chip">${c.ppaCola ? 'Payout rises with inflation' : 'Level payout'}</span></summary>
+    <span class="chip">${c.ppaCola ? 'Payout rises with inflation' : 'Level payout'}</span>
+    <span class="chip">Income ${basisWord(c)}</span></summary>
     <div class="body">
       <div class="row"><b style="font-size:13px">Market returns</b>
         ${PRESETS.map(([v, l, note]) => `<button type="button" class="pill" data-start="${v}" title="${note}" aria-pressed="${v === m.start}">${l}</button>`).join('')}
@@ -250,12 +270,13 @@ function renderCompare(view) {
     </div></details>
   ${legend(false)}
   <div class="panels">${panelHtml('trad', r.traditional, c, r, scaleMax)}${panelHtml('bp', r.blueprint, c, r, scaleMax)}</div>
-  <p class="fine">${MARKET_NOTE} With the percentage method, each year's withdrawal is that percentage of the balance at the start of the year. ${DISCLOSURE}</p>`;
+  <p class="fine">${MARKET_NOTE} ${TAX_NOTE} With the percentage method, each year's withdrawal is that percentage of the balance at the start of the year. ${DISCLOSURE}</p>`;
 
   const set = (patch) => { Object.assign(current().market, patch); save(); render(); };
   $('details', view).addEventListener('toggle', (e) => safeSession(e.target.open ? 'set' : 'del'));
   view.querySelectorAll('[data-start]').forEach((b) => (b.onclick = () => set({ start: Number(b.dataset.start) })));
   view.querySelectorAll('[data-method]').forEach((b) => (b.onclick = () => set({ method: b.dataset.method })));
+  wireBasis(view);
   $('#anyYear', view).onchange = (e) => set({ start: Number(e.target.value) });
   view.querySelectorAll('[data-m]').forEach((inp) => (inp.onchange = () => set({ [inp.dataset.m]: Number(inp.value) })));
 }
@@ -269,7 +290,7 @@ function renderMeeting(view) {
   const pct = c.takeHome ? Math.round((total / c.takeHome) * 100) : null;
   const slides = [
     () => `<div class="eyebrow">Today</div><div class="huge">You take home ${money(c.takeHome)} a month.</div><div class="say">Let's make sure a paycheck keeps coming after work stops.</div>`,
-    () => `<div class="eyebrow">Your retirement paycheck, from ${c.retireAge}</div><div class="huge">${money(total)}<span style="font-size:40px;font-weight:500"> a month</span></div>
+    () => `<div class="eyebrow">Your retirement paycheck from ${c.retireAge}, ${basisWord(c)}</div><div class="huge">${money(total)}<span style="font-size:40px;font-weight:500"> a month</span></div>
       ${pct ? `<div class="say">That's ${pct}% of what you take home today.</div>` : ''}
       <div class="stack">${parts.map(([n, v, bg, fg]) => `<div style="width:${(v / total) * 100}%;background:${bg};color:${fg}">${money(v)}</div>`).join('')}</div>
       <div style="display:flex;margin-top:12px;font-size:18px;color:#DDE0E3">${parts.map(([n, v]) => `<div style="width:${(v / total) * 100}%">${n}</div>`).join('')}</div>`,

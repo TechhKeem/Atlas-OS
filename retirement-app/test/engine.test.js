@@ -63,7 +63,7 @@ test('compare caps the Private Pension amount at what the client has', () => {
 });
 
 test('sample household: guaranteed income and coverage in year one', () => {
-  const c = compare(SAMPLE_CLIENT, { start: 1966 });
+  const c = compare(SAMPLE_CLIENT, { start: 1966, basis: 'before' });
   near(c.traditional.summary.guaranteedFirstYear, 3800, 0.01);
   near(c.blueprint.summary.guaranteedFirstYear, 5450, 0.01);
   assert.equal(c.traditional.summary.coveredPct, 73);
@@ -83,6 +83,51 @@ test('Social Security in compare follows the claiming age', () => {
 test('Private Pension payout without an inflation rider loses value; with one it keeps it', () => {
   const level = compare({}, { start: 1966 });
   const rising = compare({ ppaCola: true }, { start: 1966 });
-  assert.ok(level.blueprint.rows[20].sources.ppa < 700);
-  assert.equal(rising.blueprint.rows[20].sources.ppa, 1650);
+  assert.ok(level.blueprint.rows[20].gross.sources.ppa < 700);
+  assert.equal(rising.blueprint.rows[20].gross.sources.ppa, 1650);
+});
+
+import { bracketTax, standardDeduction, taxableSocialSecurity, rmdStartAge } from '../engine/tax.js';
+import { yearTax } from '../engine/plan.js';
+
+test('federal brackets and deductions (2026 tables)', () => {
+  near(bracketTax(24800, 'joint'), 2480, 0.01);
+  near(bracketTax(100800, 'joint'), 2480 + 76000 * 0.12, 0.01);
+  near(bracketTax(50000, 'single'), 1240 + 37600 * 0.12, 0.01);
+  assert.equal(standardDeduction('joint', 2), 35500);
+  assert.equal(standardDeduction('single', 1), 18150);
+});
+
+test('taxable Social Security follows the Publication 915 worksheet', () => {
+  assert.equal(taxableSocialSecurity(30000, 10000, 'joint'), 0); // provisional 25,000 under 32,000
+  near(taxableSocialSecurity(30000, 25000, 'joint'), 4000, 0.01); // provisional 40,000: half of 8,000
+  near(taxableSocialSecurity(30000, 60000, 'joint'), 25500, 0.01); // capped at 85%
+  // Thresholds lose value with inflation: same income, more of it taxable later.
+  assert.ok(taxableSocialSecurity(30000, 25000, 'joint', 1.5) > 4000);
+});
+
+test('RMD start age by birth year', () => {
+  assert.equal(rmdStartAge(1955), 73);
+  assert.equal(rmdStartAge(1961), 75);
+});
+
+test('yearTax splits the tax across income by taxable amount', () => {
+  const t = yearTax([{ key: 'ss', amount: 2600, kind: 'ss' }, { key: 'pension', amount: 1200, kind: 'full' }, { key: 'inv', amount: 1500, kind: 'full' }], { filing: 'joint', stateTax: 0, deflator: 1, over65: 2 });
+  assert.ok(t.monthly > 0);
+  near(t.share.ss + t.share.pension + t.share.inv, t.monthly, 0.001);
+});
+
+test('after-tax income is lower than before-tax, and RMDs raise late withdrawals', () => {
+  const after = compare({}, { start: 0 });
+  const before = compare({}, { start: 0, basis: 'before' });
+  assert.ok(after.traditional.rows[0].income < before.traditional.rows[0].income);
+  near(after.traditional.rows[0].income + after.traditional.rows[0].tax, before.traditional.rows[0].income, 0.01);
+  // Born 1961: RMDs from 75; at 85 the divisor (16.0) forces more than 4% out of pre-tax money.
+  const r85 = before.traditional.rows.find((r) => r.age === 85);
+  assert.ok(r85.rmdTopUp > 0);
+});
+
+test('fixed-paycheck method reaches the after-tax goal', () => {
+  const c = compare({}, { start: 0, method: 'fixed' });
+  near(c.traditional.rows[0].income, 7000, 1);
 });

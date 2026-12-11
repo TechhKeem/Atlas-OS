@@ -2,6 +2,7 @@
 // dollars. Used by every screen, so all of them show the same numbers.
 import { REAL_6040, CPI, LAST_YEAR } from './history.js';
 import { benefitAtClaimAge } from './socialSecurity.js';
+import { bracketTax, standardDeduction, taxableSocialSecurity, exclusionPerMonth, RMD_DIVISOR, rmdStartAge } from './tax.js';
 
 export const SAMPLE_CLIENT = {
   name: 'Sample household',
@@ -17,8 +18,12 @@ export const SAMPLE_CLIENT = {
   ppaAmount: 300000, // moved into the Private Pension Account
   ppaPayout: 1650, // its monthly payout, from a carrier quote
   ppaCola: false, // does the payout rise with inflation (an increasing-income rider)?
-  bills: 5200, // must-pay bills, per month
-  goal: 7000, // paycheck goal, per month
+  bills: 5200, // must-pay bills, per month, paid with after-tax money
+  goal: 7000, // paycheck goal, per month, after taxes
+  filing: 'joint', // 'joint' (married filing jointly) or 'single'
+  pretaxPct: 85, // share of investments in pre-tax accounts (401(k), TSP, traditional IRA)
+  ppaPretax: true, // Private Pension Account bought with pre-tax (IRA/401(k)) money
+  stateTax: 4, // state income tax rate, %, on income other than Social Security
 };
 
 export const DEFAULT_MARKET = {
@@ -28,6 +33,7 @@ export const DEFAULT_MARKET = {
   drop: 0, // optional extra one-year drop, %
   dropAge: 65,
   method: 'pct', // 'pct' = take a % of each year's balance; 'fixed' = fill the gap to the goal
+  basis: 'after', // 'after' = show income after taxes, 'before' = before taxes
   rate: 4, // withdrawal %, for 'pct'
   startAge: 65,
   endAge: 95,
@@ -48,6 +54,31 @@ export function marketYear(market, i) {
 }
 
 /**
+ * Taxes for one year. `parts`: monthly gross amounts and how each is taxed:
+ * [{ key, amount, kind: 'ss' | 'full' | 'none', exempt? (monthly tax-free part) }].
+ * Returns monthly total tax and each part's share of it (split by taxable amount).
+ */
+export function yearTax(parts, t) {
+  const yearly = (x) => x * 12;
+  const taxablePart = {};
+  let other = 0;
+  for (const p of parts) {
+    if (p.kind === 'full') { taxablePart[p.key] = yearly(Math.max(0, p.amount - (p.exempt ?? 0))); other += taxablePart[p.key]; }
+    else if (p.kind === 'none') taxablePart[p.key] = 0;
+  }
+  const ss = parts.find((p) => p.kind === 'ss');
+  if (ss) taxablePart[ss.key] = taxableSocialSecurity(yearly(ss.amount), other, t.filing, t.deflator);
+  const gross = Object.values(taxablePart).reduce((a, x) => a + x, 0);
+  const taxable = Math.max(0, gross - standardDeduction(t.filing, t.over65));
+  const federal = bracketTax(taxable, t.filing);
+  const state = Math.max(0, taxable - (ss ? taxablePart[ss.key] : 0)) * (t.stateTax / 100);
+  const total = federal + state;
+  const share = {};
+  for (const p of parts) share[p.key] = gross > 0 ? (total * taxablePart[p.key]) / gross / 12 : 0;
+  return { monthly: total / 12, federal: federal / 12, state: state / 12, share, effectivePct: gross > 0 ? (total / gross) * 100 : 0 };
+}
+
+/**
  * Project one plan.
  * @param {object} p  guaranteed income and savings for this plan:
  *   { sources: [{ key, amount, cola }] monthly guaranteed income; cola = rises with inflation,
@@ -62,6 +93,9 @@ export function project(p, marketIn = {}) {
     { key: 'cola', amount: p.cola ?? 0, cola: true },
     { key: 'fixed', amount: p.fixed ?? 0, cola: false },
   ];
+  const tax = p.tax ?? { filing: 'joint', stateTax: 0, pretaxPct: 0, rmdAge: 200, people: 2 };
+  const pretax = (tax.pretaxPct ?? 0) / 100;
+  const basis = m.basis ?? 'after';
   const rows = [];
   let bal = p.invest;
   let priceLevel = 1; // prices relative to the first year of retirement
@@ -74,22 +108,49 @@ export function project(p, marketIn = {}) {
       by[src.key] = src.cola ? src.amount : src.amount / priceLevel; // fixed dollars lose value as prices rise
       guaranteed += by[src.key];
     }
+    const t = { filing: tax.filing, stateTax: tax.stateTax ?? 0, deflator: priceLevel, over65: mk.age >= 65 ? (tax.filing === 'joint' ? 2 : 1) : 0 };
+    const parts = (drawYear) => [
+      ...sources.map((src) => ({ key: src.key, amount: by[src.key], kind: src.tax ?? 'none', exempt: src.exemptMonthly && i < src.exemptYears ? src.exemptMonthly / priceLevel : 0 })),
+      { key: 'inv', amount: (drawYear / 12) * pretax, kind: 'full' },
+    ];
+    // Required minimum distribution from the pre-tax part of the investments.
+    const rmd = mk.age >= (tax.rmdAge ?? 200) && RMD_DIVISOR[Math.min(mk.age, 100)] ? (bal * pretax) / RMD_DIVISOR[Math.min(mk.age, 100)] : 0;
     let draw;
     if (m.method === 'pct') draw = (bal * m.rate) / 100;
     else {
-      const need = Math.max(0, p.goal - guaranteed) * 12;
+      // Fill the gap to the goal: after taxes when showing after-tax income.
+      const gap = Math.max(0, p.goal - guaranteed) * 12;
+      let need = gap;
+      if (basis === 'after') {
+        for (let k = 0; k < 8; k++) { const tx = yearTax(parts(need), t); need = Math.max(0, (p.goal - guaranteed + tx.monthly) * 12); }
+      }
       draw = Math.min(need, bal);
       if (draw < need - 1 && ranOutAt === null) ranOutAt = mk.age;
     }
+    const rmdTopUp = Math.max(0, rmd - draw * pretax);
+    draw = Math.min(bal, draw + rmdTopUp);
+    const tx = yearTax(parts(draw), t);
     bal = Math.max(0, (bal - draw) * (1 + mk.ret / 100));
-    const income = guaranteed + draw / 12;
+    const gross = guaranteed + draw / 12;
+    const net = {};
+    for (const src of sources) net[src.key] = by[src.key] - (tx.share[src.key] ?? 0);
+    const netInv = draw / 12 - (tx.share.inv ?? 0);
+    const netGuaranteed = guaranteed - sources.reduce((a, src) => a + (tx.share[src.key] ?? 0), 0);
+    const after = basis === 'after';
+    const income = after ? gross - tx.monthly : gross;
     rows.push({
       ...mk,
-      sources: by,
+      basis,
+      gross: { sources: by, guaranteed, fromInvestments: draw / 12, income: gross },
+      tax: tx.monthly,
+      taxRatePct: tx.effectivePct,
+      rmd: rmd / 12,
+      rmdTopUp: rmdTopUp / 12,
+      sources: after ? net : by,
       cola: sources.filter((x) => x.cola).reduce((a, x) => a + by[x.key], 0),
       fixed: sources.filter((x) => !x.cola).reduce((a, x) => a + by[x.key], 0),
-      guaranteed,
-      fromInvestments: draw / 12,
+      guaranteed: after ? netGuaranteed : guaranteed,
+      fromInvestments: after ? netInv : draw / 12,
       income,
       shortfall: Math.max(0, p.bills - income),
       balance: bal,
@@ -108,6 +169,9 @@ export function project(p, marketIn = {}) {
       highest: Math.max(...incomes),
       yearsBelowBills: rows.filter((r) => r.income < p.bills - 0.5).length,
       investmentsRanOutAt: ranOutAt,
+      taxFirstYear: rows[0].tax,
+      taxRateFirstYearPct: rows[0].taxRatePct,
+      rmdFromAge: rows.find((r) => r.rmdTopUp > 0.5)?.age ?? null,
       endingBalance: bal,
       years,
     },
@@ -122,17 +186,19 @@ export function compare(clientIn = {}, marketIn = {}) {
   const ppaAmount = Math.min(Math.max(0, c.ppaAmount), c.invest);
   const ppaPayout = ppaAmount > 0 ? c.ppaPayout : 0;
   const base = [
-    { key: 'ss', amount: c.ss, cola: true },
-    { key: 'pension', amount: c.pension, cola: !!c.pensionCola },
+    { key: 'ss', amount: c.ss, cola: true, tax: 'ss' },
+    { key: 'pension', amount: c.pension, cola: !!c.pensionCola, tax: 'full' },
   ];
-  const traditional = project({ sources: base, invest: c.invest, bills: c.bills, goal: c.goal }, market);
+  const pretaxDollars = (c.invest * Math.min(100, Math.max(0, c.pretaxPct))) / 100;
+  const rest = c.invest - ppaAmount;
+  // A Private Pension bought with pre-tax money comes out of the pre-tax accounts.
+  const restPretax = c.ppaPretax ? Math.max(0, pretaxDollars - ppaAmount) : Math.min(rest, pretaxDollars);
+  const taxFor = (pretaxPct) => ({ filing: c.filing, stateTax: c.stateTax, pretaxPct, rmdAge: rmdStartAge(c.birthYear) });
+  const exempt = !c.ppaPretax && ppaAmount > 0 ? exclusionPerMonth(ppaAmount, c.retireAge) : 0;
+  const ppa = { key: 'ppa', amount: ppaPayout, cola: !!c.ppaCola, tax: 'full', exemptMonthly: exempt, exemptYears: exempt ? Math.round(ppaAmount / (exempt * 12)) : 0 };
+  const traditional = project({ sources: base, invest: c.invest, bills: c.bills, goal: c.goal, tax: taxFor(c.invest ? (pretaxDollars / c.invest) * 100 : 0) }, market);
   const blueprint = project(
-    {
-      sources: [...base, { key: 'ppa', amount: ppaPayout, cola: !!c.ppaCola }],
-      invest: c.invest - ppaAmount,
-      bills: c.bills,
-      goal: c.goal,
-    },
+    { sources: [...base, ppa], invest: rest, bills: c.bills, goal: c.goal, tax: taxFor(rest ? (restPretax / rest) * 100 : 0) },
     market,
   );
   return {

@@ -33,7 +33,12 @@ Then open http://localhost:8080/.
   (5/9% a month for the first 36 months early, 5/12% beyond, 8% a year delayed credits to 70).
 - `plan.js`: the year-by-year projection in today's dollars. Social Security rises with inflation; a
   pension or Private Pension payout without a COLA/rider is fixed in dollars and loses value to actual
-  inflation. Withdrawals are either a % of each year's balance or whatever fills the gap to the goal.
+  inflation. Withdrawals are either a % of each year's balance or whatever fills the gap to the goal
+  (grossed up for tax). Required minimum distributions from pre-tax accounts start at 73 or 75.
+- `tax.js`: 2026 federal brackets and standard deductions (with the 65+ extra), the IRS Publication 915
+  formula for taxable Social Security (thresholds not indexed, so they shrink with inflation), the
+  exclusion ratio for a Private Pension bought with after-tax money, and the RMD table. Plus a flat
+  state rate on income other than Social Security. Update the tables every year.
 
 ```bash
 npm test
@@ -42,5 +47,6 @@ npm test
 ## Not built yet
 
 - Real carrier products (payout rates, surrender schedules, rider fees) in place of the typed-in payout.
-- Taxes, RMDs, spouse/survivor benefits, statement upload, logins and a shared database.
+- Spouse and survivor benefits, Roth conversions, capital gains, Medicare surcharges (IRMAA).
+- Statement upload, logins and a shared database.
 - Compliance review of names, disclosures and method before any client sees it.
