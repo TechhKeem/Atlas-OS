@@ -12,7 +12,9 @@ function load() {
   return { current: 'sample', clients: [{ id: 'sample', ...SAMPLE_CLIENT, market: blankMarket() }] };
 }
 let db = load();
-const save = () => localStorage.setItem(KEY, JSON.stringify(db));
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch { /* storage blocked: keep working in memory */ } };
+let settingsOpen = false;
+const safeSession = (op) => { if (op === 'get') return settingsOpen; settingsOpen = op === 'set'; };
 const current = () => db.clients.find((c) => c.id === db.current) || db.clients[0];
 
 // ---------- Helpers ----------
@@ -228,7 +230,7 @@ function renderCompare(view) {
   view.innerHTML = `
   <div class="head"><div><div class="kicker">Step 3 of 3 · ${esc(c.name)} · ${money(c.invest)} saved</div><h1>Traditional retirement vs the Bulletproof Retirement Blueprint</h1></div>
     <a class="btn" href="#numbers">← Edit client's numbers</a></div>
-  <details class="settings"${sessionStorage.getItem('fk-settings-open') ? ' open' : ''}><summary>Scenario settings
+  <details class="settings"${safeSession('get') ? ' open' : ''}><summary>Scenario settings
     <span class="chip">${m.start ? 'Real markets from ' + m.start : 'Steady ' + m.growth + '% a year'}</span>
     <span class="chip">${m.method === 'pct' ? m.rate + '% withdrawals' : 'Steady ' + money(c.goal)}</span>
     <span class="chip">${m.drop ? 'Extra ' + m.drop + '% drop at ' + m.dropAge : 'No extra drop'}</span>
@@ -251,7 +253,7 @@ function renderCompare(view) {
   <p class="fine">${MARKET_NOTE} With the percentage method, each year's withdrawal is that percentage of the balance at the start of the year. ${DISCLOSURE}</p>`;
 
   const set = (patch) => { Object.assign(current().market, patch); save(); render(); };
-  $('details', view).addEventListener('toggle', (e) => (e.target.open ? sessionStorage.setItem('fk-settings-open', '1') : sessionStorage.removeItem('fk-settings-open')));
+  $('details', view).addEventListener('toggle', (e) => safeSession(e.target.open ? 'set' : 'del'));
   view.querySelectorAll('[data-start]').forEach((b) => (b.onclick = () => set({ start: Number(b.dataset.start) })));
   view.querySelectorAll('[data-method]').forEach((b) => (b.onclick = () => set({ method: b.dataset.method })));
   $('#anyYear', view).onchange = (e) => set({ start: Number(e.target.value) });
