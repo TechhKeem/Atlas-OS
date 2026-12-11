@@ -40,6 +40,23 @@ const EMPLOYERS = {
   self: { label: 'Self-employed', accounts: 'Solo 401(k), SEP IRA, brokerage', pension: 'Pension, if any' },
 };
 
+// The survivor check uses the age picked on Compare plans, or 80 if none is picked.
+function survivorResult() {
+  const c = current();
+  if (c.filing !== 'joint') return null;
+  const age = c.market.deathAge || 80;
+  return { age, r: compare(c, { ...c.market, deathAge: age }) };
+}
+function survivorCompare(sv, dark = false) {
+  const box = (label, s, good) => `<div class="panel ${good ? 'bp' : 'trad'}" style="gap:6px"><div class="k">${label}</div>
+    <div style="font-size:15px">Guaranteed income: <b>${money(s.guaranteedBefore)}</b> → <b>${money(s.guaranteedAfter)}</b>/mo</div>
+    <div class="result ${s.coveredPct >= 100 ? 'good' : 'bad'}" style="font-size:${dark ? 30 : 22}px">${s.coveredPct}% of the survivor's bills covered for life</div>
+    <div class="note"${dark ? ' style="color:#DDE0E3"' : ''}>Bills drop to ${money(s.bills)}/mo. Taxes go from ${money(s.taxBefore)} to ${money(s.taxAfter)}/mo: the survivor files single.</div></div>`;
+  const t = sv.r.traditional.summary.survivor, b = sv.r.blueprint.summary.survivor;
+  if (!t || !b) return '';
+  return `<div class="panels" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">${box('Traditional', t, false)}${box('Bulletproof Retirement Blueprint', b, true)}</div>`;
+}
+
 function result() {
   const c = current();
   return compare(c, c.market);
@@ -63,7 +80,9 @@ function chart(rows, { bills, scaleMax, dark = false, height = 280, strip = true
     const src = r.sources;
     s += `<g><title>Age ${r.age}${r.year ? ' (' + r.year + ')' : ''}: ${money(r.income)}/mo</title>`;
     s += seg(src.ss, dark ? '#FFFFFF' : C.ss) + seg(src.pension, C.pension) + seg(src.ppa || 0, C.ppa) + seg(r.fromInvestments, dark ? '#C1C4C8' : C.inv);
-    if (r.shortfall > 0) s += `<rect x="${x}" y="${y(bills)}" width="${w}" height="${y(acc) - y(bills)}" fill="url(#hatch)"/>`;
+    const rb = r.bills ?? bills;
+    if (r.shortfall > 0) s += `<rect x="${x}" y="${y(rb)}" width="${w}" height="${y(acc) - y(rb)}" fill="url(#hatch)"/>`;
+    if (r.widowed && !(rows[i - 1] && rows[i - 1].widowed)) s += `<line x1="${x - gap / 2}" x2="${x - gap / 2}" y1="${top}" y2="${top + H}" stroke="${dark ? '#F2B48A' : '#A4471A'}" stroke-width="1.5" stroke-dasharray="3 3"/><text x="${x + 2}" y="${top + 12}" font-size="11" font-weight="600" fill="${dark ? '#F2B48A' : '#A4471A'}">Spouse passes away</text>`;
     s += '</g>';
     if (r.age % 5 === 0) s += `<text x="${x + w / 2}" y="${top + H + 16}" text-anchor="middle" font-size="11" fill="${text}">${r.age}</text>`;
     if (strip) {
@@ -74,7 +93,10 @@ function chart(rows, { bills, scaleMax, dark = false, height = 280, strip = true
       if (r.age % 5 === 0 && r.year) s += `<text x="${x + w / 2}" y="${sy + 48}" text-anchor="middle" font-size="10" fill="${text}">${r.year}</text>`;
     }
   });
-  s += `<line x1="${axis}" x2="${W}" y1="${y(bills)}" y2="${y(bills)}" stroke="${dark ? '#FFFFFF' : '#20252D'}" stroke-width="2" stroke-dasharray="6 5"/>`;
+  // Must-pay bills line: steps down when the survivor's bills are lower.
+  let d = '';
+  rows.forEach((r, i) => { const x0 = axis + 2 + i * bw, yy = y(r.bills ?? bills); d += `${i ? 'L' : 'M'}${x0},${yy} L${x0 + bw},${yy} `; });
+  s += `<path d="${d}" fill="none" stroke="${dark ? '#FFFFFF' : '#20252D'}" stroke-width="2" stroke-dasharray="6 5"/>`;
   const totalH = top + H + (strip ? 78 : 24);
   return `<svg viewBox="0 0 ${W} ${totalH}" role="img" aria-label="Monthly income by age"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="6" fill="${C.short}"/></pattern></defs>${s}</svg>`;
 }
@@ -121,6 +143,8 @@ function wireBasis(view) {
   view.querySelectorAll('[data-basis]').forEach((b) => (b.onclick = () => { current().market.basis = b.dataset.basis; save(); render(); }));
 }
 
+const ssLine = (c, r) => `Social Security if they claim at ${c.retireAge}: <b>${money(r.client.ss)}/mo</b>${c.filing === 'joint' && r.client.ssSpouse ? ` (${money(r.client.ssOwn)} + ${money(r.client.ssSpouse)}; a survivor keeps ${money(r.client.ssAfterDeath)})` : ''}`;
+
 function summaryHtml(r) {
   const t = r.traditional.summary, b = r.blueprint.summary;
   return `<div style="flex:1 1 200px"><div class="lbl">Guaranteed income today, ${basisWord(current())}</div><div class="big">${money(t.guaranteedFirstYear)}/mo</div><div class="lbl">${t.coveredPct}% of must-pay bills</div></div>
@@ -152,14 +176,19 @@ function renderNumbers(view) {
       ${c.state ? '' : `<label class="field"><span>Flat state tax rate</span><span class="money" style="min-height:46px;font-size:17px"><input type="number" min="0" max="15" step="0.25" value="${c.stateTax}" data-k="stateTax" aria-label="Flat state income tax rate" style="font-size:17px"><small>%</small></span></label>`}
     </section>
     <section class="card"><div><h2>Income for life</h2><div class="sub">What they already have coming</div></div>
-      ${FIELDS.income.map((f) => fieldHtml(c, r, f)).join('')}
-      <div class="note" data-note="ssAt">Social Security if they claim at ${c.retireAge}: <b>${money(r.client.ss)}/mo</b></div>
+      ${fieldHtml(c, r, FIELDS.income[0])}
+      ${c.filing === 'joint' ? fieldHtml(c, r, ['spouseSsAtFra', "Spouse's Social Security at full retirement age", '/mo', 50, () => 'Their own benefit, from their SSA statement']) : ''}
+      ${fieldHtml(c, r, FIELDS.income[1])}
+      ${c.filing === 'joint' ? `<label class="field"><span>If the pensioner passes away, the spouse keeps</span><select class="text-input" data-k="pensionSurvivorPct">${[0, 50, 75, 100].map((v) => `<option value="${v}"${v === Number(c.pensionSurvivorPct) ? ' selected' : ''}>${v ? v + '% of the pension' : 'Nothing (single-life pension)'}</option>`).join('')}</select></label>` : ''}
+      <div class="note" data-note="ssAt">${ssLine(c, r)}</div>
     </section>
     <section class="card accent"><div><h2>Savings</h2><div class="sub">Investments, and what moves into the Private Pension Account</div></div>
       ${FIELDS.savings.map((f) => fieldHtml(c, r, f)).join('')}
+      ${c.filing === 'joint' ? `<label class="check"><input type="checkbox" data-k="ppaJoint"${c.ppaJoint ? ' checked' : ''}>Joint life: payout keeps paying the surviving spouse</label>` : ''}
     </section>
     <section class="card"><div><h2>Monthly budget</h2><div class="sub">Today's paycheck and what retirement costs</div></div>
       ${FIELDS.budget.map((f) => fieldHtml(c, r, f)).join('')}
+      ${c.filing === 'joint' ? `<label class="field"><span>A surviving spouse's bills</span><select class="text-input" data-k="survivorBillsPct">${[60, 70, 80, 90, 100].map((v) => `<option value="${v}"${v === Number(c.survivorBillsPct) ? ' selected' : ''}>${v}% of the couple's</option>`).join('')}</select></label>` : ''}
     </section>
   </div>
   <div class="summary" id="sum">${summaryHtml(r)}</div>
@@ -172,7 +201,7 @@ function renderNumbers(view) {
       const el = view.querySelector(`[data-note="${f[0]}"]`);
       el.textContent = f[4](c2, r2);
     }
-    view.querySelector('[data-note="ssAt"]').innerHTML = `Social Security if they claim at ${c2.retireAge}: <b>${money(r2.client.ss)}/mo</b>`;
+    view.querySelector('[data-note="ssAt"]').innerHTML = ssLine(c2, r2);
     const capped = r2.ppaAmountCapped, box = view.querySelector('[data-k="ppaAmount"]').parentElement;
     box.classList.toggle('warn', capped);
     view.querySelector('[data-note="ppaAmount"]').classList.toggle('warn', capped);
@@ -188,7 +217,7 @@ function renderNumbers(view) {
     save();
     refresh();
   });
-  view.addEventListener('change', (e) => { if (e.target.tagName === 'SELECT') { const k = e.target.dataset.k; current()[k] = k === 'retireAge' ? Number(e.target.value) : e.target.value; save(); render(); } });
+  view.addEventListener('change', (e) => { if (e.target.tagName === 'SELECT') { const k = e.target.dataset.k; current()[k] = ['retireAge', 'pensionSurvivorPct', 'survivorBillsPct'].includes(k) ? Number(e.target.value) : e.target.value; save(); render(); } });
   $('#resetSample', view).onclick = () => { const c2 = current(); Object.assign(c2, SAMPLE_CLIENT, { name: c2.id === 'sample' ? SAMPLE_CLIENT.name : c2.name }); save(); render(); };
 }
 
@@ -215,6 +244,9 @@ function renderPaycheck(view) {
     <div class="legend">${parts.map(([n, v, col]) => `<span><i class="sw" style="background:${col}"></i>${n}: ${money(v)}</span>`).join('')}</div>
     <div class="note">${after ? `Each amount is after its share of the ${money(first.tax)} a month in estimated taxes.` : `Before ${money(first.tax)} a month in estimated taxes.`} ${b.summary.rmdFromAge ? `Required minimum distributions from pre-tax accounts raise withdrawals from age ${b.summary.rmdFromAge}.` : ''}</div>
   </section>
+  ${(() => { const sv = survivorResult(); return sv ? `<section class="card"><h2>If the spouse with the pension passes away at ${sv.age}</h2>
+    <div class="note">The survivor keeps the larger Social Security check, ${c.pensionSurvivorPct}% of the pension${r.client.ppaPayout ? ` and ${c.ppaJoint ? 'all' : 'none'} of the Private Pension payout` : ''}. Change the age on Compare plans.</div>
+    ${survivorCompare(sv)}</section>` : ''; })()}
   <section class="card"><h2>Every year from ${c.retireAge} to 95</h2>
     <div class="note">Market: ${c.market.start ? 'actual history from ' + c.market.start : 'steady ' + c.market.growth + '% a year'}. Change it on Compare plans.</div>
     ${legend(false)}<div class="chart">${chart(b.rows, { bills: c.bills, scaleMax: scaleFor(b) })}</div>
@@ -241,7 +273,8 @@ function panelHtml(kind, plan, c, r, scaleMax, dark) {
     ${dark ? '' : `<div class="tiles">
       <div class="tile"><div class="lbl">Guaranteed Income for Life, ${basisWord(c)}</div><div class="val" style="font-size:24px">${money(s.guaranteedFirstYear)}/mo</div></div>
       <div class="tile"><div class="lbl">% of Expenses Covered for Life</div><div class="val" style="font-size:24px">${s.coveredPct}%${s.coveredPctLastYear < s.coveredPct ? ` <span style="font-size:14px;font-weight:600;color:var(--warn)">→ ${s.coveredPctLastYear}% by 95</span>` : ''}</div><div class="note">of ${money(c.bills)}/mo must-pay bills</div></div>
-      <div class="tile"><div class="lbl">${pct ? 'Lowest monthly income' : 'Investments last'}</div><div class="val" style="font-size:24px">${pct ? money(s.lowest) : s.investmentsRanOutAt ? 'to ' + s.investmentsRanOutAt : 'past 95'}</div></div></div>`}
+      <div class="tile"><div class="lbl">${pct ? 'Lowest monthly income' : 'Investments last'}</div><div class="val" style="font-size:24px">${pct ? money(s.lowest) : s.investmentsRanOutAt ? 'to ' + s.investmentsRanOutAt : 'past 95'}</div></div>
+      ${s.survivor ? `<div class="tile"><div class="lbl">Survivor's bills covered for life, from ${s.survivor.age}</div><div class="val" style="font-size:24px;color:${s.survivor.coveredPct >= 100 ? 'var(--sage-dark)' : 'var(--warn)'}">${s.survivor.coveredPct}%</div><div class="note">Guaranteed ${money(s.survivor.guaranteedAfter)} of ${money(s.survivor.bills)}/mo</div></div>` : ''}</div>`}
   </div>`;
 }
 
@@ -257,7 +290,8 @@ function renderCompare(view) {
     <span class="chip">${m.method === 'pct' ? m.rate + '% withdrawals' : 'Steady ' + money(c.goal)}</span>
     <span class="chip">${m.drop ? 'Extra ' + m.drop + '% drop at ' + m.dropAge : 'No extra drop'}</span>
     <span class="chip">${c.ppaCola ? 'Payout rises with inflation' : 'Level payout'}</span>
-    <span class="chip">Income ${basisWord(c)}</span></summary>
+    <span class="chip">Income ${basisWord(c)}</span>
+    ${c.filing === 'joint' && m.deathAge ? `<span class="chip" style="background:#FBE3CF">Spouse passes away at ${m.deathAge}</span>` : ''}</summary>
     <div class="body">
       <div class="row"><b style="font-size:13px">Market returns</b>
         ${PRESETS.map(([v, l, note]) => `<button type="button" class="pill" data-start="${v}" title="${note}" aria-pressed="${v === m.start}">${l}</button>`).join('')}
@@ -270,6 +304,8 @@ function renderCompare(view) {
           <button type="button" class="pill" data-method="pct" aria-pressed="${m.method === 'pct'}">${m.rate}% of each year's balance</button>
           <button type="button" class="pill" data-method="fixed" aria-pressed="${m.method === 'fixed'}">Steady ${money(c.goal)} paycheck</button></div>
       </div>
+      ${c.filing === 'joint' ? `<div class="row"><b style="font-size:13px">If the spouse with the pension passes away</b>
+        ${[0, 70, 75, 80, 85].map((a) => `<button type="button" class="pill" data-death="${a}" aria-pressed="${(m.deathAge || 0) === a}">${a ? 'At ' + a : 'Both live to 95'}</button>`).join('')}</div>` : ''}
     </div></details>
   ${legend(false)}
   <div class="panels">${panelHtml('trad', r.traditional, c, r, scaleMax)}${panelHtml('bp', r.blueprint, c, r, scaleMax)}</div>
@@ -279,6 +315,7 @@ function renderCompare(view) {
   $('details', view).addEventListener('toggle', (e) => safeSession(e.target.open ? 'set' : 'del'));
   view.querySelectorAll('[data-start]').forEach((b) => (b.onclick = () => set({ start: Number(b.dataset.start) })));
   view.querySelectorAll('[data-method]').forEach((b) => (b.onclick = () => set({ method: b.dataset.method })));
+  view.querySelectorAll('[data-death]').forEach((b) => (b.onclick = () => set({ deathAge: Number(b.dataset.death) })));
   wireBasis(view);
   $('#anyYear', view).onchange = (e) => set({ start: Number(e.target.value) });
   view.querySelectorAll('[data-m]').forEach((inp) => (inp.onchange = () => set({ [inp.dataset.m]: Number(inp.value) })));
@@ -303,6 +340,7 @@ function renderMeeting(view) {
       <div class="row">${[[1966, 'Retire into 1966'], [2000, 'Retire into 2000'], [2008, 'Retire into 2008'], [0, 'Steady average']].map(([v, l]) => `<button type="button" class="pill" data-start="${v}" aria-pressed="${v === m.start}">${l}</button>`).join('')}</div></div>
       <div class="panels">${panelHtml('trad', r.traditional, c, r, scaleFor(r.traditional, r.blueprint), true)}${panelHtml('bp', r.blueprint, c, r, scaleFor(r.traditional, r.blueprint), true)}</div>
       <div style="margin-top:14px">${legend(true)}</div>`,
+    ...(survivorResult() ? [() => { const sv = survivorResult(); return `<div class="eyebrow">If one of you passes away at ${sv.age}</div><div class="huge" style="font-size:52px">Will the one left behind still have their bills covered?</div><div style="margin-top:24px">${survivorCompare(sv, true)}</div>`; }] : []),
     () => `<div class="eyebrow">Your next step</div><div class="huge">Pick the Private Pension option that fits you.</div>
       <div class="row" style="margin-top:36px"><a class="btn primary" style="min-height:60px;font-size:20px;color:#20252D" href="https://booking.financekeem.com" target="_blank" rel="noopener">Book our follow-up</a></div>`,
   ];

@@ -11,16 +11,20 @@ export const SAMPLE_CLIENT = {
   takeHome: 8900, // monthly take-home pay today
   birthYear: 1961,
   retireAge: 65, // retirement and Social Security claiming age
-  ssAtFra: 3000, // Social Security at full retirement age, from the SSA statement
-  ss: 2600, // Social Security at the claiming age, per month (worked out from the two lines above)
+  ssAtFra: 1900, // their Social Security at full retirement age, from the SSA statement
+  spouseSsAtFra: 1100, // spouse's own Social Security at full retirement age (married only; same age assumed)
+  ss: 2600, // household Social Security at the claiming age, per month (worked out from the lines above)
   pension: 1200, // pension, per month (0 if none)
   pensionCola: false, // does the pension rise with inflation?
+  pensionSurvivorPct: 50, // share of the pension that keeps paying the surviving spouse
   invest: 800000, // 401(k), TSP, IRA, brokerage, total
   ppaAmount: 300000, // moved into the Private Pension Account
   ppaPayout: 1650, // its monthly payout, from a carrier quote
   ppaCola: false, // does the payout rise with inflation (an increasing-income rider)?
+  ppaJoint: true, // joint life: the payout keeps paying the surviving spouse
   bills: 5200, // must-pay bills, per month, paid with after-tax money
   goal: 7000, // paycheck goal, per month, after taxes
+  survivorBillsPct: 80, // the survivor's bills and goal, as % of the couple's
   filing: 'joint', // 'joint' (married filing jointly) or 'single'
   pretaxPct: 85, // share of investments in pre-tax accounts (401(k), TSP, traditional IRA)
   ppaPretax: true, // Private Pension Account bought with pre-tax (IRA/401(k)) money
@@ -109,13 +113,20 @@ export function project(p, marketIn = {}) {
   let ranOutAt = null;
   for (let i = 0; i < years; i++) {
     const mk = marketYear(m, i);
+    // After the first spouse dies: each source pays its survivor amount, the survivor files single
+    // and the household's bills change.
+    const widowed = !!(p.deathAge && mk.age >= p.deathAge && tax.filing === 'joint');
+    const bills = widowed ? (p.bills * (p.survivorBillsPct ?? 100)) / 100 : p.bills;
+    const goal = widowed ? (p.goal * (p.survivorBillsPct ?? 100)) / 100 : p.goal;
     const by = {};
     let guaranteed = 0;
     for (const src of sources) {
-      by[src.key] = src.cola ? src.amount : src.amount / priceLevel; // fixed dollars lose value as prices rise
+      const amount = widowed ? src.afterDeath ?? src.amount : src.amount;
+      by[src.key] = src.cola ? amount : amount / priceLevel; // fixed dollars lose value as prices rise
       guaranteed += by[src.key];
     }
-    const t = { filing: tax.filing, stateTax: tax.stateTax ?? 0, state: tax.state, age: mk.age, government: tax.government, military: tax.military, deflator: priceLevel, over65: mk.age >= 65 ? (tax.filing === 'joint' ? 2 : 1) : 0 };
+    const filing = widowed ? 'single' : tax.filing;
+    const t = { filing, stateTax: tax.stateTax ?? 0, state: tax.state, age: mk.age, government: tax.government, military: tax.military, deflator: priceLevel, over65: mk.age >= 65 ? (filing === 'joint' ? 2 : 1) : 0 };
     const parts = (drawYear) => [
       ...sources.map((src) => ({ key: src.key, amount: by[src.key], kind: src.tax ?? 'none', exempt: src.exemptMonthly && i < src.exemptYears ? src.exemptMonthly / priceLevel : 0 })),
       { key: 'inv', amount: (drawYear / 12) * pretax, kind: 'full' },
@@ -126,10 +137,10 @@ export function project(p, marketIn = {}) {
     if (m.method === 'pct') draw = (bal * m.rate) / 100;
     else {
       // Fill the gap to the goal: after taxes when showing after-tax income.
-      const gap = Math.max(0, p.goal - guaranteed) * 12;
+      const gap = Math.max(0, goal - guaranteed) * 12;
       let need = gap;
       if (basis === 'after') {
-        for (let k = 0; k < 8; k++) { const tx = yearTax(parts(need), t); need = Math.max(0, (p.goal - guaranteed + tx.monthly) * 12); }
+        for (let k = 0; k < 8; k++) { const tx = yearTax(parts(need), t); need = Math.max(0, (goal - guaranteed + tx.monthly) * 12); }
       }
       draw = Math.min(need, bal);
       if (draw < need - 1 && ranOutAt === null) ranOutAt = mk.age;
@@ -148,6 +159,8 @@ export function project(p, marketIn = {}) {
     rows.push({
       ...mk,
       basis,
+      widowed,
+      bills,
       gross: { sources: by, guaranteed, fromInvestments: draw / 12, income: gross },
       tax: tx.monthly,
       taxRatePct: tx.effectivePct,
@@ -159,7 +172,7 @@ export function project(p, marketIn = {}) {
       guaranteed: after ? netGuaranteed : guaranteed,
       fromInvestments: after ? netInv : draw / 12,
       income,
-      shortfall: Math.max(0, p.bills - income),
+      shortfall: Math.max(0, bills - income),
       balance: bal,
     });
     priceLevel *= 1 + mk.inflation / 100;
@@ -174,7 +187,13 @@ export function project(p, marketIn = {}) {
       coveredPctLastYear: Math.round((rows[rows.length - 1].guaranteed / p.bills) * 100),
       lowest: Math.min(...incomes),
       highest: Math.max(...incomes),
-      yearsBelowBills: rows.filter((r) => r.income < p.bills - 0.5).length,
+      yearsBelowBills: rows.filter((r) => r.income < r.bills - 0.5).length,
+      survivor: (() => {
+        const before = rows.filter((r) => !r.widowed), after = rows.filter((r) => r.widowed);
+        if (!after.length || !before.length) return null;
+        const b = before[before.length - 1], a = after[0];
+        return { age: a.age, incomeBefore: b.income, incomeAfter: a.income, guaranteedBefore: b.guaranteed, guaranteedAfter: a.guaranteed, bills: a.bills, coveredPct: Math.round((a.guaranteed / a.bills) * 100), taxBefore: b.tax, taxAfter: a.tax };
+      })(),
       investmentsRanOutAt: ranOutAt,
       taxFirstYear: rows[0].tax,
       taxRateFirstYearPct: rows[0].taxRatePct,
@@ -188,13 +207,19 @@ export function project(p, marketIn = {}) {
 /** Traditional (invest it all) vs Bulletproof Retirement Blueprint (part into a Private Pension Account). */
 export function compare(clientIn = {}, marketIn = {}) {
   const c = { ...SAMPLE_CLIENT, ...clientIn };
-  if (c.ssAtFra > 0) c.ss = Math.round(benefitAtClaimAge(c.ssAtFra, c.retireAge * 12, c.birthYear));
+  const married = c.filing === 'joint';
+  const own = c.ssAtFra > 0 ? Math.round(benefitAtClaimAge(c.ssAtFra, c.retireAge * 12, c.birthYear)) : 0;
+  const spouse = married && c.spouseSsAtFra > 0 ? Math.round(benefitAtClaimAge(c.spouseSsAtFra, c.retireAge * 12, c.birthYear)) : 0;
+  if (c.ssAtFra > 0) c.ss = own + spouse;
+  // Survivor keeps the larger of the two checks (simplified survivor-benefit rule).
+  const ssAfterDeath = c.ssAtFra > 0 ? Math.max(own, spouse) : c.ss;
+  const deathAge = married && marketIn.deathAge ? marketIn.deathAge : null;
   const market = { ...marketIn, startAge: c.retireAge, dropAge: marketIn.dropAge ?? c.retireAge };
   const ppaAmount = Math.min(Math.max(0, c.ppaAmount), c.invest);
   const ppaPayout = ppaAmount > 0 ? c.ppaPayout : 0;
   const base = [
-    { key: 'ss', amount: c.ss, cola: true, tax: 'ss' },
-    { key: 'pension', amount: c.pension, cola: !!c.pensionCola, tax: 'full' },
+    { key: 'ss', amount: c.ss, afterDeath: ssAfterDeath, cola: true, tax: 'ss' },
+    { key: 'pension', amount: c.pension, afterDeath: (c.pension * (c.pensionSurvivorPct ?? 0)) / 100, cola: !!c.pensionCola, tax: 'full' },
   ];
   const pretaxDollars = (c.invest * Math.min(100, Math.max(0, c.pretaxPct))) / 100;
   const rest = c.invest - ppaAmount;
@@ -202,14 +227,15 @@ export function compare(clientIn = {}, marketIn = {}) {
   const restPretax = c.ppaPretax ? Math.max(0, pretaxDollars - ppaAmount) : Math.min(rest, pretaxDollars);
   const taxFor = (pretaxPct) => ({ filing: c.filing, state: c.state, stateTax: c.stateTax, government: ['federal', 'state', 'teacher'].includes(c.employer), military: c.employer === 'military', pretaxPct, rmdAge: rmdStartAge(c.birthYear) });
   const exempt = !c.ppaPretax && ppaAmount > 0 ? exclusionPerMonth(ppaAmount, c.retireAge) : 0;
-  const ppa = { key: 'ppa', amount: ppaPayout, cola: !!c.ppaCola, tax: 'full', exemptMonthly: exempt, exemptYears: exempt ? Math.round(ppaAmount / (exempt * 12)) : 0 };
-  const traditional = project({ sources: base, invest: c.invest, bills: c.bills, goal: c.goal, tax: taxFor(c.invest ? (pretaxDollars / c.invest) * 100 : 0) }, market);
+  const ppa = { key: 'ppa', amount: ppaPayout, afterDeath: c.ppaJoint ? ppaPayout : 0, cola: !!c.ppaCola, tax: 'full', exemptMonthly: exempt, exemptYears: exempt ? Math.round(ppaAmount / (exempt * 12)) : 0 };
+  const survivor = { deathAge, survivorBillsPct: c.survivorBillsPct ?? 100 };
+  const traditional = project({ ...survivor, sources: base, invest: c.invest, bills: c.bills, goal: c.goal, tax: taxFor(c.invest ? (pretaxDollars / c.invest) * 100 : 0) }, market);
   const blueprint = project(
-    { sources: [...base, ppa], invest: rest, bills: c.bills, goal: c.goal, tax: taxFor(rest ? (restPretax / rest) * 100 : 0) },
+    { ...survivor, sources: [...base, ppa], invest: rest, bills: c.bills, goal: c.goal, tax: taxFor(rest ? (restPretax / rest) * 100 : 0) },
     market,
   );
   return {
-    client: { ...c, ppaAmount, ppaPayout },
+    client: { ...c, ppaAmount, ppaPayout, ssOwn: own, ssSpouse: spouse, ssAfterDeath },
     ppaAmountCapped: ppaAmount < c.ppaAmount,
     payoutRatePct: ppaAmount > 0 ? (ppaPayout * 12 * 100) / ppaAmount : 0,
     replacementPct: c.takeHome ? Math.round((c.goal / c.takeHome) * 100) : null,

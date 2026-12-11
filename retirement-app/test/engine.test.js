@@ -73,8 +73,8 @@ test('sample household: guaranteed income and coverage in year one', () => {
 });
 
 test('Social Security in compare follows the claiming age', () => {
-  assert.equal(compare({ ssAtFra: 3000, birthYear: 1961, retireAge: 62 }).client.ss, 2100);
-  assert.equal(compare({ ssAtFra: 3000, birthYear: 1961, retireAge: 70 }).client.ss, 3720);
+  assert.equal(compare({ ssAtFra: 3000, spouseSsAtFra: 0, birthYear: 1961, retireAge: 62 }).client.ss, 2100);
+  assert.equal(compare({ ssAtFra: 3000, spouseSsAtFra: 0, birthYear: 1961, retireAge: 70 }).client.ss, 3720);
   const c = compare({ retireAge: 67 });
   assert.equal(c.traditional.rows[0].age, 67);
   assert.equal(c.traditional.rows.length, 29);
@@ -151,4 +151,25 @@ test('state retirement exclusions', () => {
   // New York: government pension exempt; $20,000 a person of IRA income exempt.
   near(stateTax(inc, { code: 'NY', filing: 'joint', age: 66, government: true }), 0, 0.01);
   assert.ok(stateSummary('GA').includes('$65,000'));
+});
+
+test('survivor: smaller Social Security check stops, pension drops to its survivor share, joint payout continues, filing turns single', () => {
+  const c = compare({}, { start: 0, deathAge: 75, basis: 'before' });
+  const t74 = c.traditional.rows.find((r) => r.age === 74), t75 = c.traditional.rows.find((r) => r.age === 75);
+  assert.equal(c.client.ssOwn + c.client.ssSpouse, c.client.ss);
+  assert.equal(t75.gross.sources.ss, Math.max(c.client.ssOwn, c.client.ssSpouse));
+  assert.ok(t75.gross.sources.pension < t74.gross.sources.pension * 0.55);
+  assert.equal(t75.widowed, true);
+  assert.equal(t75.bills, 5200 * 0.8);
+  const b75 = c.blueprint.rows.find((r) => r.age === 75);
+  assert.ok(b75.gross.sources.ppa > 1000); // joint life keeps paying (level payout, after inflation)
+  const single = compare({ ppaJoint: false }, { start: 0, deathAge: 75 });
+  assert.equal(single.blueprint.rows.find((r) => r.age === 75).gross.sources.ppa, 0);
+  assert.ok(c.blueprint.summary.survivor.incomeAfter < c.blueprint.summary.survivor.incomeBefore);
+});
+
+test('single filers ignore the survivor scenario', () => {
+  const c = compare({ filing: 'single' }, { start: 0, deathAge: 75 });
+  assert.equal(c.traditional.rows.some((r) => r.widowed), false);
+  assert.equal(c.client.ssSpouse, 0);
 });

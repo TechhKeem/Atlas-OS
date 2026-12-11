@@ -35,6 +35,9 @@ Then open http://localhost:8080/.
   pension or Private Pension payout without a COLA/rider is fixed in dollars and loses value to actual
   inflation. Withdrawals are either a % of each year's balance or whatever fills the gap to the goal
   (grossed up for tax). Required minimum distributions from pre-tax accounts start at 73 or 75.
+  Survivor scenario: when the spouse with the pension dies, the survivor keeps the larger Social
+  Security check, the pension's survivor share and a joint-life Private Pension payout, files single,
+  and has a lower bill (a % of the couple's).
 - `stateTax.js` + `stateBrackets.js`: every state's 2026 brackets, deductions and exemptions (generated from the
   Tax Foundation table) plus simplified retirement breaks (Social Security, pension and IRA exclusions).
 - `tax.js`: 2026 federal brackets and standard deductions (with the 65+ extra), the IRS Publication 915
@@ -49,6 +52,6 @@ npm test
 ## Not built yet
 
 - Real carrier products (payout rates, surrender schedules, rider fees) in place of the typed-in payout.
-- Spouse and survivor benefits, Roth conversions, capital gains, Medicare surcharges (IRMAA).
+- Spouses of different ages, survivor benefits claimed early, Roth conversions, capital gains, Medicare surcharges (IRMAA).
 - Statement upload, logins and a shared database.
 - Compliance review of names, disclosures and method before any client sees it.
