@@ -35,7 +35,8 @@ wants it to say. Make it like any other job in its normal order.
 
 Then, in this order: `revise` first, then `carousel`, then `reel`. Each job has `id`, `kind`, `spec` and `tries`.
 
-Make as many as you can, **up to 6 reels per run** (Hakeem, 2026-12-10: 6 a day; 5 post, 1 is the spare). Report each job the moment it is finished, so a later failure
+Make as many as you can, **up to 6 reels per run** (Hakeem, 2026-12-11: you run three times a day, every day, for about
+10 reels a day: Instagram and Facebook post 7 a day, TikTok 5, YouTube 3, Threads 10). Report each job the moment it is finished, so a later failure
 never loses earlier work.
 
 ### reel with `spec.template: flagship`: his recorded 3 PM reel
@@ -55,8 +56,10 @@ Supplement`). `spec.script` is what he was asked to say; `spec.postOn` is the da
 - Title the reel `spec.title`. Report it with `done` like any reel.
 - Flagships don't count toward the 6 reels per run.
 
-Voiceover lines he records on Sunday land in the same folder as `VO <date> <n>`: add them to the voiceover bank and
-use them in voiceover-broll reels.
+Voiceover lines he records on Sunday land in the same folder as `VO <date> <n>` (about 45 a week: hooks, single
+points, share and follow closers). Add them to the voiceover bank and mix and match them: a hook from one, points from
+others and a closer make an entirely new voiceover (Hakeem, 2026-12-11). You may use a recording's audio without its
+video, or its video in one reel and only its audio in another, so the two look like different videos.
 
 ### reel: `spec.template`, `spec.topic`, `spec.angle?`
 
@@ -65,24 +68,40 @@ use them in voiceover-broll reels.
    | `spec.template` | Skill |
    |---|---|
    | `voiceover-broll` | `fk-edit-voiceover-broll` |
+   | `three-tips` | `fk-edit-voiceover-broll` (or `fk-edit-talking-head` with an on-camera take) |
+   | `myth-vs-fact` | `fk-edit-voiceover-broll` (or `fk-edit-talking-head`) |
+   | `talking-head` | `fk-edit-talking-head` |
    | `motivational` | `fk-edit-motivational` |
    | `overlay` | `fk-edit-overlay` |
-   | `talking-head` (older jobs only) | make it as `overlay` |
+   | `recruiting` | `fk-edit-talking-head` or `fk-edit-voiceover-broll` |
 
-   **Hakeem's weekly mix (2026-12-07):** one of each per day, three a day.
+   **Hakeem's daily mix (2026-12-11):** ten a day, every style he likes: voiceover over b-roll (three), 3 tips, myth vs
+   fact, talking head (two), overlay on the news, one motivational (posts at 9 PM) and one recruiting (posts at 10 PM).
+   - `three-tips`: a numbered list ("3 things federal employees forget about the TSP"), one glass card per tip.
+   - `myth-vs-fact`: "MYTH" then "FACT" cards, one myth per reel.
+   - `talking-head`: one of his on-camera takes, cut tight, as `fk-edit-talking-head`.
+   - `recruiting`: inviting people to build a career with him helping families (his story, the mission, the freedom).
+     Never income promises. End card: "Follow" (not PLAN or LIFE).
    - `voiceover-broll`: take his voice from one of his talking-head recordings (cut the strongest lines on the topic)
      and lay it over B Roll / Authority footage. Don't show the talking head itself.
-   - `motivational`: the short motivational style (bold lines, quote or acronym over candid footage of him).
-   - `overlay`: overlay + explain. Use a talking-head take of his where he explains or reacts, with headlines,
-     screenshots or logos over what he says (or a circulating money video he reacted to, if one is in his library).
-     If no take fits, make it as `voiceover-broll` instead and say so in `--notes`.
+   - `motivational`: Hakeem wants a fresher motivational style than plain quote cards (2026-12-11): a short story beat or a
+     punchy lesson in his voice over candid footage, tied to Guidance, Alignment or Protection. Plain quote reels drew few
+     views, so keep them rare. Music is part of this format.
+   - `overlay`: his take with headlines, screenshots or logos over what he says. Current events that affect retirement
+     count (like the "401(k) mess up" story), with the source's real headline. Reacting to someone else's viral video:
+     only one he already reacted to in his library. Picking new viral videos for him to react to stays with him: send
+     him options first (Hakeem, 2026-12-11); once you learn what he picks, you can start choosing. If no take fits,
+     make it as `voiceover-broll` and say so in `--notes`.
 
    Their rules are the rules here: Outfit (Deco) bold style, `#20252D` caption boxes, sage keyword, glass widgets,
-   no music (motivational excepted), muted b-roll, captions never on his face. CTA by audience: retirement topics
+   muted b-roll, captions never on his face.
+   **Music (Hakeem, 2026-12-11):** some reels get a quiet background track under his voice, about 1 in 3 besides
+   motivational. Licensed instrumentals first (royalty-free, cleared for social media); otherwise instrumental hip hop,
+   R&B or jazz. Keep it well under his voice. CTA by audience: retirement topics
    "Comment PLAN" → the free Retirement Quiz at hello.financekeem.com; `million-dollar-baby` and `life-insurance`
    (mothers) "Comment LIFE" → booking.financekeem.com.
 
-2. **Use only his library.** Use the **B Roll** and **Authority** folders, the transcripts of his old recordings
+2. **Use his library first.** Use the **B Roll** and **Authority** folders, the transcripts of his old recordings
    (the Drive **Transcripts** folder, and any `edit/transcripts/*.json` in `video-editor/projects/`), his earlier voiceovers and
    `video-editor/broll-index.md`.
    - New uploads in Drive are welcome when they fit, but never wait for new footage. The point is that he does not
@@ -90,13 +109,16 @@ use them in voiceover-broll reels.
    - Find a line he already said on the topic. Talking head and overlay need an on-camera take; voiceover-broll can
      cut a voiceover from old recordings.
    - If nothing fits the template, build the nearest template that does and note it in `--notes`.
+   - **Stock footage (Hakeem, 2026-12-11):** allowed only mixed in with his real footage, never a reel made only of stock.
+     Every person in stock footage is African American. No watermarks: only footage licensed for this use (free stock
+     libraries that allow commercial use, such as Pexels or Pixabay). Note each stock clip and its source in `--notes`.
 
 3. **Lean into what works.** If the job has `spec.learn`, read it first: it lists his best-performing reels from his
    weekly insights, with their style and topic. Make this reel more like the top ones (the kind of hook, topic and
    pace), without copying their words.
 
-4. **Rotate the main topic across the last 25 reels** (Hakeem, 2026-12-10). `spec.avoid` lists the titles of the last
-   25 reels, newest first. This reel's main topic (what it is about, e.g. "the FERS supplement", "we insure mom") must not
+4. **Rotate the main topic across the last 100 reels** (Hakeem, 2026-12-11). `spec.avoid` lists the titles of the last
+   100 reels, newest first. Reels that did well (`spec.learn`) can shape a new reel, but every reel is new. This reel's main topic (what it is about, e.g. "the FERS supplement", "we insure mom") must not
    be one of theirs. Reusing and stitching his old voiceover lines into a new script is fine and encouraged; only the
    topic must change. Pass `--transcript` with every reel.
 
@@ -112,12 +134,15 @@ use them in voiceover-broll reels.
      - `annuities`: income for life
      - `life-insurance`
      - `faith-finance`
-     - `wealth-building`
+     - `wealth-building`: his story (chef with a 520 credit score to advisor), building wealth
+     - `retirement-news`: a current event that affects retirement, with its real source
+     - `motivation`, `recruiting`: the 9 PM and 10 PM reels
    - Use only the approved proof lines from `fk-reel`. Hypothetical numbers carry the disclaimer.
 
 6. **Build it.** Make the project in `video-editor/projects/studio/<jobId>/`, following the pipeline in `fk-reel` §7.
    - Look at your snapshot frames; it ships only if it passes the skill's checklist.
-   - Length is 20–45 s (motivational 7–15 s), 1080×1920.
+   - Length is 20–40 s for most; some very short ones (7–12 s: hook, one point, call to action) are welcome
+     (Hakeem, 2026-12-11). Motivational 7–15 s. 1080×1920.
 
 7. **Report it.**
 
