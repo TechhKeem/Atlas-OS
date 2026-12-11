@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FK Studio portal</title>
+<meta name="claude:search" content="A phone-first content studio portal in charcoal and sage. Approve reels and carousels, read scripts on a teleprompter, browse a footage library, see views, comments, clicks and booked calls, and edit brand, offers and standing preferences. Resembles a social media content approval and scheduling app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F6F7F9,#14181e);--card:light-dark(#fff,#20252D);--ink:light-dark(#20252D,#F6F7F9);
+--mute:light-dark(#5b626d,#C1C4C8);--line:light-dark(#e3e5e9,#323944);--sage:#5CA581;--char:#20252D;--plat:#C1C4C8;
+--soft:light-dark(#eef1ef,#1a1f26)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
+h1,h2,h3{font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(28px,6vw,40px)}h2{font-size:22px}h3{font-size:17px}
+p{margin:0}
+.mark{font-weight:300;letter-spacing:.04em;font-size:15px;white-space:nowrap}.mark b{font-weight:700;color:var(--sage)}
+header{background:var(--char);color:#fff;padding:14px max(16px,4vw) 26px}
+header .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+header .who{width:36px;height:36px;border-radius:50%;background:var(--sage);color:var(--char);display:grid;place-items:center;font-weight:700}
+header p{color:var(--plat);margin-top:6px}
+main{max-width:1100px;margin:0 auto;padding:0 max(16px,4vw)}
+section.view{display:none;padding-block:20px 40px}section.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.stack-y>*+*{margin-top:16px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+.mute{color:var(--mute)}.small{font-size:14px}
+.btn{border:0;border-radius:12px;min-height:44px;padding:10px 16px;font-weight:600;background:var(--soft);border:1px solid var(--line)}
+.btn.pri{background:var(--char);color:#fff;border-color:var(--char)}
+:root[data-theme=dark] .btn.pri{background:#F6F7F9;color:var(--char)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.pri{background:#F6F7F9;color:var(--char)}}
+.btn.ok{background:var(--sage);color:var(--char);border-color:var(--sage)}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:3px 10px;font-size:13px;font-weight:500;background:var(--soft);border:1px solid var(--line);white-space:nowrap}
+.chip.review{background:#5CA58126;border-color:var(--sage)}
+.chip.posted{background:transparent}
+.chip.changes{border-color:#c97a3a}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--mute)}
+.review .dot{background:var(--sage)}.scheduled .dot{background:var(--ink)}.changes .dot{background:#c97a3a}.making .dot{background:var(--plat)}
+/* glass hero */
+.glass{background:linear-gradient(135deg,#5CA581 0%,#2f5a49 45%,#20252D 100%);color:#fff;border-radius:22px;padding:22px;position:relative;overflow:hidden;border:1px solid #ffffff33}
+.glass::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 10%,#ffffff2e,transparent 45%);pointer-events:none}
+.glass .big{font-size:clamp(44px,10vw,64px);font-weight:800;line-height:1}
+.glass .btn{background:#ffffff;color:var(--char);border:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.stat b{display:block;font-size:26px;font-weight:700}
+/* reel thumb */
+.thumb{aspect-ratio:9/16;border-radius:14px;background:linear-gradient(170deg,#3a4350,#20252D 70%);position:relative;overflow:hidden;color:#fff;flex:none}
+.thumb .t{position:absolute;top:10%;left:8%;right:8%;background:var(--char);border-radius:8px;padding:5px 7px;font-weight:700;font-size:11px;line-height:1.15;border:1px solid #ffffff22}
+.thumb .c{position:absolute;bottom:14%;left:8%;right:8%;background:var(--char);border-radius:8px;padding:4px 6px;font-size:10px;text-align:center}
+.thumb .c i{font-style:normal;color:var(--sage);font-weight:700}
+.thumb .fig{position:absolute;left:30%;right:30%;top:34%;bottom:0;background:radial-gradient(circle at 50% 18%,#59636f 0 17%,transparent 18%),radial-gradient(ellipse at 50% 85%,#4a535e 0 48%,transparent 49%)}
+.thumb.car{aspect-ratio:4/5;background:linear-gradient(135deg,#5CA581,#20252D)}
+.thumb.car .fig{display:none}
+.thumb .play{position:absolute;inset:0;display:grid;place-items:center}
+.thumb .play span{width:44px;height:44px;border-radius:50%;background:#ffffffd9;display:grid;place-items:center}
+.thumb .play span::before{content:"";border-left:13px solid var(--char);border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
+/* lists */
+.item{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;padding:12px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-align:left;width:100%}
+.item+.item{margin-top:10px}
+.item .thumb{width:64px}
+.item h3{margin:4px 0 2px}
+.daylbl{font-weight:600;margin:22px 0 10px;color:var(--mute);font-size:14px}
+.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.filters button{flex:none;border-radius:99px;min-height:40px;padding:6px 14px;border:1px solid var(--line);background:var(--card);font-weight:500}
+.filters button[aria-pressed=true]{background:var(--char);color:#fff;border-color:var(--char)}
+/* tabs */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav.tabs a{display:grid;justify-items:center;gap:2px;padding:6px 2px;color:var(--mute);text-decoration:none;font-size:12px;font-weight:500;border-radius:12px;min-height:48px}
+nav.tabs a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
+nav.tabs a[aria-current=page]{color:var(--ink)}
+nav.tabs a[aria-current=page] svg{stroke:var(--sage)}
+nav.tabs .badge{position:relative}
+nav.tabs .badge em{position:absolute;top:-4px;right:-10px;background:var(--sage);color:var(--char);font-style:normal;font-size:11px;font-weight:700;border-radius:99px;padding:0 5px}
+@media(min-width:900px){
+ body{padding-bottom:0;padding-left:96px}
+ nav.tabs{top:0;right:auto;width:96px;grid-template-columns:1fr;grid-auto-rows:min-content;border-top:0;border-right:1px solid var(--line);padding-top:90px;gap:6px}
+}
+/* sheet */
+.scrim{position:fixed;inset:0;background:#0009;display:none;z-index:10}
+.scrim.on{display:block}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;background:var(--bg);border-radius:22px 22px 0 0;padding:20px max(16px,4vw) 28px;z-index:11;transform:translateY(105%);transition:transform .25s}
+.sheet.on{transform:none}
+@media(min-width:900px){.sheet{left:50%;right:auto;width:min(760px,90vw);bottom:auto;top:50%;border-radius:22px;transform:translate(-50%,-40%);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}.sheet.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}}
+@media(prefers-reduced-motion:reduce){.sheet{transition:none}}
+.det{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:20px}
+@media(max-width:560px){.det{grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:14px}}
+textarea,input[type=text],input[type=search]{width:100%;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;font-size:16px}
+textarea{min-height:90px}
+ol.plan{margin:8px 0 0;padding-left:20px}ol.plan li{margin:4px 0}
+/* onboarding */
+.prog{height:10px;border-radius:99px;background:#ffffff33;overflow:hidden;margin:12px 0 4px}
+.prog i{display:block;height:100%;background:#fff;border-radius:99px}
+.step{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+.step .n{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:700}
+.step.done .n{background:var(--sage);border-color:var(--sage);color:var(--char)}
+.step.done h3{color:var(--mute)}
+.step details{grid-column:2/4}
+.step summary{cursor:pointer;color:var(--mute);font-size:14px;min-height:32px;display:flex;align-items:center}
+/* results */
+.funnel .fr{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;margin:10px 0}
+.funnel .bar{height:30px;background:var(--soft);border-radius:8px;overflow:hidden}
+.funnel .bar i{display:block;height:100%;background:var(--sage);border-radius:8px}
+.funnel .fr:first-child .bar i{background:var(--char)}
+:root[data-theme=dark] .funnel .fr:first-child .bar i{background:var(--plat)}
+.funnel b{text-align:right;font-size:18px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{font-weight:500;color:var(--mute);font-size:13px}
+td.n,th.n{text-align:right}
+.scroll{overflow-x:auto}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute);font-size:13px}}
+/* record */
+.script{white-space:pre-line}
+.prompter{position:fixed;inset:0;background:#000;color:#fff;z-index:20;display:none;flex-direction:column}
+.prompter.on{display:flex}
+.prompter .txt{flex:1;overflow:hidden;padding:40vh 8vw;font-size:clamp(30px,6vw,52px);line-height:1.35;font-weight:500}
+.prompter .bar2{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:#111}
+.prompter .btn{background:#222;color:#fff;border-color:#333}
+.prompter input[type=range]{flex:1;min-width:120px;accent-color:#5CA581}
+.clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+.clip{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.clip .ph{aspect-ratio:4/3;background:linear-gradient(160deg,#3a4350,#20252D);position:relative}
+.clip .ph span{position:absolute;left:10px;bottom:10px}
+.clip .bd{padding:10px 12px}
+.seg{display:inline-flex;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{border:0;background:none;border-radius:9px;min-height:38px;padding:6px 14px;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px #0002}
+.check{display:flex;gap:10px;align-items:center;min-height:40px}
+.check input{width:20px;height:20px;accent-color:#5CA581}
+/* settings */
+.acc{background:var(--card);border:1px solid var(--line);border-radius:16px}
+.acc+.acc{margin-top:10px}
+.acc>summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:56px}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary::after{content:"+";font-size:22px;color:var(--mute)}
+.acc[open]>summary::after{content:"–"}
+.acc .in{padding:0 18px 18px}
+.sw{display:flex;gap:12px;flex-wrap:wrap}
+.sw div{display:grid;gap:6px;font-size:13px}
+.sw i{display:block;width:64px;height:48px;border-radius:10px;border:1px solid var(--line)}
+.note{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.note button{border:0;background:none;color:var(--mute);min-height:36px;min-width:36px}
+.conn{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--line);gap:10px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--char);color:#fff;padding:10px 16px;border-radius:12px;z-index:30;display:none;font-weight:500}
+.toast.on{display:block}
+.sample{font-size:13px;color:var(--mute);margin-top:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><span class="mark"><b>FK</b> MANAGEMENT · Studio</span><span class="who" aria-label="Hakeem">H</span></div>
+ <h1 id="hTitle">Good afternoon, Hakeem</h1>
+ <p id="hSub">3 pieces are waiting for your approval.</p>
+</header>
+
+<nav class="tabs" aria-label="Main">
+ <a href="#home" data-v="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+ <a href="#content" data-v="content"><span class="badge"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><em id="badge">3</em></span>Content</a>
+ <a href="#record" data-v="record"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>Record</a>
+ <a href="#results" data-v="results"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Results</a>
+ <a href="#account" data-v="account"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Settings</a>
+</nav>
+
+<main>
+<!-- HOME -->
+<section class="view" id="v-home">
+ <div class="grid2">
+  <div class="glass">
+   <p>Waiting on you</p>
+   <div class="big" id="waitN">3</div>
+   <p style="margin:6px 0 16px;opacity:.85">pieces to approve before they can be scheduled</p>
+   <a class="btn" href="#content" id="goApprove" style="display:inline-flex;align-items:center;text-decoration:none">Review now</a>
+  </div>
+  <div class="card">
+   <div class="row between"><h2>This week</h2><span class="mute small">Dec 7 – 13</span></div>
+   <div class="stats" style="margin-top:14px">
+    <div class="stat"><b id="sPosted">4</b><span class="mute small">Posted</span></div>
+    <div class="stat"><b id="sSched">1</b><span class="mute small">Scheduled</span></div>
+    <div class="stat"><b id="sMaking">2</b><span class="mute small">Being made</span></div>
+   </div>
+   <div class="row" style="margin-top:16px"><button class="btn pri" id="newIdea" type="button">+ New idea</button><a class="btn" href="#record" style="text-decoration:none;display:inline-flex;align-items:center">Record scripts</a></div>
+  </div>
+ </div>
+
+ <div class="card" style="margin-top:16px" id="onb">
+  <div class="row between"><h2>Getting started</h2><span class="mute small" id="onbCount"></span></div>
+  <div class="prog" style="background:var(--soft)"><i id="onbBar" style="background:var(--sage)"></i></div>
+  <p class="mute small">Each step says who does it and how long it takes. Tap a step's circle to mark it done.</p>
+  <div id="steps" style="margin-top:10px"></div>
+ </div>
+
+ <h2 style="margin:26px 0 12px">Needs your approval</h2>
+ <div id="homeQueue"></div>
+ <p class="sample">Sample content for the prototype.</p>
+</section>
+
+<!-- CONTENT -->
+<section class="view" id="v-content">
+ <div class="row" style="margin-bottom:14px;justify-content:flex-end"><button class="btn pri" type="button" id="newIdea2">+ New idea</button></div>
+ <div class="filters" role="group" aria-label="Filter">
+  <button type="button" data-f="all" aria-pressed="true">All</button>
+  <button type="button" data-f="review" aria-pressed="false">Waiting on me</button>
+  <button type="button" data-f="making" aria-pressed="false">Being made</button>
+  <button type="button" data-f="scheduled" aria-pressed="false">Scheduled</button>
+  <button type="button" data-f="posted" aria-pressed="false">Posted</button>
+ </div>
+ <div id="cal"></div>
+ <p class="sample">Sample content for the prototype.</p>
+</section>
+
+<!-- RECORD -->
+<section class="view" id="v-record">
+ <div class="row" style="margin-bottom:14px">
+  <div class="seg" role="group" aria-label="Record view"><button type="button" data-r="scripts" aria-pressed="true">Scripts</button><button type="button" data-r="footage" aria-pressed="false">Footage</button></div>
+ </div>
+ <div id="r-scripts">
+  <p class="mute" style="margin-bottom:14px">Connie's scripts for the week of Dec 21. Open one on the teleprompter, record it on your phone, then attach the take.</p>
+  <div id="scripts" class="stack-y"></div>
+ </div>
+ <div id="r-footage" hidden>
+  <div class="grid2" style="margin-bottom:16px">
+   <div><label for="q" class="sr">Search footage</label><input type="search" id="q" placeholder="Search footage: hallway, headshot, beach…"></div>
+   <div class="row"><label class="btn" for="up" style="display:inline-flex;align-items:center">Upload footage</label><input type="file" id="up" accept="video/*,image/*" multiple hidden><span class="mute small" id="upMsg">Synced from Google Drive · B Roll and Authority</span></div>
+  </div>
+  <div class="clips" id="clips"></div>
+  <div class="card" style="margin-top:20px">
+   <h2>Shoot list</h2>
+   <p class="mute small" style="margin:4px 0 8px">Shots the library is short on. Film them when you can.</p>
+   <div id="shoot"></div>
+  </div>
+ </div>
+</section>
+
+<!-- RESULTS -->
+<section class="view" id="v-results">
+ <div class="row" style="margin-bottom:14px">
+  <div class="seg" role="group" aria-label="Period"><button type="button" data-p="7" aria-pressed="false">7 days</button><button type="button" data-p="30" aria-pressed="true">30 days</button></div>
+ </div>
+ <div class="glass" style="margin-bottom:16px">
+  <p>Booked calls from content</p>
+  <div class="big" id="rBooked">9</div>
+  <p style="opacity:.85;margin-top:6px" id="rBookedSub">from 112 "Comment PLAN / LIFE" leads</p>
+ </div>
+ <div class="grid2">
+  <div class="card funnel"><h3 style="margin-bottom:4px">From views to calls</h3><div id="funnel"></div></div>
+  <div class="card"><h3>Best posts</h3><div class="scroll"><table class="stack"><thead><tr><th>Post</th><th class="n">Views</th><th class="n">Leads</th><th class="n">Calls</th></tr></thead><tbody id="top"></tbody></table></div></div>
+ </div>
+ <div class="card" style="margin-top:16px">
+  <div class="row between"><h3>Leads</h3><span class="mute small">From the comment-to-DM automation</span></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Name</th><th>Keyword</th><th>From post</th><th>Status</th></tr></thead><tbody id="leads"></tbody></table></div>
+ </div>
+ <p class="sample">Sample numbers. Real ones come from the Instagram, TikTok, YouTube and LinkedIn APIs, the tracked links and your booking calendar.</p>
+</section>
+
+<!-- SETTINGS -->
+<section class="view" id="v-account">
+ <details class="acc" open><summary><h3>Brand</h3></summary><div class="in stack-y">
+  <div class="sw">
+   <div><i style="background:#5CA581"></i>Sage #5CA581</div>
+   <div><i style="background:#20252D"></i>Charcoal #20252D</div>
+   <div><i style="background:#FFFFFF"></i>White #FFFFFF</div>
+   <div><i style="background:#C1C4C8"></i>Platinum #C1C4C8</div>
+  </div>
+  <p><b>Font:</b> Outfit (Deco) for every piece of text.</p>
+  <div class="row" style="align-items:flex-start;gap:16px">
+   <div class="thumb" style="width:120px"><div class="fig"></div><div class="t">YOUR TSP IS NOT A PLAN</div><div class="c">Ask me about your <i>PLAN</i></div></div>
+   <div class="stack-y" style="flex:1"><p><b>Caption style:</b> bold. White Outfit text in a charcoal box, one keyword in sage, money words as big sage punch words.</p><p><b>Logo:</b> FK MANAGEMENT, transparent version for overlays.</p></div>
+  </div>
+ </div></details>
+ <details class="acc"><summary><h3>Business</h3></summary><div class="in stack-y">
+  <p><b>Mission:</b> FK Management guides retirees and millennial parents toward a secure financial future through proper alignment and protection.</p>
+  <p><b>Audiences:</b> pre-retirees and retirees 50+ (focus: federal employees with a TSP); millennial mothers about 23 to 42 with young children.</p>
+  <p><b>Offers:</b> retire peacefully without the worry of outliving your money; mothers: protect your children and create a Million Dollar Baby (a policy on the mother, never on the child).</p>
+  <p><b>Calls to action:</b> retirement → Comment <b>PLAN</b> (Retirement Quiz, hello.financekeem.com); mothers → Comment <b>LIFE</b> (booking.financekeem.com).</p>
+ </div></details>
+ <details class="acc"><summary><h3>Compliance</h3></summary><div class="in stack-y">
+  <p>Required wording, added automatically where it applies:</p>
+  <ul style="margin:0;padding-left:20px">
+   <li>Guarantees: "depends on the product and the insurer's claims-paying ability".</li>
+   <li>Hypothetical numbers: "Hypothetical example for illustration only. Not investment advice."</li>
+  </ul>
+  <p class="mute small">Approver: you. Every approval is saved with its date and time.</p>
+ </div></details>
+ <details class="acc"><summary><h3>Preferences</h3><span class="chip" id="prefN"></span></summary><div class="in">
+  <p class="mute small" style="margin-bottom:6px">Standing rules Eddy and Connie follow. Changes you request on a piece can be saved here.</p>
+  <div id="prefs"></div>
+  <form id="prefForm" class="row" style="margin-top:10px"><label for="prefIn" class="sr">New preference</label><input type="text" id="prefIn" placeholder="Add a rule, e.g. no music on talking heads" style="flex:1"><button class="btn pri" type="submit">Add</button></form>
+ </div></details>
+ <details class="acc"><summary><h3>Connected accounts</h3></summary><div class="in" id="conns"></div></details>
+ <details class="acc"><summary><h3>Team</h3></summary><div class="in">
+  <div class="conn"><span><b>Connie</b> · <span class="mute">content strategist (agent)</span></span><span class="chip">Active</span></div>
+  <div class="conn"><span><b>Eddy</b> · <span class="mute">video editor (agent)</span></span><span class="chip">Active</span></div>
+  <div class="conn"><span><b>Stacy</b> · <span class="mute">assistant (agent)</span></span><span class="chip">Active</span></div>
+  <button class="btn" type="button" style="margin-top:10px" data-toast="Invites come in the next version.">Invite a person</button>
+ </div></details>
+</section>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle"></div>
+<div class="prompter" id="prompter" role="dialog" aria-label="Teleprompter">
+ <div class="txt" id="pTxt"></div>
+ <div class="bar2">
+  <button class="btn" type="button" id="pPlay">Start</button>
+  <label for="pSpd" style="color:#C1C4C8">Speed</label><input type="range" id="pSpd" min="10" max="120" value="45">
+  <button class="btn" type="button" id="pClose">Close</button>
+ </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem('fkstudio.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('fkstudio.'+k,JSON.stringify(v))}catch(e){}}};
+
+const STATUS={review:'Waiting on you',making:'Being made',scheduled:'Scheduled',posted:'Posted',changes:'Changes requested'};
+const pieces=[
+ {id:'p1',day:'Mon Dec 7',time:'12:00 PM',kind:'Reel',style:'Voiceover + b-roll',title:'Your coworker just retired. Now what?',hook:'YOUR COWORKER JUST RETIRED',kw:'PLAN',cap:'Ask yourself one question',status:'posted',plat:'Instagram, TikTok',cta:'PLAN',views:4200,leads:31,calls:3},
+ {id:'p2',day:'Tue Dec 8',time:'9:00 AM',kind:'Carousel',style:'LinkedIn carousel',title:'Sequence of returns risk',hook:'THE RISK NOBODY EXPLAINS',kw:'RISK',cap:'',status:'posted',plat:'LinkedIn',cta:'PLAN',views:2650,leads:12,calls:2},
+ {id:'p3',day:'Wed Dec 9',time:'12:00 PM',kind:'Reel',style:'Talking head',title:'Million Dollar Baby, explained',hook:'PROTECT THEM FIRST',kw:'LIFE',cap:'It starts with',status:'posted',plat:'Instagram, TikTok',cta:'LIFE',views:6900,leads:44,calls:3},
+ {id:'p4',day:'Thu Dec 10',time:'7:00 AM',kind:'Reel',style:'Motivational',title:'Plan like you mean it',hook:'PLAN LIKE YOU MEAN IT',kw:'MEAN',cap:'Every day you',status:'posted',plat:'Instagram, TikTok',cta:'',views:3100,leads:0,calls:0},
+ {id:'p5',day:'Fri Dec 11',time:'6:00 PM',kind:'Reel',style:'Overlay + explain',title:'3 TSP mistakes near retirement',hook:'3 TSP MISTAKES',kw:'TSP',cap:'Mistake number one',status:'scheduled',plat:'Instagram, TikTok, YouTube',cta:'PLAN'},
+ {id:'p6',day:'Mon Dec 14',time:'3:00 PM',kind:'Reel',style:'Talking head · flagship',title:'The FERS Supplement',hook:'THE TSP SERIES · PART 2',kw:'FERS',cap:'Retiring before 62?',status:'review',plat:'Instagram, TikTok, YouTube',cta:'PLAN',
+  caption:'Retiring before 62 as a federal employee? The FERS Supplement can bridge the gap until Social Security, but it has rules most people find out too late. Comment PLAN and I\'ll send you the free retirement quiz.',
+  plan:['Opening title card: THE TSP SERIES · PART 2, hook under it','Cut your take tight: 48 seconds, 11 cuts','Glass card: big "62" when you mention the age','Captions in the lower third while the card is on screen','Last 2 seconds before the CTA: PART 3 NEXT WEEK','CTA card: COMMENT / PLAN']},
+ {id:'p7',day:'Tue Dec 15',time:'12:00 PM',kind:'Reel',style:'Voiceover + b-roll',title:'Term life with living benefits',hook:'INSURANCE YOU USE WHILE YOU\'RE ALIVE',kw:'LIFE',cap:'Most moms don\'t know',status:'review',plat:'Instagram, TikTok',cta:'LIFE',
+  caption:'Most moms don\'t know a term life policy can come with living benefits. Here\'s what that means for your family. Comment LIFE and pick a time on my calendar.',
+  plan:['Voice: your Nov 30 take, lines 3 to 9','B-roll: hotel hallway intro, kitchen counter talking shot, crosswalk with the kids','Punch word: LIVING BENEFITS in sage','Disclaimer: benefits depend on the product and the insurer\'s claims-paying ability','CTA card: COMMENT / LIFE']},
+ {id:'p8',day:'Wed Dec 16',time:'9:00 AM',kind:'Carousel',style:'LinkedIn carousel',title:'What the G Fund really does',hook:'THE G FUND, IN PLAIN ENGLISH',kw:'G FUND',cap:'',status:'review',plat:'LinkedIn',cta:'PLAN',
+  caption:'The G Fund is the "safe" choice in the TSP. Here is what it protects you from, and what it doesn\'t. Take the free retirement quiz: hello.financekeem.com',
+  plan:['8 slides, cover photo by the FK sign','Charcoal gradient on slides 2 to 8','Slide 6: hypothetical example with the disclaimer','Last slide: question + link to the quiz']},
+ {id:'p9',day:'Thu Dec 17',time:'7:00 AM',kind:'Reel',style:'Motivational',title:'G.A.P.: Guidance, Alignment, Protection',hook:'MIND THE GAP',kw:'GAP',cap:'',status:'making',plat:'Instagram, TikTok'},
+ {id:'p10',day:'Fri Dec 18',time:'12:00 PM',kind:'Reel',style:'Overlay + explain',title:'Reacting to this week\'s Social Security news',hook:'WHAT THIS MEANS FOR YOU',kw:'NEWS',cap:'',status:'making',plat:'Instagram, TikTok, YouTube'}
+];
+const saved=store.get('status',{});pieces.forEach(p=>{if(saved[p.id])p.status=saved[p.id]});
+const decisions=store.get('decisions',{});
+
+const steps=[
+ {t:'Your brand',who:'You',min:10,how:'Upload your logo, pick your colours and choose one of three caption styles. Settings → Brand.',done:true},
+ {t:'Your business',who:'You',min:10,how:'Who you serve, what you offer and the keyword people comment. Settings → Business.',done:true},
+ {t:'Compliance',who:'You or your compliance reviewer',min:5,how:'Required disclaimers, words to avoid, and who must approve before anything posts.',done:true},
+ {t:'Connect your accounts',who:'You',min:5,how:'Instagram, TikTok, LinkedIn, YouTube. Each must be a Business or Creator account; the app shows how to switch if not.',done:true},
+ {t:'Your footage',who:'You or an assistant',min:15,how:'Connect Google Drive or upload. Short on footage? Follow the shoot list in Record → Footage.',done:true},
+ {t:'Record your first scripts',who:'You',min:15,how:'Open a script in Record, read it on the teleprompter, attach the take.',done:true},
+ {t:'Approve your first piece',who:'You',min:2,how:'Open a piece in Content, watch it, then Approve or Request changes. Your feedback becomes a standing preference.',done:false},
+ {t:'Your weekly rhythm',who:'You',min:2,how:'Sunday: record scripts (about 15 minutes). Any day: approve content (about 5 minutes). Everything else is handled.',done:false}
+];
+const sDone=store.get('steps',null);if(sDone)sDone.forEach((d,i)=>{if(steps[i])steps[i].done=d});
+
+const scripts=[
+ {id:'s1',day:'Mon Dec 21',name:'Mon Dec 21 Is the TSP Enough',title:'Is the TSP enough? (The TSP Series · Part 3)',text:'This is part three of the TSP series.\n\nMost federal employees look at their TSP balance and ask one question: is it enough?\n\nThe better question is: how long does it have to last, and what happens if the market drops the year you retire?\n\nYour TSP is one piece. Your pension and Social Security are the others. The plan is how they work together.\n\nComment PLAN and I\'ll send you my free retirement quiz.'},
+ {id:'s2',day:'Wed Dec 23',name:'Wed Dec 23 Protect Them First',title:'Protect them first',text:'If something happened to you tomorrow, would your kids be okay?\n\nThat\'s not a scary question. It\'s a planning question.\n\nA term policy on you, the mom, can protect them, and some come with living benefits you can use while you\'re alive. What you get depends on the product and the insurer\'s claims-paying ability.\n\nComment LIFE and pick a time on my calendar.'},
+ {id:'s3',day:'Voiceover',name:'VO Dec 20 1',title:'Voiceover lines (3 short takes)',text:'One. Retirement isn\'t a date. It\'s a plan.\n\nTwo. Your money should have a job before you stop working.\n\nThree. Guidance. Alignment. Protection. That\'s the gap we close.'}
+];
+const takes=store.get('takes',{});
+
+const clips=[
+ {s:'Hotel hallway, all-black outfit, hands in pockets, smiling at camera',c:'Portrait / Style',use:'Intro, confident',a:false},
+ {s:'Studio headshot, teal blazer, arms crossed, big smile (The Booth)',c:'Headshot / Pro',use:'Intros, end cards, credibility',a:true},
+ {s:'Pro headshot, denim jacket, greenery, PROCON banner',c:'Headshot / Pro',use:'Speaker credential',a:true},
+ {s:'Outdoor shoot by FK sign / rock wall',c:'Portrait / Brand',use:'Brand moments',a:true},
+ {s:'Close-up at kitchen counter, black hoodie, mid-talk',c:'Talking head',use:'Casual explainer',a:false},
+ {s:'Beach shoreline from behind, looking at water',c:'Lifestyle / Travel',use:'Retirement dream, freedom',a:false},
+ {s:'Walking across crosswalk, summer outfit, holding coffee',c:'Family / Lifestyle',use:'Why I do this, legacy',a:false},
+ {s:'Outdoor patio, cream knit shirt, hands together, facing camera',c:'Portrait / Style',use:'Explaining, approachable',a:false},
+ {s:'Mirror selfie close-up, adjusting glasses, denim jacket',c:'Casual / Selfie',use:'Pay attention, thinking',a:false}
+];
+const shoot=['At your desk, reviewing a statement (hands and paper, no numbers visible)','Shaking hands with a client at a table','Walking into an office or event, from behind','Writing on a whiteboard: "G.A.P."','Close-up: typing on a laptop','Smiling to camera, plain wall, 5 seconds'];
+const shootDone=store.get('shoot',[]);
+
+let prefs=store.get('prefs',['No music unless I ask for it (motivational reels excepted).','Every b-roll clip is muted: voice only.','Captions and big text never cover my face.','Sage #5CA581 is the only green.','Big card on screen → captions move to the lower third.']);
+
+const leadRows=[['Denise R.','PLAN','Your coworker just retired','Took the quiz'],['Marcus T.','PLAN','Sequence of returns risk','Call booked'],['Tasha W.','LIFE','Million Dollar Baby, explained','Call booked'],['Andre P.','LIFE','Million Dollar Baby, explained','DM sent'],['Linda K.','PLAN','Your coworker just retired','Call booked'],['Kia M.','LIFE','Million Dollar Baby, explained','Clicked link']];
+const conns=[['Instagram','Connected · Business account'],['TikTok','Connected · Business account'],['YouTube','Connected'],['LinkedIn','Connected'],['Google Drive','Connected · B Roll, Authority, Voiceover Library'],['Content360','Connected · job hand-off with Connie and Eddy'],['Booking calendar','Connected · booking.financekeem.com']];
+
+const thumb=(p,w)=>`<div class="thumb${p.kind==='Carousel'?' car':''}"${w?` style="width:${w}px"`:''}><div class="fig"></div><div class="t">${esc(p.hook)}</div>${p.cap?`<div class="c">${esc(p.cap)} <i>${esc(p.kw)}</i></div>`:''}</div>`;
+const chip=s=>`<span class="chip ${s}"><span class="dot"></span>${STATUS[s]}</span>`;
+const item=p=>`<button class="item" type="button" data-open="${p.id}">${thumb(p)}<div><div class="row" style="gap:6px">${chip(p.status)}<span class="mute small">${esc(p.kind)} · ${esc(p.style)}</span></div><h3>${esc(p.title)}</h3><p class="mute small">${esc(p.day)} · ${esc(p.time)} · ${esc(p.plat)}</p></div></button>`;
+
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)}
+
+let filter='all',showDone=false;
+function renderContent(){
+ const list=pieces.filter(p=>filter==='all'||p.status===filter||(filter==='review'&&p.status==='changes'));
+ const days=[...new Set(list.map(p=>p.day))];
+ $('#cal').innerHTML=days.length?days.map(d=>`<div class="daylbl">${esc(d)}</div>${list.filter(p=>p.day===d).map(item).join('')}`).join(''):'<p class="mute" style="margin-top:20px">Nothing here right now.</p>';
+}
+function renderHome(){
+ const q=pieces.filter(p=>p.status==='review');
+ $('#homeQueue').innerHTML=q.length?q.map(item).join(''):'<div class="card"><p>All caught up. Nothing is waiting on you.</p></div>';
+ $('#waitN').textContent=q.length;$('#badge').textContent=q.length;$('#badge').hidden=!q.length;
+ $('#hSub').textContent=q.length?`${q.length} piece${q.length>1?'s are':' is'} waiting for your approval.`:'You\'re all caught up.';
+ const wk=['Mon Dec 7','Tue Dec 8','Wed Dec 9','Thu Dec 10','Fri Dec 11','Sat Dec 12','Sun Dec 13'];
+ $('#sPosted').textContent=pieces.filter(p=>wk.includes(p.day)&&p.status==='posted').length;
+ $('#sSched').textContent=pieces.filter(p=>p.status==='scheduled').length;
+ $('#sMaking').textContent=pieces.filter(p=>p.status==='making').length;
+ const n=steps.filter(s=>s.done).length;
+ $('#onb').hidden=n===steps.length;
+ $('#onbCount').textContent=`${n} of ${steps.length} done`;$('#onbBar').style.width=(n/steps.length*100)+'%';
+ const open=steps.findIndex(s=>!s.done);
+ $('#steps').innerHTML=steps.map((s,i)=>(s.done&&!showDone)?'':`<div class="step${s.done?' done':''}"><button class="n" type="button" data-step="${i}" aria-label="Mark ${esc(s.t)} ${s.done?'not done':'done'}">${s.done?'✓':i+1}</button><div><h3>${esc(s.t)}</h3><p class="mute small">${esc(s.who)} · about ${s.min} min</p></div><span></span><details><summary>Show me how</summary><p class="small">${esc(s.how)}</p></details></div>`).join('')+(n?`<button class="btn" type="button" id="togDone" style="margin-top:10px">${showDone?'Hide':'Show'} ${n} finished step${n>1?'s':''}</button>`:'');
+}
+function renderAll(){renderHome();renderContent()}
+
+function setStatus(p,s){p.status=s;const m=store.get('status',{});m[p.id]=s;store.set('status',m);renderAll()}
+
+function openSheet(html){const sh=$('#sheet');sh.innerHTML=html;sh.classList.add('on');$('#scrim').classList.add('on');sh.querySelector('button,textarea,input')?.focus()}
+function closeSheet(){$('#sheet').classList.remove('on');$('#scrim').classList.remove('on')}
+
+function openPiece(id){
+ const p=pieces.find(x=>x.id===id);if(!p)return;
+ const d=decisions[p.id];
+ const acts=p.status==='review'||p.status==='changes'?`
+  <div class="row" style="margin-top:18px"><button class="btn ok" type="button" data-act="approve">Approve</button><button class="btn" type="button" data-act="changes">Request changes</button><button class="btn" type="button" data-act="reject">Reject</button></div>
+  <form id="chForm" hidden style="margin-top:14px"><label for="chTxt"><b>What should change?</b></label><textarea id="chTxt" placeholder="e.g. Make the hook bigger and cut the first 2 seconds"></textarea><label class="check"><input type="checkbox" id="chPref"> Save this as a standing preference</label><button class="btn pri" type="submit">Send to Eddy</button></form>`:'';
+ const stats=p.status==='posted'?`<div class="stats" style="margin-top:14px"><div class="stat"><b>${p.views.toLocaleString()}</b><span class="mute small">Views</span></div><div class="stat"><b>${p.leads}</b><span class="mute small">Leads</span></div><div class="stat"><b>${p.calls}</b><span class="mute small">Calls</span></div></div>`:'';
+ openSheet(`<div class="row between" style="margin-bottom:14px"><span class="mute small">${esc(p.kind)} · ${esc(p.style)}</span><button class="btn" type="button" data-close>Close</button></div>
+ <div class="det"><div>${thumb(p)}</div>
+ <div><h2 id="shTitle">${esc(p.title)}</h2><div class="row" style="margin:8px 0">${chip(p.status)}</div>
+ <p class="mute small">${esc(p.day)} · ${esc(p.time)}<br>${esc(p.plat)}${p.cta?` · CTA: Comment ${esc(p.cta)}`:''}</p>
+ ${d?`<p class="small" style="margin-top:8px"><b>${esc(d.what)}</b> ${esc(d.when)}${d.note?`: "${esc(d.note)}"`:''}</p>`:''}
+ </div></div>
+ ${p.caption?`<h3 style="margin-top:18px">Caption</h3><p style="margin-top:6px">${esc(p.caption)}</p>`:''}
+ ${p.plan?`<h3 style="margin-top:18px">Edit plan</h3><ol class="plan">${p.plan.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}
+ ${p.status==='making'?'<p class="mute" style="margin-top:16px">Eddy is making this one. It will appear in your approvals when it\'s ready.</p>':''}
+ ${stats}${acts}`);
+ const sh=$('#sheet');
+ const stamp=()=>new Date().toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+ const rec=(what,note)=>{decisions[p.id]={what,when:stamp(),note:note||''};store.set('decisions',decisions)};
+ sh.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{
+  const a=b.dataset.act;
+  if(a==='approve'){rec('Approved');setStatus(p,'scheduled');closeSheet();toast('Approved and scheduled');
+   if(!steps[6].done){steps[6].done=true;store.set('steps',steps.map(s=>s.done));renderHome()}}
+  if(a==='reject'){rec('Rejected');setStatus(p,'making');closeSheet();toast('Rejected. Connie will replace it.')}
+  if(a==='changes'){const f=sh.querySelector('#chForm');f.hidden=false;f.querySelector('textarea').focus()}
+ });
+ const f=sh.querySelector('#chForm');
+ if(f)f.onsubmit=e=>{e.preventDefault();const t=f.querySelector('textarea').value.trim();if(!t){f.querySelector('textarea').focus();return}
+  rec('Changes requested',t);if(f.querySelector('#chPref').checked){prefs.push(t);store.set('prefs',prefs);renderPrefs()}
+  setStatus(p,'changes');closeSheet();toast('Sent to Eddy for a revision')};
+}
+
+function newIdea(){
+ openSheet(`<div class="row between" style="margin-bottom:14px"><h2 id="shTitle">New idea</h2><button class="btn" type="button" data-close>Close</button></div>
+ <form id="ideaForm" class="stack-y"><div><label for="ideaTxt"><b>What's the idea?</b></label><textarea id="ideaTxt" placeholder="e.g. Explain the FERS annuity in 30 seconds"></textarea></div>
+ <fieldset style="border:0;padding:0;margin:0"><legend><b>When do you need it?</b></legend>
+ <label class="check"><input type="radio" name="when" value="now"> Right now: make it today so I can post it</label>
+ <label class="check"><input type="radio" name="when" value="rotation" checked> Add it to the rotation</label></fieldset>
+ <button class="btn pri" type="submit">Send to Stacy</button></form>`);
+ const f=$('#ideaForm');f.onsubmit=e=>{e.preventDefault();const t=$('#ideaTxt').value.trim();if(!t){$('#ideaTxt').focus();return}
+  const now=f.when.value==='now';
+  pieces.push({id:'n'+Date.now(),day:now?'Fri Dec 11':'Next open slot',time:now?'Today':'',kind:'Reel',style:now?'Right now':'From your idea',title:t,hook:t.toUpperCase().slice(0,40),kw:'',cap:'',status:'making',plat:'Instagram, TikTok'});
+  closeSheet();renderAll();toast(now?'Eddy is making it now':'Added to the rotation')};
+}
+
+function renderScripts(){
+ $('#scripts').innerHTML=scripts.map(s=>`<div class="card"><div class="row between"><span class="chip">${esc(s.day)}</span>${takes[s.id]?`<span class="chip review"><span class="dot"></span>Take attached</span>`:''}</div>
+ <h3 style="margin:10px 0 6px">${esc(s.title)}</h3><p class="script mute">${esc(s.text)}</p>
+ <p class="small mute" style="margin-top:10px">Saves to Drive as "${esc(s.name)}"${takes[s.id]?` · ${esc(takes[s.id])}`:''}</p>
+ <div class="row" style="margin-top:12px"><button class="btn pri" type="button" data-prompt="${s.id}">Teleprompter</button><label class="btn" for="f-${s.id}" style="display:inline-flex;align-items:center">${takes[s.id]?'Replace take':'Attach take'}</label><input type="file" id="f-${s.id}" data-take="${s.id}" accept="video/*" hidden></div></div>`).join('');
+}
+function renderClips(){
+ const q=$('#q').value.trim().toLowerCase();
+ const l=clips.filter(c=>!q||(c.s+' '+c.c+' '+c.use).toLowerCase().includes(q));
+ $('#clips').innerHTML=l.map(c=>`<div class="clip"><div class="ph">${c.a?'<span class="chip review"><span class="dot"></span>Authority</span>':''}</div><div class="bd"><p style="font-weight:500">${esc(c.s)}</p><p class="mute small">${esc(c.c)} · ${esc(c.use)}</p></div></div>`).join('')||'<p class="mute">No footage matches.</p>';
+ $('#shoot').innerHTML=shoot.map((s,i)=>`<label class="check"><input type="checkbox" data-shoot="${i}"${shootDone.includes(i)?' checked':''}> ${esc(s)}</label>`).join('');
+}
+
+let period=30;
+function renderResults(){
+ const k=period===30?1:.31;
+ const f=[['Views',Math.round(16850*k)],['Comments',Math.round(214*k)],['Leads (DM sent)',Math.round(112*k)],['Link clicks',Math.round(58*k)],['Calls booked',Math.round(9*k)]];
+ const max=f[0][1];
+ $('#funnel').innerHTML=f.map(([l,v],i)=>`<div class="fr"><span class="small">${l}</span><div class="bar"><i style="width:${i?Math.max(4,v/f[1][1]*100*.9):100}%"></i></div><b>${v.toLocaleString()}</b></div>`).join('')+'<p class="mute small">Bars after Views are scaled to Comments so the small steps stay visible.</p>';
+ $('#rBooked').textContent=f[4][1];$('#rBookedSub').textContent=`from ${f[2][1]} "Comment PLAN / LIFE" leads`;
+ const top=pieces.filter(p=>p.status==='posted').sort((a,b)=>b.leads-a.leads);
+ $('#top').innerHTML=top.map(p=>`<tr><td data-l="Post">${esc(p.title)}</td><td class="n" data-l="Views">${Math.round(p.views*k).toLocaleString()}</td><td class="n" data-l="Leads">${Math.round(p.leads*k)}</td><td class="n" data-l="Calls">${Math.round(p.calls*k)}</td></tr>`).join('');
+ $('#leads').innerHTML=leadRows.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${['Name','Keyword','From post','Status'][i]}">${esc(c)}</td>`).join('')}</tr>`).join('');
+}
+function renderPrefs(){
+ $('#prefs').innerHTML=prefs.map((p,i)=>`<div class="note"><span>${esc(p)}</span><button type="button" data-delpref="${i}" aria-label="Remove">✕</button></div>`).join('');
+ $('#prefN').textContent=prefs.length;
+}
+$('#conns').innerHTML=conns.map(([a,b])=>`<div class="conn"><span><b>${esc(a)}</b><br><span class="mute small">${esc(b)}</span></span><span class="chip review"><span class="dot"></span>On</span></div>`).join('');
+
+// routing
+const views=['home','content','record','results','account'];
+const titles={home:null,content:['Content','Your calendar. Tap a piece to watch and approve it.'],record:['Record','Scripts to read, and the footage Eddy works from.'],results:['Results','What your content brought in.'],account:['Settings','Brand, business, compliance and the rules your team follows.']};
+function route(){
+ const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'home';
+ $$('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+ $$('nav.tabs a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(titles[v]){$('#hTitle').textContent=titles[v][0];$('#hSub').textContent=titles[v][1]}
+ else{const h=new Date().getHours();$('#hTitle').textContent=`Good ${h<12?'morning':h<17?'afternoon':'evening'}, Hakeem`;renderHome()}
+ window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+
+// events
+document.addEventListener('click',e=>{
+ const o=e.target.closest('[data-open]');if(o){openPiece(o.dataset.open);return}
+ if(e.target.closest('[data-close]')||e.target.id==='scrim'){closeSheet();return}
+ const st=e.target.closest('[data-step]');if(st){const i=+st.dataset.step;steps[i].done=!steps[i].done;store.set('steps',steps.map(s=>s.done));renderHome();return}
+ const fb=e.target.closest('[data-f]');if(fb){filter=fb.dataset.f;$$('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b===fb));renderContent();return}
+ const rb=e.target.closest('[data-r]');if(rb){$$('[data-r]').forEach(b=>b.setAttribute('aria-pressed',b===rb));$('#r-scripts').hidden=rb.dataset.r!=='scripts';$('#r-footage').hidden=rb.dataset.r!=='footage';return}
+ const pb=e.target.closest('[data-p]');if(pb){period=+pb.dataset.p;$$('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b===pb));renderResults();return}
+ const dp=e.target.closest('[data-delpref]');if(dp){prefs.splice(+dp.dataset.delpref,1);store.set('prefs',prefs);renderPrefs();return}
+ const pr=e.target.closest('[data-prompt]');if(pr){openPrompter(scripts.find(s=>s.id===pr.dataset.prompt));return}
+ if(e.target.id==='togDone'){showDone=!showDone;renderHome();return}
+ const tb=e.target.closest('[data-toast]');if(tb){toast(tb.dataset.toast)}
+});
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.dataset.take&&t.files[0]){takes[t.dataset.take]=t.files[0].name;store.set('takes',takes);renderScripts();toast('Take attached. Eddy will pick it up.')}
+ if(t.dataset.shoot!==undefined){const i=+t.dataset.shoot;const k=shootDone.indexOf(i);k<0?shootDone.push(i):shootDone.splice(k,1);store.set('shoot',shootDone)}
+ if(t.id==='up'&&t.files.length){$('#upMsg').textContent=`${t.files.length} file${t.files.length>1?'s':''} ready to index`;toast('Footage added. The indexer will tag it.')}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSheet();closePrompter()}});
+$('#newIdea').onclick=newIdea;$('#newIdea2').onclick=newIdea;
+$('#q').oninput=renderClips;
+$('#prefForm').onsubmit=e=>{e.preventDefault();const v=$('#prefIn').value.trim();if(!v)return;prefs.push(v);store.set('prefs',prefs);$('#prefIn').value='';renderPrefs()};
+
+// teleprompter
+let pRun=false,pY=0,pLast=0,pRaf=0;
+function openPrompter(s){$('#pTxt').textContent=s.text;pY=0;$('#pTxt').scrollTop=0;$('#prompter').classList.add('on');$('#pPlay').textContent='Start';pRun=false;$('#pPlay').focus()}
+function closePrompter(){pRun=false;cancelAnimationFrame(pRaf);$('#prompter').classList.remove('on')}
+function tick(t){if(!pRun)return;const dt=pLast?(t-pLast)/1000:0;pLast=t;pY+=dt*+$('#pSpd').value;$('#pTxt').scrollTop=pY;pRaf=requestAnimationFrame(tick)}
+$('#pPlay').onclick=()=>{pRun=!pRun;$('#pPlay').textContent=pRun?'Pause':'Start';pLast=0;if(pRun)pRaf=requestAnimationFrame(tick)};
+$('#pClose').onclick=closePrompter;
+
+renderAll();renderScripts();renderClips();renderResults();renderPrefs();route();
+}
+</script>
+</body>
+</html>
