@@ -1,5 +1,6 @@
 import { compare, SAMPLE_CLIENT, DEFAULT_MARKET } from './engine/plan.js';
 import { LAST_YEAR, FIRST_YEAR } from './engine/history.js';
+import { STATES, stateSummary } from './engine/stateTax.js';
 
 // ---------- Saved clients (this browser only) ----------
 const KEY = 'fk-retirement-clients-v1';
@@ -27,7 +28,7 @@ const money = (n) => '$' + Math.round(n).toLocaleString('en-US');
 const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
 const C = { ss: '#20252D', pension: '#6B7480', ppa: '#5CA581', inv: '#C1C4C8', short: '#D9822B' };
 const DISCLOSURE = "Hypothetical example for illustration only, in today's dollars. Not a carrier illustration or investment advice. A Private Pension Account is an annuity contract issued by an insurance company; its guarantees depend on the insurer's claims-paying ability, and fees and early-withdrawal charges may apply. Use the payout from a current carrier quote.";
-const TAX_NOTE = 'Taxes are estimates using 2026 federal brackets and standard deductions (plus the extra amount for people 65 and over), the IRS formula for taxable Social Security, and a flat state rate on income other than Social Security. Not included: the temporary senior deduction, capital gains, Medicare surcharges and local taxes. Not tax advice.';
+const TAX_NOTE = 'Taxes are estimates using 2026 federal brackets and standard deductions (plus the extra amount for people 65 and over) and the IRS formula for taxable Social Security. State tax uses each state\'s 2026 brackets, deductions and exemptions (Tax Foundation, 2026 State Income Tax Rates and Brackets) and a simplified version of its main breaks for retirees, without income limits or phase-outs. Not included: the temporary federal senior deduction, capital gains, Medicare surcharges and local taxes. Not tax advice: confirm with a CPA.';
 const MARKET_NOTE = 'Market returns: a balanced portfolio of 60% S&P 500 (dividends included) and 40% 10-year US Treasury bonds, rebalanced yearly, after inflation, using actual annual returns 1928–2025 from Aswath Damodaran, NYU Stern (dataset updated Aug 2026). Payouts without an inflation rider are shown losing value to actual inflation. Years after 2025 use the average growth and 2.5% inflation. Past performance does not guarantee future results; fees and taxes are not included.';
 
 const EMPLOYERS = {
@@ -144,9 +145,11 @@ function renderNumbers(view) {
         <label class="field" style="flex:1"><span>Retires at</span><select class="text-input" data-k="retireAge">${ages.map((a) => `<option${a === c.retireAge ? ' selected' : ''}>${a}</option>`).join('')}</select></label>
       </div>
       <div class="row" style="gap:12px">
-        <label class="field" style="flex:1.4"><span>Files taxes as</span><select class="text-input" data-k="filing"><option value="joint"${c.filing === 'joint' ? ' selected' : ''}>Married, jointly</option><option value="single"${c.filing === 'single' ? ' selected' : ''}>Single</option></select></label>
-        <label class="field" style="flex:1"><span>State tax</span><span class="money" style="min-height:46px;font-size:17px"><input type="number" min="0" max="15" step="0.25" value="${c.stateTax}" data-k="stateTax" aria-label="State income tax rate" style="font-size:17px"><small>%</small></span></label>
+        <label class="field" style="flex:1"><span>Files taxes as</span><select class="text-input" data-k="filing"><option value="joint"${c.filing === 'joint' ? ' selected' : ''}>Married, jointly</option><option value="single"${c.filing === 'single' ? ' selected' : ''}>Single</option></select></label>
       </div>
+      <label class="field"><span>Tax state</span><select class="text-input" data-k="state">${STATES.map((st) => `<option value="${st.code}"${st.code === c.state ? ' selected' : ''}>${st.name}</option>`).join('')}<option value=""${!c.state ? ' selected' : ''}>Other: enter a flat rate</option></select>
+        <span class="note">${c.state ? esc(stateSummary(c.state)) : ''}</span></label>
+      ${c.state ? '' : `<label class="field"><span>Flat state tax rate</span><span class="money" style="min-height:46px;font-size:17px"><input type="number" min="0" max="15" step="0.25" value="${c.stateTax}" data-k="stateTax" aria-label="Flat state income tax rate" style="font-size:17px"><small>%</small></span></label>`}
     </section>
     <section class="card"><div><h2>Income for life</h2><div class="sub">What they already have coming</div></div>
       ${FIELDS.income.map((f) => fieldHtml(c, r, f)).join('')}
@@ -177,7 +180,7 @@ function renderNumbers(view) {
   };
   view.addEventListener('input', (e) => {
     const k = e.target.dataset.k;
-    if (!k) return;
+    if (!k || e.target.tagName === 'SELECT') return; // selects are handled on change
     const c2 = current();
     if (e.target.type === 'checkbox') c2[k] = e.target.checked;
     else if (k === 'name' || k === 'employer') c2[k] = e.target.value;
@@ -204,7 +207,7 @@ function renderPaycheck(view) {
     <div class="tile"><div class="lbl">Take-home pay today</div><div class="val">${money(c.takeHome)}</div><div class="note">per month</div></div>
     <div class="tile"><div class="lbl">Retirement paycheck at ${c.retireAge}, ${basisWord(c)}</div><div class="val">${money(first.income)}</div><div class="note">${pct ? pct + '% of today\'s take-home pay' : ''}</div></div>
     <div class="tile hero"><div class="lbl">% of Expenses Covered for Life</div><div class="val">${b.summary.coveredPct}%</div><div class="lbl">Must-pay bills paid by guaranteed income</div></div>
-    <div class="tile"><div class="lbl">Estimated taxes at ${c.retireAge}</div><div class="val">${money(first.tax)}</div><div class="note">${first.taxRatePct.toFixed(1)}% of income · federal ${c.stateTax ? '+ ' + c.stateTax + '% state' : 'only'}</div></div>
+    <div class="tile"><div class="lbl">Estimated taxes at ${c.retireAge}</div><div class="val">${money(first.tax)}</div><div class="note">${first.taxRatePct.toFixed(1)}% of income · federal + ${c.state ? (STATES.find((x) => x.code === c.state)?.name ?? c.state) : c.stateTax + '% state'}</div></div>
   </div>
   ${fades ? `<div class="alert"><b>Inflation check:</b> some of their guaranteed income is fixed in dollars, so it buys less each year. By ${last.age}, guaranteed income covers <b>${b.summary.coveredPctLastYear}%</b> of today's must-pay bills, down from ${b.summary.coveredPct}%. A payout with an inflation rider, or keeping more invested, closes that gap.</div>` : ''}
   <section class="card"><h2>Where each month's paycheck comes from at ${c.retireAge}</h2>

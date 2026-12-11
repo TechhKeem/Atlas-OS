@@ -131,3 +131,24 @@ test('fixed-paycheck method reaches the after-tax goal', () => {
   const c = compare({}, { start: 0, method: 'fixed' });
   near(c.traditional.rows[0].income, 7000, 1);
 });
+
+import { stateTax, STATES, stateSummary } from '../engine/stateTax.js';
+
+test('state list and no-tax states', () => {
+  assert.equal(STATES.length, 51);
+  assert.equal(stateTax({ ssTaxableFederal: 20000, pension: 50000, ira: 50000 }, { code: 'TX', filing: 'joint', age: 65 }), 0);
+  assert.equal(stateTax({ ssTaxableFederal: 20000, pension: 50000, ira: 50000 }, { code: 'WA', filing: 'joint', age: 65 }), 0);
+});
+
+test('state retirement exclusions', () => {
+  const inc = { ssTaxableFederal: 20000, pension: 30000, ira: 40000 };
+  assert.equal(stateTax(inc, { code: 'IL', filing: 'joint', age: 66 }), 0); // all retirement income exempt
+  assert.equal(stateTax(inc, { code: 'GA', filing: 'joint', age: 66 }), 0); // 2 x $65,000 covers $70,000
+  // Georgia under 65 gets no exclusion here: (70,000 - 24,000) x 5.19%
+  near(stateTax(inc, { code: 'GA', filing: 'joint', age: 60 }), 46000 * 0.0519, 0.01);
+  // North Carolina: flat 3.99% after the $25,500 joint standard deduction; Social Security not taxed.
+  near(stateTax(inc, { code: 'NC', filing: 'joint', age: 66 }), (70000 - 25500) * 0.0399, 0.01);
+  // New York: government pension exempt; $20,000 a person of IRA income exempt.
+  near(stateTax(inc, { code: 'NY', filing: 'joint', age: 66, government: true }), 0, 0.01);
+  assert.ok(stateSummary('GA').includes('$65,000'));
+});

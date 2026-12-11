@@ -35,6 +35,8 @@ Then open http://localhost:8080/.
   pension or Private Pension payout without a COLA/rider is fixed in dollars and loses value to actual
   inflation. Withdrawals are either a % of each year's balance or whatever fills the gap to the goal
   (grossed up for tax). Required minimum distributions from pre-tax accounts start at 73 or 75.
+- `stateTax.js` + `stateBrackets.js`: every state's 2026 brackets, deductions and exemptions (generated from the
+  Tax Foundation table) plus simplified retirement breaks (Social Security, pension and IRA exclusions).
 - `tax.js`: 2026 federal brackets and standard deductions (with the 65+ extra), the IRS Publication 915
   formula for taxable Social Security (thresholds not indexed, so they shrink with inflation), the
   exclusion ratio for a Private Pension bought with after-tax money, and the RMD table. Plus a flat

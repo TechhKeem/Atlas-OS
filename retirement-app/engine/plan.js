@@ -2,6 +2,7 @@
 // dollars. Used by every screen, so all of them show the same numbers.
 import { REAL_6040, CPI, LAST_YEAR } from './history.js';
 import { benefitAtClaimAge } from './socialSecurity.js';
+import { stateTax as stateIncomeTax } from './stateTax.js';
 import { bracketTax, standardDeduction, taxableSocialSecurity, exclusionPerMonth, RMD_DIVISOR, rmdStartAge } from './tax.js';
 
 export const SAMPLE_CLIENT = {
@@ -23,7 +24,8 @@ export const SAMPLE_CLIENT = {
   filing: 'joint', // 'joint' (married filing jointly) or 'single'
   pretaxPct: 85, // share of investments in pre-tax accounts (401(k), TSP, traditional IRA)
   ppaPretax: true, // Private Pension Account bought with pre-tax (IRA/401(k)) money
-  stateTax: 4, // state income tax rate, %, on income other than Social Security
+  state: 'GA', // state of residence (two-letter code); '' = use the flat rate below
+  stateTax: 4, // flat state rate, %, used only when no state is picked
 };
 
 export const DEFAULT_MARKET = {
@@ -71,7 +73,12 @@ export function yearTax(parts, t) {
   const gross = Object.values(taxablePart).reduce((a, x) => a + x, 0);
   const taxable = Math.max(0, gross - standardDeduction(t.filing, t.over65));
   const federal = bracketTax(taxable, t.filing);
-  const state = Math.max(0, taxable - (ss ? taxablePart[ss.key] : 0)) * (t.stateTax / 100);
+  let state;
+  if (t.state) {
+    const pension = taxablePart.pension ?? 0;
+    const ira = Object.entries(taxablePart).filter(([k]) => k !== 'pension' && (!ss || k !== ss.key)).reduce((a, [, v]) => a + v, 0);
+    state = stateIncomeTax({ ssTaxableFederal: ss ? taxablePart[ss.key] : 0, pension, ira }, { code: t.state, filing: t.filing, age: t.age, people: t.filing === 'joint' ? 2 : 1, government: t.government, military: t.military });
+  } else state = Math.max(0, taxable - (ss ? taxablePart[ss.key] : 0)) * ((t.stateTax ?? 0) / 100);
   const total = federal + state;
   const share = {};
   for (const p of parts) share[p.key] = gross > 0 ? (total * taxablePart[p.key]) / gross / 12 : 0;
@@ -108,7 +115,7 @@ export function project(p, marketIn = {}) {
       by[src.key] = src.cola ? src.amount : src.amount / priceLevel; // fixed dollars lose value as prices rise
       guaranteed += by[src.key];
     }
-    const t = { filing: tax.filing, stateTax: tax.stateTax ?? 0, deflator: priceLevel, over65: mk.age >= 65 ? (tax.filing === 'joint' ? 2 : 1) : 0 };
+    const t = { filing: tax.filing, stateTax: tax.stateTax ?? 0, state: tax.state, age: mk.age, government: tax.government, military: tax.military, deflator: priceLevel, over65: mk.age >= 65 ? (tax.filing === 'joint' ? 2 : 1) : 0 };
     const parts = (drawYear) => [
       ...sources.map((src) => ({ key: src.key, amount: by[src.key], kind: src.tax ?? 'none', exempt: src.exemptMonthly && i < src.exemptYears ? src.exemptMonthly / priceLevel : 0 })),
       { key: 'inv', amount: (drawYear / 12) * pretax, kind: 'full' },
@@ -193,7 +200,7 @@ export function compare(clientIn = {}, marketIn = {}) {
   const rest = c.invest - ppaAmount;
   // A Private Pension bought with pre-tax money comes out of the pre-tax accounts.
   const restPretax = c.ppaPretax ? Math.max(0, pretaxDollars - ppaAmount) : Math.min(rest, pretaxDollars);
-  const taxFor = (pretaxPct) => ({ filing: c.filing, stateTax: c.stateTax, pretaxPct, rmdAge: rmdStartAge(c.birthYear) });
+  const taxFor = (pretaxPct) => ({ filing: c.filing, state: c.state, stateTax: c.stateTax, government: ['federal', 'state', 'teacher'].includes(c.employer), military: c.employer === 'military', pretaxPct, rmdAge: rmdStartAge(c.birthYear) });
   const exempt = !c.ppaPretax && ppaAmount > 0 ? exclusionPerMonth(ppaAmount, c.retireAge) : 0;
   const ppa = { key: 'ppa', amount: ppaPayout, cola: !!c.ppaCola, tax: 'full', exemptMonthly: exempt, exemptYears: exempt ? Math.round(ppaAmount / (exempt * 12)) : 0 };
   const traditional = project({ sources: base, invest: c.invest, bills: c.bills, goal: c.goal, tax: taxFor(c.invest ? (pretaxDollars / c.invest) * 100 : 0) }, market);
