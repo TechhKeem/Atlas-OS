@@ -263,3 +263,17 @@ test('Roth bonus annuity: a new contract and bonus for each conversion year, tax
   const e = rothPlan(c, m, { bracket: 12, bonus: 'ASB10E' });
   assert.ok(Math.abs(e.bonus.total - plain.with.converted * 0.24) < 1);
 });
+
+test('Roth bonus options: 10% income roll-up and 35% legacy bonus are not cash', () => {
+  const c = { ...SAMPLE_CLIENT, ppaProduct: 'IS10' };
+  const m = { ...c.market, start: 0 };
+  const inc = rothPlan(c, m, { bracket: 12, bonus: 'IS10' });
+  assert.equal(inc.bonus.type, 'income');
+  assert.ok(Math.abs(inc.bonus.total - inc.with.converted) < 1, '10% a year for 10 years doubles the income account');
+  assert.ok(inc.bonus.incomeYearly > 0 && inc.bonus.incomeFromAge === inc.convYears[0].age + 10);
+  assert.equal(inc.bonus.vestedBy(90), 0);
+  const leg = rothPlan(c, m, { bracket: 12, bonus: 'ES10' });
+  assert.equal(leg.bonus.type, 'legacy');
+  assert.ok(Math.abs(leg.bonus.total - leg.with.converted * 0.35) < 1);
+  for (const k of leg.bonus.contracts) assert.ok(k.toFamily <= k.premium * 2.5 + 1, 'death benefit capped at 250% of premium');
+});

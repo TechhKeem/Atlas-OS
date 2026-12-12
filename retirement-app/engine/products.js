@@ -114,15 +114,19 @@ export const PRODUCTS = {
  * conversion gets the first-year premium bonus. American Equity AssetShield BONUS 10 rate sheet,
  * form 01RS1165-10B, rates effective 10.14.26, and its sales brochure and EBLR flyer.
  */
+// type 'cash': bonus added to the contract value (vests). 'income': roll-up on the Income Account
+// Value, which only sets lifetime income. 'legacy': bonus on the Benefits Account Value, which only
+// sets lifetime income after 10 years and the enhanced death benefit. Only 'cash' bonuses can be withdrawn.
 export const BONUS_PRODUCTS = {
-  ASB10: { name: 'AssetShield BONUS 10', short: '17% bonus', bonusPct: 17, feePct: 0, freePct: 10 },
-  ASB10E: { name: 'AssetShield BONUS 10 with EBLR', short: '24% bonus, 0.95% yearly fee', bonusPct: 24, feePct: 0.95, freePct: 12 },
+  ASB10: { type: 'cash', name: 'AssetShield BONUS 10', short: '17% bonus · AssetShield BONUS 10', bonusPct: 17, feePct: 0, freePct: 10, capPct: 6 },
+  ASB10E: { type: 'cash', name: 'AssetShield BONUS 10 with EBLR', short: '24% bonus · AssetShield BONUS 10 + EBLR', bonusPct: 24, feePct: 0.95, freePct: 12, capPct: 6 },
+  IS10: { type: 'income', name: 'IncomeShield 10', short: '10% income roll-up · IncomeShield 10', bonusPct: 10, rollupYears: 10, feePct: 1.2, freePct: 10, capPct: 5.75, surrender: [9.2, 9, 8, 7, 6, 5, 4, 3, 2, 1] },
+  ES10: { type: 'legacy', name: 'EstateShield 10', short: '35% legacy bonus · EstateShield 10', bonusPct: 35, multiplierPct: 150, feePct: 0, freePct: 10, capPct: 4.25, surrender: [9.2, 9, 8, 7, 6, 5, 4, 3, 2, 1] },
 };
 export const BONUS_TERMS = {
   years: 10,
   surrender: [9.1, 9, 8, 7, 6, 5, 4, 3, 2, 1],
   vestPct: [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100], // by contract year 1..11+
-  capPct: 6, // S&P 500 1-year point-to-point cap, used for the projection's yearly credits
   feeYears: 10,
   asOf: '10.14.26',
   source: 'American Equity AssetShield BONUS 10 Rate Sheet, form 01RS1165-10B, rates effective 10.14.26; sales brochure and Enhanced Bonus & Liquidity Rider flyer',

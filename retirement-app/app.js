@@ -453,7 +453,7 @@ function renderReport(view) {
     ${p.kind === 'quote' ? '' : `<section class="rep-sec rep-break">${contractHtml(c, r)}</section>`}
 
     ${rothOpts(c).inPresentation ? (() => { const rp = rothPlan(c, c.market, rothOpts(c)), h = rothHeadline(rp); return `<section class="rep-sec rep-break"><h2>Tax plan: Roth conversions</h2>
-      <div class="big sage" style="font-size:30px;font-weight:800">${h.big}</div><p style="margin:0">${h.say}</p>${rothTiles(rp)}${bonusHtml(rp)}${rothChart(rp, { height: 220 })}<p class="fine">${ROTH_NOTE}${rp.bonus ? ' ' + BONUS_NOTE : ''}</p></section>`; })() : ''}
+      <div class="big sage" style="font-size:30px;font-weight:800">${h.big}</div><p style="margin:0">${h.say}</p>${rothTiles(rp)}${bonusHtml(rp)}${rothChart(rp, { height: 220 })}<p class="fine">${ROTH_NOTE}${rp.bonus ? ' ' + bonusNote(rp.bonus.key) : ''}</p></section>`; })() : ''}
 
     <section class="rep-sec"><h2>The numbers this plan uses</h2>
       <table class="rep-table">
@@ -486,10 +486,18 @@ function rothOpts(c) {
   if (!c.roth?.bracket) o.bracket = ROTH_BRACKETS.map((bk) => [bk, rothPlan(c, c.market, { ...o, bracket: bk }).savings]).reduce((a, b) => (b[1] > a[1] ? b : a))[0];
   return o;
 }
-const BONUS_NOTE = `Bonus annuity: each year's conversion buys a new American Equity AssetShield BONUS 10 Roth contract (rate sheet 01RS1165-10B, rates effective ${BONUS_TERMS.asOf}). The premium bonus (17%, or 24% with the Enhanced Bonus & Liquidity Rider for a 0.95% yearly fee for 10 years) is credited to the contract value. The conversion tax is still owed in full; the bonus does not reduce it. The bonus vests 10% a year from year 2 and is fully vested after year 10; surrendering early forfeits the unvested part, and each contract has its own surrender charges (9.1% in year 1 down to 1% in year 10). At death the bonus is fully vested with no surrender charge. Bonus contracts have lower caps than non-bonus contracts; the projection credits the market return each year, never below 0% and capped at ${BONUS_TERMS.capPct}% (S&P 500 1-year cap), and assumes each contract's value moves back to the regular investment mix after its 10-year term. Rates are set at issue and change. Guarantees depend on American Equity's financial strength and claims-paying ability. Converting cash first and then buying the annuity inside the Roth means the bonus is not part of the amount converted; confirm with a CPA.`;
+const BONUS_COMMON = `Each year's conversion buys a new American Equity Roth annuity contract, so every conversion gets the product's first-year feature. The conversion tax is still owed in full; no bonus reduces it. Each contract has its own surrender charges for 10 years; taking more than the free withdrawal amount early costs a surrender charge. Rates and features are set at issue and change. Guarantees depend on American Equity's financial strength and claims-paying ability. Converting cash first and then buying the annuity inside the Roth means the bonus is not part of the amount converted; confirm with a CPA.`;
+const BONUS_NOTES = {
+  cash: (bp) => `${bp.name} (rate sheet 01RS1165-10B, rates effective ${BONUS_TERMS.asOf}): a ${bp.bonusPct}% premium bonus is added to the contract value${bp.feePct ? `, with the Enhanced Bonus & Liquidity Rider for a ${bp.feePct}% yearly fee for 10 years` : ''}. The bonus vests 10% a year from year 2 and is fully vested after year 10; surrendering early forfeits the unvested part. At death the bonus is fully vested with no surrender charge. Bonus contracts have lower caps than non-bonus contracts; the projection credits the market return each year, never below 0% and capped at ${bp.capPct}% (S&P 500 1-year cap), and assumes each contract's value moves back to the regular investment mix after its 10-year term.`,
+  income: (bp) => `${bp.name} (rate sheet 01RS1164-10; payout factors 01RS1164-LPF-10): the 10% is not a cash bonus. It is a roll-up of 10% simple interest a year, for up to 10 years, on the Income Account Value, which is used only to figure lifetime income and cannot be withdrawn or passed to family. The rider costs ${bp.feePct}% a year of the Income Account Value, taken from the contract value. The projection starts each contract's lifetime income after 10 years, at the official payout factor, paid tax-free from the Roth and level in dollars (it buys less as prices rise); the insurer keeps paying for life even after the contract value runs out. Family receives only the remaining contract value. Index credits: market return, never below 0%, capped at ${bp.capPct}%.`,
+  legacy: (bp) => `${bp.name} (rate sheet 01RS1167-10; brochure 01SB1167-10): the 35% is not a cash bonus. It is added to the Benefits Account Value, which also gets 150% of the interest credited to the contract value. The Benefits Account cannot be withdrawn; it sets lifetime income (available after 10 years) and the enhanced death benefit. The projection holds each contract to age 95 and gives family the larger of the contract value and 75% of the Benefits Account in a lump sum, limited to the greater of 125% of the surrender value and premiums grown 10% a year, and never more than 250% of premiums (100% over 5 years is also available). Index credits: market return, never below 0%, capped at ${bp.capPct}%.`,
+};
+const bonusNote = (key) => { const bp = BONUS_PRODUCTS[key]; return bp ? `Annuity bonus: ${BONUS_NOTES[bp.type](bp)} ${BONUS_COMMON}` : ''; };
 function bonusLine(p) {
   const b = p.bonus;
-  if (!b || !b.total) return '';
+  if (!b || !b.contracts.length) return '';
+  if (b.type === 'income') return `Each conversion buys an ${b.name} contract whose income account grows 10% a year for 10 years: about ${money(b.incomeYearly)} a year of tax-free lifetime income from age ${b.incomeFromAge}.`;
+  if (b.type === 'legacy') return `Each conversion buys an ${b.name} contract with a 35% Benefits Account bonus (${money(b.total)}): about ${money(b.legacyToFamily)} to family at 95, tax-free.`;
   return b.netCost <= 0
     ? `A ${b.bonusPct}% bonus on each conversion adds about ${money(b.total)}, more than the ${money(b.taxNow)} of tax, once it fully vests (by age ${b.fullyVestedAge}).`
     : `A ${b.bonusPct}% bonus on each conversion adds about ${money(b.total)} against ${money(b.taxNow)} of tax. Net cost after the bonus: about ${money(b.netCost)}, or ${b.netCostPct.toFixed(1)}% of what's converted, once it fully vests (by age ${b.fullyVestedAge}).`;
@@ -500,12 +508,32 @@ function bonusHtml(p, dark = false) {
   const sty = dark ? ' style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15);color:#fff"' : '';
   const lbl = dark ? ' style="color:#DDE0E3"' : '';
   const t = (label, val, note, color) => `<div class="tile"${sty}><div class="lbl"${lbl}>${label}</div><div class="val" style="font-size:26px${color ? ';color:' + color : ''}">${val}</div><div class="note"${lbl}>${note}</div></div>`;
-  return `<div class="tiles">
-    ${t('Tax paid on the conversions', money(b.taxNow), `${b.taxPct.toFixed(1)}% of the ${money(p.with.converted)} converted`)}
-    ${t(`Bonus credited (${b.bonusPct}% on each conversion)`, money(b.total), `${b.contracts.length} new contract${b.contracts.length === 1 ? '' : 's'}, one per conversion year`, 'var(--sage)')}
+  const n = b.contracts.length, contractsNote = `${n} new ${b.name} contract${n === 1 ? '' : 's'}, one per conversion year`;
+  const taxTile = t('Tax paid on the conversions', money(b.taxNow), `${b.taxPct.toFixed(1)}% of the ${money(p.with.converted)} converted`);
+  if (b.type === 'income') return `<div class="tiles">${taxTile}
+    ${t('Income account roll-up (10% a year, 10 years)', '+' + money(b.total), `Not cash: it only sets lifetime income. ${contractsNote}`, 'var(--sage)')}
+    ${t('Tax-free lifetime income', money(b.incomeYearly) + '/yr', `From age ${b.incomeFromAge}, for life, level in dollars`, 'var(--sage)')}</div>`;
+  if (b.type === 'legacy') return `<div class="tiles">${taxTile}
+    ${t('Benefits Account bonus (35%)', '+' + money(b.total), `Not cash: it sets the death benefit and income after 10 years. ${contractsNote}`, 'var(--sage)')}
+    ${t('To family from these contracts, at 95', money(b.legacyToFamily), `Tax-free. All savings to family: ${money(p.with.leftForFamily)}, vs ${money(b.plainFamily)} with the conversions kept invested`, p.with.leftForFamily >= b.plainFamily ? 'var(--sage)' : '')}</div>`;
+  return `<div class="tiles">${taxTile}
+    ${t(`Bonus credited (${b.bonusPct}% on each conversion)`, money(b.total), contractsNote, 'var(--sage)')}
     ${t(b.netCost <= 0 ? 'Bonus is larger than the tax by' : 'Net cost after the bonus', money(Math.abs(b.netCost)), b.netCost <= 0 ? `Fully vested by age ${b.fullyVestedAge}` : `${b.netCostPct.toFixed(1)}% of what's converted, fully vested by age ${b.fullyVestedAge}`, b.netCost <= 0 ? 'var(--sage)' : '')}
   </div>`;
 }
+function bonusTable(b) {
+  if (b.type === 'income') return `<thead><tr><th>Age</th><th>Converted</th><th>Income account after 10 years</th><th>Lifetime income, from age</th></tr></thead><tbody>
+    ${b.contracts.map((k) => `<tr><td>${k.age}</td><td>${money(k.premium)}</td><td>${money(k.premium * 2)}</td><td>${k.incomeYearly ? money(k.incomeYearly) + '/yr from ' + k.incomeAge : 'Starts at ' + k.incomeAge}</td></tr>`).join('')}</tbody>`;
+  if (b.type === 'legacy') return `<thead><tr><th>Age</th><th>Converted</th><th>Benefits Account bonus</th><th>To family at 95</th><th>Surrender charge ends</th></tr></thead><tbody>
+    ${b.contracts.map((k) => `<tr><td>${k.age}</td><td>${money(k.premium)}</td><td>${money(k.bonus)}</td><td>${money(k.toFamily)}</td><td>Age ${k.vestedAge}</td></tr>`).join('')}</tbody>`;
+  return `<thead><tr><th>Age</th><th>Converted</th><th>Bonus</th><th>Bonus vested at 70</th><th>Surrender charge ends / fully vested</th></tr></thead><tbody>
+    ${b.contracts.map((k) => `<tr><td>${k.age}</td><td>${money(k.premium)}</td><td>${money(k.bonus)}</td><td>${money(k.age < 70 ? (k.bonus * Math.min(100, (70 - k.age) * 10)) / 100 : 0)}</td><td>Age ${k.vestedAge}</td></tr>`).join('')}</tbody>`;
+}
+const BONUS_TIP = {
+  cash: (o) => `The tax is still paid in full; the bonus earns it back on paper as it vests. Bonus contracts grow less in strong markets and never lose value in down years.${o.bonus === 'ASB10E' ? " The 24% option's 0.95% yearly fee takes about 9% of the value over 10 years, so it usually ends behind the 17% option; it buys more penalty-free withdrawals (12% a year)." : ''}`,
+  income: () => 'The 10% is a roll-up on the income account, not money the client can withdraw. It pays off as tax-free lifetime income from the Roth.',
+  legacy: () => "The 35% goes to the Benefits Account, not the cash value. It pays off as a larger tax-free benefit for family, within the contract's limits.",
+};
 const rmdMoney = (v) => (v < 100 ? 'None' : money(v) + '/yr');
 function rothChart(p, { dark = false, height = 240 } = {}) {
   const W = 900, H = height, L = 64, R = 12, T = 14, B = 30;
@@ -563,13 +591,11 @@ function renderRoth(view) {
     <div class="note">★ saves the most for this client. The best years are usually after work stops and before required withdrawals start at ${win.rmdAge}. Start planning 5 to 10 years before retirement.</div></section>
   <section class="card"><div class="row" style="gap:20px;align-items:center">
     <label class="switch"><input type="checkbox" id="rBonusOn"${p.bonus ? ' checked' : ''}><span class="track" aria-hidden="true"></span>
-      <span><b>Show an annuity bonus on each conversion</b><span class="note" style="display:block">Each year's conversion buys a new AssetShield BONUS 10 Roth contract, so every conversion gets the first-year bonus.</span></span></label>
+      <span><b>Show an annuity bonus on each conversion</b><span class="note" style="display:block">Each year's conversion buys a new Roth annuity contract, so every conversion gets the product's first-year bonus.</span></span></label>
     ${p.bonus ? `<div class="row" role="group" aria-label="Bonus option">${Object.entries(BONUS_PRODUCTS).map(([k, bp]) => `<button type="button" class="pill" data-bonus="${k}" aria-pressed="${o.bonus === k}">${bp.short}</button>`).join('')}</div>` : ''}</div>
     ${p.bonus ? `${bonusHtml(p)}
-    <table class="ledger" style="margin-top:12px"><thead><tr><th>Age</th><th>Converted</th><th>Bonus</th><th>Bonus vested at 70</th><th>Surrender charge ends / fully vested</th></tr></thead><tbody>
-      ${p.bonus.contracts.map((k) => `<tr><td>${k.age}</td><td>${money(k.premium)}</td><td>${money(k.bonus)}</td><td>${money(k.age < 70 ? (k.bonus * Math.min(100, (70 - k.age) * 10)) / 100 : 0)}</td><td>Age ${k.vestedAge}</td></tr>`).join('')}
-    </tbody></table>
-    <div class="note" style="margin-top:8px">The tax is still paid in full; the bonus earns it back on paper as it vests. Bonus contracts grow less in strong markets (S&P 500 cap ${BONUS_TERMS.capPct}%) and never lose value in down years.${o.bonus === 'ASB10E' ? ' The 24% option\'s 0.95% yearly fee takes about 9% of the value over 10 years, so it usually ends behind the 17% option; it buys more penalty-free withdrawals (12% a year).' : ''}</div>` : ''}
+    <table class="ledger" style="margin-top:12px">${bonusTable(p.bonus)}</table>
+    <div class="note" style="margin-top:8px">${BONUS_TIP[p.bonus.type](o)}</div>` : ''}
   </section>
   <section class="summary" style="flex-direction:column;align-items:flex-start;gap:6px"><div class="lbl">Recommendation</div><div class="big sage">${h.big}</div><div style="font-size:16px;max-width:900px">${h.say}</div></section>
   ${rothTiles(p)}
@@ -577,7 +603,7 @@ function renderRoth(view) {
   <details class="settings"><summary>Year by year</summary><div class="body" style="overflow-x:auto"><table class="ledger"><thead><tr><th>Age</th><th>Convert</th><th>Tax on it</th><th>Pre-tax savings</th><th>Required withdrawal</th><th>Total tax that year</th></tr></thead><tbody>
     ${p.with.rows.filter((x) => x.age <= win.rmdAge + 10).map((x) => `<tr><td>${x.age}</td><td>${x.conversion ? money(x.conversion) : '–'}</td><td>${x.conversionTax > 0.5 ? money(x.conversionTax) : '–'}</td><td>${money(x.pretax)}</td><td>${x.rmd ? money(x.rmd) : '–'}</td><td>${money(x.tax)}</td></tr>`).join('')}
   </tbody></table></div></details>
-  <p class="fine">${ROTH_NOTE}${p.bonus ? ' ' + BONUS_NOTE : ''} ${MARKET_NOTE}</p>`;
+  <p class="fine">${ROTH_NOTE}${p.bonus ? ' ' + bonusNote(p.bonus.key) : ''} ${MARKET_NOTE}</p>`;
   view.querySelectorAll('[data-bracket]').forEach((b) => (b.onclick = () => setOpt({ bracket: Number(b.dataset.bracket) })));
   $('#rFrom', view).onchange = (e) => setOpt({ startAge: Number(e.target.value) });
   $('#rTo', view).onchange = (e) => setOpt({ endAge: Number(e.target.value) });
@@ -614,7 +640,7 @@ function renderMeeting(view) {
   view.innerHTML = `<div class="meeting" role="dialog" aria-label="Meeting mode">
     <div class="top"><div class="brand" style="font-size:22px;margin:0"><b>FK</b> MANAGEMENT</div><div style="color:#C1C4C8">${esc(c.name)} · Retirement plan review</div><a class="btn" href="#paycheck" style="background:transparent;color:#fff;border-color:rgba(255,255,255,0.3)">Exit meeting mode</a></div>
     <div class="stage">${slides[slide - 1]()}</div>
-    <div class="bottom"><p class="fine">${slide === 4 ? MARKET_NOTE + ' ' : ''}${rothOpts(c).inPresentation && slide === 5 ? ROTH_NOTE + ' ' + (rothOpts(c).bonus !== 'none' ? BONUS_NOTE + ' ' : '') : ''}Hypothetical example in today's dollars. Not a carrier illustration or investment advice. A Private Pension Account is an annuity contract issued by an insurance company; its guarantees depend on the insurer's claims-paying ability.</p>
+    <div class="bottom"><p class="fine">${slide === 4 ? MARKET_NOTE + ' ' : ''}${rothOpts(c).inPresentation && slide === 5 ? ROTH_NOTE + ' ' + (BONUS_PRODUCTS[rothOpts(c).bonus] ? bonusNote(rothOpts(c).bonus) + ' ' : '') : ''}Hypothetical example in today's dollars. Not a carrier illustration or investment advice. A Private Pension Account is an annuity contract issued by an insurance company; its guarantees depend on the insurer's claims-paying ability.</p>
       <div class="nav"><button type="button" id="prev" aria-label="Previous slide">‹</button><div class="dots">${slides.map((_, i) => `<i class="${i + 1 === slide ? 'on' : ''}"></i>`).join('')}</div><button type="button" id="next" class="next" aria-label="Next slide">›</button></div></div></div>`;
   $('#prev', view).onclick = () => { slide--; render(); };
   $('#next', view).onclick = () => { slide++; render(); };

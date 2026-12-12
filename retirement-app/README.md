@@ -90,6 +90,10 @@ A simple planner for moving pre-tax savings to a Roth in the low-tax years betwe
   contract's bonus vesting (0% in year 1, +10% a year, full after year 10) and surrender end age. Contracts are credited
   the market return floored at 0% and capped at 6%, less any rider fee, then move back to the investment mix after 10
   years. The tax is still owed in full; the screens never say the bonus pays it.
+  Two more options follow the product chosen: **10% income roll-up (IncomeShield 10)**, which doubles each contract's
+  Income Account Value over 10 years and then pays tax-free lifetime income at the official payout factor; and **35%
+  legacy bonus (EstateShield 10)**, added to the Benefits Account Value and paid to family as the enhanced death benefit
+  (75% of the BAV, within the contract's limits). Neither is cash. The disclaimer changes with the option.
 - Not included: survivor years, capital gains, the 2025–2028 senior deduction. General information, not tax advice.
 
 ## Not built yet

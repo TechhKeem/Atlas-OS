@@ -6,7 +6,7 @@
 // survivor case and capital gains are left out. General information, not tax advice.
 import { compare, yearTax, marketYear, DEFAULT_MARKET } from './plan.js';
 import { BRACKETS, RMD_DIVISOR, rmdStartAge } from './tax.js';
-import { PRODUCTS, productInputs, BONUS_PRODUCTS, BONUS_TERMS, bonusVestPct } from './products.js';
+import { PRODUCTS, productInputs, BONUS_PRODUCTS, BONUS_TERMS, bonusVestPct, is10PayoutPct } from './products.js';
 
 // Medicare Part B/D surcharge (IRMAA) starts above this income, two years earlier (2026 premiums).
 export const IRMAA_2026 = { single: 109000, joint: 218000 };
@@ -45,7 +45,7 @@ export function rothPlan(clientIn, marketIn = {}, optsIn = {}) {
     const bp = BONUS_PRODUCTS[bonusKey] ?? null;
     let P = restPretax, F = rest - restPretax, price = 1;
     const contracts = [];
-    const B = () => contracts.reduce((a, k) => a + k.value, 0);
+    const B = () => contracts.reduce((a, k) => a + k.nom, 0) / price; // contracts are kept in dollars of each year
     let lifetimeTax = 0, converted = 0;
     const rows = [];
     for (let i = 0; i < years; i++) {
@@ -95,29 +95,68 @@ export function rothPlan(clientIn, marketIn = {}, optsIn = {}) {
       P = Math.max(0, (P - pDraw - x) * g);
       if (bp) {
         const nominal = (1 + mk.ret / 100) * (1 + mk.inflation / 100) - 1;
-        const credit = Math.min(BONUS_TERMS.capPct / 100, Math.max(0, nominal));
+        const credit = Math.min(bp.capPct / 100, Math.max(0, nominal));
+        const joint = c.filing === 'joint' && !!c.ppaJoint;
+        let freed = 0, income = 0;
         for (const k of contracts) {
-          k.value = Math.max(0, k.value - (bNow > 0 ? (bDraw * k.value) / bNow : 0)) * ((1 + credit) / (1 + mk.inflation / 100));
-          if (age - k.age < BONUS_TERMS.feeYears) k.value *= 1 - bp.feePct / 100;
+          if (k.done) continue;
+          const y = age - k.age + 1; // contract year now
+          k.nom = Math.max(0, k.nom - (bNow > 0 ? (bDraw * price * k.nom) / (bNow * price) : 0));
+          if (bp.type === 'income' && y > bp.rollupYears) {
+            // Lifetime income from the Income Account Value, tax-free inside a Roth; paid by the
+            // insurer for life even after the contract value reaches zero.
+            const pay = (k.iav * (is10PayoutPct(Math.min(80, Math.max(40, k.age)), bp.rollupYears, joint) ?? 0)) / 100;
+            income += pay;
+            k.paid = (k.paid ?? 0) + pay / price;
+            if (!k.firstPay) k.firstPay = pay / price;
+            k.nom = Math.max(0, k.nom - pay);
+          }
+          const fee = bp.type === 'income' ? (k.iav * bp.feePct) / 100 : y <= BONUS_TERMS.feeYears ? (k.nom * bp.feePct) / 100 : 0;
+          const interest = Math.max(0, k.nom - fee) * credit;
+          k.nom = Math.max(0, k.nom - fee + interest);
+          if (bp.type === 'income' && y <= bp.rollupYears) k.iav += (k.premNom * bp.bonusPct) / 100;
+          if (bp.type === 'legacy') k.bav += (interest * bp.multiplierPct) / 100;
+          // A cash-bonus contract's value moves back to the investment mix after its 10-year term.
+          if (bp.type === 'cash' && y >= BONUS_TERMS.years) { freed += k.nom / price; k.nom = 0; k.done = true; }
         }
-        // After its 10-year term (no surrender charge, bonus fully vested) a contract's value is
-        // assumed to move back into the regular investment mix.
-        let freed = 0;
-        for (const k of contracts) if (!k.done && age - k.age + 1 >= BONUS_TERMS.years) { freed += k.value; k.value = 0; k.done = true; }
-        if (x) contracts.push({ age, year: mk.year, premium: x, bonus: (x * bp.bonusPct) / 100, value: x * (1 + bp.bonusPct / 100) });
-        F = Math.max(0, (F - fDraw - extra) * g) + freed;
+        if (x) {
+          const premNom = x * price;
+          contracts.push({
+            age, year: mk.year, premium: x, premNom,
+            bonus: bp.type === 'cash' ? (x * bp.bonusPct) / 100 : bp.type === 'legacy' ? (x * bp.bonusPct) / 100 : x * (bp.bonusPct / 100) * bp.rollupYears,
+            nom: premNom * (1 + (bp.type === 'cash' ? bp.bonusPct / 100 : 0)),
+            iav: premNom, bav: premNom * (1 + bp.bonusPct / 100),
+          });
+        }
+        F = Math.max(0, (F - fDraw - extra) * g) + freed + income / (price * (1 + mk.inflation / 100));
       } else F = Math.max(0, (F - fDraw + x - extra) * g);
       price *= 1 + mk.inflation / 100;
     }
     const heirTax = (P * HEIR_TAX_PCT) / 100;
-    F += B(); // bonus contracts pass to family fully vested, with no surrender charge
+    // What the bonus contracts pass to family: the contract value with no surrender charge (a cash
+    // bonus fully vested), or EstateShield's enhanced death benefit when it is larger.
+    for (const k of contracts) {
+      if (k.done) continue;
+      let toFamily = k.nom;
+      if (bp?.type === 'legacy') {
+        const y = years - (k.age - m.startAge);
+        const limit = Math.min(2.5 * k.premNom, Math.max(1.25 * k.nom, k.premNom * Math.pow(1.1, y - 1)));
+        toFamily = Math.max(k.nom, Math.min(0.75 * k.bav, limit));
+      }
+      k.toFamily = toFamily / price;
+      F += k.toFamily;
+    }
     const rmdAt = (a) => rows.find((row) => row.age === a)?.rmd ?? 0;
     return {
       rows, lifetimeTax, heirTax, totalTax: lifetimeTax + heirTax, converted,
       endPretax: P, endRoth: F, leftForFamily: F + P - heirTax,
       rmdFirst: rmdAt(win.rmdAge), rmd80: rmdAt(80), rmd85: rmdAt(85),
       irmaaYears: rows.filter((row) => row.irmaaRisk).length,
-      contracts: contracts.map(({ age, year, premium, bonus }) => ({ age, year, premium, bonus, vestedAge: age + BONUS_TERMS.years })),
+      contracts: contracts.map((k) => ({
+        age: k.age, year: k.year, premium: k.premium, bonus: k.bonus, vestedAge: k.age + BONUS_TERMS.years,
+        incomeAge: k.age + (bp?.rollupYears ?? 0), incomeYearly: k.firstPay ?? 0,
+        incomePaid: k.paid ?? 0, toFamily: k.toFamily ?? 0,
+      })),
       bonusTotal: contracts.reduce((a, k) => a + k.bonus, 0),
     };
   }
@@ -142,7 +181,8 @@ export function rothPlan(clientIn, marketIn = {}, optsIn = {}) {
     bonus: bonusKey ? (() => {
       const taxNow = convYears.reduce((a, row) => a + row.conversionTax, 0);
       const total = withConv.bonusTotal;
-      const vestedBy = (age) => withConv.contracts.reduce((a, k) => a + (k.bonus * bonusVestPct(age - k.age + 1)) / 100, 0);
+      const bp = BONUS_PRODUCTS[bonusKey];
+      const vestedBy = (age) => (bp.type === 'cash' ? withConv.contracts.reduce((a, k) => a + (k.bonus * bonusVestPct(age - k.age + 1)) / 100, 0) : 0);
       return {
         key: bonusKey, ...BONUS_PRODUCTS[bonusKey], terms: BONUS_TERMS,
         contracts: withConv.contracts, total, taxNow,
@@ -151,6 +191,10 @@ export function rothPlan(clientIn, marketIn = {}, optsIn = {}) {
         taxPct: withConv.converted ? (taxNow / withConv.converted) * 100 : 0,
         vestedBy, fullyVestedAge: Math.max(...withConv.contracts.map((k) => k.vestedAge)),
         familyGainVsPlain: withConv.leftForFamily - plainConv.leftForFamily,
+        plainFamily: plainConv.leftForFamily,
+        incomeYearly: withConv.contracts.reduce((a, k) => a + k.incomeYearly, 0),
+        incomeFromAge: withConv.contracts.length ? Math.min(...withConv.contracts.map((k) => k.incomeAge)) : null,
+        legacyToFamily: withConv.contracts.reduce((a, k) => a + k.toFamily, 0),
       };
     })() : null,
   };
