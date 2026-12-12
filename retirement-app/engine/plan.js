@@ -89,7 +89,7 @@ export function yearTax(parts, t) {
   const total = federal + state;
   const share = {};
   for (const p of parts) share[p.key] = gross > 0 ? (total * taxablePart[p.key]) / gross / 12 : 0;
-  return { monthly: total / 12, federal: federal / 12, state: state / 12, share, effectivePct: gross > 0 ? (total / gross) * 100 : 0 };
+  return { monthly: total / 12, federal: federal / 12, state: state / 12, share, effectivePct: gross > 0 ? (total / gross) * 100 : 0, taxableYearly: taxable, incomeYearly: gross };
 }
 
 /**

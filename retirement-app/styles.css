@@ -183,3 +183,4 @@ body.gate .shell { grid-template-columns: 1fr; }
 .account a.on { color: #fff; text-decoration: underline; }
 .save-status { color: var(--platinum); font-size: 12px; }
 .rep-contact { margin-top: 6px; padding: 14px 16px; border-left: 4px solid var(--sage); background: var(--soft); border-radius: 8px; font-size: 14px; line-height: 1.6; }
+.rep-sec .big.sage, .big.sage { color: var(--sage); }

@@ -3,6 +3,7 @@ import { LAST_YEAR, FIRST_YEAR } from './engine/history.js';
 import { STATES, stateSummary } from './engine/stateTax.js';
 import { PRODUCTS, PRODUCTS_AS_OF } from './engine/products.js';
 import * as store from './store.js';
+import { rothPlan, rothWindow, DEFAULT_ROTH, IRMAA_2026, HEIR_TAX_PCT } from './engine/roth.js';
 
 // ---------- Saved clients (this browser only) ----------
 const KEY = 'fk-retirement-clients-v1';
@@ -450,6 +451,9 @@ function renderReport(view) {
 
     ${p.kind === 'quote' ? '' : `<section class="rep-sec rep-break">${contractHtml(c, r)}</section>`}
 
+    ${rothOpts(c).inPresentation ? (() => { const rp = rothPlan(c, c.market, rothOpts(c)), h = rothHeadline(rp); return `<section class="rep-sec rep-break"><h2>Tax plan: Roth conversions</h2>
+      <div class="big sage" style="font-size:30px;font-weight:800">${h.big}</div><p style="margin:0">${h.say}</p>${rothTiles(rp)}${rothChart(rp, { height: 220 })}<p class="fine">${ROTH_NOTE}</p></section>`; })() : ''}
+
     <section class="rep-sec"><h2>The numbers this plan uses</h2>
       <table class="rep-table">
         ${row('Social Security at ' + c.retireAge, money(r.client.ss) + '/mo' + (c.filing === 'joint' && r.client.ssSpouse ? ` (${money(r.client.ssOwn)} + ${money(r.client.ssSpouse)})` : ''))}
@@ -472,6 +476,84 @@ function renderReport(view) {
   $('#printReport', view).onclick = () => window.print();
 }
 
+// ---------- Roth conversions ----------
+const ROTH_NOTE = `Roth conversion estimates: 2026 federal brackets and the client's state tax, in today's dollars, on the Bulletproof Retirement Blueprint plan. Conversion tax is paid from after-tax savings. Heirs are assumed to pay ${HEIR_TAX_PCT}% on inherited pre-tax money. Medicare surcharge (IRMAA) line: $109,000 single / $218,000 joint income (2026), counted from age 63 because Medicare looks back two years. Conversions are permanent and taxable in the year made. General information, not tax advice: confirm a conversion plan with a CPA before acting.`;
+// With no bracket chosen yet, use the one that saves this client the most.
+const ROTH_BRACKETS = [12, 22, 24];
+function rothOpts(c) {
+  const o = { ...DEFAULT_ROTH, ...(c.roth || {}) };
+  if (!c.roth?.bracket) o.bracket = ROTH_BRACKETS.map((bk) => [bk, rothPlan(c, c.market, { ...o, bracket: bk }).savings]).reduce((a, b) => (b[1] > a[1] ? b : a))[0];
+  return o;
+}
+const rmdMoney = (v) => (v < 100 ? 'None' : money(v) + '/yr');
+function rothChart(p, { dark = false, height = 240 } = {}) {
+  const W = 900, H = height, L = 64, R = 12, T = 14, B = 30;
+  const rows = p.without.rows, n = rows.length;
+  const maxV = Math.max(1, ...rows.map((x) => x.pretax), ...p.with.rows.map((x) => x.pretax));
+  const x = (i) => L + ((W - L - R) * i) / (n - 1);
+  const y = (v) => T + (H - T - B) * (1 - v / maxV);
+  const line = (arr) => arr.map((r0, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(r0.pretax).toFixed(1)}`).join('');
+  const ink = dark ? '#DDE0E3' : '#6B7480';
+  const bw = ((W - L - R) / n) * 0.6;
+  const ticks = [0, 0.5, 1].map((f) => `<text x="${L - 8}" y="${y(maxV * f) + 4}" text-anchor="end" font-size="12" fill="${ink}">${money(maxV * f)}</text><line x1="${L}" x2="${W - R}" y1="${y(maxV * f)}" y2="${y(maxV * f)}" stroke="${dark ? 'rgba(255,255,255,.12)' : '#E6E8EB'}"/>`).join('');
+  const bars = p.with.rows.map((r0, i) => (r0.conversion ? `<rect x="${x(i) - bw / 2}" y="${y(r0.conversion)}" width="${bw}" height="${y(0) - y(r0.conversion)}" fill="${C.ppa}" opacity=".35"><title>Age ${r0.age}: convert ${money(r0.conversion)}</title></rect>` : '')).join('');
+  const ages = rows.map((r0, i) => (r0.age % 5 === 0 ? `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="12" fill="${ink}">${r0.age}</text>` : '')).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Pre-tax savings by age, with and without Roth conversions">${ticks}${bars}
+    <path d="${line(rows)}" fill="none" stroke="${dark ? '#C1C4C8' : '#6B7480'}" stroke-width="3" stroke-dasharray="7 5"/>
+    <path d="${line(p.with.rows)}" fill="none" stroke="${C.ppa}" stroke-width="4"/>${ages}</svg>
+    <div class="legend"${dark ? ' style="color:#DDE0E3"' : ''}><span><i style="width:18px;border-top:3px dashed currentColor;display:inline-block"></i>Pre-tax savings, no conversions</span><span><i class="sw" style="background:${C.ppa}"></i>Pre-tax savings, with conversions</span><span><i class="sw" style="background:${C.ppa};opacity:.35"></i>Amount converted that year</span></div>`;
+}
+function rothHeadline(p) {
+  const o = p.opts;
+  if (!p.convYears.length) return { big: 'No conversion room', say: `Their income already reaches the top of the ${o.bracket}% bracket${o.irmaa ? ' or the Medicare surcharge line' : ''} in these years, or there is no pre-tax money to convert.` };
+  const a = p.convYears[0].age, z = p.convYears[p.convYears.length - 1].age;
+  return {
+    big: `Convert about ${money(p.avgConversion)} a year`,
+    say: `From age ${a} to ${z}, up to the top of the ${o.bracket}% tax bracket. That's ${money(p.with.converted)} moved to Roth in total, with about ${money(p.taxNow)} of tax paid along the way.`,
+  };
+}
+function rothTiles(p, dark = false) {
+  const tile = (label, a, b, good, note = '') => `<div class="tile"${dark ? ' style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15);color:#fff"' : ''}><div class="lbl"${dark ? ' style="color:#DDE0E3"' : ''}>${label}</div>
+    <div class="val" style="font-size:24px"><span style="opacity:.6;font-weight:500">${a}</span> → <span style="color:${good ? 'var(--sage)' : 'var(--warn)'}">${b}</span></div>${note ? `<div class="note"${dark ? ' style="color:#C1C4C8"' : ''}>${note}</div>` : ''}</div>`;
+  return `<div class="tiles">
+    ${tile(`Required withdrawal at ${p.window.rmdAge}`, rmdMoney(p.without.rmdFirst), rmdMoney(p.with.rmdFirst), p.with.rmdFirst <= p.without.rmdFirst, 'Forced out of pre-tax accounts, and taxed')}
+    ${tile('Total taxes, you + your family', money(p.without.totalTax), money(p.with.totalTax), p.savings >= 0, p.savings >= 0 ? `${money(p.savings)} less in total` : `${money(-p.savings)} more: converting doesn't pay off here`)}
+    ${tile('Left for family after taxes, at 95', money(p.without.leftForFamily), money(p.with.leftForFamily), p.familyGain >= 0, 'Roth money passes to heirs tax-free')}
+  </div>`;
+}
+function renderRoth(view) {
+  const c = current(), o = rothOpts(c), win = rothWindow(c);
+  const p = rothPlan(c, c.market, o);
+  const alt = ROTH_BRACKETS.map((bk) => [bk, rothPlan(c, c.market, { ...o, bracket: bk }).savings]);
+  const best = alt.reduce((a, b) => (b[1] > a[1] ? b : a));
+  const h = rothHeadline(p);
+  const ages = []; for (let a = win.first; a <= Math.max(win.last, win.first); a++) ages.push(a);
+  const setOpt = (patch) => { current().roth = { ...rothOpts(current()), ...patch }; save(); render(); };
+  view.innerHTML = `
+  <div class="head"><div><div class="kicker">Tax plan · ${esc(c.name)}</div><h1>Roth conversions</h1>
+    <p class="lede">Move some pre-tax savings to a Roth in the low-tax years after retirement. They pay tax now at a lower rate, so less is forced out (and taxed) later, and their family inherits tax-free money.</p></div>
+    <div class="row"><button type="button" class="btn ${o.inPresentation ? '' : 'primary'}" id="rothPresent" aria-pressed="${o.inPresentation}">${o.inPresentation ? '✓ In the client presentation · Remove' : 'Add to client presentation'}</button></div></div>
+  <section class="card"><div class="row" style="gap:20px;align-items:flex-end">
+    <div><div class="lbl" style="font-size:13px;font-weight:600;margin-bottom:6px">Fill each year up to the top of the</div>
+      <div class="row">${alt.map(([bk, sv]) => `<button type="button" class="pill" data-bracket="${bk}" aria-pressed="${o.bracket === bk}">${bk}% bracket${bk === best[0] && sv > 0 ? ' ★' : ''}</button>`).join('')}</div></div>
+    <label class="field" style="width:120px"><span>From age</span><select class="text-input" id="rFrom">${ages.map((a) => `<option${a === (o.startAge ?? win.first) ? ' selected' : ''}>${a}</option>`).join('')}</select></label>
+    <label class="field" style="width:120px"><span>To age</span><select class="text-input" id="rTo">${ages.map((a) => `<option${a === (o.endAge ?? win.last) ? ' selected' : ''}>${a}</option>`).join('')}</select></label>
+    <label class="check"><input type="checkbox" id="rIrmaa"${o.irmaa ? ' checked' : ''}>Stay under the Medicare surcharge line (${money(IRMAA_2026[c.filing])} income)</label></div>
+    <div class="note">★ saves the most for this client. The best years are usually after work stops and before required withdrawals start at ${win.rmdAge}. Start planning 5 to 10 years before retirement.</div></section>
+  <section class="summary" style="flex-direction:column;align-items:flex-start;gap:6px"><div class="lbl">Recommendation</div><div class="big sage">${h.big}</div><div style="font-size:16px;max-width:900px">${h.say}</div></section>
+  ${rothTiles(p)}
+  <section class="card"><h2>Pre-tax savings by age</h2><div class="note">Less pre-tax money means smaller required withdrawals and less taxable money left to heirs.</div>${rothChart(p)}</section>
+  <details class="settings"><summary>Year by year</summary><div class="body" style="overflow-x:auto"><table class="ledger"><thead><tr><th>Age</th><th>Convert</th><th>Tax on it</th><th>Pre-tax savings</th><th>Required withdrawal</th><th>Total tax that year</th></tr></thead><tbody>
+    ${p.with.rows.filter((x) => x.age <= win.rmdAge + 10).map((x) => `<tr><td>${x.age}</td><td>${x.conversion ? money(x.conversion) : '–'}</td><td>${x.conversionTax > 0.5 ? money(x.conversionTax) : '–'}</td><td>${money(x.pretax)}</td><td>${x.rmd ? money(x.rmd) : '–'}</td><td>${money(x.tax)}</td></tr>`).join('')}
+  </tbody></table></div></details>
+  <p class="fine">${ROTH_NOTE} ${MARKET_NOTE}</p>`;
+  view.querySelectorAll('[data-bracket]').forEach((b) => (b.onclick = () => setOpt({ bracket: Number(b.dataset.bracket) })));
+  $('#rFrom', view).onchange = (e) => setOpt({ startAge: Number(e.target.value) });
+  $('#rTo', view).onchange = (e) => setOpt({ endAge: Number(e.target.value) });
+  $('#rIrmaa', view).onchange = (e) => setOpt({ irmaa: e.target.checked });
+  $('#rothPresent', view).onclick = () => setOpt({ inPresentation: !o.inPresentation });
+}
+
 let slide = 1;
 function renderMeeting(view) {
   const c = current(), r = result(), b = r.blueprint, first = b.rows[0], m = c.market;
@@ -490,15 +572,16 @@ function renderMeeting(view) {
       <div class="row">${[[1966, 'Retire into 1966'], [2000, 'Retire into 2000'], [2008, 'Retire into 2008'], [0, 'Steady average']].map(([v, l]) => `<button type="button" class="pill" data-start="${v}" aria-pressed="${v === m.start}">${l}</button>`).join('')}</div></div>
       <div class="panels">${panelHtml('trad', r.traditional, c, r, scaleFor(r.traditional, r.blueprint), true)}${panelHtml('bp', r.blueprint, c, r, scaleFor(r.traditional, r.blueprint), true)}</div>
       <div style="margin-top:14px">${legend(true)}</div>`,
+    ...(rothOpts(c).inPresentation ? [() => { const p = rothPlan(c, c.market, rothOpts(c)), h = rothHeadline(p); return `<div class="eyebrow">Keep more of it after taxes: Roth conversions</div><div class="huge" style="font-size:52px">${h.big}</div><div class="say">${h.say}</div><div style="margin-top:22px">${rothTiles(p, true)}</div>`; }] : []),
     ...(survivorResult() ? [() => { const sv = survivorResult(); return `<div class="eyebrow">If one of you passes away at ${sv.age}</div><div class="huge" style="font-size:52px">Will the one left behind still have their bills covered?</div><div style="margin-top:24px">${survivorCompare(sv, true)}</div>`; }] : []),
     () => `<div class="eyebrow">Your next step</div><div class="huge">Pick the Private Pension option that fits you.</div>
-      <div class="row" style="margin-top:36px"><a class="btn primary" style="min-height:60px;font-size:20px;color:#20252D" href="https://booking.financekeem.com" target="_blank" rel="noopener">Book our follow-up</a></div>`,
+      <div class="row" style="margin-top:36px"><a class="btn primary" style="min-height:60px;font-size:20px;color:#20252D" href="${esc(safeUrl(profile?.booking) || 'https://booking.financekeem.com')}" target="_blank" rel="noopener">Book our follow-up</a></div>`,
   ];
   slide = Math.min(Math.max(1, slide), slides.length);
   view.innerHTML = `<div class="meeting" role="dialog" aria-label="Meeting mode">
     <div class="top"><div class="brand" style="font-size:22px;margin:0"><b>FK</b> MANAGEMENT</div><div style="color:#C1C4C8">${esc(c.name)} · Retirement plan review</div><a class="btn" href="#paycheck" style="background:transparent;color:#fff;border-color:rgba(255,255,255,0.3)">Exit meeting mode</a></div>
     <div class="stage">${slides[slide - 1]()}</div>
-    <div class="bottom"><p class="fine">${slide === 4 ? MARKET_NOTE + ' ' : ''}Hypothetical example in today's dollars. Not a carrier illustration or investment advice. A Private Pension Account is an annuity contract issued by an insurance company; its guarantees depend on the insurer's claims-paying ability.</p>
+    <div class="bottom"><p class="fine">${slide === 4 ? MARKET_NOTE + ' ' : ''}${rothOpts(c).inPresentation && slide === 5 ? ROTH_NOTE + ' ' : ''}Hypothetical example in today's dollars. Not a carrier illustration or investment advice. A Private Pension Account is an annuity contract issued by an insurance company; its guarantees depend on the insurer's claims-paying ability.</p>
       <div class="nav"><button type="button" id="prev" aria-label="Previous slide">‹</button><div class="dots">${slides.map((_, i) => `<i class="${i + 1 === slide ? 'on' : ''}"></i>`).join('')}</div><button type="button" id="next" class="next" aria-label="Next slide">›</button></div></div></div>`;
   $('#prev', view).onclick = () => { slide--; render(); };
   $('#next', view).onclick = () => { slide++; render(); };
@@ -648,7 +731,7 @@ function render() {
   document.querySelectorAll('.side a[data-route]').forEach((a) => a.classList.toggle('on', a.dataset.route === r));
   renderClientList();
   renderAccountBox();
-  ({ welcome: renderWelcome, numbers: renderNumbers, paycheck: renderPaycheck, compare: renderCompare, report: renderReport, meeting: renderMeeting }[r] || renderNumbers)(fresh);
+  ({ welcome: renderWelcome, numbers: renderNumbers, paycheck: renderPaycheck, compare: renderCompare, report: renderReport, roth: renderRoth, meeting: renderMeeting }[r] || renderNumbers)(fresh);
 }
 window.addEventListener('hashchange', () => { if (route() === 'meeting') slide = 1; render(); });
 

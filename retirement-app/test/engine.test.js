@@ -223,3 +223,27 @@ test('hiding inflation risk shows a level payout at its check amount every year'
   assert.ok(last(shown) < 1650 * 0.7);
   assert.equal(Math.round(last(hidden)), 1650);
 });
+
+// ---------- Roth conversions ----------
+import { rothPlan, rothWindow, IRMAA_2026 } from '../engine/roth.js';
+
+test('Roth conversions only happen inside the chosen window', () => {
+  const win = rothWindow(SAMPLE_CLIENT);
+  const p = rothPlan(SAMPLE_CLIENT, { ...SAMPLE_CLIENT.market, start: 2000 }, { bracket: 12 });
+  assert.ok(p.convYears.length > 0);
+  for (const r of p.with.rows) if (r.conversion > 0) assert.ok(r.age >= win.first && r.age <= win.last, `age ${r.age}`);
+  assert.ok(p.without.rows.every((r) => !r.conversion));
+});
+
+test('Roth conversions reduce the first required withdrawal', () => {
+  const p = rothPlan(SAMPLE_CLIENT, { ...SAMPLE_CLIENT.market, start: 2000 }, { bracket: 22 });
+  assert.ok(p.with.rmdFirst < p.without.rmdFirst);
+  assert.ok(p.with.converted > 0 && p.taxNow > 0);
+});
+
+test('Medicare surcharge guard keeps conversion-year income under the IRMAA line', () => {
+  const big = { ...SAMPLE_CLIENT, invest: 3000000, ppaAmount: 0 };
+  const p = rothPlan(big, { ...big.market, start: 2000 }, { bracket: 24, irmaa: true });
+  for (const r of p.with.rows) if (r.conversion > 0 && r.age >= 63) assert.ok(r.incomeYearly <= IRMAA_2026[big.filing] + 1, `age ${r.age}: ${r.incomeYearly}`);
+  assert.equal(p.with.irmaaYears, 0);
+});

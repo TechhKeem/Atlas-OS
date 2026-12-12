@@ -76,3 +76,18 @@ npm test
 - Spouses of different ages, survivor benefits claimed early, Roth conversions, capital gains, Medicare surcharges (IRMAA).
 - Statement upload, logins and a shared database.
 - Compliance review of names, disclosures and method before any client sees it.
+
+## Roth conversions (page 4)
+
+A simple planner for moving pre-tax savings to a Roth in the low-tax years between retirement and required withdrawals
+(`engine/roth.js`, tested in `test/engine.test.js`).
+
+- **Choices:** fill each year up to the top of the 12%, 22% or 24% bracket (★ marks the one that saves the client the
+  most, and it's the default until one is picked); from / to age (default: retirement age to the year before RMDs);
+  stay under the 2026 Medicare surcharge (IRMAA) line, $109,000 single / $218,000 joint, from age 63.
+- **Results, no conversions → with conversions:** required withdrawal at the first RMD age, total taxes for the client
+  plus heirs (heirs assumed to pay 24% on inherited pre-tax money), and what's left for family at 95.
+- Runs on the Bulletproof Retirement Blueprint plan. Conversion tax is paid from after-tax savings.
+- **Add to client presentation** adds a "Keep more of it after taxes" slide to meeting mode and a "Tax plan: Roth
+  conversions" page to the client report. It's saved with the client.
+- Not included: survivor years, capital gains, the 2025–2028 senior deduction. General information, not tax advice.
