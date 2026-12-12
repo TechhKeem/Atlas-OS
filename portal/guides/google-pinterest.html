@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Google Business Profile and Pinterest setup</title>
+<meta name="claude:search" content="A step-by-step setup checklist for a Google Business Profile run as a service-area (virtual) business, Google's Business Profile API access for automatic posting, and a Pinterest business account with a developer app. Each step has a checkbox that is remembered, copy buttons for text to paste, and notes on what to hand over at the end. Charcoal and sage, like an onboarding checklist.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F6F7F9,#14181e);--card:light-dark(#fff,#20252D);--ink:light-dark(#20252D,#F6F7F9);--mute:light-dark(#5b626c,#aab0b8);--line:light-dark(#dfe2e6,#343a44);--sage:#5CA581;--sageink:light-dark(#2f7353,#8fd1ae);--char:#20252D;--warn:light-dark(#fff4e5,#3a2f1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px}
+a{color:var(--sageink)}code{overflow-wrap:anywhere;font-family:ui-monospace,Menlo,monospace;font-size:.88em;background:light-dark(#eef0f2,#2a3039);padding:1px 5px;border-radius:5px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+header{background:var(--char);color:#F6F7F9;padding:28px 0 34px}
+.brand{font-weight:300;letter-spacing:.02em;font-size:15px;margin:0 0 18px}.brand b{color:var(--sage);font-weight:700}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:700;margin:0 0 12px}
+.lede{font-size:17px;font-weight:300;max-width:62ch;margin:0 0 22px;color:#d9dde2}
+.track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stage{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:16px;text-decoration:none;color:inherit;display:block}
+.stage:hover,.stage:focus-visible{border-color:var(--sage);outline:none}
+.stage .n{font-size:13px;color:#aab0b8}.stage .t{font-size:18px;font-weight:600;line-height:1.2;margin:4px 0 10px}
+.bar{height:8px;border-radius:8px;background:rgba(255,255,255,.14);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--sage);transition:width .3s}
+.stage .c{font-size:14px;margin-top:8px;color:#d9dde2}.stage .wait{font-size:13px;color:#aab0b8;margin-top:2px}
+@media(max-width:640px){.track{grid-template-columns:1fr}}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:12px 18px;max-width:1000px;margin:0 auto}
+nav.scroll a{flex:none;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;background:var(--card)}
+@media(min-width:900px){nav.bar2{position:sticky;top:0;z-index:5;background:var(--bg)}}
+section{padding:26px 0 10px}
+h2{font-size:clamp(26px,3.4vw,34px);line-height:1.1;margin:0 0 8px;font-weight:700}
+h3{font-size:19px;margin:26px 0 8px;font-weight:600}
+.sub{color:var(--mute);margin:0 0 16px;max-width:70ch}
+.note{border-radius:14px;padding:14px 16px;margin:14px 0;background:var(--warn);border:1px solid light-dark(#f1d4a8,#5a4a2c)}
+.note.ok{background:light-dark(#eaf5ef,#1d2f26);border-color:light-dark(#bfe0cd,#2f5a43)}
+.note b:first-child{display:block;margin-bottom:2px}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start}
+.step input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--sage);cursor:pointer}
+.step.done{border-color:var(--sage)}.step.done .st{text-decoration:line-through;text-decoration-color:var(--sage)}
+.st{font-weight:600;font-size:17px;line-height:1.35;cursor:pointer}
+.who{display:inline-block;font-size:12px;font-weight:600;color:var(--sageink);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+.body{margin-top:6px;color:var(--ink)}.body p{margin:6px 0}.body ul{margin:6px 0;padding-left:20px}.body li{margin:3px 0}
+.copy{display:flex;gap:8px;align-items:stretch;margin:8px 0;flex-wrap:wrap}
+.copy pre{flex:1 1 260px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;background:light-dark(#f2f4f6,#191d23);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:15px/1.5 Outfit,sans-serif}
+button{font:600 15px Outfit,sans-serif;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;min-height:44px;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+.handover{background:var(--char);color:#F6F7F9;border-radius:20px;padding:22px;margin:26px 0}
+.handover h2{color:#fff}.handover li{margin:6px 0}.handover code{background:rgba(255,255,255,.1);color:#fff}
+footer{color:var(--mute);font-size:14px;padding:10px 0 40px}
+.reset{margin-top:10px;font-size:14px;min-height:40px}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style></head><body>
+<header><div class="wrap">
+<p class="brand"><b>FK</b> MANAGEMENT · Runway setup</p>
+<h1>Three setups for two new lead sources</h1>
+<p class="lede">Do these once, in order. Steps 1 and 3 take about an hour together. Step 2 is mostly waiting for Google. When each is done, the last box on this page says what to hand to Runway, and Runway takes over the posting.</p>
+<div class="track" id="track"></div>
+</div></header>
+<nav class="scroll bar2" aria-label="Sections"><a href="#gbp">1 · Google Business Profile</a><a href="#gapi">2 · Google posting API</a><a href="#pin">3 · Pinterest</a><a href="#handover">What to hand over</a></nav>
+
+<main class="wrap">
+
+<section id="gbp">
+<h2>1 · Google Business Profile, as a service-area business</h2>
+<p class="sub">You show up on Google Search and Maps for "financial planner near me" without showing a street address. About 40 minutes, plus a few days for Google to verify you.</p>
+<div class="note"><b>Google's one rule for a "virtual" business</b>Google only lists businesses that meet customers in person: at your office, or at the customer's home or office. An online-only business isn't eligible. If you meet clients in person, at their home or office or at local events, set it up as a <b>service-area business</b>: no address shown, just the areas you serve. If every meeting is by video, Google won't list you. Don't use a virtual office, coworking desk or PO box as an address; Google suspends those.</div>
+<ol class="steps" data-group="gbp"></ol>
+</section>
+
+<section id="gapi">
+<h2>2 · Google posting API: Runway posts for you</h2>
+<p class="sub">This lets Runway publish a weekly post from each reel (with a "Book" button), read your reviews and questions, and pull your profile's numbers. Google approves access by hand, so most of this step is waiting.</p>
+<div class="note"><b>Before you apply</b>Google asks that the profile is verified and has been active for a while (it has asked for about 60 days). If the form turns you away for that, apply again once the profile is older. Everything else on this page can go ahead meanwhile.</div>
+<ol class="steps" data-group="gapi"></ol>
+</section>
+
+<section id="pin">
+<h2>3 · Pinterest business account and app</h2>
+<p class="sub">Every pin links straight to your calendar or the quiz, and pins keep getting found in search for months. About 30 minutes, then a short wait for Pinterest.</p>
+<ol class="steps" data-group="pin"></ol>
+</section>
+
+<section id="handover" class="handover">
+<h2>What to hand over when you're done</h2>
+<p>Keys go into Render only (the Runway service → Environment), never into a chat. Everything else, just tell Claude.</p>
+<ul>
+<li><b>Google profile:</b> tell Claude it's verified, and the date.</li>
+<li><b>Google API:</b> tell Claude when the approval email arrives, with the Cloud project's number (not secret). Claude then adds the Business Profile permission to Runway's Google connection, and you reconnect Google once.</li>
+<li><b>Pinterest website tag:</b> send Claude the tag Pinterest gives you to claim your website (not secret); Claude adds it to hello.financekeem.com.</li>
+<li><b>Pinterest app:</b> in Render, add <code>PINTEREST_APP_ID</code> and <code>PINTEREST_APP_SECRET</code>. Claude then adds a "Connect Pinterest" button to FK Studio → Settings.</li>
+</ul>
+<p>Then Runway builds the posting for both, and Pinterest's Standard access request gets its demo video from the finished feature.</p>
+</section>
+
+<footer>Written Dec 12, 2026. Google and Pinterest rename buttons often: if a name differs, pick the closest match, or send Claude a screenshot. <button class="reset" type="button" id="reset">Clear all ticks</button></footer>
+</main>
+
+<script>
+{
+const DESC="FK Management guides retirees and millennial parents toward a secure financial future through proper alignment and protection. For pre-retirees and retirees, with a focus on federal employees with a TSP, we help you plan your retirement income with confidence and protect what you have saved. For mothers with young children, we put the right protection in place so your children are taken care of, with convertible term life insurance with living benefits that insures you. Our approach rests on three pillars: Guidance, Alignment and Protection. Meetings by appointment, in person in our service area or by video.";
+const S={
+gbp:[
+{t:"Open Google Business Profile and add your business",w:"You",b:`<p>Go to <a href="https://business.google.com/create">business.google.com/create</a> and sign in with the Google account that should own the profile (your business account, the one you want to keep long term).</p>`},
+{t:"Business name: FK Management",w:"You",b:`<p>Use the name exactly as you use it in business. Don't add keywords like "Retirement Planner Bethesda"; Google suspends profiles for that.</p>`},
+{t:"Category: Financial planner, plus two extras",w:"You",b:`<p>Primary category: <b>Financial planner</b>. After the profile is created, add extra categories: <b>Insurance agency</b> and <b>Life insurance agency</b>. If a name isn't in Google's list, take the closest match.</p>`},
+{t:"\"Add a location customers can visit?\" → No",w:"You",b:`<p>Answering <b>No</b> is what hides your address and makes it a service-area business. If Google still asks for an address later, give your real business address: it's used for verification only and isn't shown.</p>`},
+{t:"Add your service areas",w:"You",b:`<p>Add the cities, counties or ZIP codes where you meet clients, up to 20, within about 2 hours' drive of your base. For example: Bethesda, Montgomery County, Washington DC, Prince George's County, Northern Virginia. Use the areas you really serve.</p>`},
+{t:"Phone, website and booking link",w:"You",b:`<p>Phone: your business line. Website: your main site, for example <code>https://hello.financekeem.com</code>. Later, under <b>Edit profile → Contact → Appointment links</b>, add:</p><div class="copy"><pre>https://booking.financekeem.com</pre><button type="button" data-copy>Copy</button></div>`},
+{t:"Verify the business",w:"You",b:`<p>Google usually asks for a <b>video verification</b>: one continuous video, no cuts. Show where you work from (a street sign or the outside of your building), something only the business owner has (your insurance license, business registration, keys to your office), and your branded materials. Some accounts get a phone, text or email code instead. Review takes up to about 5 business days.</p>`},
+{t:"Paste the description",w:"You",b:`<p><b>Edit profile → Business information → Description.</b> No links are allowed in it, so the links live in the website and appointment fields.</p><div class="copy"><pre id="desc"></pre><button type="button" data-copy>Copy</button></div><p class="small" id="descCount" style="color:var(--mute);font-size:14px"></p>`},
+{t:"Hours, services, logo and photos",w:"You",b:`<ul><li><b>Hours:</b> your real hours. If you only meet by appointment, set your usual hours and say "by appointment" in the description (already in it).</li><li><b>Services:</b> Retirement income planning, TSP and FERS guidance, Life insurance for families, Living benefits.</li><li><b>Logo:</b> <code>3.png</code> from Drive → Logos (white background, cropped square).</li><li><b>Cover and photos:</b> 5 to 10 from the Authority folder: you speaking, at events, with clients (with their OK).</li></ul>`},
+{t:"Turn on messages and get your review link",w:"You",b:`<p>Turn on <b>Chat</b> so people can message you from Search. Then <b>Ask for reviews</b> gives a short link: send it to your last 10 happy clients. Reviews are the biggest ranking factor for local search.</p>`}
+],
+gapi:[
+{t:"Find Runway's Google Cloud project",w:"You",b:`<p>Open <a href="https://console.cloud.google.com/">console.cloud.google.com</a> and pick the project that holds Runway's Google sign-in (the one used for Drive and Gmail). Under <b>IAM &amp; Admin → Settings</b>, note the <b>Project number</b>. It isn't secret.</p>`},
+{t:"Request Business Profile API access",w:"You",b:`<p>Open Google's <a href="https://developers.google.com/my-business/content/prereqs">Business Profile API prerequisites</a> page and use its access request form. Choose the option for <b>API access</b> (not quota increase) and fill in:</p><ul><li>Company: FK Management. Website: your main site.</li><li>The Project number from the last step.</li><li>Use case, paste this:</li></ul><div class="copy"><pre>We manage our own single Google Business Profile (FK Management). Our internal tool publishes our own weekly posts, reads and replies to our reviews and questions, and reads our profile's performance numbers. No third-party profiles are managed.</pre><button type="button" data-copy>Copy</button></div>`},
+{t:"Wait for Google's approval email",w:"Google",b:`<p>It usually takes a couple of weeks. To check it yourself: <b>APIs &amp; Services → Quotas</b>. While the Business Profile quotas show <b>0</b>, it isn't approved yet. Once approved they show a number (like 300 per minute).</p>`},
+{t:"Turn on the four Business Profile APIs",w:"You",b:`<p>In <b>APIs &amp; Services → Library</b>, search and enable each:</p><ul><li>My Business Account Management API</li><li>My Business Business Information API</li><li>Google My Business API (posts, reviews and questions)</li><li>Business Profile Performance API</li></ul>`},
+{t:"Tell Claude, then reconnect Google once",w:"You + Claude",b:`<p>Claude adds the Business Profile permission to Runway's Google connection. You then reconnect Google in Runway once and approve the new permission. Nothing else changes for Drive or Gmail.</p>`}
+],
+pin:[
+{t:"Make it a business account",w:"You",b:`<p>New: <a href="https://www.pinterest.com/business/create/">pinterest.com/business/create</a>. Already have a personal account: <b>Settings → Account management → Convert to a business account</b>. Name it <b>Finance Keem</b> (or FK Management), and pick Finance as the category.</p>`},
+{t:"Claim your website",w:"You + Claude",b:`<p><b>Settings → Claimed accounts → Websites → Claim</b>, enter <code>hello.financekeem.com</code> and choose <b>Add HTML tag</b>. Send Claude that tag (it isn't secret); Claude adds it to the site, then you click <b>Verify</b>. Claimed sites get your name and photo on every pin that links there.</p>`},
+{t:"Fill in the profile",w:"You",b:`<p>Profile photo: your headshot or the FK logo. About: the first two sentences of the Google description above work well. Website: hello.financekeem.com.</p>`},
+{t:"Create the boards",w:"You",b:`<p>Pinterest is a search engine, so board names should be what people search. Start with these:</p><div class="copy"><pre>Retirement Planning for Federal Employees
+TSP and FERS Explained
+Retirement Income Ideas
+Protecting Your Family
+Life Insurance for Moms
+Money Tips for Young Families</pre><button type="button" data-copy>Copy</button></div><p>Add a one-line description to each in plain words, for example "How federal employees can plan retirement income from their TSP, FERS pension and Social Security."</p>`},
+{t:"Create the developer app",w:"You",b:`<p>Go to <a href="https://developers.pinterest.com/apps/">developers.pinterest.com/apps</a>, sign in with the business account and <b>Connect app</b>. Fill in:</p><ul><li>App name: FK Runway. Website: hello.financekeem.com.</li><li>Description: "Our internal tool that publishes our own pins (videos and images) to our own boards."</li><li>Redirect URI:</li></ul><div class="copy"><pre>https://runway.financekeem.com/api/pinterest/callback</pre><button type="button" data-copy>Copy</button></div><p>Pinterest reviews the request, then grants <b>Trial access</b>.</p>`},
+{t:"Put the App ID and secret in Render",w:"You",b:`<p>From the app's page, copy the <b>App ID</b> and <b>App secret key</b> into Render → Runway → Environment as <code>PINTEREST_APP_ID</code> and <code>PINTEREST_APP_SECRET</code>. Not into a chat.</p>`},
+{t:"Later: upgrade to Standard access",w:"You + Claude",b:`<p>Trial access has tight limits. Once Runway's Pinterest posting is built, Pinterest asks for a short screen recording of it working; Claude makes that with you, then you click <b>Upgrade</b> on the app's page.</p>`}
+]};
+const KEY='fk-setup-gp-v1';
+let done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+for(const ol of document.querySelectorAll('ol.steps')){const g=ol.dataset.group;
+ ol.innerHTML=S[g].map((s,i)=>{const id=g+'-'+i;return `<li class="step${done[id]?' done':''}" id="li-${id}"><input type="checkbox" id="${id}" ${done[id]?'checked':''} aria-describedby="b-${id}"><div><label class="st" for="${id}">${i+1}. ${esc(s.t)}<span class="who">${esc(s.w)}</span></label><div class="body" id="b-${id}">${s.b}</div></div></li>`}).join('')}
+const d=document.getElementById('desc');d.textContent=DESC;document.getElementById('descCount').textContent=DESC.length+' of 750 characters.';
+const NAMES={gbp:['1 · Google Business Profile','Verification takes up to 5 business days'],gapi:['2 · Google posting API','Approval usually takes a couple of weeks'],pin:['3 · Pinterest','Trial access first, Standard after the build']};
+const track=()=>{document.getElementById('track').innerHTML=Object.keys(S).map(g=>{const n=S[g].length,k=S[g].filter((_,i)=>done[g+'-'+i]).length;
+ return `<a class="stage" href="#${g==='gbp'?'gbp':g==='gapi'?'gapi':'pin'}"><div class="n">${NAMES[g][0].split(' · ')[0]}</div><div class="t">${esc(NAMES[g][0].split(' · ')[1])}</div><div class="bar"><i style="width:${Math.round(k/n*100)}%"></i></div><div class="c">${k===n?'Done':k+' of '+n+' steps'}</div><div class="wait">${esc(NAMES[g][1])}</div></a>`}).join('')};
+track();
+document.addEventListener('change',e=>{const c=e.target;if(c.type!=='checkbox')return;done[c.id]=c.checked;if(!c.checked)delete done[c.id];save();document.getElementById('li-'+c.id).classList.toggle('done',c.checked);track()});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const t=b.previousElementSibling.textContent;
+ try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch(err){const r=document.createRange();r.selectNodeContents(b.previousElementSibling);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected: copy it'}
+ setTimeout(()=>b.textContent='Copy',1800)});
+document.getElementById('reset').addEventListener('click',()=>{done={};save();document.querySelectorAll('.step input').forEach(c=>{c.checked=false;c.closest('.step').classList.remove('done')});track()});
+}
+</script>
+</body></html>
