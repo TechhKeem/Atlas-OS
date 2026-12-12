@@ -1,5 +1,9 @@
 # FK Studio portal: put it live (about 10 minutes, once)
 
+> **Use runway.financekeem.com/studio instead** for approving content: that version drives Connie and Eddy (see `../README.md`).
+> This Apps Script version only shows the sheet (Reel Rotation, Published, voiceovers, footage); what you do in it is
+> saved to its own Portal tabs, which Connie and Eddy do not read.
+
 The portal runs inside your Google account as an Apps Script web app. It is private to you and free.
 It **reads** Connie and Eddy's working sheet (**B-Roll Index** in Launch Video) and never changes their tabs.
 It **writes** only to three tabs of its own, created the first time you use them:

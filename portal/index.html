@@ -42,7 +42,9 @@ section.view{display:none;padding-block:20px 40px}section.view.on{display:block}
 .chip{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:3px 10px;font-size:13px;font-weight:500;background:var(--soft);border:1px solid var(--line);white-space:nowrap}
 .chip.review{background:#5CA58126;border-color:var(--sage)}
 .chip.posted{background:transparent}
-.chip.changes{border-color:#c97a3a}
+.chip.changes,.chip.attention{border-color:#c97a3a}
+.chip.ready{border-color:var(--sage)}
+.reply{white-space:pre-wrap;line-height:1.5}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--mute)}
 .review .dot{background:var(--sage)}.scheduled .dot{background:var(--ink)}.changes .dot{background:#c97a3a}.making .dot{background:var(--plat)}
 /* glass hero */
@@ -218,7 +220,7 @@ td.n,th.n{text-align:right}
  <div class="row" style="margin-bottom:14px;justify-content:flex-end"><button class="btn pri" type="button" id="newIdea2">+ New idea</button></div>
  <div class="finder">
   <div><label for="cq" class="sr">Search posts</label><input type="search" id="cq" placeholder="Search posts: TSP, moms, FERS…"></div>
-  <div><label for="cplat" class="sr">Platform</label><select id="cplat"><option value="">All platforms</option><option>Instagram</option><option>TikTok</option><option>YouTube</option><option>Facebook</option><option>LinkedIn</option></select></div>
+  <div><label for="cplat" class="sr">Platform</label><select id="cplat"><option value="">All platforms</option><option>Instagram</option><option>TikTok</option><option>YouTube</option><option>Facebook</option><option>Threads</option><option>LinkedIn</option></select></div>
  </div>
  <div class="filters" role="group" aria-label="Filter">
   <button type="button" data-f="all" aria-pressed="true">All</button>
@@ -241,9 +243,9 @@ td.n,th.n{text-align:right}
   <div id="scripts" class="stack-y"></div>
  </div>
  <div id="r-footage" hidden>
-  <div class="grid2" style="margin-bottom:16px">
+  <div class="grid2" style="margin-bottom:16px" id="footFind">
    <div><label for="q" class="sr">Search footage</label><input type="search" id="q" placeholder="Search footage: hallway, headshot, beach…"></div>
-   <div class="row"><label class="btn" for="up" style="display:inline-flex;align-items:center">Upload footage</label><input type="file" id="up" accept="video/*,image/*" multiple hidden><span class="mute small" id="upMsg">Synced from Google Drive · B Roll and Authority</span></div>
+   <div class="row" id="upRow"><label class="btn" for="up" style="display:inline-flex;align-items:center">Upload footage</label><input type="file" id="up" accept="video/*,image/*" multiple hidden><span class="mute small" id="upMsg">Synced from Google Drive · B Roll and Authority</span></div>
   </div>
   <div class="clips" id="clips"></div>
   <div class="card" style="margin-top:20px">
@@ -261,20 +263,20 @@ td.n,th.n{text-align:right}
  </div>
  <div class="finder">
   <div><label for="rq" class="sr">Search results</label><input type="search" id="rq" placeholder="Search posts and leads: TSP, Denise, LIFE…"></div>
-  <div><label for="rplat" class="sr">Platform</label><select id="rplat"><option value="">All platforms</option><option>Instagram</option><option>TikTok</option><option>YouTube</option><option>Facebook</option><option>LinkedIn</option></select></div>
+  <div><label for="rplat" class="sr">Platform</label><select id="rplat"><option value="">All platforms</option><option>Instagram</option><option>TikTok</option><option>YouTube</option><option>Facebook</option><option>Threads</option><option>LinkedIn</option></select></div>
  </div>
  <p class="mute small" id="rNarrow" hidden style="margin:-2px 0 12px"></p>
  <div class="card" id="track" hidden style="margin-bottom:16px"></div>
  <div class="glass" style="margin-bottom:16px">
-  <div class="row between"><p>Booked calls from content</p><span class="chip" style="background:#ffffff26;border-color:#ffffff55;color:#fff">Sample numbers</span></div>
+  <div class="row between"><p id="rHeroL">Booked calls from content</p><span class="chip" id="rChip" style="background:#ffffff26;border-color:#ffffff55;color:#fff">Sample numbers</span></div>
   <div class="big" id="rBooked">9</div>
   <p style="opacity:.85;margin-top:6px" id="rBookedSub">from 112 "Comment PLAN / LIFE" leads</p>
  </div>
  <div class="grid2">
-  <div class="card funnel"><h3 style="margin-bottom:4px">From views to calls</h3><div id="funnel"></div></div>
-  <div class="card"><h3>Best posts</h3><div class="scroll"><table class="stack"><thead><tr><th>Post</th><th class="n">Views</th><th class="n">Leads</th><th class="n">Calls</th></tr></thead><tbody id="top"></tbody></table></div></div>
+  <div class="card funnel"><h3 style="margin-bottom:4px" id="fH">From views to calls</h3><div id="funnel"></div></div>
+  <div class="card"><h3>Best posts</h3><div class="scroll"><table class="stack"><thead id="topHead"><tr><th>Post</th><th class="n">Views</th><th class="n">Leads</th><th class="n">Calls</th></tr></thead><tbody id="top"></tbody></table></div></div>
  </div>
- <div class="card" style="margin-top:16px">
+ <div class="card" style="margin-top:16px" id="leadsCard">
   <div class="row between"><h3>Leads</h3><span class="mute small">From the comment-to-DM automation</span></div>
   <div class="scroll"><table class="stack"><thead><tr><th>Name</th><th>Keyword</th><th>From post</th><th>Status</th></tr></thead><tbody id="leads"></tbody></table></div>
  </div>
@@ -343,8 +345,20 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const store={get(k,d){try{const v=localStorage.getItem('fkstudio.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('fkstudio.'+k,JSON.stringify(v))}catch(e){}}};
 
-const STATUS={review:'Waiting on you',making:'Being made',scheduled:'Approved',posted:'Posted',changes:'Changes requested',rejected:'Rejected',idea:'Idea'};
+const STATUS={review:'Waiting on you',making:'Being made',scheduled:'Approved',posted:'Posted',changes:'Changes requested',rejected:'Rejected',idea:'Idea',attention:'Needs a look',ready:'Finished'};
 const LIVE=!!(window.google&&google.script&&google.script.run);
+// Opened at runway.financekeem.com/studio: the real thing. Every button is the same code as his
+// Telegram buttons (Runway src/portal.js), so Telegram, Stacy and this page always agree.
+const RW=!LIVE&&/^\/studio\/?$/.test(location.pathname);
+const REAL=LIVE||RW;
+// In Runway, Connie schedules the daily reels herself (they post unless he skips them), and Skip is the word on his Telegram button.
+if(RW){STATUS.scheduled='Scheduled';STATUS.rejected='Skipped'}
+async function api(path,body){
+ const r=await fetch('/api/portal/'+path,body?{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{credentials:'same-origin'});
+ if(r.status===401){location.href='/login?next=%2Fstudio';throw new Error('Please sign in again.')}
+ let j={};try{j=await r.json()}catch(e){}
+ if(!r.ok&&!j.needsAnswer)throw new Error(j.text||j.error||('Runway answered '+r.status));
+ return j}
 const call=(fn,...a)=>new Promise((res,rej)=>google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](...a));
 const url=u=>/^https:\/\//.test(u||'')?u:'';
 let voice=[],bankLines=0,usage=[],notes=[];
@@ -413,10 +427,10 @@ const item=p=>`<button class="item" type="button" data-open="${p.id}">${thumb(p)
 
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)}
 
-let filter='all',showDone=false;
+let filter='all',showDone=false,rw=null;
 function renderContent(){
  const q=$('#cq').value.trim().toLowerCase(),pl=$('#cplat').value;
- const list=pieces.filter(p=>(filter==='all'||p.status===filter||(filter==='review'&&p.status==='changes'))
+ const list=pieces.filter(p=>(filter==='all'||p.status===filter||(filter==='review'&&['changes','attention'].includes(p.status))||(filter==='making'&&['ready','idea'].includes(p.status)))
   &&(!pl||String(p.plat||'').includes(pl))
   &&(!q||[p.title,p.style,p.kind,p.caption,p.plat,p.day,p.notes,p.hook].join(' ').toLowerCase().includes(q)));
  const days=[...new Set(list.map(p=>p.day))];
@@ -429,11 +443,11 @@ function renderHome(){
  $('#waitN').textContent=q.length;$('#badge').textContent=q.length;$('#badge').hidden=!q.length;
  $('#hSub').textContent=q.length?`${q.length} piece${q.length>1?'s are':' is'} waiting for your approval.`:'You\'re all caught up.';
  const wk=['Mon Dec 7','Tue Dec 8','Wed Dec 9','Thu Dec 10','Fri Dec 11','Sat Dec 12','Sun Dec 13'];
- $('#sPosted').textContent=pieces.filter(p=>(LIVE||wk.includes(p.day))&&p.status==='posted').length;
+ $('#sPosted').textContent=pieces.filter(p=>(REAL||wk.includes(p.day))&&p.status==='posted').length;
  $('#sSched').textContent=pieces.filter(p=>p.status==='scheduled').length;
- $('#sMaking').textContent=pieces.filter(p=>p.status==='making'||p.status==='idea').length;
+ $('#sMaking').textContent=pieces.filter(p=>['making','idea','ready'].includes(p.status)).length;
  const n=steps.filter(s=>s.done).length;
- $('#onb').hidden=LIVE||n===steps.length;
+ $('#onb').hidden=REAL||n===steps.length;
  $('#onbCount').textContent=`${n} of ${steps.length} done`;$('#onbBar').style.width=(n/steps.length*100)+'%';
  const open=steps.findIndex(s=>!s.done);
  $('#steps').innerHTML=steps.map((s,i)=>(s.done&&!showDone)?'':`<div class="step${s.done?' done':''}"><button class="n" type="button" data-step="${i}" aria-label="Mark ${esc(s.t)} ${s.done?'not done':'done'}">${s.done?'✓':i+1}</button><div><h3>${esc(s.t)}</h3><p class="mute small">${esc(s.who)} · about ${s.min} min</p></div><span></span><details><summary>Show me how</summary><p class="small">${esc(s.how)}</p></details></div>`).join('')+(n?`<button class="btn" type="button" id="togDone" style="margin-top:10px">${showDone?'Hide':'Show'} ${n} finished step${n>1?'s':''}</button>`:'');
@@ -448,7 +462,7 @@ function closeSheet(){$('#sheet').classList.remove('on');$('#scrim').classList.r
 function openPiece(id){
  const p=pieces.find(x=>x.id===id);if(!p)return;
  const d=decisions[p.id];
- const acts=p.status==='review'||p.status==='changes'?`
+ const acts=RW?rwActs(p):p.status==='review'||p.status==='changes'?`
   <div class="row" style="margin-top:18px"><button class="btn ok" type="button" data-act="approve">Approve</button><button class="btn" type="button" data-act="changes">Request changes</button><button class="btn" type="button" data-act="reject">Reject</button></div>
   <form id="chForm" hidden style="margin-top:14px"><label for="chTxt"><b>What should change?</b></label><textarea id="chTxt" placeholder="e.g. Make the hook bigger and cut the first 2 seconds"></textarea><label class="check"><input type="checkbox" id="chPref"> Save this as a standing preference</label><button class="btn pri" type="submit">Send to Eddy</button></form>`:'';
  const stats=p.status==='posted'&&p.views!=null?`<div class="stats" style="margin-top:14px"><div class="stat"><b>${p.views.toLocaleString()}</b><span class="mute small">Views</span></div><div class="stat"><b>${p.leads}</b><span class="mute small">Leads</span></div><div class="stat"><b>${p.calls}</b><span class="mute small">Calls</span></div></div>`:'';
@@ -458,13 +472,17 @@ function openPiece(id){
  <p class="mute small">${esc([p.day,p.time].filter(Boolean).join(' · '))}${p.plat?`<br>${esc(p.plat)}`:''}${p.cta?` · CTA: Comment ${esc(p.cta)}`:''}</p>
  ${d?`<p class="small" style="margin-top:8px"><b>${esc(d.what)}</b> ${esc(d.when)}${d.note?`: "${esc(d.note)}"`:''}</p>`:''}
  </div></div>
- ${p.caption?`<h3 style="margin-top:18px">Caption</h3><p style="margin-top:6px">${esc(p.caption)}</p>`:''}
+ ${p.ytTitle?`<p class="small" style="margin-top:14px"><b>YouTube title:</b> ${esc(p.ytTitle)}</p>`:''}
+ ${p.caption?`<h3 style="margin-top:18px">${p.kind==='Reel'?'Caption':'Post'}</h3><p style="margin-top:6px">${esc(p.caption)}</p>`:''}
  ${url(p.link)?`<p style="margin-top:16px"><a class="btn pri" style="display:inline-flex;align-items:center;text-decoration:none" href="${esc(url(p.link))}" target="_blank" rel="noopener">Watch it in Drive</a></p>`:''}
  ${p.file?`<p class="mute small" style="margin-top:12px">File: ${esc(p.file)}${url(p.link)?'':'<br>A watch link appears once the video is logged in the Published tab with its Drive link.'}</p>`:''}
  ${p.missing?`<p class="small" style="margin-top:10px"><b>Not posted yet on:</b> ${esc(p.missing)}</p>`:''}
  ${p.broll?`<p class="small" style="margin-top:8px"><b>B-roll used:</b> ${esc(p.broll)}</p>`:''}
  ${p.notes?`<p class="small mute" style="margin-top:8px">${esc(p.notes)}</p>`:''}
+ ${p.slides&&p.slides.length?`<h3 style="margin-top:18px">Slides</h3><ol class="plan">${p.slides.map(x=>`<li><b>${esc(x.heading)}</b>${x.body?` · ${esc(x.body)}`:''}</li>`).join('')}</ol>`:''}
+ ${p.threads?`<h3 style="margin-top:18px">Threads version</h3><p style="margin-top:6px">${esc(p.threads)}</p>`:''}
  ${p.plan?`<h3 style="margin-top:18px">Edit plan</h3><ol class="plan">${p.plan.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}
+ ${p.status==='ready'?'<p class="mute" style="margin-top:16px">Eddy finished this one. Connie gives it the next open slot in her 9:30 AM plan and it shows up here with its time.</p>':''}
  ${p.status==='making'?'<p class="mute" style="margin-top:16px">Eddy is making this one. It will appear in your approvals when it\'s ready.</p>':''}
  ${stats}${acts}`);
  const sh=$('#sheet');
@@ -473,6 +491,8 @@ function openPiece(id){
   if(LIVE)call('logDecision',p.title,what,note||'').then(()=>toast('Saved to your sheet')).catch(()=>toast('Could not save to the sheet. Try again.'))};
  sh.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{
   const a=b.dataset.act;
+  if(RW){if(a==='changes'){const f=sh.querySelector('#chForm');f.hidden=false;f.querySelector('textarea').focus();return}
+   rwDo('decide',{id:p.id,action:a==='approve'?'approve':'skip'},a==='approve'?'Approving…':'Skipping…');return}
   if(a==='approve'){rec('Approved');setStatus(p,'scheduled');closeSheet();if(!LIVE)toast('Approved and scheduled');
    if(!steps[6].done){steps[6].done=true;store.set('steps',steps.map(s=>s.done));renderHome()}}
   if(a==='reject'){rec('Rejected');setStatus(p,LIVE?'rejected':'making');closeSheet();if(!LIVE)toast('Rejected. Connie will replace it.')}
@@ -480,6 +500,7 @@ function openPiece(id){
  });
  const f=sh.querySelector('#chForm');
  if(f)f.onsubmit=e=>{e.preventDefault();const t=f.querySelector('textarea').value.trim();if(!t){f.querySelector('textarea').focus();return}
+  if(RW){rwDo('edit',{id:p.id,text:t},'Connie is making the change…');return}
   rec('Changes requested',t);if(f.querySelector('#chPref').checked)addPref(t);
   setStatus(p,'changes');closeSheet();if(!LIVE)toast('Sent to Eddy for a revision')};
 }
@@ -490,15 +511,18 @@ function newIdea(){
  <fieldset style="border:0;padding:0;margin:0"><legend><b>When do you need it?</b></legend>
  <label class="check"><input type="radio" name="when" value="now"> Right now: make it today so I can post it</label>
  <label class="check"><input type="radio" name="when" value="rotation" checked> Add it to the rotation</label></fieldset>
+ ${RW?`<fieldset style="border:0;padding:0;margin:0"><legend><b>What is it?</b></legend><label class="check"><input type="radio" name="kind" value="reel" checked> A reel</label><label class="check"><input type="radio" name="kind" value="carousel"> A LinkedIn carousel</label></fieldset>`:''}
  <button class="btn pri" type="submit">Send to Stacy</button></form>`);
  const f=$('#ideaForm');f.onsubmit=e=>{e.preventDefault();const t=$('#ideaTxt').value.trim();if(!t){$('#ideaTxt').focus();return}
   const now=f.when.value==='now';
+  if(RW){rwDo('idea',{when:now?'now':'rotation',kind:f.kind.value,note:t},now?'Asking Eddy…':'Adding it to the rotation…');return}
   if(LIVE){call('addIdea',t,now).then(()=>toast('Idea saved to your sheet')).catch(()=>toast('Could not save the idea. Try again.'));pieces.push({id:'n'+Date.now(),kind:'Idea',title:t,style:now?'Right now':'Rotation',day:'Just now',status:'idea'});closeSheet();renderAll();return}
   pieces.push({id:'n'+Date.now(),day:now?'Fri Dec 11':'Next open slot',time:now?'Today':'',kind:'Reel',style:now?'Right now':'From your idea',title:t,hook:t.toUpperCase().slice(0,40),kw:'',cap:'',status:'making',plat:'Instagram, TikTok'});
   closeSheet();renderAll();toast(now?'Eddy is making it now':'Added to the rotation')};
 }
 
 function renderScripts(){
+ if(RW){renderScriptsRW();return}
  if(LIVE){
   $('#scriptsIntro').textContent=`Your voiceover library: ${voice.length} recordings and line banks, plus ${bankLines} single lines. Connie's weekly scripts will show here once she writes them to the sheet.`;
   $('#scripts').innerHTML=voice.map(v=>`<div class="card"><div class="row between"><span class="chip">${esc(v[3]||'Recording')}</span><span class="chip${v[8]==='Ready'?' review':''}"><span class="dot"></span>${esc(v[8]||'')}</span></div>
@@ -514,6 +538,7 @@ function renderScripts(){
  <div class="row" style="margin-top:12px"><button class="btn pri" type="button" data-prompt="${s.id}">Teleprompter</button><label class="btn" for="f-${s.id}" style="display:inline-flex;align-items:center">${takes[s.id]?'Replace take':'Attach take'}</label><input type="file" id="f-${s.id}" data-take="${s.id}" accept="video/*" hidden></div></div>`).join('');
 }
 function renderClips(){
+ if(RW){renderClipsRW();return}
  const q=$('#q').value.trim().toLowerCase();
  const l=clips.filter(c=>!q||(c.s+' '+c.c+' '+c.use).toLowerCase().includes(q));
  $('#clips').innerHTML=l.map(c=>`<div class="clip"><div class="ph">${c.a?'<span class="chip review"><span class="dot"></span>Authority</span>':''}</div><div class="bd"><p style="font-weight:500">${esc(c.s)}</p><p class="mute small">${esc([c.c,c.use].filter(Boolean).join(' · '))}${c.used!=null?` · used ${c.used}×`:''}</p>${url(c.link)?`<a class="small" href="${esc(url(c.link))}" target="_blank" rel="noopener" style="color:inherit">Open in Drive</a>`:''}</div></div>`).join('')||'<p class="mute">No footage matches.</p>';
@@ -522,6 +547,7 @@ function renderClips(){
 
 let period=30;
 function renderResults(){
+ if(RW){renderResultsRW();return}
  const k=period===30?1:.31;
  const q=$('#rq').value.trim().toLowerCase(),pl=$('#rplat').value;
  const hit=p=>(!pl||String(p.plat||'').includes(pl))&&(!q||[p.title,p.style,p.kind,p.plat,p.cta].join(' ').toLowerCase().includes(q));
@@ -541,6 +567,7 @@ function renderResults(){
  $('#leads').innerHTML=leadsShown.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${['Name','Keyword','From post','Status'][i]}">${esc(c)}</td>`).join('')}</tr>`).join('')||'<tr><td colspan="4" class="mute">No leads match.</td></tr>';
 }
 function addPref(t){
+ if(RW){rwDo('pref',{rule:t},'Saving…',true);return}
  if(LIVE){call('addNote',t).then(n=>{notes=n;prefs=n.map(x=>x[1]);renderPrefs();toast('Preference saved to your sheet')}).catch(()=>toast('Could not save. Try again.'));return}
  prefs.push(t);store.set('prefs',prefs);renderPrefs();
 }
@@ -554,6 +581,7 @@ function renderTrack(){
   (usage.length?`<div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Reel</th><th>Clips</th></tr></thead><tbody>${usage.filter(u=>!q||u.join(' ').toLowerCase().includes(q)).slice(0,10).map(u=>`<tr><td data-l="Date">${esc(u[0])}</td><td data-l="Reel">${esc(u[1])}</td><td data-l="Clips">${esc(u[3])}</td></tr>`).join('')}</tbody></table></div>`:'<p class="mute">None logged yet.</p>');
 }
 function renderPrefs(){
+ if(RW&&!prefs.length){$('#prefs').innerHTML='<p class="mute small">Connie has no notes yet. She adds one whenever an edit of yours is a lasting preference, and you can add your own here.</p>';$('#prefN').textContent='0';return}
  if(LIVE&&!prefs.length){$('#prefs').innerHTML='<p class="mute small">No portal preferences yet. Your house rules live in the editing skills; rules you add here are saved to the Portal Notes tab.</p>';$('#prefN').textContent='0';return}
  $('#prefs').innerHTML=prefs.map((p,i)=>`<div class="note"><span>${esc(p)}</span><button type="button" data-delpref="${i}" aria-label="Remove">✕</button></div>`).join('');
  $('#prefN').textContent=prefs.length;
@@ -582,6 +610,7 @@ document.addEventListener('click',e=>{
  const rb=e.target.closest('[data-r]');if(rb){$$('[data-r]').forEach(b=>b.setAttribute('aria-pressed',b===rb));$('#r-scripts').hidden=rb.dataset.r!=='scripts';$('#r-footage').hidden=rb.dataset.r!=='footage';return}
  const pb=e.target.closest('[data-p]');if(pb){period=+pb.dataset.p;$$('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b===pb));renderResults();return}
  const dp=e.target.closest('[data-delpref]');if(dp){const i=+dp.dataset.delpref;
+  if(RW){rwDo('pref/remove',{rule:prefs[i]},'Removing…',true);return}
   if(LIVE){call('removeNote',notes[i][0]).then(n=>{notes=n;prefs=n.map(x=>x[1]);renderPrefs()}).catch(()=>toast('Could not remove. Try again.'));return}
   prefs.splice(i,1);store.set('prefs',prefs);renderPrefs();return}
  const pr=e.target.closest('[data-prompt]');if(pr){openPrompter(scripts.find(s=>s.id===pr.dataset.prompt));return}
@@ -608,6 +637,87 @@ function tick(t){if(!pRun)return;const dt=pLast?(t-pLast)/1000:0;pLast=t;pY+=dt*
 $('#pPlay').onclick=()=>{pRun=!pRun;$('#pPlay').textContent=pRun?'Pause':'Start';pLast=0;if(pRun)pRaf=requestAnimationFrame(tick)};
 $('#pClose').onclick=closePrompter;
 
+// ── Runway mode ──────────────────────────────────────────────
+const RECORDINGS='https://drive.google.com/drive/folders/11dgQqjFc4pSA4qJFlrIAW7uWWtURmPAh';
+const LINKS=[['B Roll','https://drive.google.com/drive/folders/1sl5rwxwYPp4zVw7cfJIxuhuPQVt9MLPY'],['Authority','https://drive.google.com/drive/folders/1BYRJSmeyVnxPLpDtd0Xga7NXPc58pvYN'],['B-Roll Index sheet','https://docs.google.com/spreadsheets/d/1Y11wfNZjpcsWvLU9L5Y5SdPh96V_7r2rXbWJsr97E8c/edit'],['Voiceover Library',RECORDINGS]];
+const linkBtn=([l,h],pri)=>`<a class="btn${pri?' pri':''}" style="display:inline-flex;align-items:center;text-decoration:none" href="${esc(h)}" target="_blank" rel="noopener">${esc(l)}</a>`;
+function rwActs(p){
+ if(!p.rw)return '';
+ const b=[p.rw.canApprove?'<button class="btn ok" type="button" data-act="approve">Approve</button>':'',p.rw.canEdit?'<button class="btn" type="button" data-act="changes">Request changes</button>':'',p.rw.canSkip?'<button class="btn" type="button" data-act="reject">Skip (don\'t post)</button>':''].join('');
+ return (b?`<div class="row" style="margin-top:18px">${b}</div>`:'')+(p.rw.canEdit?`<form id="chForm" hidden style="margin-top:14px"><label for="chTxt"><b>What should change?</b></label><textarea id="chTxt" placeholder="e.g. Shorter caption, and cut the first 2 seconds of the video"></textarea><p class="mute small">Connie changes the words herself and sends any change to the video to Eddy. If it is a lasting preference, she adds it to her notes.</p><button class="btn pri" type="submit">Send to Connie</button></form>`:'');
+}
+function showReply(text){openSheet(`<div class="row between" style="margin-bottom:14px"><h2 id="shTitle">Done</h2><button class="btn" type="button" data-close>Close</button></div><p class="reply">${esc(text||'Done.')}</p>`)}
+async function rwDo(path,body,busy,quiet){
+ const btns=[...document.querySelectorAll('#sheet button')];btns.forEach(b=>b.disabled=true);toast(busy);
+ try{const r=await api(path,body);if(quiet)toast(r.text||'Saved');else showReply(r.text);await reloadRW()}
+ catch(e){btns.forEach(b=>b.disabled=false);toast(e.message)}
+}
+async function reloadRW(){
+ try{applyRunway(await api('data'))}
+ catch(e){$('#src').textContent='Could not load from Runway: '+e.message}
+}
+function applyRunway(d){
+ rw=d;
+ const KIND={reel:'Reel',carousel:'Carousel',post:'Post'};
+ const ctaOf=p=>p.cta==='lead'?(p.audience==='moms'?'LIFE':'PLAN'):'';
+ const week=d.pieces.map(p=>({id:p.id,kind:KIND[p.kind]||p.kind,title:p.title,style:p.style,day:p.day,time:p.time,plat:p.platforms.join(', '),caption:p.caption,ytTitle:p.youtubeTitle,threads:p.threads,slides:p.slides,
+  status:p.status,link:p.watch,cta:ctaOf(p),hook:String(p.title||'').toUpperCase().slice(0,48),
+  notes:[p.counsel&&('Counsel: '+p.counsel),p.note,p.edits?`Edited ${p.edits} time${p.edits>1?'s':''}`:''].filter(Boolean).join(' · '),
+  rw:{canApprove:p.canApprove,canSkip:p.canSkip,canEdit:p.canEdit}}));
+ const cap=t=>String(t||'').charAt(0).toUpperCase()+String(t||'').slice(1);
+ const making=d.making.map(j=>({id:'m'+j.id,kind:j.kind==='carousel'?'Carousel':'Reel',title:cap(j.title),style:'Eddy',day:'In the works',time:j.started?'Started':'Next run',status:'making',notes:j.note||''}));
+ const ready=d.finishedNotScheduled.map(j=>({id:'f'+j.id,kind:j.kind==='carousel'?'Carousel':'Reel',title:j.title||'Untitled',style:j.style||'',day:'Finished, not scheduled yet',status:'ready',link:j.watch}));
+ const failed=d.failed.map(j=>({id:'x'+j.id,kind:j.kind==='carousel'?'Carousel':'Reel',title:j.title||'A '+j.kind+' Eddy could not make',style:'Eddy',day:'Could not be made',status:'attention',notes:j.why||''}));
+ const ideas=d.ideas.map(x=>({id:'i'+x.id,kind:'Idea',title:x.note||x.topic||'Idea',style:[x.kind==='carousel'?'Carousel':'Reel',x.style].filter(Boolean).join(' · '),day:'In the rotation',status:'idea'}));
+ pieces=[...week,...failed,...ready,...making,...ideas];
+ scripts=d.scripts.map((f,i)=>({id:'s'+i,day:f.day+' · 3 PM',title:(f.series?f.series+': ':'')+f.title,name:f.file,
+  text:`${f.hook}\n\n${f.points.map((x,n)=>`${n+1}. ${x}`).join('\n')}${f.onScreen?`\n\nOn screen: ${f.onScreen}`:''}${f.cta?'':'\n\nNo call to action.'}`}));
+ prefs=d.prefs.map(n=>n.rule);
+ const wait=week.filter(p=>p.status==='review').length;
+ $('#src').textContent=`Live from Runway · ${week.length} pieces this month · ${making.length} being made${wait?` · ${wait} waiting on you`:''}`;
+ $('#wkLbl').textContent='Last 3 weeks and next 3';$('#wkH').textContent='Overview';
+ document.querySelectorAll('.sample').forEach(e=>e.hidden=true);
+ $('#rq').placeholder='Search posts: TSP, moms, Social Security…';
+ const fb=document.querySelector('[data-f=scheduled]');if(fb)fb.textContent='Scheduled';
+ $('#conns').innerHTML='<p class="small">Connie posts through Content360, to Instagram, Facebook, TikTok, YouTube Shorts, Threads and LinkedIn. Connect or reconnect accounts there.</p><div class="row" style="margin-top:10px">'+linkBtn(['Open Content360','https://app.content360.io'])+'</div>';
+ renderAll();renderScripts();renderClips();renderResults();renderPrefs();
+ if(location.hash==='#home'||!location.hash)route();
+}
+function renderScriptsRW(){
+ $('#scriptsIntro').textContent=scripts.length?'Connie\'s 3 PM flagship scripts. Read one on the teleprompter, record it on your phone (30 to 45 seconds), and upload it to Drive, Voiceover Library, named exactly as shown. Eddy makes the reel from it.':'Connie writes next week\'s flagship scripts on Sunday at noon. They show here once she has.';
+ const vo=rw?rw.voiceoverLines:[];
+ $('#scripts').innerHTML=scripts.map(s=>`<div class="card"><span class="chip">${esc(s.day)}</span>
+ <h3 style="margin:10px 0 6px">${esc(s.title)}</h3><p class="script mute">${esc(s.text)}</p>
+ <p class="small" style="margin-top:10px"><b>Upload as:</b> ${esc(s.name)}</p>
+ <div class="row" style="margin-top:12px"><button class="btn pri" type="button" data-prompt="${s.id}">Teleprompter</button>${linkBtn(['Upload folder',RECORDINGS])}</div></div>`).join('')
+ +(vo.length?`<details class="card"><summary><b>Voiceover lines (${vo.length})</b> <span class="mute small">audio is fine, one file each, named as shown</span></summary><ol class="plan" style="margin-top:10px">${vo.map(l=>`<li>${esc(l.text)} <span class="mute small">· ${esc(l.file)}</span></li>`).join('')}</ol></details>`:'');
+}
+function renderClipsRW(){
+ $('#footFind').hidden=true;
+ $('#clips').innerHTML=`<div class="card" style="grid-column:1/-1"><p>Your footage lives in Google Drive. Eddy picks shots from the B-Roll Index; drop new clips into B Roll (everyday shots) or Authority (stages, events), and new recordings into Voiceover Library.</p><div class="row" style="margin-top:12px">${LINKS.map((l,i)=>linkBtn(l,!i)).join('')}</div></div>`;
+ $('#shoot').innerHTML=shoot.map((s,i)=>`<label class="check"><input type="checkbox" data-shoot="${i}"${shootDone.includes(i)?' checked':''}> ${esc(s)}</label>`).join('');
+}
+function renderResultsRW(){
+ const R=rw&&rw.results||{};
+ const q=$('#rq').value.trim().toLowerCase(),pl=$('#rplat').value;
+ const days=period;const cut=Date.now()-days*864e5;
+ const rows=(R.rows||[]).filter(r=>(!r.postedOn||Date.parse(r.postedOn)>=cut)&&(!pl||r.platform===pl)&&(!q||[r.title,r.style,r.platform].join(' ').toLowerCase().includes(q)));
+ const sum=k=>rows.reduce((a,r)=>a+(r[k]||0),0);
+ const f=[['Views',sum('views')],['Likes',sum('likes')],['Comments',sum('comments')],['Shares',sum('shares')],['Saves',sum('saves')]];
+ const nr=$('#rNarrow');nr.hidden=!(q||pl);nr.textContent=`Showing ${rows.length} post${rows.length===1?'':'s'}${pl?' on '+pl:''}${q?` matching "${q}"`:''}.`;
+ const acc=R.account,goal=(R.goals&&R.goals.igViewsWeek)||75000;
+ $('#rHeroL').textContent='Instagram views, last 7 days';$('#rChip').textContent=acc?'From your screenshots':'No numbers yet';
+ $('#rBooked').textContent=acc&&acc.views7d!=null?acc.views7d.toLocaleString():'–';
+ $('#rBookedSub').textContent=acc?`Goal ${goal.toLocaleString()} a week${acc.linkTaps30d!=null?` · ${acc.linkTaps30d} link taps in 30 days`:''}${acc.followers!=null?` · ${acc.followers.toLocaleString()} followers`:''}`:'Send Stacy your Instagram insights screenshots and the numbers show here.';
+ $('#fH').textContent='What your posts got';
+ $('#funnel').innerHTML=rows.length?f.map(([l,v],i)=>`<div class="fr"><span class="small">${l}</span><div class="bar"><i style="width:${!v?0:i?Math.max(4,v/(f[1][1]||1)*100*.9):100}%"></i></div><b>${v.toLocaleString()}</b></div>`).join('')+'<p class="mute small">Bars after Views are scaled to Likes so the small steps stay visible.</p>':'<p class="mute">No numbers for this period yet.</p>';
+ $('#topHead').innerHTML='<tr><th>Post</th><th class="n">Views</th><th class="n">Comments</th><th class="n">Shares</th></tr>';
+ const top=rows.slice().sort((a,b)=>(b.views||0)-(a.views||0)).slice(0,8);
+ $('#top').innerHTML=top.length?top.map(r=>`<tr><td data-l="Post">${esc(r.title)} <span class="mute small">· ${esc(r.platform)}</span></td><td class="n" data-l="Views">${(r.views||0).toLocaleString()}</td><td class="n" data-l="Comments">${r.comments??'–'}</td><td class="n" data-l="Shares">${r.shares??'–'}</td></tr>`).join(''):`<tr><td colspan="4" class="mute">${(R.rows||[]).length?'No posts match. Try another word, platform or period.':'Connie asks for your insights screenshots every Monday. Send them to Stacy and your best posts show here.'}</td></tr>`;
+ $('#leadsCard').innerHTML='<div class="row between"><h3>What works best</h3><span class="mute small">Average views, last 5 weeks</span></div>'+((R.styles||[]).length?`<div class="scroll"><table class="stack"><thead><tr><th>Style</th><th class="n">Avg views</th><th class="n">Posts</th></tr></thead><tbody>${R.styles.map(x=>`<tr><td data-l="Style">${esc(x.name)}</td><td class="n" data-l="Avg views">${x.avg.toLocaleString()}</td><td class="n" data-l="Posts">${x.n}</td></tr>`).join('')}</tbody></table></div><p class="mute small" style="margin-top:8px">Connie and Eddy make more of the top styles. Leads (Comment PLAN / LIFE) will show here once the comment-to-DM automation is built.</p>`:'<p class="mute">Not enough numbers yet.</p>');
+ $('#track').hidden=true;
+}
+
 function applyLive(d){
  const dec={};d.decisions.forEach(([when,reel,what,note])=>{dec[String(reel).toLowerCase()]={what,when,note}});
  const stOf=t=>({Approved:'scheduled','Changes requested':'changes',Rejected:'rejected'})[(dec[String(t).toLowerCase()]||{}).what];
@@ -626,9 +736,10 @@ function applyLive(d){
  document.querySelectorAll('#v-home .sample,#v-content .sample').forEach(e=>e.hidden=true);
  renderAll();renderScripts();renderClips();renderResults();renderPrefs();route();
 }
-if(LIVE){pieces=[];clips=[];scripts=[];prefs=[];$('#src').textContent='Loading your sheet…'}
+if(REAL){pieces=[];clips=[];scripts=[];prefs=[];$('#src').textContent=RW?'Loading from Runway…':'Loading your sheet…'}
 else $('#src').textContent='Sample data. Opened from your Google sheet, this shows your real reels and footage.';
 renderAll();renderScripts();renderClips();renderResults();renderPrefs();route();
+if(RW)reloadRW().then(route);
 if(LIVE)call('getData').then(applyLive).catch(e=>{$('#src').textContent='Could not load your sheet: '+(e&&e.message||e)});
 }
 </script>
