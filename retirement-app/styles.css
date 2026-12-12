@@ -169,3 +169,17 @@ select.pill { padding-right: 8px; }
   .report .ledger th, .report .ledger td { padding: 4px 5px; white-space: normal; }
   .report div[style*="overflow-x"] { overflow: visible !important; }
 }
+
+/* ---------- Sign-in, profile, account ---------- */
+body.gate .side { display: none; }
+body.gate .shell { grid-template-columns: 1fr; }
+.gate-card { max-width: 560px; margin: 8vh auto; display: flex; flex-direction: column; gap: 16px; }
+.gate-card.wide { max-width: 700px; margin-top: 5vh; }
+.gate-card h1 { margin: 0; }
+.gate-card .btn { align-self: flex-start; }
+.account { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.12); font-size: 13px; }
+.account .who { font-weight: 600; color: #fff; }
+.account a { color: var(--platinum); font-size: 13px; padding: 0; background: none; }
+.account a.on { color: #fff; text-decoration: underline; }
+.save-status { color: var(--platinum); font-size: 12px; }
+.rep-contact { margin-top: 6px; padding: 14px 16px; border-left: 4px solid var(--sage); background: var(--soft); border-radius: 8px; font-size: 14px; line-height: 1.6; }

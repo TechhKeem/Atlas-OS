@@ -15,14 +15,15 @@
     <div class="client-pick">
       <label for="clientSelect">Client</label>
       <select id="clientSelect"></select>
-      <button type="button" id="newClient" class="ghost">+ New client</button>
+      <div class="row" style="gap:6px"><button type="button" id="newClient" class="ghost" style="flex:1">+ New client</button><button type="button" id="deleteClient" class="ghost" title="Delete this client" aria-label="Delete this client">Delete</button></div>
     </div>
     <a href="#numbers" data-route="numbers">1 · Client's numbers</a>
     <a href="#paycheck" data-route="paycheck">2 · Retirement paycheck</a>
     <a href="#compare" data-route="compare">3 · Compare plans</a>
     <a href="#report" data-route="report">4 · Client report</a>
     <a href="#meeting" data-route="meeting" class="present">Present to client</a>
-    <p class="side-note">Saved in this browser only. Hypothetical illustrations, not carrier illustrations or investment advice.</p>
+    <div class="account" id="accountBox"></div>
+    <p class="side-note">Hypothetical illustrations, not carrier illustrations or investment advice.</p>
   </nav>
   <main id="view" tabindex="-1"></main>
 </div>

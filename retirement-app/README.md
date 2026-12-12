@@ -25,6 +25,16 @@ cd retirement-app && python3 -m http.server 8080
 
 Then open http://localhost:8080/.
 
+## Sign-in and profile
+
+On claude.ai the app uses the viewer's Claude sign-in (no separate passwords). First visit: **Create your
+profile** (name, title, company, phone, email, booking link, license line), shown on every client report.
+Profile and clients are saved privately per advisor (`store.js`: `data/users/<id>/profile` and
+`data/users/<id>/lists/clients/<clientId>`), so they work on any device; nobody else can read them, the
+artifact's owner included. Other advisors need Contributor access to the artifact to save. Opened outside
+claude.ai (e.g. `python3 -m http.server`), the app saves in that browser only. Clients saved in the browser
+before sign-in can be brought in with one click.
+
 ## Client report
 
 `#report` (4 · Client report): a printable plan for the client: paycheck, comparison graphs, survivor case,

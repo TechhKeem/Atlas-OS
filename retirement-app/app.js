@@ -2,6 +2,7 @@ import { compare, SAMPLE_CLIENT, DEFAULT_MARKET } from './engine/plan.js';
 import { LAST_YEAR, FIRST_YEAR } from './engine/history.js';
 import { STATES, stateSummary } from './engine/stateTax.js';
 import { PRODUCTS, PRODUCTS_AS_OF } from './engine/products.js';
+import * as store from './store.js';
 
 // ---------- Saved clients (this browser only) ----------
 const KEY = 'fk-retirement-clients-v1';
@@ -17,11 +18,23 @@ function load() {
   } catch { /* start fresh */ }
   return { current: 'sample', clients: [{ id: 'sample', ...SAMPLE_CLIENT, market: blankMarket() }] };
 }
-let db = load();
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch { /* storage blocked: keep working in memory */ } };
+let state = load();
+const saveLocal = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* storage blocked: keep working in memory */ } };
+// mode: 'connecting' | 'cloud' (signed in: saved to the advisor's account) | 'local' (this browser only)
+let mode = 'connecting';
+let profile = null; // the advisor's profile (cloud mode)
+let account = { name: '' };
+const CUR_KEY = 'fk-retirement-current';
+const save = () => {
+  if (mode === 'cloud') {
+    const c = current();
+    if (c) store.saveClient(c);
+    try { localStorage.setItem(CUR_KEY, state.current); } catch { /* fine */ }
+  } else saveLocal();
+};
 let settingsOpen = false;
 const safeSession = (op) => { if (op === 'get') return settingsOpen; settingsOpen = op === 'set'; };
-const current = () => db.clients.find((c) => c.id === db.current) || db.clients[0];
+const current = () => state.clients.find((c) => c.id === state.current) || state.clients[0];
 
 // ---------- Helpers ----------
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -408,7 +421,7 @@ function renderReport(view) {
   view.innerHTML = `
   <div class="no-print report-bar"><a class="btn" href="#compare">← Back</a><span class="note">Opens your browser's print window: choose <b>Save as PDF</b> to email it.</span><button type="button" class="btn primary" id="printReport">Download PDF</button></div>
   <article class="report">
-    <header class="rep-head"><div class="brand-mark"><b>FK</b> MANAGEMENT</div><div class="note">Prepared ${today}</div></header>
+    <header class="rep-head"><div class="brand-mark"><b>FK</b> MANAGEMENT</div><div class="note" style="text-align:right">Prepared ${today}${profile?.name ? `<br>by <b>${esc(profile.name)}</b>${profile.title ? ', ' + esc(profile.title) : ''}` : ''}</div></header>
     <div><div class="kicker">Retirement Paycheck Plan</div><h1>${esc(c.name)}</h1>
       <p class="lede">How your income sources work together once work stops, and how a Private Pension Account helps cover your must-pay bills for life. Amounts are monthly, ${basisWord(c)}, in today's dollars${c.showInflation === false ? ' (shown at the dollars on each check)' : ''}.</p></div>
 
@@ -451,7 +464,8 @@ function renderReport(view) {
     </section>
 
     <section class="rep-sec"><h2>Next steps</h2>
-      <ol class="facts"><li>Review this plan with Hakeem and ask any questions.</li><li>Confirm the figures from your latest statements and Social Security estimate.</li><li>Before any decision, review the insurance company's own illustration and contract disclosures.</li></ol></section>
+      <ol class="facts"><li>Review this plan with ${esc(profile?.name ? firstName() : 'your advisor')} and ask any questions.</li><li>Confirm the figures from your latest statements and Social Security estimate.</li><li>Before any decision, review the insurance company's own illustration and contract disclosures.</li></ol>
+      ${profile?.name ? `<div class="rep-contact"><b>${esc(profile.name)}</b>${profile.title ? ' · ' + esc(profile.title) : ''}${profile.company ? ' · ' + esc(profile.company) : ''}<br>${[profile.phone, profile.email].filter(Boolean).map(esc).join(' · ')}${safeUrl(profile.booking) ? `<br>Book a time: <a href="${esc(profile.booking)}">${esc(profile.booking)}</a>` : ''}${profile.license ? `<br><span class="note">${esc(profile.license)}</span>` : ''}</div>` : ''}</section>
 
     <footer class="fine rep-fine">${DISCLOSURE} ${MARKET_NOTE} ${inflNote()} ${TAX_NOTE} American Equity product features and rates come from American Equity's published rate sheets as of ${PRODUCTS_AS_OF}; rates are set at issue and may change. FK Management · Hypothetical illustration prepared for ${esc(c.name)}.</footer>
   </article>`;
@@ -497,27 +511,164 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') location.hash = '#paycheck';
 });
 
+// ---------- Account: sign-in gate, profile, welcome ----------
+const PROFILE_FIELDS = [
+  ['name', 'Your name', 'As clients should see it on reports', 'text'],
+  ['title', 'Title', 'For example: Retirement Income Specialist', 'text'],
+  ['company', 'Company', '', 'text'],
+  ['phone', 'Phone', '', 'tel'],
+  ['email', 'Email', '', 'email'],
+  ['booking', 'Booking link', 'Optional: starts with https://', 'url'],
+  ['license', 'License line', 'Optional: for example, Licensed insurance agent, NPN 1234567', 'text'],
+];
+const firstName = () => (profile?.name || '').trim().split(/\s+/)[0] || 'your advisor';
+const safeUrl = (u) => (/^https:\/\/[^\s"'<>]+$/.test(u || '') ? u : '');
+
+function renderGate(view, kind) {
+  document.body.classList.add('gate');
+  if (kind === 'connecting') {
+    view.innerHTML = `<div class="gate-card"><div class="brand-mark"><b>FK</b> MANAGEMENT</div><h1>Retirement Paycheck</h1><p class="lede">Signing you in…</p></div>`;
+    return;
+  }
+  view.innerHTML = `<div class="gate-card"><div class="brand-mark"><b>FK</b> MANAGEMENT</div><h1>Sign in to open your clients</h1>
+    <p class="lede">Your profile and clients are saved to your Claude account, so they're there on any device. Sign in to claude.ai, then open this page again.</p>
+    <button type="button" class="btn" id="goLocal">Continue without signing in (saved in this browser only)</button></div>`;
+  $('#goLocal', view).onclick = () => { mode = 'local'; state = load(); document.body.classList.remove('gate'); render(); };
+}
+
+function renderProfile(view) {
+  const setup = !profile;
+  if (setup) document.body.classList.add('gate');
+  const p = profile || { name: account.name || '', company: 'FK Management' };
+  view.innerHTML = `<div class="${setup ? 'gate-card wide' : ''}">
+    ${setup ? '<div class="brand-mark"><b>FK</b> MANAGEMENT</div>' : ''}
+    <div class="head"><div>${setup ? '<div class="kicker">Welcome</div>' : ''}<h1>${setup ? 'Create your profile' : 'My profile'}</h1>
+      <p class="lede">${setup ? 'Takes a minute. Your name and contact details go on every client report.' : 'Shown on every client report you create.'} Only you can see your profile and clients.</p></div></div>
+    <form id="profileForm" class="card" style="max-width:640px">
+      ${PROFILE_FIELDS.map(([k, label, note, type]) => `<label class="field"><span>${label}</span><input class="text-input" type="${type}" name="${k}" value="${esc(p[k] || '')}"${k === 'name' ? ' required' : ''}>${note ? `<span class="note">${note}</span>` : ''}</label>`).join('')}
+      <div class="row"><button type="submit" class="btn primary">${setup ? 'Create my profile' : 'Save profile'}</button><span class="note" id="profileMsg" role="status"></span></div>
+    </form></div>`;
+  $('#profileForm', view).onsubmit = async (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target), next = {};
+    for (const [k] of PROFILE_FIELDS) next[k] = String(fd.get(k) || '').trim();
+    if (next.booking && !safeUrl(next.booking)) { $('#profileMsg', view).textContent = 'The booking link must start with https://'; return; }
+    const btn = e.target.querySelector('button'); btn.disabled = true; $('#profileMsg', view).textContent = 'Saving…';
+    try {
+      await store.saveProfile(next);
+      profile = next;
+      document.body.classList.remove('gate');
+      location.hash = state.clients.length ? '#numbers' : '#welcome';
+      render();
+    } catch (err) {
+      btn.disabled = false;
+      $('#profileMsg', view).textContent = err?.code === 'invalid_argument' ? "Your access to this app doesn't allow saving. Ask the owner to make you a Contributor or Editor." : "Couldn't save. Check your connection and try again.";
+    }
+  };
+}
+
+const localClients = () => { try { return JSON.parse(localStorage.getItem(KEY))?.clients || []; } catch { return []; } };
+const importable = () => (mode === 'cloud' ? localClients().filter((c) => c.id !== 'sample' && !state.clients.some((x) => x.id === c.id)) : []);
+function importLocal() {
+  for (const c of importable()) {
+    const full = { ...SAMPLE_CLIENT, ...c, market: { ...DEFAULT_MARKET, ...c.market } };
+    state.clients.push(full);
+    store.saveClient(full);
+  }
+}
+function newClientData(sample) {
+  const id = 'c' + Date.now();
+  return sample ? { id, ...SAMPLE_CLIENT, market: blankMarket() } : { id, ...SAMPLE_CLIENT, name: 'New client', ss: 0, ssAtFra: 0, spouseSsAtFra: 0, pension: 0, invest: 0, ppaAmount: 0, ppaPayout: 0, takeHome: 0, bills: 0, goal: 0, market: blankMarket() };
+}
+function addClient(sample) {
+  const c = newClientData(sample);
+  state.clients.push(c); state.current = c.id; save(); location.hash = '#numbers'; render();
+}
+
+function renderWelcome(view) {
+  const n = importable().length;
+  view.innerHTML = `<div class="head"><div><div class="kicker">Welcome${profile?.name ? ', ' + esc(firstName()) : ''}</div><h1>Add your first client</h1>
+    <p class="lede">Each client's numbers, scenarios and reports are saved to your account.</p></div></div>
+    <div class="row" style="gap:12px">
+      <button type="button" class="btn primary" id="wNew">+ New client</button>
+      <button type="button" class="btn" id="wSample">Add the sample household</button>
+      ${n ? `<button type="button" class="btn" id="wImport">Bring in ${n} client${n > 1 ? 's' : ''} saved in this browser</button>` : ''}
+    </div>`;
+  $('#wNew', view).onclick = () => addClient(false);
+  $('#wSample', view).onclick = () => addClient(true);
+  if (n) $('#wImport', view).onclick = () => { importLocal(); state.current = state.clients[0]?.id; save(); location.hash = '#numbers'; render(); };
+}
+
+function renderAccountBox() {
+  const box = $('#accountBox');
+  if (!box) return;
+  if (mode === 'cloud') {
+    box.innerHTML = `<div class="who">${esc(profile?.name || account.name || 'Signed in')}</div><a href="#profile" data-route="profile">My profile</a><span class="save-status" id="saveStatus" role="status">Saved to your account</span>`;
+  } else if (mode === 'local') {
+    box.innerHTML = `<span class="save-status">Not signed in: saved in this browser only.</span>`;
+  } else box.innerHTML = '';
+  const n = importable().length;
+  if (n) box.insertAdjacentHTML('beforeend', `<button type="button" class="ghost" id="importBtn">Bring in ${n} client${n > 1 ? 's' : ''} from this browser</button>`);
+  const ib = $('#importBtn'); if (ib) ib.onclick = () => { importLocal(); render(); };
+}
+store.onSaveStatus((st) => {
+  const el = $('#saveStatus');
+  if (el) el.textContent = st === 'saving' ? 'Saving…' : st === 'error' ? "Couldn't save the last change: check your connection" : 'Saved to your account';
+});
+
 // ---------- Shell ----------
 function renderClientList() {
   const sel = $('#clientSelect');
-  sel.innerHTML = db.clients.map((c) => `<option value="${c.id}"${c.id === db.current ? ' selected' : ''}>${esc(c.name || 'Unnamed client')}</option>`).join('');
+  sel.innerHTML = state.clients.length ? state.clients.map((c) => `<option value="${esc(c.id)}"${c.id === state.current ? ' selected' : ''}>${esc(c.name || 'Unnamed client')}</option>`).join('') : '<option>No clients yet</option>';
+  sel.disabled = !state.clients.length;
+  const del = $('#deleteClient'); if (del) del.hidden = !state.clients.length || mode === 'connecting';
 }
-$('#clientSelect').onchange = (e) => { db.current = e.target.value; save(); render(); };
-$('#newClient').onclick = () => {
-  const id = 'c' + Date.now();
-  db.clients.push({ id, ...SAMPLE_CLIENT, name: 'New client', ss: 0, ssAtFra: 0, pension: 0, invest: 0, ppaAmount: 0, ppaPayout: 0, takeHome: 0, bills: 0, goal: 0, market: blankMarket() });
-  db.current = id; save(); location.hash = '#numbers'; render();
+$('#clientSelect').onchange = (e) => { state.current = e.target.value; save(); render(); };
+$('#newClient').onclick = () => addClient(false);
+$('#deleteClient').onclick = async () => {
+  const c = current();
+  if (!c || !confirm(`Delete ${c.name || 'this client'}? This can't be undone.`)) return;
+  state.clients = state.clients.filter((x) => x.id !== c.id);
+  state.current = state.clients[0]?.id;
+  if (mode === 'cloud') { try { await store.deleteClient(c.id); } catch { alert("Couldn't delete it from your account. Try again."); } }
+  save(); render();
 };
 
 const route = () => (location.hash.slice(1) || 'numbers');
 function render() {
   const view = $('#view');
-  const r = route();
+  let r = route();
   view.replaceWith(view.cloneNode(false)); // drop old listeners
   const fresh = $('#view');
+  document.body.classList.remove('gate');
+  if (mode === 'connecting') return renderGate(fresh, 'connecting');
+  if (mode === 'signin') return renderGate(fresh, 'signin');
+  if (mode === 'cloud' && (!profile || r === 'profile')) { renderAccountBox(); return renderProfile(fresh); }
+  if (!state.clients.length) r = 'welcome';
   document.querySelectorAll('.side a[data-route]').forEach((a) => a.classList.toggle('on', a.dataset.route === r));
   renderClientList();
-  ({ numbers: renderNumbers, paycheck: renderPaycheck, compare: renderCompare, report: renderReport, meeting: renderMeeting }[r] || renderNumbers)(fresh);
+  renderAccountBox();
+  ({ welcome: renderWelcome, numbers: renderNumbers, paycheck: renderPaycheck, compare: renderCompare, report: renderReport, meeting: renderMeeting }[r] || renderNumbers)(fresh);
 }
 window.addEventListener('hashchange', () => { if (route() === 'meeting') slide = 1; render(); });
-render();
+
+// Start: sign in through Claude when the page runs on claude.ai; otherwise this browser only.
+async function boot() {
+  if (!window.claude || typeof window.claude.use !== 'function') { mode = 'local'; render(); return; }
+  render(); // "Signing you in…"
+  const acct = await store.connect();
+  if (!acct) { mode = 'signin'; render(); return; }
+  account = acct;
+  try {
+    const [p, list] = await Promise.all([store.getProfile(), store.listClients()]);
+    profile = p;
+    state = { clients: list.clients.map((c) => ({ ...SAMPLE_CLIENT, ...c, market: { ...DEFAULT_MARKET, ...c.market } })), current: null };
+    let cur = null; try { cur = localStorage.getItem(CUR_KEY); } catch { /* fine */ }
+    state.current = state.clients.some((c) => c.id === cur) ? cur : state.clients[0]?.id;
+    mode = 'cloud';
+  } catch {
+    mode = 'signin';
+  }
+  render();
+}
+boot();
