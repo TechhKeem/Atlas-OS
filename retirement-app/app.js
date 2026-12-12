@@ -589,10 +589,11 @@ function renderRoth(view) {
     <label class="field" style="width:120px"><span>To age</span><select class="text-input" id="rTo">${ages.map((a) => `<option${a === (o.endAge ?? win.last) ? ' selected' : ''}>${a}</option>`).join('')}</select></label>
     <label class="check"><input type="checkbox" id="rIrmaa"${o.irmaa ? ' checked' : ''}>Stay under the Medicare surcharge line (${money(IRMAA_2026[c.filing])} income)</label></div>
     <div class="note">★ saves the most for this client. The best years are usually after work stops and before required withdrawals start at ${win.rmdAge}. Start planning 5 to 10 years before retirement.</div></section>
-  <section class="card"><div class="row" style="gap:20px;align-items:center">
-    <label class="switch"><input type="checkbox" id="rBonusOn"${p.bonus ? ' checked' : ''}><span class="track" aria-hidden="true"></span>
-      <span><b>Show an annuity bonus on each conversion</b><span class="note" style="display:block">Each year's conversion buys a new Roth annuity contract, so every conversion gets the product's first-year bonus.</span></span></label>
-    ${p.bonus ? `<div class="row" role="group" aria-label="Bonus option">${Object.entries(BONUS_PRODUCTS).map(([k, bp]) => `<button type="button" class="pill" data-bonus="${k}" aria-pressed="${o.bonus === k}">${bp.short}</button>`).join('')}</div>` : ''}</div>
+  <section class="card"><div class="row" style="gap:20px;align-items:flex-end">
+    <label class="field" style="min-width:340px"><span>Annuity bonus on each conversion</span>
+      <select class="text-input" id="rBonus"><option value="none"${p.bonus ? '' : ' selected'}>No bonus</option>
+      ${Object.entries(BONUS_PRODUCTS).sort((x, y) => x[1].bonusPct - y[1].bonusPct).map(([k, bp]) => `<option value="${k}"${o.bonus === k ? ' selected' : ''}>${bp.bonusPct}% · ${bp.name}${bp.type === 'income' ? ' (income roll-up)' : bp.type === 'legacy' ? ' (legacy bonus)' : ''}</option>`).join('')}</select></label>
+    <div class="note" style="flex:1;min-width:260px">Each year's conversion buys a new Roth annuity contract, so every conversion gets the product's first-year bonus.</div></div>
     ${p.bonus ? `${bonusHtml(p)}
     <table class="ledger" style="margin-top:12px">${bonusTable(p.bonus)}</table>
     <div class="note" style="margin-top:8px">${BONUS_TIP[p.bonus.type](o)}</div>` : ''}
@@ -609,8 +610,7 @@ function renderRoth(view) {
   $('#rTo', view).onchange = (e) => setOpt({ endAge: Number(e.target.value) });
   $('#rIrmaa', view).onchange = (e) => setOpt({ irmaa: e.target.checked });
   $('#rothPresent', view).onclick = () => setOpt({ inPresentation: !o.inPresentation });
-  $('#rBonusOn', view).onchange = (e) => setOpt({ bonus: e.target.checked ? (BONUS_PRODUCTS[o.bonus] ? o.bonus : 'ASB10') : 'none' });
-  view.querySelectorAll('[data-bonus]').forEach((b) => (b.onclick = () => setOpt({ bonus: b.dataset.bonus })));
+  $('#rBonus', view).onchange = (e) => setOpt({ bonus: e.target.value });
 }
 
 let slide = 1;

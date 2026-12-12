@@ -84,7 +84,7 @@ A simple planner for moving pre-tax savings to a Roth in the low-tax years betwe
 - Runs on the Bulletproof Retirement Blueprint plan. Conversion tax is paid from after-tax savings.
 - **Add to client presentation** adds a "Keep more of it after taxes" slide to meeting mode and a "Tax plan: Roth
   conversions" page to the client report. It's saved with the client.
-- **Annuity bonus switch:** each year's conversion buys a new AssetShield BONUS 10 Roth contract (17% bonus, or 24%
+- **Annuity bonus dropdown** (No bonus, 10%, 17%, 24%, 35%): each year's conversion buys a new AssetShield BONUS 10 Roth contract (17% bonus, or 24%
   with the EBLR for 0.95% a year for 10 years; rate sheet 01RS1165-10B, effective 10.14.26), so every conversion gets
   the first-year bonus. Shows tax paid, bonus credited, and the net cost (or how much larger the bonus is), with each
   contract's bonus vesting (0% in year 1, +10% a year, full after year 10) and surrender end age. Contracts are credited
