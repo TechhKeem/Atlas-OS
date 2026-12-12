@@ -33,6 +33,14 @@ the link within minutes. Then carry on with the rest.
 Everything else is the rotation. A job with `spec.fromIdea` is an idea Hakeem added to the rotation; `spec.note` is what he
 wants it to say. Make it like any other job in its normal order.
 
+**Files he attached (`spec.refs`).** Any job, right now or rotation, reel or carousel, can carry `spec.refs`: files
+Hakeem attached to the idea in FK Studio, each `{ name, mime, url, drive }`. They show exactly what he means, so open every
+one before planning the piece: download `url` (a public Content360 CDN link, no login), look at the images, and watch or
+transcribe the clips. Use them the way the note says: a screenshot or chart usually goes on screen as a proof insert in a
+glass card, a clip of someone else's video is the overlay to react to, a photo of him is b-roll. If the note doesn't say,
+use them where they fit the script best, and never leave one out silently: if one can't be used (wrong format, unreadable,
+off topic), say which and why in `--notes`. `drive` is only his copy in Drive, Launch Video / Idea Uploads; work from `url`.
+
 Then, in this order: `revise` first, then `carousel`, then `reel`. Each job has `id`, `kind`, `spec` and `tries`.
 
 Make as many as you can, **up to 6 reels per run** (Hakeem, 2026-12-11: you run three times a day, every day, for about

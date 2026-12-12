@@ -146,6 +146,8 @@ td.n,th.n{text-align:right}
 .seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px #0002}
 .check{display:flex;gap:10px;align-items:center;min-height:40px}
 .check input{width:20px;height:20px;accent-color:#5CA581}
+.files{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}.files li{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;overflow-wrap:anywhere}.files li .btn{padding:6px 10px;min-height:0}
+#ideaFiles:focus-visible+label{outline:2px solid #5CA581;outline-offset:2px}
 /* settings */
 .acc{background:var(--card);border:1px solid var(--line);border-radius:16px}
 .acc+.acc{margin-top:10px}
@@ -359,6 +361,13 @@ async function api(path,body){
  let j={};try{j=await r.json()}catch(e){}
  if(!r.ok&&!j.needsAnswer)throw new Error(j.text||j.error||('Runway answered '+r.status));
  return j}
+const UPLOAD_MAX=150*1024*1024;
+async function uploadFile(file){
+ const r=await fetch('/api/portal/upload',{method:'POST',credentials:'same-origin',headers:{'Content-Type':file.type||'application/octet-stream','X-File-Name':encodeURIComponent(file.name||'Attachment')},body:file});
+ if(r.status===401){location.href='/login?next=%2Fstudio';throw new Error('Please sign in again.')}
+ let j={};try{j=await r.json()}catch(e){}
+ if(!r.ok||!j.ok)throw new Error(j.text||(r.status===413?file.name+' is too big.':'Could not upload '+file.name+'.'));
+ return j}
 const call=(fn,...a)=>new Promise((res,rej)=>google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](...a));
 const url=u=>/^https:\/\//.test(u||'')?u:'';
 let voice=[],bankLines=0,usage=[],notes=[];
@@ -511,11 +520,26 @@ function newIdea(){
  <fieldset style="border:0;padding:0;margin:0"><legend><b>When do you need it?</b></legend>
  <label class="check"><input type="radio" name="when" value="now"> Right now: make it today so I can post it</label>
  <label class="check"><input type="radio" name="when" value="rotation" checked> Add it to the rotation</label></fieldset>
- ${RW?`<fieldset style="border:0;padding:0;margin:0"><legend><b>What is it?</b></legend><label class="check"><input type="radio" name="kind" value="reel" checked> A reel</label><label class="check"><input type="radio" name="kind" value="carousel"> A LinkedIn carousel</label></fieldset>`:''}
+ ${RW?`<div><b>Show Eddy what you mean</b> <span class="small mute">(optional)</span>
+ <p class="small mute" style="margin:4px 0 8px">Screenshots, photos or a video clip. Eddy opens them with the idea.</p>
+ <input id="ideaFiles" type="file" multiple accept="image/*,video/*" style="position:absolute;width:1px;height:1px;opacity:0">
+ <label class="btn" for="ideaFiles" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer">📎 Attach photos or videos</label>
+ <ul id="ideaFileList" class="files"></ul></div>
+ <fieldset style="border:0;padding:0;margin:0"><legend><b>What is it?</b></legend><label class="check"><input type="radio" name="kind" value="reel" checked> A reel</label><label class="check"><input type="radio" name="kind" value="carousel"> A LinkedIn carousel</label></fieldset>`:''}
  <button class="btn pri" type="submit">Send to Stacy</button></form>`);
+ let picked=[];
+ const fi=$('#ideaFiles'),fl=$('#ideaFileList');
+ const mb=n=>n>=1048576?(n/1048576).toFixed(n<10485760?1:0)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+ const drawFiles=()=>{if(!fl)return;fl.innerHTML=picked.map((x,i)=>`<li><span>${esc(x.name)} <span class="mute">${mb(x.size)}</span></span><button class="btn" type="button" data-rm="${i}" aria-label="Remove ${esc(x.name)}">Remove</button></li>`).join('');
+  fl.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{picked.splice(+b.dataset.rm,1);drawFiles()})};
+ if(fi)fi.onchange=()=>{for(const x of fi.files){if(x.size>UPLOAD_MAX){toast(x.name+' is over 150 MB. Put it in Drive and paste its link in the idea.');continue}if(picked.length<10)picked.push(x)}fi.value='';drawFiles()};
  const f=$('#ideaForm');f.onsubmit=e=>{e.preventDefault();const t=$('#ideaTxt').value.trim();if(!t){$('#ideaTxt').focus();return}
   const now=f.when.value==='now';
-  if(RW){rwDo('idea',{when:now?'now':'rotation',kind:f.kind.value,note:t},now?'Asking Eddy…':'Adding it to the rotation…');return}
+  if(RW){(async()=>{let files=[];
+   if(picked.length){const btns=[...document.querySelectorAll('#sheet button')];btns.forEach(b=>b.disabled=true);
+    try{for(let i=0;i<picked.length;i++){toast(`Uploading ${picked.length>1?(i+1)+' of '+picked.length+': ':''}${picked[i].name}…`);files.push((await uploadFile(picked[i])).id)}}
+    catch(e){btns.forEach(b=>b.disabled=false);toast(e.message);return}}
+   rwDo('idea',{when:now?'now':'rotation',kind:f.kind.value,note:t,files},now?'Asking Eddy…':'Adding it to the rotation…')})();return}
   if(LIVE){call('addIdea',t,now).then(()=>toast('Idea saved to your sheet')).catch(()=>toast('Could not save the idea. Try again.'));pieces.push({id:'n'+Date.now(),kind:'Idea',title:t,style:now?'Right now':'Rotation',day:'Just now',status:'idea'});closeSheet();renderAll();return}
   pieces.push({id:'n'+Date.now(),day:now?'Fri Dec 11':'Next open slot',time:now?'Today':'',kind:'Reel',style:now?'Right now':'From your idea',title:t,hook:t.toUpperCase().slice(0,40),kw:'',cap:'',status:'making',plat:'Instagram, TikTok'});
   closeSheet();renderAll();toast(now?'Eddy is making it now':'Added to the rotation')};
