@@ -71,12 +71,6 @@ window (Save as PDF). `sample-client-report.pdf` is the sample household.
 npm test
 ```
 
-## Not built yet
-
-- Spouses of different ages, survivor benefits claimed early, Roth conversions, capital gains, Medicare surcharges (IRMAA).
-- Statement upload, logins and a shared database.
-- Compliance review of names, disclosures and method before any client sees it.
-
 ## Roth conversions (page 4)
 
 A simple planner for moving pre-tax savings to a Roth in the low-tax years between retirement and required withdrawals
@@ -91,3 +85,9 @@ A simple planner for moving pre-tax savings to a Roth in the low-tax years betwe
 - **Add to client presentation** adds a "Keep more of it after taxes" slide to meeting mode and a "Tax plan: Roth
   conversions" page to the client report. It's saved with the client.
 - Not included: survivor years, capital gains, the 2025–2028 senior deduction. General information, not tax advice.
+
+## Not built yet
+
+- Spouses of different ages, survivor benefits claimed early, capital gains, Medicare surcharges (IRMAA) outside the
+  Roth planner.
+- Statement upload.
