@@ -210,3 +210,11 @@ test('estimated payout % is labelled joint and rises with age', () => {
   assert.ok(estimatedPayoutPct(70, false) > estimatedPayoutPct(65, false));
   assert.equal(estimatedPayoutPct(65, true), estimatedPayoutPct(65, false) - 0.5);
 });
+
+test('hiding inflation risk shows a level payout at its check amount every year', () => {
+  const shown = compare({ ...SAMPLE_CLIENT }, { start: 2000, basis: 'before' });
+  const hidden = compare({ ...SAMPLE_CLIENT, showInflation: false }, { start: 2000, basis: 'before' });
+  const last = (r) => r.blueprint.rows[r.blueprint.rows.length - 1].sources.ppa;
+  assert.ok(last(shown) < 1650 * 0.7);
+  assert.equal(Math.round(last(hidden)), 1650);
+});

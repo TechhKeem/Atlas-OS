@@ -30,6 +30,7 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '
 const C = { ss: '#20252D', pension: '#6B7480', ppa: '#5CA581', inv: '#C1C4C8', short: '#D9822B' };
 const DISCLOSURE = "Hypothetical example for illustration only, in today's dollars. Not a carrier illustration or investment advice. A Private Pension Account is an annuity contract issued by an insurance company; its guarantees depend on the insurer's claims-paying ability, and fees and early-withdrawal charges may apply. Use the payout from a current carrier quote.";
 const TAX_NOTE = 'Taxes are estimates using 2026 federal brackets and standard deductions (plus the extra amount for people 65 and over) and the IRS formula for taxable Social Security. State tax uses each state\'s 2026 brackets, deductions and exemptions (Tax Foundation, 2026 State Income Tax Rates and Brackets) and a simplified version of its main breaks for retirees, without income limits or phase-outs. Not included: the temporary federal senior deduction, capital gains, Medicare surcharges and local taxes. Not tax advice: confirm with a CPA.';
+const inflNote = () => (current().showInflation === false ? 'Inflation risk is hidden: a level payout and pension are shown at the dollars on each check, which buy less as prices rise.' : '');
 const MARKET_NOTE = 'Market returns: a balanced portfolio of 60% S&P 500 (dividends included) and 40% 10-year US Treasury bonds, rebalanced yearly, after inflation, using actual annual returns 1928–2025 from Aswath Damodaran, NYU Stern (dataset updated Aug 2026). Payouts without an inflation rider are shown losing value to actual inflation. Years after 2025 use the average growth and 2.5% inflation. Past performance does not guarantee future results; fees and taxes are not included.';
 
 const EMPLOYERS = {
@@ -203,6 +204,10 @@ function renderNumbers(view) {
   <div class="head"><div><div class="kicker">Step 1 of 3</div><h1>Client's numbers</h1>
     <p class="lede">Type in their figures from statements, their Social Security estimate and a pay stub. Every screen uses these numbers.</p></div>
     <button type="button" class="btn" id="resetSample">Use sample household</button></div>
+  <section class="card inflation-toggle"><label class="switch"><input type="checkbox" data-k="showInflation"${c.showInflation === false ? '' : ' checked'}><span class="track" aria-hidden="true"></span>
+    <span><b>Show the risk of inflation</b><span class="note" style="display:block">${c.showInflation === false
+      ? 'Off: graphs show the dollars on each check, so a level payout and pension look the same every year. Prices still rise, so those dollars buy less over time.'
+      : "On: graphs show what each year's income buys in today's dollars. Social Security rises with inflation; a level payout or pension buys less each year."}</span></span></label></section>
   <div class="grid3">
     <section class="card"><div><h2>About them</h2><div class="sub">Who the plan is for</div></div>
       <label class="field"><span>Name</span><input class="text-input" data-k="name" value="${esc(c.name)}"></label>
@@ -261,7 +266,7 @@ function renderNumbers(view) {
     const k = e.target.dataset.k;
     if (!k || e.target.tagName === 'SELECT') return; // selects are handled on change
     const c2 = current();
-    if (e.target.type === 'checkbox') c2[k] = e.target.checked;
+    if (e.target.type === 'checkbox') { c2[k] = e.target.checked; if (k === 'showInflation') { save(); render(); return; } }
     else if (k === 'name' || k === 'employer') c2[k] = e.target.value;
     else c2[k] = e.target.value === '' ? 0 : Math.max(0, Number(e.target.value));
     save();
@@ -301,7 +306,7 @@ function renderPaycheck(view) {
     <div class="note">Market: ${c.market.start ? 'actual history from ' + c.market.start : 'steady ' + c.market.growth + '% a year'}. Change it on Compare plans.</div>
     ${legend(false)}<div class="chart">${chart(b.rows, { bills: c.bills, scaleMax: scaleFor(b) })}</div>
   </section>
-  <p class="fine">${DISCLOSURE} ${MARKET_NOTE} ${TAX_NOTE}</p>`;
+  <p class="fine">${DISCLOSURE} ${MARKET_NOTE} ${inflNote()} ${TAX_NOTE}</p>`;
   wireBasis(view);
 }
 
@@ -342,6 +347,7 @@ function renderCompare(view) {
     <span class="chip">${m.method === 'pct' ? m.rate + '% withdrawals' : 'Steady ' + money(c.goal)}</span>
     <span class="chip">${m.drop ? 'Extra ' + m.drop + '% drop at ' + m.dropAge : 'No extra drop'}</span>
     <span class="chip">${c.ppaCola ? 'Payout rises with inflation' : 'Level payout'}</span>
+    <span class="chip${c.showInflation === false ? '' : ' warnchip'}">${c.showInflation === false ? 'Inflation risk hidden' : 'Inflation risk shown'}</span>
     <span class="chip">Income ${basisWord(c)}</span>
     ${c.filing === 'joint' && m.deathAge ? `<span class="chip" style="background:#FBE3CF">Spouse passes away at ${m.deathAge}</span>` : ''}</summary>
     <div class="body">
@@ -361,7 +367,7 @@ function renderCompare(view) {
     </div></details>
   ${legend(false)}
   <div class="panels">${panelHtml('trad', r.traditional, c, r, scaleMax)}${panelHtml('bp', r.blueprint, c, r, scaleMax)}</div>
-  <p class="fine">${MARKET_NOTE} ${TAX_NOTE} With the percentage method, each year's withdrawal is that percentage of the balance at the start of the year. ${DISCLOSURE}</p>`;
+  <p class="fine">${MARKET_NOTE} ${inflNote()} ${TAX_NOTE} With the percentage method, each year's withdrawal is that percentage of the balance at the start of the year. ${DISCLOSURE}</p>`;
 
   const set = (patch) => { Object.assign(current().market, patch); save(); render(); };
   $('details', view).addEventListener('toggle', (e) => safeSession(e.target.open ? 'set' : 'del'));

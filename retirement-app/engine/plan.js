@@ -28,6 +28,7 @@ export const SAMPLE_CLIENT = {
   survivorBillsPct: 80, // the survivor's bills and goal, as % of the couple's
   filing: 'joint', // 'joint' (married filing jointly) or 'single'
   pretaxPct: 85, // share of investments in pre-tax accounts (401(k), TSP, traditional IRA)
+  showInflation: true, // show inflation risk: level payouts lose buying power. Off = show the dollars on each check
   ppaProduct: 'custom', // American Equity product, or 'custom' for a typed-in quote (engine/products.js)
   ppaPretax: true, // Private Pension Account bought with pre-tax (IRA/401(k)) money
   state: 'GA', // state of residence (two-letter code); '' = use the flat rate below
@@ -126,7 +127,8 @@ export function project(p, marketIn = {}) {
     let guaranteed = 0;
     for (const src of sources) {
       const amount = widowed ? src.afterDeath ?? src.amount : src.amount;
-      by[src.key] = src.cola ? amount : amount / priceLevel; // fixed dollars lose value as prices rise
+      // Fixed dollars lose buying power as prices rise; with inflation risk hidden, show the check amount.
+      by[src.key] = src.cola || m.inflationRisk === false ? amount : amount / priceLevel;
       guaranteed += by[src.key];
     }
     const filing = widowed ? 'single' : tax.filing;
@@ -232,7 +234,7 @@ export function compare(clientIn = {}, marketIn = {}) {
   // Survivor keeps the larger of the two checks (simplified survivor-benefit rule).
   const ssAfterDeath = c.ssAtFra > 0 ? Math.max(own, spouse) : c.ss;
   const deathAge = married && marketIn.deathAge ? marketIn.deathAge : null;
-  const market = { ...marketIn, startAge: c.retireAge, dropAge: marketIn.dropAge ?? c.retireAge };
+  const market = { ...marketIn, startAge: c.retireAge, dropAge: marketIn.dropAge ?? c.retireAge, inflationRisk: c.showInflation !== false };
   const ppaAmount = Math.min(Math.max(0, c.ppaAmount), c.invest);
   const product = PRODUCTS[c.ppaProduct] ?? PRODUCTS.custom;
   const growth = product.kind === 'growth';
