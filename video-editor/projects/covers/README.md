@@ -7,5 +7,6 @@
 |---|---|
 | The 4% Rule Has a Catch | B Roll `IMG_2891.MOV` @ 38 s (hotel room, blazer) |
 | Leaving Federal Service? What Happens to Your TSP | Authority `IMG_8802.mov` @ 3 s (rooftop interview), HLG tone-mapped |
+| The Fed Can Shrink Your Retirement Account | B Roll `IMG_7983.mov` @ 1.5 s (Wealth Summit booth), HLG tone-mapped; shifted down 170 px (top filled with mirrored backdrop) so the title clears his head |
 
 Rebuild: put `bg_<key>.png` + `outfit-latin-800-normal.woff2` next to `c_<key>.html`, run `node shot.js`.
