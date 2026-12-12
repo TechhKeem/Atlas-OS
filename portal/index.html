@@ -679,7 +679,9 @@ function applyRunway(d){
  document.querySelectorAll('.sample').forEach(e=>e.hidden=true);
  $('#rq').placeholder='Search posts: TSP, moms, Social Security…';
  const fb=document.querySelector('[data-f=scheduled]');if(fb)fb.textContent='Scheduled';
- $('#conns').innerHTML='<p class="small">Connie posts through Content360, to Instagram, Facebook, TikTok, YouTube Shorts, Threads and LinkedIn. Connect or reconnect accounts there.</p><div class="row" style="margin-top:10px">'+linkBtn(['Open Content360','https://app.content360.io'])+'</div>';
+ const G=d.instagram||{};
+ const igLine=G.configured?`<div class="conn"><span><b>Instagram${G.account?' @'+esc(G.account):''}</b><br><span class="mute small">${G.armed?'Comment PLAN / LIFE DMs are on':'DMs are off: comments are logged, nobody is messaged'}${G.lastStats?' · numbers updated '+esc(new Date(G.lastStats).toLocaleDateString([], {month:'short',day:'numeric'})):''}${G.webhook?'':' · checking comments every 3 minutes'}</span></span><span class="chip review"><span class="dot"></span>${G.armed?'On':'Dry run'}</span></div>`:'<div class="conn"><span><b>Instagram</b><br><span class="mute small">Not connected yet: no DMs and no automatic numbers. See the setup steps.</span></span><span class="chip"><span class="dot"></span>Off</span></div>';
+ $('#conns').innerHTML=igLine+'<p class="small" style="margin-top:12px">Connie posts through Content360, to Instagram, Facebook, TikTok, YouTube Shorts, Threads and LinkedIn. Connect or reconnect accounts there.</p><div class="row" style="margin-top:10px">'+linkBtn(['Open Content360','https://app.content360.io'])+'</div>';
  renderAll();renderScripts();renderClips();renderResults();renderPrefs();
  if(location.hash==='#home'||!location.hash)route();
 }
@@ -703,18 +705,22 @@ function renderResultsRW(){
  const days=period;const cut=Date.now()-days*864e5;
  const rows=(R.rows||[]).filter(r=>(!r.postedOn||Date.parse(r.postedOn)>=cut)&&(!pl||r.platform===pl)&&(!q||[r.title,r.style,r.platform].join(' ').toLowerCase().includes(q)));
  const sum=k=>rows.reduce((a,r)=>a+(r[k]||0),0);
- const f=[['Views',sum('views')],['Likes',sum('likes')],['Comments',sum('comments')],['Shares',sum('shares')],['Saves',sum('saves')]];
+ const G=rw&&rw.instagram||{leads:[]};
+ const leads=(G.leads||[]).filter(l=>Date.parse(l.at)>=cut&&(!pl||pl==='Instagram')&&(!q||[l.username,l.keyword,l.post,l.status].join(' ').toLowerCase().includes(q)));
+ const f=G.configured?[['Views',sum('views')],['Comments',sum('comments')],['Leads',leads.length],['Tapped the link',leads.filter(l=>l.clicked).length]]
+  :[['Views',sum('views')],['Likes',sum('likes')],['Comments',sum('comments')],['Shares',sum('shares')],['Saves',sum('saves')]];
  const nr=$('#rNarrow');nr.hidden=!(q||pl);nr.textContent=`Showing ${rows.length} post${rows.length===1?'':'s'}${pl?' on '+pl:''}${q?` matching "${q}"`:''}.`;
  const acc=R.account,goal=(R.goals&&R.goals.igViewsWeek)||75000;
- $('#rHeroL').textContent='Instagram views, last 7 days';$('#rChip').textContent=acc?'From your screenshots':'No numbers yet';
+ $('#rHeroL').textContent='Instagram views, last 7 days';$('#rChip').textContent=acc?(G.lastStats?'From Instagram':'From your screenshots'):'No numbers yet';
  $('#rBooked').textContent=acc&&acc.views7d!=null?acc.views7d.toLocaleString():'–';
  $('#rBookedSub').textContent=acc?`Goal ${goal.toLocaleString()} a week${acc.linkTaps30d!=null?` · ${acc.linkTaps30d} link taps in 30 days`:''}${acc.followers!=null?` · ${acc.followers.toLocaleString()} followers`:''}`:'Send Stacy your Instagram insights screenshots and the numbers show here.';
- $('#fH').textContent='What your posts got';
- $('#funnel').innerHTML=rows.length?f.map(([l,v],i)=>`<div class="fr"><span class="small">${l}</span><div class="bar"><i style="width:${!v?0:i?Math.max(4,v/(f[1][1]||1)*100*.9):100}%"></i></div><b>${v.toLocaleString()}</b></div>`).join('')+'<p class="mute small">Bars after Views are scaled to Likes so the small steps stay visible.</p>':'<p class="mute">No numbers for this period yet.</p>';
+ $('#funnel').innerHTML=rows.length||leads.length?f.map(([l,v],i)=>`<div class="fr"><span class="small">${l}</span><div class="bar"><i style="width:${!v?0:i?Math.max(4,v/(f[1][1]||1)*100*.9):100}%"></i></div><b>${v.toLocaleString()}</b></div>`).join('')+`<p class="mute small">Bars after Views are scaled to ${f[1][0]} so the small steps stay visible.</p>`:'<p class="mute">No numbers for this period yet.</p>';
+ $('#fH').textContent=G.configured?'From views to leads':'What your posts got';
  $('#topHead').innerHTML='<tr><th>Post</th><th class="n">Views</th><th class="n">Comments</th><th class="n">Shares</th></tr>';
  const top=rows.slice().sort((a,b)=>(b.views||0)-(a.views||0)).slice(0,8);
  $('#top').innerHTML=top.length?top.map(r=>`<tr><td data-l="Post">${esc(r.title)} <span class="mute small">· ${esc(r.platform)}</span></td><td class="n" data-l="Views">${(r.views||0).toLocaleString()}</td><td class="n" data-l="Comments">${r.comments??'–'}</td><td class="n" data-l="Shares">${r.shares??'–'}</td></tr>`).join(''):`<tr><td colspan="4" class="mute">${(R.rows||[]).length?'No posts match. Try another word, platform or period.':'Connie asks for your insights screenshots every Monday. Send them to Stacy and your best posts show here.'}</td></tr>`;
- $('#leadsCard').innerHTML='<div class="row between"><h3>What works best</h3><span class="mute small">Average views, last 5 weeks</span></div>'+((R.styles||[]).length?`<div class="scroll"><table class="stack"><thead><tr><th>Style</th><th class="n">Avg views</th><th class="n">Posts</th></tr></thead><tbody>${R.styles.map(x=>`<tr><td data-l="Style">${esc(x.name)}</td><td class="n" data-l="Avg views">${x.avg.toLocaleString()}</td><td class="n" data-l="Posts">${x.n}</td></tr>`).join('')}</tbody></table></div><p class="mute small" style="margin-top:8px">Connie and Eddy make more of the top styles. Leads (Comment PLAN / LIFE) will show here once the comment-to-DM automation is built.</p>`:'<p class="mute">Not enough numbers yet.</p>');
+ const leadsHtml=G.configured?`<div class="row between"><h3>Leads</h3><span class="mute small">People who commented PLAN or LIFE${G.armed?'':' · DMs are off'}</span></div>`+(leads.length?`<div class="scroll"><table class="stack"><thead><tr><th>Who</th><th>Keyword</th><th>From post</th><th>Status</th></tr></thead><tbody>${leads.map(l=>`<tr><td data-l="Who">@${esc(l.username||'someone')}<br><span class="mute small">${esc(new Date(l.at).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))}</span></td><td data-l="Keyword">${esc(l.keyword)}</td><td data-l="From post">${esc(l.post||'')}</td><td data-l="Status">${esc(l.status)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="mute">No one has commented PLAN or LIFE in this period yet.</p>')+'<div style="height:22px"></div>':'';
+ $('#leadsCard').innerHTML=leadsHtml+'<div class="row between"><h3>What works best</h3><span class="mute small">Average views, last 5 weeks</span></div>'+((R.styles||[]).length?`<div class="scroll"><table class="stack"><thead><tr><th>Style</th><th class="n">Avg views</th><th class="n">Posts</th></tr></thead><tbody>${R.styles.map(x=>`<tr><td data-l="Style">${esc(x.name)}</td><td class="n" data-l="Avg views">${x.avg.toLocaleString()}</td><td class="n" data-l="Posts">${x.n}</td></tr>`).join('')}</tbody></table></div><p class="mute small" style="margin-top:8px">Connie and Eddy make more of the top styles.${G.configured?'':' Leads (Comment PLAN / LIFE) show here once Instagram is connected in Runway.'}</p>`:'<p class="mute">Not enough numbers yet.</p>');
  $('#track').hidden=true;
 }
 
