@@ -126,7 +126,8 @@ export function project(p, marketIn = {}) {
     const by = {};
     let guaranteed = 0;
     for (const src of sources) {
-      const amount = widowed ? src.afterDeath ?? src.amount : src.amount;
+      // A source that starts later (EstateShield income after 10 years) pays nothing before then.
+      const amount = src.startAge && mk.age < src.startAge ? 0 : widowed ? src.afterDeath ?? src.amount : src.amount;
       // Fixed dollars lose buying power as prices rise; with inflation risk hidden, show the check amount.
       by[src.key] = src.cola || m.inflationRisk === false ? amount : amount / priceLevel;
       guaranteed += by[src.key];
@@ -250,7 +251,8 @@ export function compare(clientIn = {}, marketIn = {}) {
   const restPretax = c.ppaPretax ? Math.max(0, pretaxDollars - ppaAmount) : Math.min(rest, pretaxDollars);
   const taxFor = (pretaxPct) => ({ filing: c.filing, state: c.state, stateTax: c.stateTax, government: ['federal', 'state', 'teacher'].includes(c.employer), military: c.employer === 'military', pretaxPct, rmdAge: rmdStartAge(c.birthYear) });
   const exempt = !c.ppaPretax && ppaPayout > 0 ? exclusionPerMonth(ppaAmount, c.retireAge) : 0;
-  const ppa = { key: 'ppa', amount: ppaPayout, afterDeath: c.ppaJoint ? ppaPayout : 0, cola: !!c.ppaCola, tax: 'full', exemptMonthly: exempt, exemptYears: exempt ? Math.round(ppaAmount / (exempt * 12)) : 0 };
+  const ppaStart = product.kind === 'income' || product.kind === 'legacy' ? productInputs(c).startAge : null;
+  const ppa = { key: 'ppa', startAge: ppaStart && ppaStart > c.retireAge ? ppaStart : null, amount: ppaPayout, afterDeath: c.ppaJoint ? ppaPayout : 0, cola: !!c.ppaCola, tax: 'full', exemptMonthly: exempt, exemptYears: exempt ? Math.round(ppaAmount / (exempt * 12)) : 0 };
   const survivor = { deathAge, survivorBillsPct: c.survivorBillsPct ?? 100 };
   const traditional = project({ ...survivor, sources: base, invest: c.invest, bills: c.bills, goal: c.goal, tax: taxFor(c.invest ? (pretaxDollars / c.invest) * 100 : 0) }, market);
   const blueprint = project(

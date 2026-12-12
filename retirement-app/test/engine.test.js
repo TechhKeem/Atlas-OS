@@ -174,41 +174,46 @@ test('single filers ignore the survivor scenario', () => {
   assert.equal(c.client.ssSpouse, 0);
 });
 
-// ---------- American Equity products ----------
-import { productPayout, contractLedger, estimatedPayoutPct } from '../engine/products.js';
+// ---------- American Equity products (official rate sheets) ----------
+import { productPayout, contractLedger, is10PayoutPct, es10PayoutPct } from '../engine/products.js';
 
-test('IncomeShield: roll-up grows the income amount until income starts', () => {
+test('IncomeShield payout table matches the rate sheet', () => {
+  assert.equal(is10PayoutPct(60, 10, false), 8.43); // brochure example: issue 60, income at 70
+  assert.equal(is10PayoutPct(65, 0, false), 7.04);
+  assert.equal(is10PayoutPct(55, 10, true), 7.23); // brochure: Kevin & Kelsey, joint
+  assert.equal(is10PayoutPct(40, 0, false), null); // income can't start before 50
+});
+
+test('IncomeShield: 10% simple roll-up and the table factor', () => {
   const now = new Date().getFullYear();
-  const c = { ...SAMPLE_CLIENT, ppaProduct: 'IS10', birthYear: now - 60, retireAge: 65, ppaPayoutPct: 6 };
-  // 5 years at 8% simple: 300,000 x 1.40 = 420,000; x 6% / 12 = 2,100 a month
-  assert.equal(Math.round(productPayout(300000, c)), 2100);
-  const r = compare(c);
-  assert.equal(r.client.ppaPayout, 2100);
+  const c = { ...SAMPLE_CLIENT, ppaProduct: 'IS10', birthYear: now - 60, retireAge: 65, ppaJoint: false };
+  // 5 years at 10% simple: 300,000 x 1.5 = 450,000; issue 60, 5 completed years: 7.28% -> 2,730 a month
+  assert.equal(Math.round(productPayout(300000, c) * 100) / 100, 2730);
+  assert.equal(compare(c).client.ppaPayout, 2730);
 });
 
-test('EstateShield needs a payout % from the rate sheet', () => {
-  const c = { ...SAMPLE_CLIENT, ppaProduct: 'ES10' };
-  assert.equal(compare(c).client.ppaPayout, 0);
-  // income now: Benefits Account = 300,000 x 1.35 = 405,000; x 6% / 12 = 2,025
-  assert.equal(compare({ ...c, ppaPayoutPct: 6 }).client.ppaPayout, 2025);
+test('EstateShield: income waits 10 years, then pays from the Benefits Account', () => {
+  const now = new Date().getFullYear();
+  const c = { ...SAMPLE_CLIENT, ppaProduct: 'ES10', birthYear: now - 65, retireAge: 65, ppaJoint: false, ppaCreditPct: 0 };
+  // no interest: BAV = 300,000 x 1.35 = 405,000; income at 75: 5.5% -> 1,856.25 a month
+  assert.equal(es10PayoutPct(75, false), 5.5);
+  assert.equal(Math.round(productPayout(300000, c) * 100) / 100, 1856.25);
+  const r = compare(c, { start: 2000 });
+  assert.equal(r.blueprint.rows[0].gross.sources.ppa, 0); // nothing before 75
+  assert.ok(r.blueprint.rows[10].gross.sources.ppa > 0);
 });
 
-test('AssetShield: no lifetime income, no losses, surrender schedule applied', () => {
+test('AssetShield: no lifetime income, no losses, surrender schedule by state', () => {
   const r = compare({ ...SAMPLE_CLIENT, ppaProduct: 'AS7' }, { start: 2008 });
   assert.equal(r.client.ppaPayout, 0);
   assert.equal(r.blueprint.summary.guaranteedFirstYear, r.traditional.summary.guaranteedFirstYear);
-  // 2008: the 60/40 mix lost money, but the safe-growth contract only lost what was withdrawn
-  // (plus inflation, since it is shown in today's dollars).
   assert.ok(r.blueprint.rows[0].safeBalance >= 300000 * 0.96 * 0.95);
   const led = contractLedger(300000, { ...SAMPLE_CLIENT, ppaProduct: 'AS7' });
   assert.equal(led[0].surrenderPct, 9.2);
   assert.equal(Math.round(led[0].cashValue), 272400);
   assert.equal(led[7].surrenderPct, 0);
-});
-
-test('estimated payout % is labelled joint and rises with age', () => {
-  assert.ok(estimatedPayoutPct(70, false) > estimatedPayoutPct(65, false));
-  assert.equal(estimatedPayoutPct(65, true), estimatedPayoutPct(65, false) - 0.5);
+  assert.equal(contractLedger(300000, { ...SAMPLE_CLIENT, ppaProduct: 'AS10', state: 'GA' })[0].surrenderPct, 12);
+  assert.equal(contractLedger(300000, { ...SAMPLE_CLIENT, ppaProduct: 'AS10', state: 'TX' })[0].surrenderPct, 9.2);
 });
 
 test('hiding inflation risk shows a level payout at its check amount every year', () => {

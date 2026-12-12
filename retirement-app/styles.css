@@ -134,3 +134,38 @@ select.pill { padding-right: 8px; }
 .switch input:checked + .track::after { left: 23px; }
 .switch input:focus-visible + .track { outline: 2px solid var(--charcoal); outline-offset: 2px; }
 .chip.warnchip { background: #FBEBDC; color: #8A4A12; }
+
+/* ---------- Client report ---------- */
+.report-bar { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.report-bar .note { flex: 1; }
+.report { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 40px 44px; display: flex; flex-direction: column; gap: 28px; max-width: 1100px; }
+.rep-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid var(--sage); padding-bottom: 14px; }
+.brand-mark { font-size: 20px; font-weight: 300; letter-spacing: .06em; }
+.brand-mark b { color: var(--sage); font-weight: 700; }
+.rep-sec { display: flex; flex-direction: column; gap: 14px; }
+.rep-sec h2 { margin: 0; font-size: 21px; font-weight: 600; }
+.rep-bar { display: flex; height: 48px; border-radius: 12px; overflow: hidden; }
+.rep-bar div { display: flex; align-items: center; padding: 0 12px; font-weight: 700; white-space: nowrap; overflow: hidden; }
+.rep-table { border-collapse: collapse; width: 100%; font-size: 15px; }
+.rep-table th { text-align: left; font-weight: 500; color: var(--muted); padding: 8px 12px 8px 0; width: 38%; border-bottom: 1px solid var(--line); }
+.rep-table td { padding: 8px 0; border-bottom: 1px solid var(--line); font-weight: 600; }
+.rep-fine { border-top: 1px solid var(--line); padding-top: 14px; }
+@media print {
+  @page { size: letter; margin: 0.45in; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background: #fff; }
+  .side, .no-print { display: none !important; }
+  .shell { display: block; }
+  main { padding: 0 !important; }
+  .report { border: 0; padding: 0; max-width: none; gap: 18px; }
+  .rep-sec, .panel, .tile, .ledger tr { break-inside: avoid; }
+  .rep-break { break-before: page; }
+  .report .panels { grid-template-columns: 1fr 1fr; }
+  .report .chart svg { max-height: 230px; }
+  .report > .rep-sec > .tiles { grid-template-columns: repeat(4, 1fr); }
+  .report .panel .tiles { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .report .panel .tile { padding: 10px; }
+  .report .ledger { font-size: 10.5px; }
+  .report .ledger th, .report .ledger td { padding: 4px 5px; white-space: normal; }
+  .report div[style*="overflow-x"] { overflow: visible !important; }
+}

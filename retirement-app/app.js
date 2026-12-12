@@ -1,7 +1,7 @@
 import { compare, SAMPLE_CLIENT, DEFAULT_MARKET } from './engine/plan.js';
 import { LAST_YEAR, FIRST_YEAR } from './engine/history.js';
 import { STATES, stateSummary } from './engine/stateTax.js';
-import { PRODUCTS, PRODUCTS_AS_OF, estimatedPayoutPct } from './engine/products.js';
+import { PRODUCTS, PRODUCTS_AS_OF } from './engine/products.js';
 
 // ---------- Saved clients (this browser only) ----------
 const KEY = 'fk-retirement-clients-v1';
@@ -167,26 +167,27 @@ function productPicker(c, r) {
   const num = (k, label, val, note, step = 0.05) => `<label class="field"><span>${label}</span><span class="money" style="min-height:46px;font-size:17px"><input type="number" min="0" max="25" step="${step}" value="${val}" data-k="${k}" aria-label="${label}" style="font-size:17px"><small>%</small></span><span class="note">${note}</span></label>`;
   let extra = '';
   if (p.kind === 'income' || p.kind === 'legacy') {
-    const est = p.kind === 'income' ? `Blank or 0 uses an estimate (${pct(estimatedPayoutPct(x.startAge, x.joint))} at ${x.startAge}${x.joint ? ', joint' : ''}). ` : 'Required: EstateShield uses its own payout table. ';
-    extra += num('ppaPayoutPct', `Payout % at ${x.startAge}${x.joint ? ' (joint)' : ''}, from the rate sheet`, c.ppaPayoutPct || '', est + 'Enter the current rate sheet figure.');
+    const table = x.tablePct ? `Rate sheet: ${pct(x.tablePct)} (${p.kind === 'income' ? `bought at ${x.issueAge}, ${x.deferYears} years waited` : `income at ${x.startAge}`}${x.joint ? ', joint' : ', single'}).` : 'Not on the rate sheet for this age.';
+    extra += num('ppaPayoutPct', 'Payout % (leave blank to use the rate sheet)', c.ppaPayoutPct || '', table + ' Type a figure only to match a newer quote.');
   }
-  if (p.kind === 'income') extra += num('ppaRollupPct', `Yearly roll-up, simple (up to ${p.rollupYears} years)`, x.rollupPct, x.deferYears ? `Grows the income amount for the ${x.deferYears} years until income starts.` : 'Income starts now, so the roll-up adds nothing.', 0.25);
-  if (p.kind !== 'quote') extra += num('ppaCreditPct', p.kind === 'growth' ? 'Assumed yearly credit (contract table)' : 'Assumed yearly index credit', x.creditPct, p.kind === 'growth' ? `The projection uses real market history instead: 0% in down years, up to an assumed ${p.capPct}% cap.` : 'Used only for the contract table below. Never below 0%.', 0.25);
+  if (p.kind !== 'quote') extra += num('ppaCreditPct', 'Assumed yearly index credit', x.creditPct, p.kind === 'growth' ? `For the contract table. The graphs use real market history instead: 0% in down years, up to the ${p.capPct}% S&P 500 cap.` : p.kind === 'legacy' ? 'Grows the Benefits Account (150% of each credit) and the contract table. Never below 0%.' : 'Used only for the contract table. Never below 0%.', 0.25);
   return `<label class="field"><span>Product</span><select class="text-input" data-k="ppaProduct">${opts}</select><span class="note">${esc(p.plain)}</span></label>
     ${extra}${p.kind === 'quote' ? '' : `<div class="note" id="prodQuote">${productQuote(c, r)}</div>`}`;
 }
 function productQuote(c, r) {
   const p = r.product, x = p.inputs;
   if (!r.client.ppaAmount) return 'Enter an amount first.';
+  if (!x.available) return `<b>Not available at age ${x.issueAge}</b>: ${esc(p.name)} is issued at ages ${p.issueAges[0]} to ${p.issueAges[1]}.`;
   if (p.kind === 'growth') return '<b>No lifetime income</b> from this product. It grows safely and is drawn on like savings; the paycheck screens count it with investments.';
-  if (!x.payoutPct) return '<b>Enter the payout %</b> from the current rate sheet to see the lifetime income.';
-  return `Lifetime income: <b>${money(r.client.ppaPayout)}/mo</b> (${money(p.incomeBase)} ${p.kind === 'legacy' ? 'Benefits Account' : 'income amount'} × ${pct(x.payoutPct)}${x.payoutPctIsEstimate ? ', estimated' : ''})${x.deferYears ? `, starting at ${x.startAge}` : ''}.`;
+  if (!x.payoutPct) return '<b>No payout</b> for this age on the rate sheet.';
+  const later = x.startAge > c.retireAge ? ` Income starts at <b>${x.startAge}</b>${p.incomeWaitYears ? ' (EstateShield income begins after 10 years)' : ''}; until then it pays nothing.` : '';
+  return `Lifetime income: <b>${money(r.client.ppaPayout)}/mo</b> (${money(p.incomeBase)} ${p.kind === 'legacy' ? 'Benefits Account' : 'Income Account Value'} × ${pct(x.payoutPct)}).${later}`;
 }
 function contractHtml(c, r) {
   const p = r.product;
   if (p.kind === 'quote') return '';
   const rows = p.ledger;
-  const baseLabel = p.kind === 'legacy' ? 'Benefits Account' : 'Income amount';
+  const baseLabel = p.kind === 'legacy' ? 'Benefits Account' : 'Income Account Value';
   const cell = (v) => (v === null || v === undefined ? '<span style="color:var(--muted)">confirm</span>' : money(v));
   const table = rows.length ? `<div style="overflow-x:auto"><table class="ledger"><thead><tr><th>Year</th><th>Age</th><th>Account value</th>${p.kind === 'growth' ? '' : `<th>${baseLabel}</th>`}${p.riderFeePct ? '<th>Rider fee</th>' : ''}<th>Surrender charge</th><th>Cash-out value</th><th>Income paid</th><th>To family</th></tr></thead><tbody>
     ${rows.map((x) => `<tr><td>${x.year}</td><td>${x.age}</td><td>${money(x.accountValue)}</td>${p.kind === 'growth' ? '' : `<td>${money(x.incomeBase)}</td>`}${p.riderFeePct ? `<td>${money(x.riderFee)}</td>` : ''}<td>${x.surrenderPct === null ? '<span style="color:var(--muted)">confirm</span>' : x.surrenderPct ? pct(x.surrenderPct) : 'None'}</td><td>${cell(x.cashValue)}</td><td>${x.payout ? money(x.payout) : '–'}</td><td>${money(x.deathBenefit)}</td></tr>`).join('')}
@@ -194,7 +195,7 @@ function contractHtml(c, r) {
   return `<div><h2>American Equity ${esc(p.name)}: contract details</h2><div class="sub">${esc(p.plain)}</div></div>
     <ul class="facts">${p.facts.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
     ${table}
-    <p class="fine">Yearly amounts in dollars of each year, at a steady assumed ${pct(p.inputs.creditPct)} index credit: not a carrier illustration. "Confirm" means the figure was not in public sources: take it from the contract. Product features come from third-party reviews and a 2024 product sheet, gathered ${PRODUCTS_AS_OF}, not from American Equity's current rate sheet; rates change often and vary by state. Confirm every figure with the current American Equity rate sheet and contract before showing a client. Sources: ${p.sources.map(esc).join('; ')}.</p>`;
+    <p class="fine">Yearly amounts in dollars of each year, at a steady assumed ${pct(p.inputs.creditPct)} index credit: not a carrier illustration. Rates from American Equity's published rate sheets (downloaded ${PRODUCTS_AS_OF}); rates are set at issue, change often and may vary by state. Use the carrier's illustration for the client file. Sources: ${p.sources.map(esc).join('; ')}.</p>`;
 }
 
 function renderNumbers(view) {
@@ -272,7 +273,7 @@ function renderNumbers(view) {
     save();
     refresh();
   });
-  view.addEventListener('change', (e) => { if (e.target.tagName === 'SELECT') { const k = e.target.dataset.k; if (k === 'ppaProduct') { const c3 = current(); c3.ppaPayoutPct = 0; delete c3.ppaRollupPct; delete c3.ppaCreditPct; } current()[k] = ['retireAge', 'pensionSurvivorPct', 'survivorBillsPct'].includes(k) ? Number(e.target.value) : e.target.value; save(); render(); } });
+  view.addEventListener('change', (e) => { if (e.target.tagName === 'SELECT') { const k = e.target.dataset.k; if (k === 'ppaProduct') { const c3 = current(); c3.ppaPayoutPct = 0; delete c3.ppaCreditPct; } current()[k] = ['retireAge', 'pensionSurvivorPct', 'survivorBillsPct'].includes(k) ? Number(e.target.value) : e.target.value; save(); render(); } });
   $('#resetSample', view).onclick = () => { const c2 = current(); Object.assign(c2, SAMPLE_CLIENT, { name: c2.id === 'sample' ? SAMPLE_CLIENT.name : c2.name }); save(); render(); };
 }
 
@@ -341,7 +342,7 @@ function renderCompare(view) {
   const years = []; for (let y = LAST_YEAR; y >= FIRST_YEAR; y--) years.push(y);
   view.innerHTML = `
   <div class="head"><div><div class="kicker">Step 3 of 3 · ${esc(c.name)} · ${money(c.invest)} saved</div><h1>Traditional retirement vs the Bulletproof Retirement Blueprint</h1></div>
-    <div class="row">${basisToggle(c)}<a class="btn" href="#numbers">← Edit client's numbers</a></div></div>
+    <div class="row">${basisToggle(c)}<a class="btn" href="#numbers">← Edit client's numbers</a><a class="btn dark" href="#report">Client report</a></div></div>
   <details class="settings"${safeSession('get') ? ' open' : ''}><summary>Scenario settings
     <span class="chip">${m.start ? 'Real markets from ' + m.start : 'Steady ' + m.growth + '% a year'}</span>
     <span class="chip">${m.method === 'pct' ? m.rate + '% withdrawals' : 'Steady ' + money(c.goal)}</span>
@@ -380,6 +381,83 @@ function renderCompare(view) {
 }
 
 // ---------- Meeting mode ----------
+// ---------- Client report (print or save as PDF) ----------
+function renderReport(view) {
+  const c = current(), r = result(), b = r.blueprint, t = r.traditional, first = b.rows[0], last = b.rows[b.rows.length - 1];
+  const scaleMax = scaleFor(t, b);
+  const today = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  const p = r.product;
+  const stateName = c.state ? STATES.find((x) => x.code === c.state)?.name ?? c.state : `${c.stateTax}% flat rate`;
+  const ppaName = p.kind === 'quote' ? 'Private Pension Account' : `Private Pension Account (American Equity ${p.name})`;
+  const parts = [['Social Security', first.sources.ss, C.ss], ['Pension', first.sources.pension, C.pension], ['Private Pension Account', first.sources.ppa, C.ppa], ['From investments', first.fromInvestments, C.inv]].filter((x) => x[1] > 0);
+  const repl = c.takeHome ? Math.round((first.income / c.takeHome) * 100) : null;
+  const fades = b.summary.coveredPctLastYear < b.summary.coveredPct;
+  const sv = survivorResult();
+  const row = (k, v) => `<tr><th>${k}</th><td>${v}</td></tr>`;
+  const ppaLine = r.client.ppaAmount > 0
+    ? p.kind === 'growth' ? `${money(r.client.ppaAmount)} into American Equity ${esc(p.name)} (safe growth, no lifetime income)`
+      : `${money(r.client.ppaAmount)} paying ${money(r.client.ppaPayout)}/mo for life${p.inputs?.startAge > c.retireAge ? ` from age ${p.inputs.startAge}` : ''}${c.filing === 'joint' ? (c.ppaJoint ? ', joint life' : ', single life') : ''}`
+    : 'None';
+  const takeaways = [
+    `With the Blueprint, guaranteed income for life is <b>${money(b.summary.guaranteedFirstYear)}/mo</b>, compared with ${money(t.summary.guaranteedFirstYear)}/mo if everything stays invested.`,
+    `That covers <b>${b.summary.coveredPct}%</b> of must-pay bills of ${money(c.bills)}/mo, compared with ${t.summary.coveredPct}%.`,
+    `Retiring into the markets that started in ${c.market.start || 'a steady average year'}, income falls below the bills line in <b>${b.summary.yearsBelowBills}</b> of ${b.rows.length} years with the Blueprint, and ${t.summary.yearsBelowBills} years with the traditional plan.`,
+    fades ? `Inflation: part of the guaranteed income is fixed in dollars, so by ${last.age} it covers ${b.summary.coveredPctLastYear}% of today's bills. The money left invested is there to help close that gap.` : '',
+    sv && sv.r.blueprint.summary.survivor ? `If the spouse with the pension passes away at ${sv.age}, guaranteed income covers <b>${sv.r.blueprint.summary.survivor.coveredPct}%</b> of the survivor's bills with the Blueprint, compared with ${sv.r.traditional.summary.survivor.coveredPct}%.` : '',
+  ].filter(Boolean);
+  view.innerHTML = `
+  <div class="no-print report-bar"><a class="btn" href="#compare">← Back</a><span class="note">Opens your browser's print window: choose <b>Save as PDF</b> to email it.</span><button type="button" class="btn primary" id="printReport">Download PDF</button></div>
+  <article class="report">
+    <header class="rep-head"><div class="brand-mark"><b>FK</b> MANAGEMENT</div><div class="note">Prepared ${today}</div></header>
+    <div><div class="kicker">Retirement Paycheck Plan</div><h1>${esc(c.name)}</h1>
+      <p class="lede">How your income sources work together once work stops, and how a Private Pension Account helps cover your must-pay bills for life. Amounts are monthly, ${basisWord(c)}, in today's dollars${c.showInflation === false ? ' (shown at the dollars on each check)' : ''}.</p></div>
+
+    <section class="rep-sec"><h2>Your retirement paycheck at ${c.retireAge}</h2>
+      <div class="tiles">
+        <div class="tile"><div class="lbl">Take-home pay today</div><div class="val">${money(c.takeHome)}</div></div>
+        <div class="tile"><div class="lbl">Retirement paycheck</div><div class="val">${money(first.income)}</div><div class="note">${repl ? repl + '% of today\'s take-home pay' : ''}</div></div>
+        <div class="tile hero"><div class="lbl">% of Expenses Covered for Life</div><div class="val">${b.summary.coveredPct}%</div><div class="lbl">of ${money(c.bills)}/mo must-pay bills</div></div>
+        <div class="tile"><div class="lbl">Estimated taxes</div><div class="val">${money(first.tax)}</div><div class="note">federal + ${esc(stateName)}</div></div>
+      </div>
+      <div class="rep-bar">${parts.map(([n, v, col]) => `<div style="width:${(v / first.income) * 100}%;background:${col};color:${col === C.inv || col === C.ppa ? '#20252D' : '#fff'}">${money(v)}</div>`).join('')}</div>
+      <div class="legend">${parts.map(([n, v, col]) => `<span><i class="sw" style="background:${col}"></i>${n}: ${money(v)}</span>`).join('')}</div>
+    </section>
+
+    <section class="rep-sec"><h2>What this plan shows</h2><ul class="facts">${takeaways.map((x) => `<li>${x}</li>`).join('')}</ul></section>
+
+    <section class="rep-sec rep-break"><h2>Traditional retirement vs the Bulletproof Retirement Blueprint</h2>
+      <div class="note">Every year from ${c.retireAge} to 95, using ${c.market.start ? 'actual market history starting in ' + c.market.start : 'a steady ' + c.market.growth + '% a year'}.</div>
+      ${legend(false)}
+      <div class="panels">${panelHtml('trad', t, c, r, scaleMax)}${panelHtml('bp', b, c, r, scaleMax)}</div>
+    </section>
+
+    ${sv ? `<section class="rep-sec"><h2>If the spouse with the pension passes away at ${sv.age}</h2>
+      <div class="note">The survivor keeps the larger Social Security check, ${c.pensionSurvivorPct}% of the pension${r.client.ppaPayout ? ` and ${c.ppaJoint ? 'all' : 'none'} of the Private Pension payout` : ''}, and files taxes as single.</div>
+      ${survivorCompare(sv)}</section>` : ''}
+
+    ${p.kind === 'quote' ? '' : `<section class="rep-sec rep-break">${contractHtml(c, r)}</section>`}
+
+    <section class="rep-sec"><h2>The numbers this plan uses</h2>
+      <table class="rep-table">
+        ${row('Social Security at ' + c.retireAge, money(r.client.ss) + '/mo' + (c.filing === 'joint' && r.client.ssSpouse ? ` (${money(r.client.ssOwn)} + ${money(r.client.ssSpouse)})` : ''))}
+        ${row('Pension', c.pension ? money(c.pension) + '/mo' + (c.pensionCola ? ', rises with inflation' : ', level') + (c.filing === 'joint' ? `; spouse keeps ${c.pensionSurvivorPct}%` : '') : 'None')}
+        ${row('Investment accounts', money(c.invest) + ` (${c.pretaxPct}% pre-tax)`)}
+        ${row(ppaName, ppaLine)}
+        ${row('Must-pay bills', money(c.bills) + '/mo')}
+        ${row('Paycheck goal', money(c.goal) + '/mo ' + basisWord(c))}
+        ${row('Taxes', `${c.filing === 'joint' ? 'Married filing jointly' : 'Single'}, ${esc(stateName)}`)}
+        ${row('Withdrawals from investments', c.market.method === 'pct' ? `${c.market.rate}% of each year's balance` : `Enough to reach ${money(c.goal)}/mo`)}
+      </table>
+    </section>
+
+    <section class="rep-sec"><h2>Next steps</h2>
+      <ol class="facts"><li>Review this plan with Hakeem and ask any questions.</li><li>Confirm the figures from your latest statements and Social Security estimate.</li><li>Before any decision, review the insurance company's own illustration and contract disclosures.</li></ol></section>
+
+    <footer class="fine rep-fine">${DISCLOSURE} ${MARKET_NOTE} ${inflNote()} ${TAX_NOTE} American Equity product features and rates come from American Equity's published rate sheets as of ${PRODUCTS_AS_OF}; rates are set at issue and may change. FK Management · Hypothetical illustration prepared for ${esc(c.name)}.</footer>
+  </article>`;
+  $('#printReport', view).onclick = () => window.print();
+}
+
 let slide = 1;
 function renderMeeting(view) {
   const c = current(), r = result(), b = r.blueprint, first = b.rows[0], m = c.market;
@@ -439,7 +517,7 @@ function render() {
   const fresh = $('#view');
   document.querySelectorAll('.side a[data-route]').forEach((a) => a.classList.toggle('on', a.dataset.route === r));
   renderClientList();
-  ({ numbers: renderNumbers, paycheck: renderPaycheck, compare: renderCompare, meeting: renderMeeting }[r] || renderNumbers)(fresh);
+  ({ numbers: renderNumbers, paycheck: renderPaycheck, compare: renderCompare, report: renderReport, meeting: renderMeeting }[r] || renderNumbers)(fresh);
 }
 window.addEventListener('hashchange', () => { if (route() === 'meeting') slide = 1; render(); });
 render();

@@ -25,6 +25,12 @@ cd retirement-app && python3 -m http.server 8080
 
 Then open http://localhost:8080/.
 
+## Client report
+
+`#report` (4 · Client report): a printable plan for the client: paycheck, comparison graphs, survivor case,
+contract table, the numbers used, next steps and every disclosure. **Download PDF** opens the browser's print
+window (Save as PDF). `sample-client-report.pdf` is the sample household.
+
 ## Calculation engine (`engine/`)
 
 - `history.js`: actual real returns of a 60/40 portfolio (60% S&P 500 with dividends, 40% 10-year
@@ -38,16 +44,12 @@ Then open http://localhost:8080/.
   Survivor scenario: when the spouse with the pension dies, the survivor keeps the larger Social
   Security check, the pension's survivor share and a joint-life Private Pension payout, files single,
   and has a lower bill (a % of the couple's).
-- `products.js`: American Equity IncomeShield 10, EstateShield 10, AssetShield 7 and AssetShield 10.
-  Pick one under Savings → Product. IncomeShield: income amount = premium × (1 + roll-up % × years until
-  income, up to 10), payout = income amount × payout %. EstateShield: Benefits Account = premium × 1.35,
-  growing at 150% of the index credit; payout % must come from the rate sheet. AssetShield: no lifetime
-  income; in the projection it earns the market's return floored at 0% and capped (assumed 6%), and is
-  drawn on like savings. A contract table shows account value, income amount, rider fee, surrender
-  charge, cash-out value and death benefit for 15 years. **All product figures are from third-party
-  reviews and a 2024 product sheet (gathered 2026-12-12), not the current rate sheet: confirm them.**
-  Surrender schedules for IncomeShield and EstateShield, and EstateShield's rider fee, were not public and
-  show as "confirm".
+- `products.js` + `is10PayoutFactors.js`: American Equity IncomeShield 10, EstateShield 10, AssetShield 7 and 10,
+  from American Equity's published rate sheets (downloaded 2026-12-12): IncomeShield 10% simple roll-up for
+  10 years, 1.20% rider fee, the full Lifetime Payout Factor table (form 01RS1164-LPF-10, effective 11.04.26,
+  issue age x completed years, single and joint); EstateShield 35% Benefits Account bonus, 150% multiplier,
+  income after 10 years at 4.5%-6.0% by age (brochure 01SB1167-10), no rider fee; surrender schedules for all
+  four (AssetShield 10 by state). Replace the tables when American Equity publishes new sheets.
 - `stateTax.js` + `stateBrackets.js`: every state's 2026 brackets, deductions and exemptions (generated from the
   Tax Foundation table) plus simplified retirement breaks (Social Security, pension and IRA exclusions).
 - `tax.js`: 2026 federal brackets and standard deductions (with the 65+ extra), the IRS Publication 915
@@ -61,7 +63,6 @@ npm test
 
 ## Not built yet
 
-- American Equity's current rate sheets (payout table by age, roll-up, caps, surrender schedules) to replace the estimates in `products.js`.
 - Spouses of different ages, survivor benefits claimed early, Roth conversions, capital gains, Medicare surcharges (IRMAA).
 - Statement upload, logins and a shared database.
 - Compliance review of names, disclosures and method before any client sees it.
