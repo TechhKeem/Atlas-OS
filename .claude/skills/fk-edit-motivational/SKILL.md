@@ -83,6 +83,9 @@ black-and-white first frame. Write the words for his audience (money, family, fa
 
 ## Hakeem's notes (append new standing instructions here, dated)
 
+- **2026-12-12 (standard):** acronym reels are a series: in the rotation they go every 3rd post so they line up in one
+  column on his profile grid (fk-reel hard rule 16, `video-editor/reel-rotation.md`).
+
 - **2026-12-10 (standard, acronym reels):** style every acronym like his posted LEGACY acronym (reference copy:
   `video-editor/projects/reference-examples/legacy-posted.mp4`):
   1. **Split black open:** frame 0 is black except a window around the first word; the window grows out to the full

@@ -85,6 +85,9 @@ same shape (what we have / default edit / checklist / Hakeem's notes).
     "Tracy Morgan Secret to NEVER LOSING HIS $200,000,000", "They Mad for What?", "YOU SCARED?"). One CAPS phrase max.
     Acronym / quote / bold-line reels count when their text is fully on screen at frame 0 (no separate box).
 
+16. **Series reels every 3rd post (Hakeem, 2026-12-12, standard).** Reels in a series (acronyms, any recurring
+    numbered series) go at every 3rd slot of the posting rotation (#1, 4, 7, ...) so they line up in one column of his
+    3-wide profile grid; non-series reels fill the two slots between. Rules + layout: `video-editor/reel-rotation.md`.
 12. **No b-roll from the last 25 reels (Hakeem, 2026-12-09, standard).** Before picking clips, run
     `python video-editor/tools/recent_broll.py` (reads `video-editor/broll-usage.md`) and skip every key it lists; when
     the edit is finished, add the reel's row (date, title, project, clip keys) at the top of `broll-usage.md`. If the
