@@ -173,3 +173,40 @@ test('single filers ignore the survivor scenario', () => {
   assert.equal(c.traditional.rows.some((r) => r.widowed), false);
   assert.equal(c.client.ssSpouse, 0);
 });
+
+// ---------- American Equity products ----------
+import { productPayout, contractLedger, estimatedPayoutPct } from '../engine/products.js';
+
+test('IncomeShield: roll-up grows the income amount until income starts', () => {
+  const now = new Date().getFullYear();
+  const c = { ...SAMPLE_CLIENT, ppaProduct: 'IS10', birthYear: now - 60, retireAge: 65, ppaPayoutPct: 6 };
+  // 5 years at 8% simple: 300,000 x 1.40 = 420,000; x 6% / 12 = 2,100 a month
+  assert.equal(Math.round(productPayout(300000, c)), 2100);
+  const r = compare(c);
+  assert.equal(r.client.ppaPayout, 2100);
+});
+
+test('EstateShield needs a payout % from the rate sheet', () => {
+  const c = { ...SAMPLE_CLIENT, ppaProduct: 'ES10' };
+  assert.equal(compare(c).client.ppaPayout, 0);
+  // income now: Benefits Account = 300,000 x 1.35 = 405,000; x 6% / 12 = 2,025
+  assert.equal(compare({ ...c, ppaPayoutPct: 6 }).client.ppaPayout, 2025);
+});
+
+test('AssetShield: no lifetime income, no losses, surrender schedule applied', () => {
+  const r = compare({ ...SAMPLE_CLIENT, ppaProduct: 'AS7' }, { start: 2008 });
+  assert.equal(r.client.ppaPayout, 0);
+  assert.equal(r.blueprint.summary.guaranteedFirstYear, r.traditional.summary.guaranteedFirstYear);
+  // 2008: the 60/40 mix lost money, but the safe-growth contract only lost what was withdrawn
+  // (plus inflation, since it is shown in today's dollars).
+  assert.ok(r.blueprint.rows[0].safeBalance >= 300000 * 0.96 * 0.95);
+  const led = contractLedger(300000, { ...SAMPLE_CLIENT, ppaProduct: 'AS7' });
+  assert.equal(led[0].surrenderPct, 9.2);
+  assert.equal(Math.round(led[0].cashValue), 272400);
+  assert.equal(led[7].surrenderPct, 0);
+});
+
+test('estimated payout % is labelled joint and rises with age', () => {
+  assert.ok(estimatedPayoutPct(70, false) > estimatedPayoutPct(65, false));
+  assert.equal(estimatedPayoutPct(65, true), estimatedPayoutPct(65, false) - 0.5);
+});

@@ -38,6 +38,16 @@ Then open http://localhost:8080/.
   Survivor scenario: when the spouse with the pension dies, the survivor keeps the larger Social
   Security check, the pension's survivor share and a joint-life Private Pension payout, files single,
   and has a lower bill (a % of the couple's).
+- `products.js`: American Equity IncomeShield 10, EstateShield 10, AssetShield 7 and AssetShield 10.
+  Pick one under Savings → Product. IncomeShield: income amount = premium × (1 + roll-up % × years until
+  income, up to 10), payout = income amount × payout %. EstateShield: Benefits Account = premium × 1.35,
+  growing at 150% of the index credit; payout % must come from the rate sheet. AssetShield: no lifetime
+  income; in the projection it earns the market's return floored at 0% and capped (assumed 6%), and is
+  drawn on like savings. A contract table shows account value, income amount, rider fee, surrender
+  charge, cash-out value and death benefit for 15 years. **All product figures are from third-party
+  reviews and a 2024 product sheet (gathered 2026-12-12), not the current rate sheet: confirm them.**
+  Surrender schedules for IncomeShield and EstateShield, and EstateShield's rider fee, were not public and
+  show as "confirm".
 - `stateTax.js` + `stateBrackets.js`: every state's 2026 brackets, deductions and exemptions (generated from the
   Tax Foundation table) plus simplified retirement breaks (Social Security, pension and IRA exclusions).
 - `tax.js`: 2026 federal brackets and standard deductions (with the 65+ extra), the IRS Publication 915
@@ -51,7 +61,7 @@ npm test
 
 ## Not built yet
 
-- Real carrier products (payout rates, surrender schedules, rider fees) in place of the typed-in payout.
+- American Equity's current rate sheets (payout table by age, roll-up, caps, surrender schedules) to replace the estimates in `products.js`.
 - Spouses of different ages, survivor benefits claimed early, Roth conversions, capital gains, Medicare surcharges (IRMAA).
 - Statement upload, logins and a shared database.
 - Compliance review of names, disclosures and method before any client sees it.

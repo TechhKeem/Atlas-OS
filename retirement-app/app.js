@@ -1,6 +1,7 @@
 import { compare, SAMPLE_CLIENT, DEFAULT_MARKET } from './engine/plan.js';
 import { LAST_YEAR, FIRST_YEAR } from './engine/history.js';
 import { STATES, stateSummary } from './engine/stateTax.js';
+import { PRODUCTS, PRODUCTS_AS_OF, estimatedPayoutPct } from './engine/products.js';
 
 // ---------- Saved clients (this browser only) ----------
 const KEY = 'fk-retirement-clients-v1';
@@ -119,7 +120,7 @@ const FIELDS = {
   savings: [
     ['invest', 'Investment accounts', 'total', 10000, (c) => EMPLOYERS[c.employer].accounts],
     ['ppaAmount', 'Into Private Pension Account', 'total', 10000, (c, r) => (r.ppaAmountCapped ? 'More than they have: capped at ' + money(c.invest) : 'Moved from investments')],
-    ['ppaPayout', 'Private Pension payout', '/mo', 10, (c, r) => (r.client.ppaAmount > 0 ? 'Payout rate ' + r.payoutRatePct.toFixed(1) + '% a year, from the carrier quote' : 'Enter an amount first'), 'ppaCola', 'Payout rises with inflation (rider)'],
+    ['ppaPayout', 'Private Pension payout', '/mo', 10, (c, r) => (r.client.ppaAmount > 0 ? 'Payout rate ' + r.payoutRatePct.toFixed(1) + '% a year, from the carrier quote' : 'Enter an amount first'), 'ppaCola', 'Payout rises with inflation (rider)', (c) => (c.ppaProduct ?? 'custom') === 'custom'],
     ['pretaxPct', 'Share in pre-tax accounts', '%', 5, () => '401(k), TSP, traditional IRA: taxed when withdrawn', 'ppaPretax', 'Private Pension bought with pre-tax money (IRA rollover)'],
   ],
   budget: [
@@ -129,7 +130,8 @@ const FIELDS = {
   ],
 };
 
-function fieldHtml(c, r, [k, label, unit, step, note, toggle, toggleLabel]) {
+function fieldHtml(c, r, [k, label, unit, step, note, toggle, toggleLabel, show]) {
+  if (show && !show(c)) return '';
   const warn = k === 'ppaAmount' && r.ppaAmountCapped;
   return `<label class="field"><span>${label}</span>
     <span class="money${warn ? ' warn' : ''}">${unit === '%' ? '' : '$'}<input type="number" min="0" step="${step}" value="${c[k]}" data-k="${k}" aria-label="${label}"><small>${unit}</small></span>
@@ -151,6 +153,47 @@ function summaryHtml(r) {
     <div aria-hidden="true" style="font-size:28px;color:var(--sage)">→</div>
     <div style="flex:1 1 200px"><div class="lbl">With the Private Pension Account</div><div class="big sage">${money(b.guaranteedFirstYear)}/mo</div><div class="lbl">${b.coveredPct}% of must-pay bills</div></div>
     <a class="btn primary" href="#paycheck" style="margin-left:auto;min-height:52px;font-size:17px">See their retirement paycheck →</a>`;
+}
+
+// ---------- American Equity products ----------
+const pct = (n) => (Math.round(n * 100) / 100).toString() + '%';
+function productPicker(c, r) {
+  const key = c.ppaProduct in PRODUCTS ? c.ppaProduct : 'custom';
+  const p = PRODUCTS[key], x = r.product.inputs;
+  const opt = ([k, v]) => `<option value="${k}"${k === key ? ' selected' : ''}>${v.name}</option>`;
+  const entries = Object.entries(PRODUCTS);
+  const opts = opt(entries[0]) + `<optgroup label="American Equity">${entries.slice(1).map(opt).join('')}</optgroup>`;
+  const num = (k, label, val, note, step = 0.05) => `<label class="field"><span>${label}</span><span class="money" style="min-height:46px;font-size:17px"><input type="number" min="0" max="25" step="${step}" value="${val}" data-k="${k}" aria-label="${label}" style="font-size:17px"><small>%</small></span><span class="note">${note}</span></label>`;
+  let extra = '';
+  if (p.kind === 'income' || p.kind === 'legacy') {
+    const est = p.kind === 'income' ? `Blank or 0 uses an estimate (${pct(estimatedPayoutPct(x.startAge, x.joint))} at ${x.startAge}${x.joint ? ', joint' : ''}). ` : 'Required: EstateShield uses its own payout table. ';
+    extra += num('ppaPayoutPct', `Payout % at ${x.startAge}${x.joint ? ' (joint)' : ''}, from the rate sheet`, c.ppaPayoutPct || '', est + 'Enter the current rate sheet figure.');
+  }
+  if (p.kind === 'income') extra += num('ppaRollupPct', `Yearly roll-up, simple (up to ${p.rollupYears} years)`, x.rollupPct, x.deferYears ? `Grows the income amount for the ${x.deferYears} years until income starts.` : 'Income starts now, so the roll-up adds nothing.', 0.25);
+  if (p.kind !== 'quote') extra += num('ppaCreditPct', p.kind === 'growth' ? 'Assumed yearly credit (contract table)' : 'Assumed yearly index credit', x.creditPct, p.kind === 'growth' ? `The projection uses real market history instead: 0% in down years, up to an assumed ${p.capPct}% cap.` : 'Used only for the contract table below. Never below 0%.', 0.25);
+  return `<label class="field"><span>Product</span><select class="text-input" data-k="ppaProduct">${opts}</select><span class="note">${esc(p.plain)}</span></label>
+    ${extra}${p.kind === 'quote' ? '' : `<div class="note" id="prodQuote">${productQuote(c, r)}</div>`}`;
+}
+function productQuote(c, r) {
+  const p = r.product, x = p.inputs;
+  if (!r.client.ppaAmount) return 'Enter an amount first.';
+  if (p.kind === 'growth') return '<b>No lifetime income</b> from this product. It grows safely and is drawn on like savings; the paycheck screens count it with investments.';
+  if (!x.payoutPct) return '<b>Enter the payout %</b> from the current rate sheet to see the lifetime income.';
+  return `Lifetime income: <b>${money(r.client.ppaPayout)}/mo</b> (${money(p.incomeBase)} ${p.kind === 'legacy' ? 'Benefits Account' : 'income amount'} × ${pct(x.payoutPct)}${x.payoutPctIsEstimate ? ', estimated' : ''})${x.deferYears ? `, starting at ${x.startAge}` : ''}.`;
+}
+function contractHtml(c, r) {
+  const p = r.product;
+  if (p.kind === 'quote') return '';
+  const rows = p.ledger;
+  const baseLabel = p.kind === 'legacy' ? 'Benefits Account' : 'Income amount';
+  const cell = (v) => (v === null || v === undefined ? '<span style="color:var(--muted)">confirm</span>' : money(v));
+  const table = rows.length ? `<div style="overflow-x:auto"><table class="ledger"><thead><tr><th>Year</th><th>Age</th><th>Account value</th>${p.kind === 'growth' ? '' : `<th>${baseLabel}</th>`}${p.riderFeePct ? '<th>Rider fee</th>' : ''}<th>Surrender charge</th><th>Cash-out value</th><th>Income paid</th><th>To family</th></tr></thead><tbody>
+    ${rows.map((x) => `<tr><td>${x.year}</td><td>${x.age}</td><td>${money(x.accountValue)}</td>${p.kind === 'growth' ? '' : `<td>${money(x.incomeBase)}</td>`}${p.riderFeePct ? `<td>${money(x.riderFee)}</td>` : ''}<td>${x.surrenderPct === null ? '<span style="color:var(--muted)">confirm</span>' : x.surrenderPct ? pct(x.surrenderPct) : 'None'}</td><td>${cell(x.cashValue)}</td><td>${x.payout ? money(x.payout) : '–'}</td><td>${money(x.deathBenefit)}</td></tr>`).join('')}
+    </tbody></table></div>` : '<p class="note">Enter an amount to see the contract table.</p>';
+  return `<div><h2>American Equity ${esc(p.name)}: contract details</h2><div class="sub">${esc(p.plain)}</div></div>
+    <ul class="facts">${p.facts.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
+    ${table}
+    <p class="fine">Yearly amounts in dollars of each year, at a steady assumed ${pct(p.inputs.creditPct)} index credit: not a carrier illustration. "Confirm" means the figure was not in public sources: take it from the contract. Product features come from third-party reviews and a 2024 product sheet, gathered ${PRODUCTS_AS_OF}, not from American Equity's current rate sheet; rates change often and vary by state. Confirm every figure with the current American Equity rate sheet and contract before showing a client. Sources: ${p.sources.map(esc).join('; ')}.</p>`;
 }
 
 function renderNumbers(view) {
@@ -183,7 +226,9 @@ function renderNumbers(view) {
       <div class="note" data-note="ssAt">${ssLine(c, r)}</div>
     </section>
     <section class="card accent"><div><h2>Savings</h2><div class="sub">Investments, and what moves into the Private Pension Account</div></div>
-      ${FIELDS.savings.map((f) => fieldHtml(c, r, f)).join('')}
+      ${fieldHtml(c, r, FIELDS.savings[0])}${fieldHtml(c, r, FIELDS.savings[1])}
+      ${productPicker(c, r)}
+      ${FIELDS.savings.slice(2).map((f) => fieldHtml(c, r, f)).join('')}
       ${c.filing === 'joint' ? `<label class="check"><input type="checkbox" data-k="ppaJoint"${c.ppaJoint ? ' checked' : ''}>Joint life: payout keeps paying the surviving spouse</label>` : ''}
     </section>
     <section class="card"><div><h2>Monthly budget</h2><div class="sub">Today's paycheck and what retirement costs</div></div>
@@ -192,6 +237,7 @@ function renderNumbers(view) {
     </section>
   </div>
   <div class="summary" id="sum">${summaryHtml(r)}</div>
+  <section class="card" id="contract"${(c.ppaProduct ?? 'custom') === 'custom' ? ' hidden' : ''}>${contractHtml(c, r)}</section>
   <p class="fine">${DISCLOSURE} ${TAX_NOTE}</p>`;
 
   const refresh = () => {
@@ -199,8 +245,12 @@ function renderNumbers(view) {
     $('#sum', view).innerHTML = summaryHtml(r2);
     for (const list of Object.values(FIELDS)) for (const f of list) {
       const el = view.querySelector(`[data-note="${f[0]}"]`);
-      el.textContent = f[4](c2, r2);
+      if (el) el.textContent = f[4](c2, r2);
     }
+    const pq = view.querySelector('#prodQuote');
+    if (pq) pq.innerHTML = productQuote(c2, r2);
+    const ct = view.querySelector('#contract');
+    if (ct) ct.innerHTML = contractHtml(c2, r2);
     view.querySelector('[data-note="ssAt"]').innerHTML = ssLine(c2, r2);
     const capped = r2.ppaAmountCapped, box = view.querySelector('[data-k="ppaAmount"]').parentElement;
     box.classList.toggle('warn', capped);
@@ -217,7 +267,7 @@ function renderNumbers(view) {
     save();
     refresh();
   });
-  view.addEventListener('change', (e) => { if (e.target.tagName === 'SELECT') { const k = e.target.dataset.k; current()[k] = ['retireAge', 'pensionSurvivorPct', 'survivorBillsPct'].includes(k) ? Number(e.target.value) : e.target.value; save(); render(); } });
+  view.addEventListener('change', (e) => { if (e.target.tagName === 'SELECT') { const k = e.target.dataset.k; if (k === 'ppaProduct') { const c3 = current(); c3.ppaPayoutPct = 0; delete c3.ppaRollupPct; delete c3.ppaCreditPct; } current()[k] = ['retireAge', 'pensionSurvivorPct', 'survivorBillsPct'].includes(k) ? Number(e.target.value) : e.target.value; save(); render(); } });
   $('#resetSample', view).onclick = () => { const c2 = current(); Object.assign(c2, SAMPLE_CLIENT, { name: c2.id === 'sample' ? SAMPLE_CLIENT.name : c2.name }); save(); render(); };
 }
 
@@ -263,7 +313,9 @@ function panelHtml(kind, plan, c, r, scaleMax, dark) {
   const bad = pct ? s.yearsBelowBills > 0 : s.investmentsRanOutAt !== null;
   const res = s.yearsBelowBills ? `Below must-pay bills in ${s.yearsBelowBills} of ${s.years} years` : kind === 'bp' ? 'Must-pay bills covered every year' : `Income swings from ${money(s.lowest)} to ${money(s.highest)}/mo`;
   const how = kind === 'bp'
-    ? `${money(r.client.ppaAmount)} goes into a Private Pension Account paying ${money(r.client.ppaPayout)} a month for life${c.ppaCola ? ', rising with inflation' : ' (a level payout)'}. ${money(c.invest - r.client.ppaAmount)} stays invested${pct ? ', and they take out ' + m.rate + '% of its balance each year.' : ' to top income up to ' + money(c.goal) + '.'}`
+    ? r.product.kind === 'growth'
+      ? `${money(r.client.ppaAmount)} goes into American Equity ${r.product.name} for safe growth: no market losses, but no lifetime income, so it is drawn on like savings. `
+      : `${money(r.client.ppaAmount)} goes into a Private Pension Account${r.product.kind === 'quote' ? '' : ' (American Equity ' + r.product.name + ')'} paying ${money(r.client.ppaPayout)} a month for life${c.ppaCola ? ', rising with inflation' : ' (a level payout)'}. ${money(c.invest - r.client.ppaAmount)} stays invested${pct ? ', and they take out ' + m.rate + '% of its balance each year.' : ' to top income up to ' + money(c.goal) + '.'}`
     : `All ${money(c.invest)} stays in the market. ${pct ? 'Each year they take out ' + m.rate + '% of the balance, so income rises and falls with the market.' : 'Withdrawals keep a steady ' + money(c.goal) + ' a month until the money runs out.'}`;
   return `<div class="panel ${kind}"><div class="k">${kind === 'bp' ? 'Bulletproof Retirement Blueprint' : 'Traditional'}</div>
     <h3>${kind === 'bp' ? 'Private Pension Account + investments' : 'Invest it all and withdraw'}</h3>

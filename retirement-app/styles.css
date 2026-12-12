@@ -120,3 +120,8 @@ select.pill { padding-right: 8px; }
   main { padding: 20px; }
   .panels { grid-template-columns: 1fr; }
 }
+.ledger { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+.ledger th { text-align: right; font-weight: 600; color: var(--muted); font-size: 12px; padding: 6px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.ledger td { text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.ledger th:first-child, .ledger td:first-child { text-align: left; }
+.facts { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 14px; }

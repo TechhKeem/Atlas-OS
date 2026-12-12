@@ -4,6 +4,7 @@ import { REAL_6040, CPI, LAST_YEAR } from './history.js';
 import { benefitAtClaimAge } from './socialSecurity.js';
 import { stateTax as stateIncomeTax } from './stateTax.js';
 import { bracketTax, standardDeduction, taxableSocialSecurity, exclusionPerMonth, RMD_DIVISOR, rmdStartAge } from './tax.js';
+import { PRODUCTS, productPayout, productInputs, incomeBaseAtStart, contractLedger } from './products.js';
 
 export const SAMPLE_CLIENT = {
   name: 'Sample household',
@@ -27,6 +28,7 @@ export const SAMPLE_CLIENT = {
   survivorBillsPct: 80, // the survivor's bills and goal, as % of the couple's
   filing: 'joint', // 'joint' (married filing jointly) or 'single'
   pretaxPct: 85, // share of investments in pre-tax accounts (401(k), TSP, traditional IRA)
+  ppaProduct: 'custom', // American Equity product, or 'custom' for a typed-in quote (engine/products.js)
   ppaPretax: true, // Private Pension Account bought with pre-tax (IRA/401(k)) money
   state: 'GA', // state of residence (two-letter code); '' = use the flat rate below
   stateTax: 4, // flat state rate, %, used only when no state is picked
@@ -109,6 +111,8 @@ export function project(p, marketIn = {}) {
   const basis = m.basis ?? 'after';
   const rows = [];
   let bal = p.invest;
+  // A safe-growth contract (AssetShield): index credits never below 0%, up to a yearly cap.
+  let safe = p.safe?.balance ?? 0;
   let priceLevel = 1; // prices relative to the first year of retirement
   let ranOutAt = null;
   for (let i = 0; i < years; i++) {
@@ -130,11 +134,16 @@ export function project(p, marketIn = {}) {
     const parts = (drawYear) => [
       ...sources.map((src) => ({ key: src.key, amount: by[src.key], kind: src.tax ?? 'none', exempt: src.exemptMonthly && i < src.exemptYears ? src.exemptMonthly / priceLevel : 0 })),
       { key: 'inv', amount: (drawYear / 12) * pretax, kind: 'full' },
+      { key: 'safe', amount: safeDraw / 12, kind: p.safe?.pretax ? 'full' : 'none' },
     ];
+    let safeDraw = 0;
     // Required minimum distribution from the pre-tax part of the investments.
     const rmd = mk.age >= (tax.rmdAge ?? 200) && RMD_DIVISOR[Math.min(mk.age, 100)] ? (bal * pretax) / RMD_DIVISOR[Math.min(mk.age, 100)] : 0;
     let draw;
-    if (m.method === 'pct') draw = (bal * m.rate) / 100;
+    if (m.method === 'pct') {
+      draw = (bal * m.rate) / 100;
+      safeDraw = (safe * m.rate) / 100;
+    }
     else {
       // Fill the gap to the goal: after taxes when showing after-tax income.
       const gap = Math.max(0, goal - guaranteed) * 12;
@@ -143,16 +152,24 @@ export function project(p, marketIn = {}) {
         for (let k = 0; k < 8; k++) { const tx = yearTax(parts(need), t); need = Math.max(0, (goal - guaranteed + tx.monthly) * 12); }
       }
       draw = Math.min(need, bal);
-      if (draw < need - 1 && ranOutAt === null) ranOutAt = mk.age;
+      safeDraw = Math.min(safe, need - draw);
+      if (draw + safeDraw < need - 1 && ranOutAt === null) ranOutAt = mk.age;
     }
     const rmdTopUp = Math.max(0, rmd - draw * pretax);
     draw = Math.min(bal, draw + rmdTopUp);
     const tx = yearTax(parts(draw), t);
     bal = Math.max(0, (bal - draw) * (1 + mk.ret / 100));
-    const gross = guaranteed + draw / 12;
+    if (p.safe) {
+      // Index credit: the nominal market return, floored at 0% and capped, then back to today's dollars.
+      const nominal = (1 + mk.ret / 100) * (1 + mk.inflation / 100) - 1;
+      const credited = Math.min(p.safe.capPct / 100, Math.max(0, nominal));
+      safe = Math.max(0, (safe - safeDraw) * ((1 + credited) / (1 + mk.inflation / 100)));
+    }
+    const drawn = draw + safeDraw;
+    const gross = guaranteed + drawn / 12;
     const net = {};
     for (const src of sources) net[src.key] = by[src.key] - (tx.share[src.key] ?? 0);
-    const netInv = draw / 12 - (tx.share.inv ?? 0);
+    const netInv = drawn / 12 - (tx.share.inv ?? 0) - (tx.share.safe ?? 0);
     const netGuaranteed = guaranteed - sources.reduce((a, src) => a + (tx.share[src.key] ?? 0), 0);
     const after = basis === 'after';
     const income = after ? gross - tx.monthly : gross;
@@ -161,7 +178,7 @@ export function project(p, marketIn = {}) {
       basis,
       widowed,
       bills,
-      gross: { sources: by, guaranteed, fromInvestments: draw / 12, income: gross },
+      gross: { sources: by, guaranteed, fromInvestments: drawn / 12, income: gross },
       tax: tx.monthly,
       taxRatePct: tx.effectivePct,
       rmd: rmd / 12,
@@ -170,10 +187,11 @@ export function project(p, marketIn = {}) {
       cola: sources.filter((x) => x.cola).reduce((a, x) => a + by[x.key], 0),
       fixed: sources.filter((x) => !x.cola).reduce((a, x) => a + by[x.key], 0),
       guaranteed: after ? netGuaranteed : guaranteed,
-      fromInvestments: after ? netInv : draw / 12,
+      fromInvestments: after ? netInv : drawn / 12,
       income,
       shortfall: Math.max(0, bills - income),
-      balance: bal,
+      balance: bal + safe,
+      safeBalance: safe,
     });
     priceLevel *= 1 + mk.inflation / 100;
   }
@@ -198,7 +216,7 @@ export function project(p, marketIn = {}) {
       taxFirstYear: rows[0].tax,
       taxRateFirstYearPct: rows[0].taxRatePct,
       rmdFromAge: rows.find((r) => r.rmdTopUp > 0.5)?.age ?? null,
-      endingBalance: bal,
+      endingBalance: bal + safe,
       years,
     },
   };
@@ -216,7 +234,10 @@ export function compare(clientIn = {}, marketIn = {}) {
   const deathAge = married && marketIn.deathAge ? marketIn.deathAge : null;
   const market = { ...marketIn, startAge: c.retireAge, dropAge: marketIn.dropAge ?? c.retireAge };
   const ppaAmount = Math.min(Math.max(0, c.ppaAmount), c.invest);
-  const ppaPayout = ppaAmount > 0 ? c.ppaPayout : 0;
+  const product = PRODUCTS[c.ppaProduct] ?? PRODUCTS.custom;
+  const growth = product.kind === 'growth';
+  const quoted = productPayout(ppaAmount, c);
+  const ppaPayout = ppaAmount > 0 && !growth ? Math.round(quoted ?? c.ppaPayout) : 0;
   const base = [
     { key: 'ss', amount: c.ss, afterDeath: ssAfterDeath, cola: true, tax: 'ss' },
     { key: 'pension', amount: c.pension, afterDeath: (c.pension * (c.pensionSurvivorPct ?? 0)) / 100, cola: !!c.pensionCola, tax: 'full' },
@@ -226,18 +247,19 @@ export function compare(clientIn = {}, marketIn = {}) {
   // A Private Pension bought with pre-tax money comes out of the pre-tax accounts.
   const restPretax = c.ppaPretax ? Math.max(0, pretaxDollars - ppaAmount) : Math.min(rest, pretaxDollars);
   const taxFor = (pretaxPct) => ({ filing: c.filing, state: c.state, stateTax: c.stateTax, government: ['federal', 'state', 'teacher'].includes(c.employer), military: c.employer === 'military', pretaxPct, rmdAge: rmdStartAge(c.birthYear) });
-  const exempt = !c.ppaPretax && ppaAmount > 0 ? exclusionPerMonth(ppaAmount, c.retireAge) : 0;
+  const exempt = !c.ppaPretax && ppaPayout > 0 ? exclusionPerMonth(ppaAmount, c.retireAge) : 0;
   const ppa = { key: 'ppa', amount: ppaPayout, afterDeath: c.ppaJoint ? ppaPayout : 0, cola: !!c.ppaCola, tax: 'full', exemptMonthly: exempt, exemptYears: exempt ? Math.round(ppaAmount / (exempt * 12)) : 0 };
   const survivor = { deathAge, survivorBillsPct: c.survivorBillsPct ?? 100 };
   const traditional = project({ ...survivor, sources: base, invest: c.invest, bills: c.bills, goal: c.goal, tax: taxFor(c.invest ? (pretaxDollars / c.invest) * 100 : 0) }, market);
   const blueprint = project(
-    { ...survivor, sources: [...base, ppa], invest: rest, bills: c.bills, goal: c.goal, tax: taxFor(rest ? (restPretax / rest) * 100 : 0) },
+    { ...survivor, sources: growth ? base : [...base, ppa], invest: rest, safe: growth && ppaAmount > 0 ? { balance: ppaAmount, capPct: product.capPct, pretax: !!c.ppaPretax } : null, bills: c.bills, goal: c.goal, tax: taxFor(rest ? (restPretax / rest) * 100 : 0) },
     market,
   );
   return {
     client: { ...c, ppaAmount, ppaPayout, ssOwn: own, ssSpouse: spouse, ssAfterDeath },
     ppaAmountCapped: ppaAmount < c.ppaAmount,
     payoutRatePct: ppaAmount > 0 ? (ppaPayout * 12 * 100) / ppaAmount : 0,
+    product: { key: c.ppaProduct in PRODUCTS ? c.ppaProduct : 'custom', ...product, inputs: productInputs(c), incomeBase: incomeBaseAtStart(ppaAmount, c), ledger: contractLedger(ppaAmount, c) },
     replacementPct: c.takeHome ? Math.round((c.goal / c.takeHome) * 100) : null,
     traditional,
     blueprint,
