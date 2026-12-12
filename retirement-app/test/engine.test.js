@@ -247,3 +247,19 @@ test('Medicare surcharge guard keeps conversion-year income under the IRMAA line
   for (const r of p.with.rows) if (r.conversion > 0 && r.age >= 63) assert.ok(r.incomeYearly <= IRMAA_2026[big.filing] + 1, `age ${r.age}: ${r.incomeYearly}`);
   assert.equal(p.with.irmaaYears, 0);
 });
+
+test('Roth bonus annuity: a new contract and bonus for each conversion year, tax unchanged', async () => {
+  const { BONUS_TERMS } = await import('../engine/products.js');
+  const c = { ...SAMPLE_CLIENT, ppaProduct: 'IS10' };
+  const m = { ...c.market, start: 2000 };
+  const plain = rothPlan(c, m, { bracket: 12 });
+  const b = rothPlan(c, m, { bracket: 12, bonus: 'ASB10' });
+  assert.equal(b.bonus.contracts.length, b.convYears.length);
+  assert.ok(Math.abs(b.taxNow - plain.taxNow) < 1, 'the bonus does not change the tax owed');
+  assert.ok(Math.abs(b.bonus.total - plain.with.converted * 0.17) < 1);
+  assert.equal(b.bonus.vestedBy(b.convYears[0].age), 0, 'nothing vested in year 1');
+  assert.ok(Math.abs(b.bonus.vestedBy(b.bonus.fullyVestedAge) - b.bonus.total) < 1);
+  assert.deepEqual(BONUS_TERMS.surrender, [9.1, 9, 8, 7, 6, 5, 4, 3, 2, 1]);
+  const e = rothPlan(c, m, { bracket: 12, bonus: 'ASB10E' });
+  assert.ok(Math.abs(e.bonus.total - plain.with.converted * 0.24) < 1);
+});

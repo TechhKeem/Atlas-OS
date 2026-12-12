@@ -109,6 +109,26 @@ export const PRODUCTS = {
   },
 };
 
+/**
+ * Bonus annuities for Roth conversions: each year's conversion buys a new Roth contract, so every
+ * conversion gets the first-year premium bonus. American Equity AssetShield BONUS 10 rate sheet,
+ * form 01RS1165-10B, rates effective 10.14.26, and its sales brochure and EBLR flyer.
+ */
+export const BONUS_PRODUCTS = {
+  ASB10: { name: 'AssetShield BONUS 10', short: '17% bonus', bonusPct: 17, feePct: 0, freePct: 10 },
+  ASB10E: { name: 'AssetShield BONUS 10 with EBLR', short: '24% bonus, 0.95% yearly fee', bonusPct: 24, feePct: 0.95, freePct: 12 },
+};
+export const BONUS_TERMS = {
+  years: 10,
+  surrender: [9.1, 9, 8, 7, 6, 5, 4, 3, 2, 1],
+  vestPct: [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100], // by contract year 1..11+
+  capPct: 6, // S&P 500 1-year point-to-point cap, used for the projection's yearly credits
+  feeYears: 10,
+  asOf: '10.14.26',
+  source: 'American Equity AssetShield BONUS 10 Rate Sheet, form 01RS1165-10B, rates effective 10.14.26; sales brochure and Enhanced Bonus & Liquidity Rider flyer',
+};
+export const bonusVestPct = (contractYear) => BONUS_TERMS.vestPct[Math.max(0, Math.min(10, contractYear - 1))];
+
 /** EstateShield 10 payout % by age when income starts (sales brochure 01SB1167-10). */
 export function es10PayoutPct(age, joint) {
   const single = age >= 80 ? 6 : age >= 70 ? 5.5 : age >= 60 ? 5 : age >= 50 ? 4.5 : null;
