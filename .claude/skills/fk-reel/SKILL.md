@@ -103,6 +103,10 @@ same shape (what we have / default edit / checklist / Hakeem's notes).
     `python video-editor/tools/recent_broll.py` (reads `video-editor/broll-usage.md`) and skip every key it lists; when
     the edit is finished, add the reel's row (date, title, project, clip keys) at the top of `broll-usage.md`. If the
     unused pool runs short, check Drive B Roll / Authority for new uploads first, then tell Hakeem instead of reusing.
+    **2026-12-13 (Hakeem: "keep the rule that you need to rotate the b-roll content"):** no exceptions, every format
+    (short-text, acronym, motivational, voiceover) counts. Gate every pick with
+    `python video-editor/tools/recent_broll.py --check <clip filenames>` (it normalises Drive names to keys; exit 1 = used)
+    and never hand-filter filenames yourself (a hand filter let two repeats through on 2026-12-13).
 14. **Cut tight (Hakeem, 2026-12-10, standard).** Every cut lands at most **0.2 s before the first word / after the last
     word** of a piece, measured on the audio (speech energy), not on whisper end times (they stretch). Pauses inside a line
     longer than 0.4 s are squeezed to 0.2 s each side. No prolonged dead space anywhere, including into the CTA.

@@ -34,10 +34,10 @@ REELS = {
     "boomers": dict(
         title="They Forgot to Tell Us About Retirement",
         cover="THEY FORGOT|TO TELL US ABOUT|*RETIREMENT*",
-        clip="1lfgF0A7-KH-Gd_O8SBj2JhlFHqw_pgjw__807b8277f7ef45319cfbb7f2ea847ddf.mp4",
-        key="807b8277",
-        shots=[(2.0, 7.0, 1.0, 0.5), (9.0, 15.0, 1.15, 0.4)],
-        cover_at=0.6, cover_shift=420,
+        clip="1jwdjILEV79k5mOUotIWIr_ZpcKTae9p6__IMG_2964_v18-31.mp4",  # Topgolf, cropped vertical from 18-31 s
+        key="IMG_2964",
+        shots=[(0.0, 5.5, 1.0, 0.5), (6.5, 12.0, 1.12, 0.4)],
+        cover_at=2.0, cover_shift=0,
         beats=[
             (0.0, 4.8, "Boomers told millennials|a good education and a *good job*|was enough"),
             (4.8, 11.0, "They forgot to mention|the *retirement planning* part.|So now we're figuring it out|ourselves. Step one: know what|your money pays you every month."),
@@ -47,15 +47,16 @@ REELS = {
     "help-everyone": dict(
         title="I Think I Can Help Everyone",
         cover="MY PROBLEM?|I THINK I CAN|HELP *EVERYONE*",
-        clip="1Cy4uMpOdzOAl_nWvlO_IufgdUqCSoZxM__a410c7cc3e8542ffb70436a3c55a283c.mov",
-        key="a410c7cc",
-        shots=[(0.0, 5.0, 1.0, 0.5), (5.0, 10.0, 1.15, 0.35)],
-        cover_at=8.5, cover_shift=420, cover_fill="smear",
+        clip="1RyW05bB8jRSwN0eFL0mScpSUy_j-N2hK__IMG_2913.MOV",  # selfie in a full conference room, headphones
+        key="IMG_2913",
+        speed=0.75,  # 7.4 s clip slowed so the text has time to be read
+        shots=[(0.0, 3.7, 1.0, 0.5), (3.7, 7.4, 1.1, 0.6)],
+        cover_at=2.0, cover_shift=0,
         beats=[
             (0.0, 4.4, "My problem is, I think I can help|*everyone* with their|retirement plan"),
-            (4.4, 10.0, "The barber. My cousin.|The guy next to me at this event.|Got a 401(k) and no plan|for what it pays *you*?|Yes, I'm talking to you."),
+            (4.4, 9.85, "The barber. My cousin.|Everybody in this room.|Got a 401(k) and no plan|for what it pays *you*?|Yes, I'm talking to you."),
         ],
-        text_y=1010, size=56,
+        text_y=470, size=56,
     ),
 }
 
@@ -69,14 +70,15 @@ def build(k):
     w = os.path.join(H, "work", k); os.makedirs(w, exist_ok=True)
     out = os.path.join(H, "out"); os.makedirs(out, exist_ok=True)
     src = os.path.join(RAW, R["clip"])
-    dur = sum(b - a for a, b, _, _ in R["shots"])
+    sp = R.get("speed", 1.0)
+    dur = round(sum(b - a for a, b, _, _ in R["shots"]) / sp, 3)
     # 1) picture: shots, light grade
     parts = []
     for i, (a, b, z, fy) in enumerate(R["shots"]):
         p = os.path.join(w, f"s{i}.mp4"); parts.append(p)
         zf = (f",scale=iw*{z}:ih*{z},crop=1080:1920:(iw-1080)/2:(ih-1920)*{fy}" if z > 1 else "")
         run(["ffmpeg", "-v", "error", "-y", "-ss", str(a), "-t", str(b - a), "-i", src, "-an", "-vf",
-             f"scale=1080:1920,setsar=1{zf},eq=contrast=1.04:saturation=1.06,fps=30", "-c:v", "libx264", "-crf", "16",
+             f"scale=1080:1920,setsar=1{zf},eq=contrast=1.04:saturation=1.06,setpts=PTS/{sp},fps=30", "-c:v", "libx264", "-crf", "16",
              "-pix_fmt", "yuv420p", p])
     lst = os.path.join(w, "list.txt")
     open(lst, "w").write("".join(f"file '{p}'\n" for p in parts))
@@ -89,7 +91,7 @@ def build(k):
         r = run(["node", os.path.join(H, "text.js"), p, str(R["text_y"]), str(R["size"]), txt], capture_output=True, text=True)
         boxes.append(json.loads(r.stdout))
     for b in boxes:
-        if b[0] < 40 or b[2] > 1040 or b[3] > 1220:
+        if b[0] < 40 or b[2] > 1040 or b[3] > 1220 or b[1] < 240:
             print("WARNING text box outside the safe area", b)
     # 3) music: soft piano bed, the only audio
     mus = os.path.join(w, "music.wav")
