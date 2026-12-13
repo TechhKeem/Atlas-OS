@@ -19,6 +19,7 @@ from his wording; extra instructions for one edit go on top.
 | E. Question + reply rule | (template, 2026-12-10) | same | Ref `refs/E-question-prompt.png` (3.2K comments on 1.8K likes): "From X to X / How are you right now? / \"Using GIFs only\"" |
 | F. Volume list | (template, 2026-12-10) | same | Ref `refs/F-volume-list.png` (14K saves, 9K shares): "<name> did <big number>. you saw <small number>." ×4–5, then a 2-line payoff |
 | G. Faith line | (template, 2026-12-10) | same | Ref `refs/G-faith-line.png`: "The same God who … will … too" + a short second line ("Just do your part.") |
+| H. Short reel + text | "Your 401(k) Isn't a Retirement Plan" (10 s, 2026-12-13) | `video-editor/projects/short-text-reels/build.py` | Ref Content Examples "Short Reel & Text" (`refs/H-short-reel-text.jpg`), high engagement: **more text on screen = more reading time = more views**. One candid clip of him doing something ordinary (wide, then a closer punch-in), 10-12 s. **Open with a controversial statement at frame 0, then give the value** (2 text beats, ~15-35 words in the value beat). Outfit 600 white sentence case in a charcoal box, one sage keyword, chest band (face clear, above the Reels UI). Soft music, no voice; B&W frame 0; cover via `tools/cover.py` |
 
 ## Which template
 
@@ -82,6 +83,10 @@ black-and-white first frame. Write the words for his audience (money, family, fa
 - [ ] Loops cleanly (the last frame cuts back to the first without a jump in music).
 
 ## Hakeem's notes (append new standing instructions here, dated)
+
+- **2026-12-13 (standard):** new template H "Short reel + text" (his Content Examples ref gets large engagement): more
+  text on screen gives people more time reading = more views; open with a controversial statement, then provide value.
+  Part of the rotation (non-series slot filler).
 
 - **2026-12-12 (standard):** acronym reels are a series: in the rotation they go every 3rd post so they line up in one
   column on his profile grid (fk-reel hard rule 16, `video-editor/reel-rotation.md`).

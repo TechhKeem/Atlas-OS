@@ -11,6 +11,7 @@ python video-editor/tools/recent_broll.py        # keys used in the last 25 reel
 
 | Date | Reel | Project | Clips |
 |---|---|---|---|
+| 2026-12-13 | Your 401(k) Isn't a Retirement Plan | short-text-reels | copy_813EE23A |
 | 2026-12-11 | Your Retirement Number Isn't a Guess | remakes-401k-number | - |
 | 2026-12-11 | Your 401(k) Just Changed | remakes-401k-number | - |
 | 2026-12-10 | Acronym - Purpose | acronym-reels | IMG_8829 IMG_2191 |

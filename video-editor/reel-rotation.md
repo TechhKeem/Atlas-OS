@@ -20,7 +20,7 @@ Finished Reels when over 3 MB).
 | 6 | Your Balance Is Not a Paycheck | Voiceover + b-roll + graphics, 61 s | `projects/bank-reels/paycheck/final.mp4` | Ready | |
 | 7 | Acronym - Power (Patience Outlasts What Everyone Rushes) | Series: acronym, 8 s | `projects/acronym-reels/out/power.mp4` | Ready | |
 | 8 | 3 Steps Before You Retire | Talking head + graphics, 44 s | `projects/bank-reels/steps/final.mp4` | Ready | |
-| 9 | (open slot) | non-series reel from the re-edit backlog |  | Open | |
+| 9 | Your 401(k) Isn't a Retirement Plan | Short reel + text (template H), 10 s | `projects/short-text-reels/out/401k-million.mp4` | Ready | |
 | 10 | Acronym - Belief (Bold Expectation Leads Into Extraordinary Futures) | Series: acronym, 8 s | `projects/acronym-reels/out/belief.mp4` | Ready | |
 | 11 | (open slot) | non-series reel from the re-edit backlog |  | Open | |
 | 12 | (open slot) | non-series reel from the re-edit backlog |  | Open | |
