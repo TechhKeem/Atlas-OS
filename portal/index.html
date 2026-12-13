@@ -222,7 +222,7 @@ td.n,th.n{text-align:right}
  <div class="row" style="margin-bottom:14px;justify-content:flex-end"><button class="btn pri" type="button" id="newIdea2">+ New idea</button></div>
  <div class="finder">
   <div><label for="cq" class="sr">Search posts</label><input type="search" id="cq" placeholder="Search posts: TSP, moms, FERS…"></div>
-  <div><label for="cplat" class="sr">Platform</label><select id="cplat"><option value="">All platforms</option><option>Instagram</option><option>TikTok</option><option>YouTube</option><option>Facebook</option><option>Threads</option><option>LinkedIn</option></select></div>
+  <div><label for="cplat" class="sr">Platform</label><select id="cplat"><option value="">All platforms</option><option>Instagram</option><option>TikTok</option><option>YouTube</option><option>Facebook</option><option>Threads</option><option>LinkedIn</option><option>Substack</option></select></div>
  </div>
  <div class="filters" role="group" aria-label="Filter">
   <button type="button" data-f="all" aria-pressed="true">All</button>
@@ -265,7 +265,7 @@ td.n,th.n{text-align:right}
  </div>
  <div class="finder">
   <div><label for="rq" class="sr">Search results</label><input type="search" id="rq" placeholder="Search posts and leads: TSP, Denise, LIFE…"></div>
-  <div><label for="rplat" class="sr">Platform</label><select id="rplat"><option value="">All platforms</option><option>Instagram</option><option>TikTok</option><option>YouTube</option><option>Facebook</option><option>Threads</option><option>LinkedIn</option></select></div>
+  <div><label for="rplat" class="sr">Platform</label><select id="rplat"><option value="">All platforms</option><option>Instagram</option><option>TikTok</option><option>YouTube</option><option>Facebook</option><option>Threads</option><option>LinkedIn</option><option>Substack</option></select></div>
  </div>
  <p class="mute small" id="rNarrow" hidden style="margin:-2px 0 12px"></p>
  <div class="card" id="track" hidden style="margin-bottom:16px"></div>
@@ -489,7 +489,7 @@ function openPiece(id){
  ${p.broll?`<p class="small" style="margin-top:8px"><b>B-roll used:</b> ${esc(p.broll)}</p>`:''}
  ${p.notes?`<p class="small mute" style="margin-top:8px">${esc(p.notes)}</p>`:''}
  ${p.slides&&p.slides.length?`<h3 style="margin-top:18px">Slides</h3><ol class="plan">${p.slides.map(x=>`<li><b>${esc(x.heading)}</b>${x.body?` · ${esc(x.body)}`:''}</li>`).join('')}</ol>`:''}
- ${p.threads?`<h3 style="margin-top:18px">Threads version</h3><p style="margin-top:6px">${esc(p.threads)}</p>`:''}
+ ${p.threads?`<h3 style="margin-top:18px">Threads version${/Substack/.test(p.plat||'')?' (also the Substack Note)':''}</h3><p style="margin-top:6px">${esc(p.threads)}</p>`:''}
  ${p.plan?`<h3 style="margin-top:18px">Edit plan</h3><ol class="plan">${p.plan.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}
  ${p.status==='ready'?'<p class="mute" style="margin-top:16px">Eddy finished this one. Connie gives it the next open slot in her 9:30 AM plan and it shows up here with its time.</p>':''}
  ${p.status==='making'?'<p class="mute" style="margin-top:16px">Eddy is making this one. It will appear in your approvals when it\'s ready.</p>':''}
@@ -686,7 +686,7 @@ function applyRunway(d){
  const ctaOf=p=>p.cta==='lead'?(p.audience==='moms'?'LIFE':'PLAN'):'';
  const week=d.pieces.map(p=>({id:p.id,kind:KIND[p.kind]||p.kind,title:p.title,style:p.style,day:p.day,time:p.time,plat:p.platforms.join(', '),caption:p.caption,ytTitle:p.youtubeTitle,threads:p.threads,slides:p.slides,
   status:p.status,link:p.watch,cta:ctaOf(p),hook:String(p.title||'').toUpperCase().slice(0,48),
-  notes:[p.counsel&&('Counsel: '+p.counsel),p.note,p.edits?`Edited ${p.edits} time${p.edits>1?'s':''}`:''].filter(Boolean).join(' · '),
+  notes:[p.counsel&&('Counsel: '+p.counsel),p.note,p.substack,p.edits?`Edited ${p.edits} time${p.edits>1?'s':''}`:''].filter(Boolean).join(' · '),
   rw:{canApprove:p.canApprove,canSkip:p.canSkip,canEdit:p.canEdit}}));
  const cap=t=>String(t||'').charAt(0).toUpperCase()+String(t||'').slice(1);
  const making=d.making.map(j=>({id:'m'+j.id,kind:j.kind==='carousel'?'Carousel':'Reel',title:cap(j.title),style:'Eddy',day:'In the works',time:j.started?'Started':'Next run',status:'making',notes:j.note||''}));
@@ -705,7 +705,9 @@ function applyRunway(d){
  const fb=document.querySelector('[data-f=scheduled]');if(fb)fb.textContent='Scheduled';
  const G=d.instagram||{};
  const igLine=G.configured?`<div class="conn"><span><b>Instagram${G.account?' @'+esc(G.account):''}</b><br><span class="mute small">${G.armed?'Comment PLAN / LIFE DMs are on':'DMs are off: comments are logged, nobody is messaged'}${G.lastStats?' · numbers updated '+esc(new Date(G.lastStats).toLocaleDateString([], {month:'short',day:'numeric'})):''}${G.webhook?'':' · checking comments every 3 minutes'}</span></span><span class="chip review"><span class="dot"></span>${G.armed?'On':'Dry run'}</span></div>`:'<div class="conn"><span><b>Instagram</b><br><span class="mute small">Not connected yet: no DMs and no automatic numbers. See the setup steps.</span></span><span class="chip"><span class="dot"></span>Off</span></div>';
- $('#conns').innerHTML=igLine+'<p class="small" style="margin-top:12px">Connie posts through Content360, to Instagram, Facebook, TikTok, YouTube Shorts, Threads and LinkedIn. Connect or reconnect accounts there.</p><div class="row" style="margin-top:10px">'+linkBtn(['Open Content360','https://app.content360.io'])+'</div>';
+ const SB=d.substack||{};
+ const sbLine=SB.configured?`<div class="conn"><span><b>Substack · ${esc(SB.publication||'')}</b><br><span class="mute small">The Monday roundup is scheduled there and emailed; the blog is posted there (no email); written posts become Notes</span></span><span class="chip review"><span class="dot"></span>On</span></div>`:'<div class="conn"><span><b>Substack</b><br><span class="mute small">Not connected: you get the roundup and blog to paste. Add SUBSTACK_SID in Render to connect it.</span></span><span class="chip"><span class="dot"></span>Off</span></div>';
+ $('#conns').innerHTML=igLine+sbLine+'<p class="small" style="margin-top:12px">Connie posts through Content360, to Instagram, Facebook, TikTok, YouTube Shorts, Threads and LinkedIn, and straight to Substack. Connect or reconnect the others in Content360.</p><div class="row" style="margin-top:10px">'+linkBtn(['Open Content360','https://app.content360.io'])+'</div>';
  renderAll();renderScripts();renderClips();renderResults();renderPrefs();
  if(location.hash==='#home'||!location.hash)route();
 }
