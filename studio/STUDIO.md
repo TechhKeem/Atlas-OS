@@ -86,8 +86,16 @@ video, or its video in one reel and only its audio in another, so the two look l
    | `overlay` | `fk-edit-overlay` |
    | `recruiting` | `fk-edit-talking-head` or `fk-edit-voiceover-broll` |
 
-   **Hakeem's daily mix (2026-12-11):** ten a day, every style he likes: voiceover over b-roll (three), 3 tips, myth vs
-   fact, talking head (two), overlay on the news, one motivational (posts at 9 PM) and one recruiting (posts at 10 PM).
+   **Hakeem's daily mix (2026-12-13, from his insights):** ten a day: talking head (three), overlay (two), 3 tips, myth vs
+   fact, voiceover over b-roll (one), one motivational (posts at 9 PM) and one recruiting (posts at 10 PM, not on
+   Instagram). What his numbers showed: his face talking beats b-roll on the same topic (talking heads 400 to 1,000+
+   views, b-roll voiceovers mostly under 400); "Your 401(k) Just Changed" (1,061) beat general advice; "Dad to Dad"
+   (1,848) beat every acronym reel (133).
+   - **Face first, every reel:** the first 2 seconds show Hakeem talking to camera (his own take, or a clip from his
+     library on the same topic), with the hook as the title. A b-roll or voiceover reel cuts to b-roll after that.
+   - **News reels** (`spec.news`, recording named "News …"): Connie sends him a 30 second script Tuesday and Thursday.
+     Cut it as a talking head the run it lands, before anything else; it posts first the next morning. Hook card names
+     what changed ("YOUR TSP JUST CHANGED"). If the recording isn't in the Voiceover Library yet, leave the job for a later run.
    - `three-tips`: a numbered list ("3 things federal employees forget about the TSP"), one glass card per tip.
    - `myth-vs-fact`: "MYTH" then "FACT" cards, one myth per reel.
    - `talking-head`: one of his on-camera takes, cut tight, as `fk-edit-talking-head`.
@@ -95,9 +103,10 @@ video, or its video in one reel and only its audio in another, so the two look l
      Never income promises. End card: "Follow" (not PLAN or LIFE).
    - `voiceover-broll`: take his voice from one of his talking-head recordings (cut the strongest lines on the topic)
      and lay it over B Roll / Authority footage. Don't show the talking head itself.
-   - `motivational`: Hakeem wants a fresher motivational style than plain quote cards (2026-12-11): a short story beat or a
-     punchy lesson in his voice over candid footage, tied to Guidance, Alignment or Protection. Plain quote reels drew few
-     views, so keep them rare. Music is part of this format.
+   - `motivational`: **parent to parent**, like "Dad to Dad" (1,848 views, 2026-12-13): a few short lines from one
+     parent to another ("I'm tired too, bro. But our little ones are counting on us. Keep showing up!") over candid
+     footage of Hakeem with family or everyday life, tied to Protection. Mom versions ("Mom to Mom") too. **No acronym
+     reels** (SECURE drew 133) and no plain quote cards. Music is part of this format.
    - `overlay`: his take with headlines, screenshots or logos over what he says. Current events that affect retirement
      count (like the "401(k) mess up" story), with the source's real headline. Reacting to someone else's viral video:
      only one he already reacted to in his library. Picking new viral videos for him to react to stays with him: send
