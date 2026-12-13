@@ -103,10 +103,14 @@ video, or its video in one reel and only its audio in another, so the two look l
      Never income promises. End card: "Follow" (not PLAN or LIFE).
    - `voiceover-broll`: take his voice from one of his talking-head recordings (cut the strongest lines on the topic)
      and lay it over B Roll / Authority footage. Don't show the talking head itself.
-   - `motivational`: **parent to parent**, like "Dad to Dad" (1,848 views, 2026-12-13): a few short lines from one
-     parent to another ("I'm tired too, bro. But our little ones are counting on us. Keep showing up!") over candid
-     footage of Hakeem with family or everyday life, tied to Protection. Mom versions ("Mom to Mom") too. **No acronym
-     reels** (SECURE drew 133) and no plain quote cards. Music is part of this format.
+   - `motivational`: **rotate through his top motivational posts' formats** (Hakeem, 2026-12-13: not just Dad to Dad).
+     Remake the formats behind his best performing motivational reels, a new script each time, and never the same
+     format twice in a row (check the last motivational reels' titles in your job). The list of top formats is in
+     `studio/motivational-formats.md`, best first; Connie adds to it from his insight screenshots. Known so far:
+     "Dad to Dad" (1,848 views): a few short lines from one parent to another ("I'm tired too, bro. But our little
+     ones are counting on us. Keep showing up!") over candid footage of him with family or everyday life, with
+     "Mom to Mom" versions too. **No acronym reels** (SECURE drew 133) and no plain quote cards. Music is part of
+     this format.
    - `overlay`: his take with headlines, screenshots or logos over what he says. Current events that affect retirement
      count (like the "401(k) mess up" story), with the source's real headline. Reacting to someone else's viral video:
      only one he already reacted to in his library. Picking new viral videos for him to react to stays with him: send
