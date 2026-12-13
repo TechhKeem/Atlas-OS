@@ -59,8 +59,19 @@ Supplement`). `spec.script` is what he was asked to say; `spec.postOn` is the da
   bold captions, glass number cards. Use his take, not the script's wording, for the captions.
 - CTA by topic, as below, unless `spec.cta` is `false` (then no CTA).
 - **Series** (`spec.series`, `spec.part`): the opening title card reads the series and part in big Outfit
-  (e.g. `THE TSP SERIES · PART 2`, with the hook under it), and the last 2 seconds before the CTA show
-  `PART 3 NEXT WEEK`. Hakeem says the part on camera too.
+  (e.g. `THE TSP SERIES · PART 2`, with the hook under it). Hakeem says the part on camera too.
+  - **The end is `spec.endCta`** ("Follow for part 3"), as a big Outfit 800 end card: `FOLLOW FOR PART 3`. No PLAN or
+    LIFE card at the end of a series episode (Hakeem, 2026-12-12).
+  - **The commercial break** (`spec.breakRecording`, `spec.breakLines`): Hakeem films two lines on their own
+    ("Oh, and by the way, if you're looking for options on moving your TSP, comment MOVE and I'll reach out to you
+    personally." then "Okay, back to it."),
+    uploaded as `spec.breakRecording`. Cut it in where the script's teaching pauses (after the second point) and make it
+    look like a commercial, clearly apart from the lesson: a quick transition in and out (a whip or a hard cut with a
+    short sound sting), a different look from the teaching part (his different setting, plus a sage and charcoal frame
+    or a different grade), a small `QUICK BREAK` tag in a corner, and the keyword from his line (`COMMENT MOVE` in the TSP Series) big
+    on screen in Outfit 800. Then cut straight back to the lesson. Keep it under 6 seconds.
+  - If the break clip isn't in Drive yet, make the episode without it and say so in `--notes`; never hold the
+    episode for it.
 - Title the reel `spec.title`. Report it with `done` like any reel.
 - Flagships don't count toward the 6 reels per run.
 
@@ -83,8 +94,16 @@ video, or its video in one reel and only its audio in another, so the two look l
    | `overlay` | `fk-edit-overlay` |
    | `recruiting` | `fk-edit-talking-head` or `fk-edit-voiceover-broll` |
 
-   **Hakeem's daily mix (2026-12-11):** ten a day, every style he likes: voiceover over b-roll (three), 3 tips, myth vs
-   fact, talking head (two), overlay on the news, one motivational (posts at 9 PM) and one recruiting (posts at 10 PM).
+   **Hakeem's daily mix (2026-12-13, from his insights):** ten a day: talking head (three), overlay (two), 3 tips, myth vs
+   fact, voiceover over b-roll (one), one motivational (posts at 9 PM) and one recruiting (posts at 10 PM, not on
+   Instagram). What his numbers showed: his face talking beats b-roll on the same topic (talking heads 400 to 1,000+
+   views, b-roll voiceovers mostly under 400); "Your 401(k) Just Changed" (1,061) beat general advice; "Dad to Dad"
+   (1,848) beat every acronym reel (133).
+   - **Face first, every reel:** the first 2 seconds show Hakeem talking to camera (his own take, or a clip from his
+     library on the same topic), with the hook as the title. A b-roll or voiceover reel cuts to b-roll after that.
+   - **News reels** (`spec.news`, recording named "News …"): Connie sends him a 30 second script Tuesday and Thursday.
+     Cut it as a talking head the run it lands, before anything else; it posts first the next morning. Hook card names
+     what changed ("YOUR TSP JUST CHANGED"). If the recording isn't in the Voiceover Library yet, leave the job for a later run.
    - `three-tips`: a numbered list ("3 things federal employees forget about the TSP"), one glass card per tip.
    - `myth-vs-fact`: "MYTH" then "FACT" cards, one myth per reel.
    - `talking-head`: one of his on-camera takes, cut tight, as `fk-edit-talking-head`.
@@ -92,9 +111,14 @@ video, or its video in one reel and only its audio in another, so the two look l
      Never income promises. End card: "Follow" (not PLAN or LIFE).
    - `voiceover-broll`: take his voice from one of his talking-head recordings (cut the strongest lines on the topic)
      and lay it over B Roll / Authority footage. Don't show the talking head itself.
-   - `motivational`: Hakeem wants a fresher motivational style than plain quote cards (2026-12-11): a short story beat or a
-     punchy lesson in his voice over candid footage, tied to Guidance, Alignment or Protection. Plain quote reels drew few
-     views, so keep them rare. Music is part of this format.
+   - `motivational`: **rotate through his top motivational posts' formats** (Hakeem, 2026-12-13: not just Dad to Dad).
+     Remake the formats behind his best performing motivational reels, a new script each time, and never the same
+     format twice in a row (check the last motivational reels' titles in your job). The list of top formats is in
+     `studio/motivational-formats.md`, best first; Connie adds to it from his insight screenshots. Known so far:
+     "Dad to Dad" (1,848 views): a few short lines from one parent to another ("I'm tired too, bro. But our little
+     ones are counting on us. Keep showing up!") over candid footage of him with family or everyday life, with
+     "Mom to Mom" versions too. **No acronym reels** (SECURE drew 133) and no plain quote cards. Music is part of
+     this format.
    - `overlay`: his take with headlines, screenshots or logos over what he says. Current events that affect retirement
      count (like the "401(k) mess up" story), with the source's real headline. Reacting to someone else's viral video:
      only one he already reacted to in his library. Picking new viral videos for him to react to stays with him: send
