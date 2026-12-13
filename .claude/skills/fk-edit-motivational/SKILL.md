@@ -84,6 +84,13 @@ black-and-white first frame. Write the words for his audience (money, family, fa
 
 ## Hakeem's notes (append new standing instructions here, dated)
 
+- **2026-12-13 (standard, template H text voice):** the text must be **personal, so a viewer says "yes, that's me"**, with
+  **a little humour alongside the value and an underlying message**, and **personality**; that is what gets a client's
+  attention. His examples: "Boomers told millennials that getting a good education and a good job was enough. They forgot
+  to tell us about the retirement planning." / "My problem is, I think I can help everyone with their retirement plan."
+  Shapes that fit: "My toxic trait is...", "My problem is...", "Boomers told millennials...", "Me at 25 vs me at 35",
+  then a punchline that carries one real lesson. Not textbook tips, not "Unpopular opinion:" + a lecture.
+
 - **2026-12-13 (standard):** new template H "Short reel + text" (his Content Examples ref gets large engagement): more
   text on screen gives people more time reading = more views; open with a controversial statement, then provide value.
   Part of the rotation (non-series slot filler).

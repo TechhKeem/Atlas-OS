@@ -21,6 +21,7 @@ ap.add_argument("--at", type=float, default=0.0, help="seconds into the video fo
 ap.add_argument("--size", type=int, default=90)
 ap.add_argument("--top", type=int, default=245, help="top edge of the title box")
 ap.add_argument("--shift", type=int, default=0, help="move the shot down by N px (mirrored fill on top)")
+ap.add_argument("--fill", choices=["mirror", "smear"], default="mirror", help="how to fill the top when shifting: mirror the backdrop, or smear the top rows (use when his head is near the top)")
 ap.add_argument("--zoom", type=float, default=1.0, help=">1 crops in")
 ap.add_argument("--x", type=float, default=0.5, help="horizontal focus 0-1 when zooming")
 a = ap.parse_args()
@@ -37,7 +38,9 @@ grade = "format=gray,eq=contrast=1.1:brightness=0.01"
 base = os.path.join(tmp, "bg.png")
 fc = f"[0]{tm}scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,{crop}{grade}"
 if a.shift > 0:
-    fc += f",split[a][b];[b]crop=1080:{a.shift}:0:0,vflip,boxblur=8[t];[a]crop=1080:{1920 - a.shift}:0:0[m];[t][m]vstack,setsar=1"
+    top = (f"crop=1080:{a.shift}:0:0,vflip,boxblur=8" if a.fill == "mirror" else
+           f"crop=1080:12:0:0,scale=1080:{a.shift},boxblur=20")
+    fc += f",split[a][b];[b]{top}[t];[a]crop=1080:{1920 - a.shift}:0:0[m];[t][m]vstack,setsar=1"
 subprocess.run(["ffmpeg", "-v", "error", "-y"] + (["-ss", str(a.at)] if a.at else []) + ["-i", a.src, "-frames:v", "1",
                "-filter_complex", fc, base], check=True)
 

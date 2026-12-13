@@ -2,7 +2,9 @@
 """Template H: "Short reel + text" (Hakeem, 2026-12-13; ref Content Examples "Short Reel & Text").
 
 One candid clip of Hakeem doing something ordinary (wide shot, then a closer punch-in), 10-12 s, with a lot of text on
-screen so viewers stay to read: a controversial opener at frame 0, then the value beat. Soft music, no voice.
+screen so viewers stay to read: a controversial opener at frame 0, then the value beat.
+Voice (Hakeem, 2026-12-13): personal, so a viewer thinks "yes, that's me"; a little humour with the value and an
+underlying message; personality ("My toxic trait is...", "My problem is...", "Boomers told millennials..."). Soft music, no voice.
 Brand: Outfit 600 white sentence case in a charcoal box, one sage keyword, text in the chest band (face clear, above
 the bottom 700 px Reels UI). Frame 0 black-and-white (bw_open.py), cover via tools/cover.py.
 
@@ -24,10 +26,36 @@ REELS = {
         shots=[(0.0, 5.0, 1.0, 0.5), (6.0, 11.0, 1.18, 0.38)],
         cover_at=1.0,
         beats=[
-            (0.0, 4.6, "Unpopular opinion:|a *$1 million* 401(k) doesn't|mean you can retire"),
-            (4.6, 10.0, "Retirement isn't a balance.|It's a *paycheck*.|Know what your money pays you|every month, after taxes,|for as long as you live."),
+            (0.0, 4.6, "My toxic trait is thinking|a *$1 million* 401(k)|means I'm set for life"),
+            (4.6, 10.0, "Then I asked what it pays me|every month.|Plot twist: a balance|isn't a *paycheck*.|Know your monthly number."),
         ],
         text_y=1010, size=58,
+    ),
+    "boomers": dict(
+        title="They Forgot to Tell Us About Retirement",
+        cover="THEY FORGOT|TO TELL US ABOUT|*RETIREMENT*",
+        clip="1lfgF0A7-KH-Gd_O8SBj2JhlFHqw_pgjw__807b8277f7ef45319cfbb7f2ea847ddf.mp4",
+        key="807b8277",
+        shots=[(2.0, 7.0, 1.0, 0.5), (9.0, 15.0, 1.15, 0.4)],
+        cover_at=0.6, cover_shift=420,
+        beats=[
+            (0.0, 4.8, "Boomers told millennials|a good education and a *good job*|was enough"),
+            (4.8, 11.0, "They forgot to mention|the *retirement planning* part.|So now we're figuring it out|ourselves. Step one: know what|your money pays you every month."),
+        ],
+        text_y=1010, size=56,
+    ),
+    "help-everyone": dict(
+        title="I Think I Can Help Everyone",
+        cover="MY PROBLEM?|I THINK I CAN|HELP *EVERYONE*",
+        clip="1Cy4uMpOdzOAl_nWvlO_IufgdUqCSoZxM__a410c7cc3e8542ffb70436a3c55a283c.mov",
+        key="a410c7cc",
+        shots=[(0.0, 5.0, 1.0, 0.5), (5.0, 10.0, 1.15, 0.35)],
+        cover_at=8.5, cover_shift=420, cover_fill="smear",
+        beats=[
+            (0.0, 4.4, "My problem is, I think I can help|*everyone* with their|retirement plan"),
+            (4.4, 10.0, "The barber. My cousin.|The guy next to me at this event.|Got a 401(k) and no plan|for what it pays *you*?|Yes, I'm talking to you."),
+        ],
+        text_y=1010, size=56,
     ),
 }
 
@@ -83,7 +111,8 @@ def build(k):
     run(["ffmpeg", "-v", "error", "-y", "-i", final, "-vf", "scale=720:-2", "-c:v", "libx264", "-crf", "23",
          "-c:a", "copy", os.path.join(out, f"{k}_phone.mp4")])
     cov = os.path.join(VE, "projects", "covers", f"{R['title']} - cover.jpg")
-    run([sys.executable, os.path.join(VE, "tools", "cover.py"), src, cov, R["cover"], "--at", str(R["cover_at"])])
+    run([sys.executable, os.path.join(VE, "tools", "cover.py"), src, cov, R["cover"], "--at", str(R["cover_at"]),
+         "--shift", str(R.get("cover_shift", 0)), "--fill", R.get("cover_fill", "mirror")])
     print("DONE", k, final, round(dur, 2), "s; cover", cov)
 
 
