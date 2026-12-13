@@ -1,4 +1,4 @@
-# FK Studio portal: put it live (about 10 minutes, once)
+# Connie's Studio: put it live (about 10 minutes, once)
 
 > **Use runway.financekeem.com/studio instead** for approving content: that version drives Connie and Eddy (see `../README.md`).
 > This Apps Script version only shows the sheet (Reel Rotation, Published, voiceovers, footage); what you do in it is
@@ -22,7 +22,7 @@ It **writes** only to three tabs of its own, created the first time you use them
    [`../index.html`](../index.html) (the whole file).
 4. Click **Save** (the disk icon).
 5. Click **Deploy → New deployment**. Gear icon → **Web app**.
-   - Description: `FK Studio`
+   - Description: `Connie's Studio`
    - Execute as: **Me**
    - Who has access: **Only myself**
 6. Click **Deploy**, then **Authorize access**, pick your info@ account. Google warns the app isn't verified because you

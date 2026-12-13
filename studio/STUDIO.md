@@ -34,7 +34,7 @@ Everything else is the rotation. A job with `spec.fromIdea` is an idea Hakeem ad
 wants it to say. Make it like any other job in its normal order.
 
 **Files he attached (`spec.refs`).** Any job, right now or rotation, reel or carousel, can carry `spec.refs`: files
-Hakeem attached to the idea in FK Studio, each `{ name, mime, url, drive }`. They show exactly what he means, so open every
+Hakeem attached to the idea in Connie's Studio, each `{ name, mime, url, drive }`. They show exactly what he means, so open every
 one before planning the piece: download `url` (a public Content360 CDN link, no login), look at the images, and watch or
 transcribe the clips. Use them the way the note says: a screenshot or chart usually goes on screen as a proof insert in a
 glass card, a clip of someone else's video is the overlay to react to, a photo of him is b-roll. If the note doesn't say,

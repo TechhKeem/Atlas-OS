@@ -1,4 +1,4 @@
-# FK Studio portal
+# Connie's Studio
 
 Hakeem's content portal: approvals, scripts to record, results, preferences. One page, `index.html`, that runs in
 three places and works out which one it is in:

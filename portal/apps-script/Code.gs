@@ -1,5 +1,5 @@
 /**
- * FK Studio portal: the server side, as a Google Apps Script web app.
+ * Connie's Studio: the server side, as a Google Apps Script web app.
  *
  * Reads Connie and Eddy's working sheet (the "B-Roll Index" spreadsheet) and never changes its tabs.
  * Writes only to three tabs of its own, created on first use:
@@ -20,7 +20,7 @@ const OWN_TABS = {
 
 function doGet() {
   return HtmlService.createHtmlOutputFromFile('Index')
-    .setTitle('FK Studio')
+    .setTitle("Connie's Studio")
     .addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
 
