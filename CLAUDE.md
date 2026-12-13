@@ -32,6 +32,9 @@ As the last step of every finished edit:
 - Upload `edit/final.mp4` to **Finished Reels** as `<Title>.mp4`. The Drive
   connector only uploads files up to ~3 MB per call, so for larger videos tell
   Hakeem to drop the file there himself and say so in one line.
+- Make the reel's **cover art** (`video-editor/tools/cover.py`: black-and-white frame, big bold brand title ~90 px,
+  standard since 2026-12-13, see fk-reel hard rule 17) and upload it to **Finished Reels** as `<Title> - cover.jpg`
+  (small enough for the connector); send it to Hakeem with the video.
 - Upload the transcript JSON the edit used (`edit/transcripts/<name>.json`) to
   **Transcripts** as `<Title>.transcript.json`, content type `application/json`,
   no conversion to a Google Doc.

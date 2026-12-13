@@ -88,6 +88,14 @@ same shape (what we have / default edit / checklist / Hakeem's notes).
     "Tracy Morgan Secret to NEVER LOSING HIS $200,000,000", "They Mad for What?", "YOU SCARED?"). One CAPS phrase max.
     Acronym / quote / bold-line reels count when their text is fully on screen at frame 0 (no separate box).
 
+17. **Cover art for every reel (Hakeem, 2026-12-13, standard).** Every finished reel ships with a cover image for
+    Instagram's "Add from camera roll": `python video-editor/tools/cover.py <final.mp4 or source clip> <out.jpg>
+    "LINE ONE|*KEYWORD* LINE" --at <s> [--shift px]`. Look = the 4% Rule cover (`video-editor/projects/covers/`):
+    1080x1920, one strong frame of him (facing camera, from the original clip, not a screenshot) in **black and white**;
+    title in a charcoal `#20252D` rounded box, **white Outfit 800 caps ~90 px (never under 80)**, one keyword in sage
+    `#8FD6AE`, box ~2/3 of the width, top at y ~245 (inside the 3:4 grid crop). Long titles wrap to 3-4 short lines, never
+    shrink; if the box reaches his head, `--shift` the shot down. Face always clear. Same title as the reel. Deliver it with
+    the video: Finished Reels as `<Title> - cover.jpg`, send it to Hakeem, keep a copy in `video-editor/projects/covers/`.
 16. **Series reels every 3rd post (Hakeem, 2026-12-12, standard).** Reels in a series (acronyms, any recurring
     numbered series) go at every 3rd slot of the posting rotation (#1, 4, 7, ...) so they line up in one column of his
     3-wide profile grid; non-series reels fill the two slots between. Rules + layout: `video-editor/reel-rotation.md`.
