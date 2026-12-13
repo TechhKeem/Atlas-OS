@@ -74,7 +74,10 @@ same shape (what we have / default edit / checklist / Hakeem's notes).
 
 11. **Opening title at frame 0 (Hakeem, 2026-12-08; bold since 2026-12-10).** **2026-12-10 standard: the title is BOLD
     brand type so it pops off the black-and-white cover: charcoal `#20252D` rounded box, white Outfit 800, one keyword in sage
-    `#8FD6AE` (mark it `*word*` in the title_card.py text); it stays in colour while the footage is grey.** Earlier look: Every post shows a title text box from the very first frame
+    `#8FD6AE` (mark it `*word*` in the title_card.py text); it stays in colour while the footage is grey.** **2026-12-13 standard (Hakeem: "I like the size of this title, it stands out and is easy to read"): title text
+    ~90 px Outfit 800 (never under 80 px), box ~2/3 of the frame width, like the 4% Rule cover
+    (`video-editor/projects/covers/`). Long titles wrap to 3-4 short lines instead of shrinking; if that reaches his
+    face, move the shot down, not the text size. Same for reel cover images.** Earlier look: Every post shows a title text box from the very first frame
     (on screen by 0.1 s, no fade, slide or blur entrance), so a scroller reads it before deciding to swipe. Look = his
     manual posts: **solid black box, square corners, white Outfit 300, title case, 1–2 lines, centred at chest height
     just under his chin** (box centre ~y 1330), inside the 3:4 profile-grid crop (y 240–1680) so it also shows on his
