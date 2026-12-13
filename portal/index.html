@@ -349,7 +349,7 @@ const store={get(k,d){try{const v=localStorage.getItem('fkstudio.'+k);return v?J
 
 const STATUS={review:'Waiting on you',making:'Being made',scheduled:'Approved',posted:'Posted',changes:'Changes requested',rejected:'Rejected',idea:'Idea',attention:'Needs a look',ready:'Finished'};
 const LIVE=!!(window.google&&google.script&&google.script.run);
-// Opened at runway.financekeem.com/studio: the real thing. Every button is the same code as his
+// Opened at connie.financekeem.com/studio: the real thing. Every button is the same code as his
 // Telegram buttons (Runway src/portal.js), so Telegram, Stacy and this page always agree.
 const RW=!LIVE&&/^\/studio\/?$/.test(location.pathname);
 const REAL=LIVE||RW;
