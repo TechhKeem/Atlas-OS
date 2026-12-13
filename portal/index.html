@@ -25,7 +25,14 @@ p{margin:0}
 .mark{font-weight:300;letter-spacing:.04em;font-size:15px;white-space:nowrap}.mark b{font-weight:700;color:var(--sage)}
 header{background:var(--char);color:#fff;padding:14px max(16px,4vw) 26px}
 header .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
-header .who{width:36px;height:36px;border-radius:50%;background:var(--sage);color:var(--char);display:grid;place-items:center;font-weight:700}
+header .who{width:36px;height:36px;border-radius:50%;background:var(--sage);color:var(--char);display:grid;place-items:center;font-weight:700;border:0;padding:0;font-size:16px}
+header .me{position:relative}
+.whoMenu{position:absolute;right:0;top:44px;z-index:60;min-width:200px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.25);padding:6px}
+.whoMenu[hidden]{display:none}
+.whoName{color:var(--ink)!important;margin-top:0!important;padding:10px 12px 8px;font-weight:600;border-bottom:1px solid var(--line);margin-bottom:4px}.whoName span{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.whoMenu a,.whoMenu button{display:block;width:100%;text-align:left;padding:10px 12px;border:0;background:none;border-radius:10px;text-decoration:none;color:inherit;font-size:15px}
+.whoMenu a:hover,.whoMenu button:hover,.whoMenu a:focus-visible,.whoMenu button:focus-visible{background:var(--soft)}
+#whoOut{color:#c0392b}:root[data-theme=dark] #whoOut{color:#ff8a7a}
 header p{color:var(--plat);margin-top:6px}
 main{max-width:1100px;margin:0 auto;padding:0 max(16px,4vw)}
 section.view{display:none;padding-block:20px 40px}section.view.on{display:block}
@@ -170,7 +177,12 @@ td.n,th.n{text-align:right}
 </head>
 <body>
 <header>
- <div class="top"><span class="mark"><b>FK</b> MANAGEMENT · Connie's Studio</span><span class="who" aria-label="Hakeem">H</span></div>
+ <div class="top"><span class="mark"><b>FK</b> MANAGEMENT · Connie's Studio</span><div class="me"><button type="button" class="who" id="whoBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="whoMenu" aria-label="Hakeem: account menu">H</button>
+  <div class="whoMenu" id="whoMenu" role="menu" hidden>
+   <p class="whoName">Hakeem<span>Connie's Studio</span></p>
+   <a role="menuitem" href="#account" id="whoSettings">Settings</a>
+   <button type="button" role="menuitem" id="whoOut">Log out</button>
+  </div></div></div>
  <h1 id="hTitle">Good afternoon, Hakeem</h1>
  <p id="hSub">3 pieces are waiting for your approval.</p>
  <p id="src" style="font-size:13px;margin-top:12px;color:#C1C4C8"></p>
@@ -774,6 +786,20 @@ renderAll();renderScripts();renderClips();renderResults();renderPrefs();route();
 if(RW)reloadRW().then(route);
 if(LIVE)call('getData').then(applyLive).catch(e=>{$('#src').textContent='Could not load your sheet: '+(e&&e.message||e)});
 }
+
+// The H in the header: a small account menu with Log out.
+(()=>{const b=document.getElementById('whoBtn'),m=document.getElementById('whoMenu');if(!b)return;
+ const close=()=>{m.hidden=true;b.setAttribute('aria-expanded','false')};
+ b.addEventListener('click',e=>{e.stopPropagation();const open=m.hidden;m.hidden=!open;b.setAttribute('aria-expanded',String(open));if(open)m.querySelector('a,button').focus()});
+ document.addEventListener('click',e=>{if(!m.contains(e.target))close()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){close();b.focus()}});
+ document.getElementById('whoSettings').addEventListener('click',close);
+ document.getElementById('whoOut').addEventListener('click',async()=>{
+  if(!RW){close();toast('Log out works in the live studio.');return}
+  try{await fetch('/auth/logout',{method:'POST',credentials:'same-origin'})}catch(e){}
+  location.href='/';
+ });
+})();
 </script>
 </body>
 </html>
