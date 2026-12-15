@@ -6,8 +6,9 @@
 //   node studio/studio.mjs jobs                        take the waiting jobs -> studio/work/jobs.json
 //   node studio/studio.mjs upload <file>...            upload files to Content360 media, print {id,url}
 //   node studio/studio.mjs done <jobId> --files a.mp4[,b.png] [--title T] [--transcript words.json|txt]
-//                                       [--template T] [--notes N] [--duration S]
-//                                       upload the files and hand the finished job back to Connie
+//                                       [--template T] [--notes N] [--duration S] [--skip-cover-check "<why>"]
+//                                       upload the files and hand the finished job back to Connie; a reel whose
+//                                       first frame is not the black-and-white title cover is refused
 //   node studio/studio.mjs fail <jobId> "<why>"        tell Connie a job could not be made
 //
 // Mailbox format (matches Runway's src/studio-mailbox.js):
@@ -19,6 +20,7 @@
 // locally, set CONTENT360_API_KEY. Run with NODE_USE_ENV_PROXY=1 behind a proxy.
 
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { spawnSync } from 'node:child_process';
 import { basename, extname, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -92,6 +94,32 @@ function flags(argv) {
   return out;
 }
 
+// The cover check (Hakeem, 2026-12-15). Instagram and Facebook show a reel's first frame as its cover on his grid, so
+// frame 0 must be the black-and-white title cover: footage grey, title in its box (tools/title_card.py, or
+// tools/bw_open.py when the title is baked into the render). Returns null when frame 0 passes, or why it fails.
+export function coverProblem(file, { ffmpeg = 'ffmpeg' } = {}) {
+  const W = 108, H = 192;
+  const r = spawnSync(ffmpeg, ['-v', 'error', '-i', file, '-vf', `select=eq(n\\,0),scale=${W}:${H}`, '-frames:v', '1',
+    '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], { maxBuffer: 1 << 24 });
+  if (r.error || r.status !== 0 || !r.stdout || r.stdout.length < W * H * 3) {
+    return `could not read the first frame (${r.error?.message || String(r.stderr || '').trim() || 'ffmpeg failed'})`;
+  }
+  let coloured = 0;
+  for (let i = 0; i < W * H * 3; i += 3) {
+    const R = r.stdout[i] / 255, G = r.stdout[i + 1] / 255, B = r.stdout[i + 2] / 255;
+    const mx = Math.max(R, G, B), mn = Math.min(R, G, B), d = mx - mn;
+    if (mx < 0.22 || d / mx < 0.25) continue;                 // grey, white, black or the charcoal box: fine
+    let h = mx === R ? ((G - B) / d) % 6 : mx === G ? (B - R) / d + 2 : (R - G) / d + 4;
+    h = (h * 60 + 360) % 360;
+    if (h >= 125 && h <= 175) continue;                        // the sage keyword keeps its colour
+    coloured++;
+  }
+  const share = coloured / (W * H);
+  return share > 0.03
+    ? `the first frame is in colour (${Math.round(share * 100)}% coloured pixels), so the grid would show no black-and-white title cover`
+    : null;
+}
+
 async function transcriptText(path) {
   if (!path) return '';
   const raw = await readFile(path, 'utf8');
@@ -126,11 +154,21 @@ try {
   } else if (cmd === 'done') {
     const [id, ...more] = rest; const f = flags(more);
     if (!id || !f.files) throw new Error('Usage: done <jobId> --files a.mp4[,b.png] [--title ...]');
+    const files = f.files.split(',').map((s) => s.trim()).filter(Boolean);
+    let notes = f.notes || '';
+    for (const file of files.filter((x) => ['.mp4', '.mov'].includes(extname(x).toLowerCase()))) {
+      const why = coverProblem(file);
+      if (!why) continue;
+      if (f['skip-cover-check']) { notes = `No B&W title cover: ${f['skip-cover-check']}. ${notes}`; continue; }
+      throw new Error(`Not handed back: ${basename(file)}: ${why}. Every reel opens on the black-and-white title cover at `
+        + 'frame 0: run video-editor/tools/title_card.py (or tools/bw_open.py if the title is baked in) and report again. '
+        + 'Only if this reel truly cannot have one, pass --skip-cover-check "<why>" so Hakeem sees the reason.');
+    }
     const media = [];
-    for (const file of f.files.split(',').map((s) => s.trim()).filter(Boolean)) media.push(await upload(file));
+    for (const file of files) media.push(await upload(file));
     await leaveDone({
       id, title: f.title || '', transcript: (await transcriptText(f.transcript)).slice(0, 6000), template: f.template || null,
-      notes: (f.notes || '').slice(0, 1000), durationSec: f.duration ? Number(f.duration) : null,
+      notes: notes.slice(0, 1000), durationSec: f.duration ? Number(f.duration) : null,
     }, media.map((m) => m.id));
     console.log(`Done: ${id} (${media.length} file${media.length === 1 ? '' : 's'}) handed to Connie.`);
   } else if (cmd === 'fail') {

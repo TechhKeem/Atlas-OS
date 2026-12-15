@@ -1,0 +1,14 @@
+{
+  "title": "When My Client Closes",
+  "format": "motivational, bold lines (no voice, on-screen text only)",
+  "duration_s": 12.0,
+  "on_screen_text": [
+    {"start": 0.15, "end": 2.4, "text": "When my client closes a new deal"},
+    {"start": 2.4, "end": 4.8, "text": "I celebrate like it's mine."},
+    {"start": 4.8, "end": 7.2, "text": "Because it's never just a deal."},
+    {"start": 7.2, "end": 9.6, "text": "It's a family's future."},
+    {"start": 9.6, "end": 12.0, "text": "That feeling never gets old."}
+  ],
+  "text": "When my client closes a new deal, I celebrate like it's mine. Because it's never just a deal. It's a family's future. That feeling never gets old.",
+  "suggested_pinned_comment": "Follow for the money version of this."
+}

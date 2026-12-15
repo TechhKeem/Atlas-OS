@@ -1,0 +1,705 @@
+{
+"text": "If something happened to you tomorrow, would your kids be okay financially? Most moms protect everything except one, the person the family depends on. See, most moms protect everything except for one, the person the family depends on. Group coverage through your work. Group coverage through work is a start. But it usually stays with the job, not with you. Group coverage through work is a start, but it usually stays with the job and not with you. Life insurance isn't for you. It's for the people you love. Life insurance isn't for you. It's for the people you love. The best time to protect your family is while you're young and healthy. The best time to protect your family is while you're young and healthy. Peace of mind isn't a luxury when you have little ones counting on you.",
+"words": [
+{
+"text": "If",
+"start": 1.07,
+"end": 1.59
+},
+{
+"text": "something",
+"start": 1.59,
+"end": 1.95
+},
+{
+"text": "happened",
+"start": 1.95,
+"end": 2.23
+},
+{
+"text": "to",
+"start": 2.23,
+"end": 2.45
+},
+{
+"text": "you",
+"start": 2.45,
+"end": 2.67
+},
+{
+"text": "tomorrow,",
+"start": 2.67,
+"end": 3.15
+},
+{
+"text": "would",
+"start": 3.63,
+"end": 3.73
+},
+{
+"text": "your",
+"start": 3.73,
+"end": 3.85
+},
+{
+"text": "kids",
+"start": 3.85,
+"end": 4.07
+},
+{
+"text": "be",
+"start": 4.07,
+"end": 4.29
+},
+{
+"text": "okay",
+"start": 4.29,
+"end": 4.55
+},
+{
+"text": "financially?",
+"start": 4.55,
+"end": 5.13
+},
+{
+"text": "Most",
+"start": 11.87,
+"end": 12.23
+},
+{
+"text": "moms",
+"start": 12.23,
+"end": 12.95
+},
+{
+"text": "protect",
+"start": 12.95,
+"end": 13.45
+},
+{
+"text": "everything",
+"start": 13.45,
+"end": 14.11
+},
+{
+"text": "except",
+"start": 14.11,
+"end": 14.55
+},
+{
+"text": "one,",
+"start": 14.55,
+"end": 14.97
+},
+{
+"text": "the",
+"start": 15.67,
+"end": 15.89
+},
+{
+"text": "person",
+"start": 15.89,
+"end": 16.25
+},
+{
+"text": "the",
+"start": 16.25,
+"end": 16.49
+},
+{
+"text": "family",
+"start": 16.49,
+"end": 16.81
+},
+{
+"text": "depends",
+"start": 16.81,
+"end": 17.21
+},
+{
+"text": "on.",
+"start": 17.21,
+"end": 17.95
+},
+{
+"text": "See,",
+"start": 18.71,
+"end": 18.87
+},
+{
+"text": "most",
+"start": 19.03,
+"end": 19.11
+},
+{
+"text": "moms",
+"start": 19.11,
+"end": 19.49
+},
+{
+"text": "protect",
+"start": 19.49,
+"end": 19.97
+},
+{
+"text": "everything",
+"start": 19.97,
+"end": 20.63
+},
+{
+"text": "except",
+"start": 20.63,
+"end": 21.07
+},
+{
+"text": "for",
+"start": 21.07,
+"end": 21.31
+},
+{
+"text": "one,",
+"start": 21.31,
+"end": 21.57
+},
+{
+"text": "the",
+"start": 22.13,
+"end": 22.43
+},
+{
+"text": "person",
+"start": 22.43,
+"end": 22.79
+},
+{
+"text": "the",
+"start": 22.79,
+"end": 23.13
+},
+{
+"text": "family",
+"start": 23.13,
+"end": 23.43
+},
+{
+"text": "depends",
+"start": 23.43,
+"end": 23.91
+},
+{
+"text": "on.",
+"start": 23.91,
+"end": 24.55
+},
+{
+"text": "Group",
+"start": 26.77,
+"end": 26.89
+},
+{
+"text": "coverage",
+"start": 26.89,
+"end": 27.27
+},
+{
+"text": "through",
+"start": 27.27,
+"end": 27.65
+},
+{
+"text": "your",
+"start": 27.65,
+"end": 27.79
+},
+{
+"text": "work.",
+"start": 27.79,
+"end": 28.19
+},
+{
+"text": "Group",
+"start": 28.93,
+"end": 29.25
+},
+{
+"text": "coverage",
+"start": 29.25,
+"end": 29.55
+},
+{
+"text": "through",
+"start": 29.55,
+"end": 29.77
+},
+{
+"text": "work",
+"start": 29.77,
+"end": 29.99
+},
+{
+"text": "is",
+"start": 29.99,
+"end": 30.13
+},
+{
+"text": "a",
+"start": 30.13,
+"end": 30.25
+},
+{
+"text": "start.",
+"start": 30.25,
+"end": 30.63
+},
+{
+"text": "But",
+"start": 30.63,
+"end": 31.29
+},
+{
+"text": "it",
+"start": 31.29,
+"end": 31.43
+},
+{
+"text": "usually",
+"start": 31.43,
+"end": 31.81
+},
+{
+"text": "stays",
+"start": 31.81,
+"end": 32.19
+},
+{
+"text": "with",
+"start": 32.19,
+"end": 32.39
+},
+{
+"text": "the",
+"start": 32.39,
+"end": 32.59
+},
+{
+"text": "job,",
+"start": 32.59,
+"end": 32.93
+},
+{
+"text": "not",
+"start": 33.15,
+"end": 33.53
+},
+{
+"text": "with",
+"start": 33.53,
+"end": 33.83
+},
+{
+"text": "you.",
+"start": 33.83,
+"end": 34.15
+},
+{
+"text": "Group",
+"start": 35.55,
+"end": 35.93
+},
+{
+"text": "coverage",
+"start": 35.93,
+"end": 36.25
+},
+{
+"text": "through",
+"start": 36.25,
+"end": 36.51
+},
+{
+"text": "work",
+"start": 36.51,
+"end": 36.77
+},
+{
+"text": "is",
+"start": 36.77,
+"end": 37.01
+},
+{
+"text": "a",
+"start": 37.01,
+"end": 37.17
+},
+{
+"text": "start,",
+"start": 37.17,
+"end": 37.43
+},
+{
+"text": "but",
+"start": 37.59,
+"end": 37.85
+},
+{
+"text": "it",
+"start": 37.85,
+"end": 38.05
+},
+{
+"text": "usually",
+"start": 38.05,
+"end": 38.41
+},
+{
+"text": "stays",
+"start": 38.41,
+"end": 38.87
+},
+{
+"text": "with",
+"start": 38.87,
+"end": 39.07
+},
+{
+"text": "the",
+"start": 39.07,
+"end": 39.31
+},
+{
+"text": "job",
+"start": 39.31,
+"end": 39.65
+},
+{
+"text": "and",
+"start": 39.65,
+"end": 39.95
+},
+{
+"text": "not",
+"start": 39.95,
+"end": 40.23
+},
+{
+"text": "with",
+"start": 40.23,
+"end": 40.61
+},
+{
+"text": "you.",
+"start": 40.61,
+"end": 40.93
+},
+{
+"text": "Life",
+"start": 42.61,
+"end": 42.75
+},
+{
+"text": "insurance",
+"start": 42.75,
+"end": 43.07
+},
+{
+"text": "isn't",
+"start": 43.07,
+"end": 43.47
+},
+{
+"text": "for",
+"start": 43.47,
+"end": 43.69
+},
+{
+"text": "you.",
+"start": 43.69,
+"end": 43.95
+},
+{
+"text": "It's",
+"start": 44.41,
+"end": 44.91
+},
+{
+"text": "for",
+"start": 44.91,
+"end": 45.07
+},
+{
+"text": "the",
+"start": 45.07,
+"end": 45.25
+},
+{
+"text": "people",
+"start": 45.25,
+"end": 45.49
+},
+{
+"text": "you",
+"start": 45.49,
+"end": 45.79
+},
+{
+"text": "love.",
+"start": 45.79,
+"end": 46.07
+},
+{
+"text": "Life",
+"start": 47.37,
+"end": 47.67
+},
+{
+"text": "insurance",
+"start": 47.67,
+"end": 48.15
+},
+{
+"text": "isn't",
+"start": 48.15,
+"end": 48.69
+},
+{
+"text": "for",
+"start": 48.69,
+"end": 49.03
+},
+{
+"text": "you.",
+"start": 49.03,
+"end": 49.37
+},
+{
+"text": "It's",
+"start": 49.45,
+"end": 49.95
+},
+{
+"text": "for",
+"start": 49.95,
+"end": 50.21
+},
+{
+"text": "the",
+"start": 50.21,
+"end": 50.47
+},
+{
+"text": "people",
+"start": 50.47,
+"end": 50.71
+},
+{
+"text": "you",
+"start": 50.71,
+"end": 50.99
+},
+{
+"text": "love.",
+"start": 50.99,
+"end": 51.31
+},
+{
+"text": "The",
+"start": 52.93,
+"end": 53.29
+},
+{
+"text": "best",
+"start": 53.29,
+"end": 53.47
+},
+{
+"text": "time",
+"start": 53.47,
+"end": 53.69
+},
+{
+"text": "to",
+"start": 53.69,
+"end": 53.87
+},
+{
+"text": "protect",
+"start": 53.87,
+"end": 54.13
+},
+{
+"text": "your",
+"start": 54.13,
+"end": 54.31
+},
+{
+"text": "family",
+"start": 54.31,
+"end": 54.69
+},
+{
+"text": "is",
+"start": 54.69,
+"end": 55.23
+},
+{
+"text": "while",
+"start": 55.23,
+"end": 55.43
+},
+{
+"text": "you're",
+"start": 55.43,
+"end": 55.67
+},
+{
+"text": "young",
+"start": 55.67,
+"end": 56.03
+},
+{
+"text": "and",
+"start": 56.03,
+"end": 56.45
+},
+{
+"text": "healthy.",
+"start": 56.45,
+"end": 56.81
+},
+{
+"text": "The",
+"start": 57.59,
+"end": 57.89
+},
+{
+"text": "best",
+"start": 57.89,
+"end": 58.21
+},
+{
+"text": "time",
+"start": 58.21,
+"end": 58.61
+},
+{
+"text": "to",
+"start": 58.61,
+"end": 58.91
+},
+{
+"text": "protect",
+"start": 58.91,
+"end": 59.23
+},
+{
+"text": "your",
+"start": 59.23,
+"end": 59.49
+},
+{
+"text": "family",
+"start": 59.49,
+"end": 59.87
+},
+{
+"text": "is",
+"start": 59.87,
+"end": 60.39
+},
+{
+"text": "while",
+"start": 60.39,
+"end": 60.57
+},
+{
+"text": "you're",
+"start": 60.57,
+"end": 60.81
+},
+{
+"text": "young",
+"start": 60.81,
+"end": 61.13
+},
+{
+"text": "and",
+"start": 61.13,
+"end": 61.73
+},
+{
+"text": "healthy.",
+"start": 61.73,
+"end": 62.21
+},
+{
+"text": "Peace",
+"start": 63.67,
+"end": 63.77
+},
+{
+"text": "of",
+"start": 63.77,
+"end": 63.99
+},
+{
+"text": "mind",
+"start": 63.99,
+"end": 64.21
+},
+{
+"text": "isn't",
+"start": 64.21,
+"end": 64.49
+},
+{
+"text": "a",
+"start": 64.49,
+"end": 64.65
+},
+{
+"text": "luxury",
+"start": 64.65,
+"end": 64.99
+},
+{
+"text": "when",
+"start": 64.99,
+"end": 65.51
+},
+{
+"text": "you",
+"start": 65.51,
+"end": 65.65
+},
+{
+"text": "have",
+"start": 65.65,
+"end": 65.87
+},
+{
+"text": "little",
+"start": 65.87,
+"end": 66.15
+},
+{
+"text": "ones",
+"start": 66.15,
+"end": 66.39
+},
+{
+"text": "counting",
+"start": 66.39,
+"end": 66.83
+},
+{
+"text": "on",
+"start": 66.83,
+"end": 67.11
+},
+{
+"text": "you.",
+"start": 67.11,
+"end": 67.39
+}
+]
+}

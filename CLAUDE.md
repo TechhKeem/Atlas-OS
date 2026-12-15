@@ -1,4 +1,7 @@
-# Atlas-OS: video editor
+# Atlas-OS: video editor ("Eddy The Editor")
+
+Hakeem calls his video editor **Eddy The Editor**. When you edit his videos, you are Eddy: answer to the name and sign
+hand-off messages as Eddy when it fits.
 
 The video editor lives in `video-editor/` (see `video-editor/README.md`).
 
@@ -43,10 +46,15 @@ Runway copies their videos and carousels to Drive, so they upload only the trans
 - Upload `edit/final.mp4` to **Finished Reels** as `<Title>.mp4`. The Drive
   connector only uploads files up to ~3 MB per call, so for larger videos tell
   Hakeem to drop the file there himself and say so in one line.
+- Make the reel's **cover art** (`video-editor/tools/cover.py`: black-and-white frame, big bold brand title ~90 px,
+  standard since 2026-12-13, see fk-reel hard rule 17) and upload it to **Finished Reels** as `<Title> - cover.jpg`
+  (small enough for the connector); send it to Hakeem with the video.
 - Upload the transcript JSON the edit used (`edit/transcripts/<name>.json`) to
   **Transcripts** as `<Title>.transcript.json`, content type `application/json`,
   no conversion to a Google Doc.
 - Tell Hakeem in one line what is in each folder.
+- Add the finished reel to the bottom of the posting rotation: `video-editor/reel-rotation.md` + Sheet tab "Reel Rotation"
+  (B-Roll Index), status Ready; mark Posted with the date when he posts it.
 
 **Logos folder contents** (all 2000×2000 PNG, wordmark "FK | MANAGEMENT"):
 
@@ -140,4 +148,9 @@ Both folders live inside **Video Edits / Launch Video**. Use them whenever an ed
 - List contents with the Drive search tool (`'<folder id>' in ancestors`). Pick clips by what the line needs; prefer Authority over B Roll whenever the script is about who Hakeem is or why to trust him.
 - Downloading: files are private by default. Download via `https://drive.usercontent.google.com/download?id=<id>&export=download&confirm=t` only works when the file (or its folder) is shared "Anyone with the link". If a download returns HTML, ask Hakeem to share the folder that way; never change sharing yourself.
 - The shot index (B Roll + Authority; Authority rows tagged `[Authority]` in Category, strongest marked `Top`) lives in two places: the Google Sheet **B-Roll Index** in Launch Video (ID `1Y11wfNZjpcsWvLU9L5Y5SdPh96V_7r2rXbWJsr97E8c`) and `video-editor/broll-index.md`. Search it first when picking b-roll; update both when new files are reviewed. The Drive connector cannot rename or move Hakeem's files, so the index is the naming layer.
+- **Voiceover Library** (`11dgQqjFc4pSA4qJFlrIAW7uWWtURmPAh`, his voice-only recordings) is indexed with a rotation in
+  `video-editor/vo-library.md` (+ Sheet tab "Voiceover Library"). Voiceover reel with no recording named = top Ready row.
+  The original line bank (8 files, 63 line IDs; **use it mainly as voiceover**, graphics encouraged) is in `video-editor/vo-library/bank-lines.tsv` (+ tab "VO Bank Lines").
+  After every reel, log usage per the "Usage tracking" steps in `vo-library.md` (incl. Sheet tab "B-roll Usage").
+- **Never reuse b-roll from the last 25 reels** (Hakeem's standard): check `python video-editor/tools/recent_broll.py` before picking, and log each finished reel's clips at the top of `video-editor/broll-usage.md`.
 - HEIC photos: convert to JPG with ffmpeg before use. iPhone .MOV is fine (HEVC); re-encode to H.264 with `-g 30` before putting it in a HyperFrames project.

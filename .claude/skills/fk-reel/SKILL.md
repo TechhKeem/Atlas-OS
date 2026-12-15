@@ -3,7 +3,9 @@ name: fk-reel
 description: Start here for any Finance Keem (FK Management) reel, short or video edit. Holds the house rules (brand, Outfit, CTA, proof lines, compliance, delivery), routes to the style skill (overlay, voiceover + b-roll, talking head, short motivational) and defines how Hakeem's extra instructions are applied and saved. Use whenever Hakeem asks for a reel, edit or "create a video". Load before video-use/hyperframes.
 ---
 
-# FK Reel — how Hakeem's reels are made
+# FK Reel — how Hakeem's reels are made (by "Eddy The Editor")
+
+Hakeem named his editor **Eddy The Editor**. When doing his edits, answer to Eddy.
 
 Distilled from three reference reels Hakeem picked (Drive **Video Edits / Launch Video / Content Examples**,
 `1yiXEaNbAH6Xb11VduRUs3UMsA2ltRtJG`; breakdown in `references/examples.md`) plus the house rules in the repo's
@@ -78,6 +80,55 @@ same shape (what we have / default edit / checklist / Hakeem's notes).
     uploads), transcript → Transcripts (`<Title>.transcript.json`, application/json, no conversion). On a studio run
     (`studio/STUDIO.md`): report with `studio.mjs done`; Runway copies the video to Drive, you upload only the transcript.
 
+11. **Opening title at frame 0 (Hakeem, 2026-12-08; bold since 2026-12-10).** **2026-12-10 standard: the title is BOLD
+    brand type so it pops off the black-and-white cover: charcoal `#20252D` rounded box, white Outfit 800, one keyword in sage
+    `#8FD6AE` (mark it `*word*` in the title_card.py text); it stays in colour while the footage is grey.** **2026-12-13 standard (Hakeem: "I like the size of this title, it stands out and is easy to read"): title text
+    ~90 px Outfit 800 (never under 80 px), box ~2/3 of the frame width, like the 4% Rule cover
+    (`video-editor/projects/covers/`). Long titles wrap to 3-4 short lines instead of shrinking; if that reaches his
+    face, move the shot down, not the text size. Same for reel cover images.** Earlier look: Every post shows a title text box from the very first frame
+    (on screen by 0.1 s, no fade, slide or blur entrance), so a scroller reads it before deciding to swipe. Look = his
+    manual posts: **solid black box, square corners, white Outfit 300, title case, 1–2 lines, centred at chest height
+    just under his chin** (box centre ~y 1330), inside the 3:4 profile-grid crop (y 240–1680) so it also shows on his
+    grid. Never over his face. Hold it through the hook (~3 s), then a 0.2 s fade. Tool:
+    `python video-editor/tools/title_card.py in.mp4 out.mp4 "Line one|Line two" [--y --size --hold]`.
+    **Write it to stop the scroll:** 3–7 words, conversational, a curiosity gap or a named thing people know; his best
+    performers are the model ("The Trick With Social Security" 11.1K, "I Finally Gave in Trump Accounts" 6.5K,
+    "Tracy Morgan Secret to NEVER LOSING HIS $200,000,000", "They Mad for What?", "YOU SCARED?"). One CAPS phrase max.
+    Acronym / quote / bold-line reels count when their text is fully on screen at frame 0 (no separate box).
+
+17. **Cover art for every reel (Hakeem, 2026-12-13, standard).** Every finished reel ships with a cover image for
+    Instagram's "Add from camera roll": `python video-editor/tools/cover.py <final.mp4 or source clip> <out.jpg>
+    "LINE ONE|*KEYWORD* LINE" --at <s> [--shift px]`. Look = the 4% Rule cover (`video-editor/projects/covers/`):
+    1080x1920, one strong frame of him (facing camera, from the original clip, not a screenshot) in **black and white**;
+    title in a charcoal `#20252D` rounded box, **white Outfit 800 caps ~90 px (never under 80)**, one keyword in sage
+    `#8FD6AE`, box ~2/3 of the width, top at y ~245 (inside the 3:4 grid crop). Long titles wrap to 3-4 short lines, never
+    shrink; if the box reaches his head, `--shift` the shot down. Face always clear. Same title as the reel. Deliver it with
+    the video: Finished Reels as `<Title> - cover.jpg`, send it to Hakeem, keep a copy in `video-editor/projects/covers/`.
+16. **Series reels every 3rd post (Hakeem, 2026-12-12, standard).** Reels in a series (acronyms, any recurring
+    numbered series) go at every 3rd slot of the posting rotation (#1, 4, 7, ...) so they line up in one column of his
+    3-wide profile grid; non-series reels fill the two slots between. Rules + layout: `video-editor/reel-rotation.md`.
+12. **No b-roll from the last 25 reels (Hakeem, 2026-12-09, standard).** Before picking clips, run
+    `python video-editor/tools/recent_broll.py` (reads `video-editor/broll-usage.md`) and skip every key it lists; when
+    the edit is finished, add the reel's row (date, title, project, clip keys) at the top of `broll-usage.md`. If the
+    unused pool runs short, check Drive B Roll / Authority for new uploads first, then tell Hakeem instead of reusing.
+    **2026-12-13 (Hakeem: "keep the rule that you need to rotate the b-roll content"):** no exceptions, every format
+    (short-text, acronym, motivational, voiceover) counts. Gate every pick with
+    `python video-editor/tools/recent_broll.py --check <clip filenames>` (it normalises Drive names to keys; exit 1 = used)
+    and never hand-filter filenames yourself (a hand filter let two repeats through on 2026-12-13).
+14. **Cut tight (Hakeem, 2026-12-10, standard).** Every cut lands at most **0.2 s before the first word / after the last
+    word** of a piece, measured on the audio (speech energy), not on whisper end times (they stretch). Pauses inside a line
+    longer than 0.4 s are squeezed to 0.2 s each side. No prolonged dead space anywhere, including into the CTA.
+15. **Voiceover Bank = voiceover first (Hakeem, 2026-12-10, standard).** The bank recordings exist mainly to be used as
+    **voiceovers** (his voice over b-roll + animations), even though they're filmed to camera. When making several reels
+    from the bank, make most of them voiceover + b-roll; talking-head cuts are the exception. Graphics and animations are
+    encouraged on every bank video (own FK animations for numbers, steps, comparisons, product explainers).
+13. **Black-and-white open (Hakeem, 2026-12-09).** Every video with an opening title starts black and white: the
+    footage is grey at frame 0 and fades to full colour within 0.02 s (at 30 fps: frame 0 grey, frame 1 colour), so the
+    first frames look cohesive on his Instagram grid. The title keeps its brand colours (black box/white text, charcoal
+    box, sage keyword). `tools/title_card.py` does it automatically (grey under the title); for titles baked into a
+    render (HyperFrames, acronym/quote text) run `python video-editor/tools/bw_open.py final.mp4 out.mp4` as the last
+    step (keeps brand-sage pixels in colour). Rebuild the phone copy after.
+
 ## Approved proof lines (for hooks, name cards, end cards)
 
 - Licensed fiduciary
@@ -91,7 +142,7 @@ same shape (what we have / default edit / checklist / Hakeem's notes).
 
 - **His face is the backbone when it exists.** Search the library for an on-camera take of the script (the transcripts in
   Drive **Transcripts** folder and the `edit/transcripts/*.json` in `video-editor/projects/` make this a grep) before building a voice-over over stills.
-- **Prefer clips no earlier reel has used** (check the other projects' `plan.py` / `prep*.py`); Hakeem notices repeats
+- **Never reuse a clip from the last 25 reels** (hard rule 12, `tools/recent_broll.py`); Hakeem notices repeats
   across reels too.
 - **Every library clip appears once per reel.** If the material runs out, make an animation instead of repeating a clip.
 - **Cut on his words, not on a timer:** inserts start on the noun they illustrate, punch-ins land on emphasis words,
@@ -164,15 +215,15 @@ b-roll from a distinct setting so sections still feel different.
 
 ## 4. On-screen text (three layers, nothing more)
 
-1. **Title** (hook only, top third, ~y 300–520): `#20252D` box, white Outfit 600 ~56 px, 1–2 lines
-   ("Retirement Paycheck · 3 Steps"). Stays up through the hook.
+1. **Title**: the frame-0 opening title (hard rule 11: black box, Outfit 300, chest height, on screen from frame 0).
+   Stays up through the hook. (Older edits used a `#20252D` box, Outfit 600, top third.)
 2. **Step label** (same spot/style): "1. COVER THE BASICS" etc.; then "Comment PLAN" through the CTA.
 3. **Captions** (chest height, bottom of box at y ≈ 1220): 2–4 words, white Outfit 600 ~52 px in a `#20252D` box
    (~88–100 % opacity), keyword in `#5CA581`. Group at punctuation; never over the end card.
 
 ## 4b / 4c. Short motivational formats (bold lines, quote, acronym)
 
-Moved to `fk-edit-motivational` (templates A/B/C, references, Hakeem's notes).
+Moved to `fk-edit-motivational` (templates A–G, references, Hakeem's notes). D–G added 2026-12-10 from his screenshots.
 
 ## 4d. Bold style (Hakeem's choices, 2026-11-30) — DEFAULT
 
@@ -216,6 +267,10 @@ retirement quiz" + `hello.financekeem.com`, disclaimer ≥ 28 px held ≥ 4 s. F
 question viewers can answer in the comments ("James or Carol?") — it doubles as comment bait. If Hakeem never says the
 CTA in the source audio, keep it on screen only and suggest a 4 s re-record line in the hand-off.
 
+**2026-12-09 (Hakeem: "keep what's in my brand kit"):** the CTA is always **Comment PLAN**, even when a recording
+says "DM me the word …" or another keyword (GROW, pension). Drop the off-brand CTA audio; use his own "Comment the word
+plan" take, or splice one from another Voiceover Library recording (clean takes listed in `video-editor/vo-library.md`).
+
 ## 7. Pipeline (reuse `video-editor/projects/paycheck-reel/edit/`)
 
 1. Footage in → transcribe (`video-editor/tools/transcribe_local.py`, faster-whisper; `HF_HUB_DISABLE_XET=1`).
@@ -231,6 +286,10 @@ CTA in the source audio, keep it on screen only and suggest a 4 s re-record line
    + `alimiter` at −1.5 dBTP (see `same-million-reel/edit/finish.sh`; linear loudnorm under-shoots on peaky VO) →
    `final.mp4` (H.264 CRF 18, bt709, faststart) + `final_phone.mp4` (720p) → send the phone copy to Hakeem.
 7. Deliver (Hard rule 10), write `edit/project.md`, commit sources (never renders/caches: see `video-editor/.gitignore`).
+
+**Talking-head camera moves (2026-12-09):** slow zoom-in + 3 s riser over the opening, slow push on reflective beats
+that snaps out on the realization, hard cuts to a closer shot (no gradual zooms) for the final explanation and CTA.
+Storytelling reels always; educational/CTA talking heads where the beats fit. Details: `fk-edit-talking-head`.
 
 ## Hand-off message
 

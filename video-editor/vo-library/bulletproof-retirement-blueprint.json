@@ -1,0 +1,1460 @@
+{
+"text": "This script, title, the Bulletproof Retirement Blueprint. What would it actually take? What would it actually take to never run out of money in retirement? Not hope, not guessing, an actual plan. Here's the blueprint. Step one, your income gap. Take your Social Security, your pension if you have one, and subtract your monthly expenses. Whatever's left over, that's the gap. That's what we have to fill. Step two, how do you fill the gap? A private pension. Guaranteed income for life that covers exactly what the other income doesn't. Step three, what happens to your investment? They keep growing in the market, but you never have to touch them to live. They keep growing in the market, but you never have to touch them to live. They become your legacy. We only take a portion of what's in the market and put it in that private pension. Step four, what protects you if you get sick? Well, a policy with living benefits inside of your life insurance policy. Well, the living benefits inside of your life insurance policy, long -term care rider, critical illness coverage, built and protection. So a health crisis doesn't become a financial crisis. Step five, what happens to your money when you die? It passes to your family, tax -free, no probate, no delays. That's it. That's the whole blueprint. Five layers, guaranteed income, growing investments, living protection, tax -free legacy. Most people retire with one of those. Only the wise people retire with one of those. The blueprint version has all five. Most people only retire with one of those. Most people retire with only one of those. The blueprint version has all five layers. Comment the word plan, and let's map yours out today.",
+"words": [
+{
+"text": "This",
+"start": 0.27,
+"end": 0.81
+},
+{
+"text": "script,",
+"start": 0.81,
+"end": 1.15
+},
+{
+"text": "title,",
+"start": 1.67,
+"end": 1.87
+},
+{
+"text": "the",
+"start": 3.45,
+"end": 3.53
+},
+{
+"text": "Bulletproof",
+"start": 3.53,
+"end": 3.97
+},
+{
+"text": "Retirement",
+"start": 3.97,
+"end": 4.49
+},
+{
+"text": "Blueprint.",
+"start": 4.49,
+"end": 4.91
+},
+{
+"text": "What",
+"start": 7.42,
+"end": 7.5
+},
+{
+"text": "would",
+"start": 7.5,
+"end": 7.62
+},
+{
+"text": "it",
+"start": 7.62,
+"end": 7.76
+},
+{
+"text": "actually",
+"start": 7.76,
+"end": 8.04
+},
+{
+"text": "take?",
+"start": 8.04,
+"end": 8.44
+},
+{
+"text": "What",
+"start": 9.66,
+"end": 9.9
+},
+{
+"text": "would",
+"start": 9.9,
+"end": 10.02
+},
+{
+"text": "it",
+"start": 10.02,
+"end": 10.18
+},
+{
+"text": "actually",
+"start": 10.18,
+"end": 10.48
+},
+{
+"text": "take",
+"start": 10.48,
+"end": 10.8
+},
+{
+"text": "to",
+"start": 10.8,
+"end": 11.06
+},
+{
+"text": "never",
+"start": 11.06,
+"end": 11.4
+},
+{
+"text": "run",
+"start": 11.4,
+"end": 11.6
+},
+{
+"text": "out",
+"start": 11.6,
+"end": 11.74
+},
+{
+"text": "of",
+"start": 11.74,
+"end": 11.92
+},
+{
+"text": "money",
+"start": 11.92,
+"end": 12.06
+},
+{
+"text": "in",
+"start": 12.06,
+"end": 12.24
+},
+{
+"text": "retirement?",
+"start": 12.24,
+"end": 12.68
+},
+{
+"text": "Not",
+"start": 13.56,
+"end": 13.68
+},
+{
+"text": "hope,",
+"start": 13.68,
+"end": 13.98
+},
+{
+"text": "not",
+"start": 14.5,
+"end": 14.76
+},
+{
+"text": "guessing,",
+"start": 14.76,
+"end": 15.14
+},
+{
+"text": "an",
+"start": 15.46,
+"end": 15.58
+},
+{
+"text": "actual",
+"start": 15.58,
+"end": 15.86
+},
+{
+"text": "plan.",
+"start": 15.86,
+"end": 16.26
+},
+{
+"text": "Here's",
+"start": 17.04,
+"end": 17.3
+},
+{
+"text": "the",
+"start": 17.3,
+"end": 17.44
+},
+{
+"text": "blueprint.",
+"start": 17.44,
+"end": 17.76
+},
+{
+"text": "Step",
+"start": 18.2,
+"end": 18.34
+},
+{
+"text": "one,",
+"start": 18.34,
+"end": 18.66
+},
+{
+"text": "your",
+"start": 19.38,
+"end": 19.6
+},
+{
+"text": "income",
+"start": 19.6,
+"end": 19.92
+},
+{
+"text": "gap.",
+"start": 19.92,
+"end": 20.24
+},
+{
+"text": "Take",
+"start": 21.12,
+"end": 21.32
+},
+{
+"text": "your",
+"start": 21.32,
+"end": 21.5
+},
+{
+"text": "Social",
+"start": 21.5,
+"end": 21.72
+},
+{
+"text": "Security,",
+"start": 21.72,
+"end": 22.22
+},
+{
+"text": "your",
+"start": 22.82,
+"end": 22.98
+},
+{
+"text": "pension",
+"start": 22.98,
+"end": 23.18
+},
+{
+"text": "if",
+"start": 23.18,
+"end": 23.4
+},
+{
+"text": "you",
+"start": 23.4,
+"end": 23.54
+},
+{
+"text": "have",
+"start": 23.54,
+"end": 23.76
+},
+{
+"text": "one,",
+"start": 23.76,
+"end": 24.02
+},
+{
+"text": "and",
+"start": 24.34,
+"end": 24.52
+},
+{
+"text": "subtract",
+"start": 24.52,
+"end": 24.9
+},
+{
+"text": "your",
+"start": 24.9,
+"end": 25.36
+},
+{
+"text": "monthly",
+"start": 25.36,
+"end": 25.68
+},
+{
+"text": "expenses.",
+"start": 25.68,
+"end": 26.26
+},
+{
+"text": "Whatever's",
+"start": 26.88,
+"end": 27.3
+},
+{
+"text": "left",
+"start": 27.3,
+"end": 27.4
+},
+{
+"text": "over,",
+"start": 27.4,
+"end": 27.72
+},
+{
+"text": "that's",
+"start": 27.88,
+"end": 28.02
+},
+{
+"text": "the",
+"start": 28.02,
+"end": 28.16
+},
+{
+"text": "gap.",
+"start": 28.16,
+"end": 28.38
+},
+{
+"text": "That's",
+"start": 29.26,
+"end": 29.82
+},
+{
+"text": "what",
+"start": 29.82,
+"end": 29.94
+},
+{
+"text": "we",
+"start": 29.94,
+"end": 30.06
+},
+{
+"text": "have",
+"start": 30.06,
+"end": 30.22
+},
+{
+"text": "to",
+"start": 30.22,
+"end": 30.4
+},
+{
+"text": "fill.",
+"start": 30.4,
+"end": 30.64
+},
+{
+"text": "Step",
+"start": 31.36,
+"end": 31.64
+},
+{
+"text": "two,",
+"start": 31.64,
+"end": 31.98
+},
+{
+"text": "how",
+"start": 34.59,
+"end": 35.23
+},
+{
+"text": "do",
+"start": 35.23,
+"end": 35.39
+},
+{
+"text": "you",
+"start": 35.39,
+"end": 35.47
+},
+{
+"text": "fill",
+"start": 35.47,
+"end": 35.73
+},
+{
+"text": "the",
+"start": 35.73,
+"end": 35.91
+},
+{
+"text": "gap?",
+"start": 35.91,
+"end": 36.19
+},
+{
+"text": "A",
+"start": 37.67,
+"end": 37.71
+},
+{
+"text": "private",
+"start": 37.71,
+"end": 38.07
+},
+{
+"text": "pension.",
+"start": 38.07,
+"end": 38.53
+},
+{
+"text": "Guaranteed",
+"start": 39.39,
+"end": 39.89
+},
+{
+"text": "income",
+"start": 39.89,
+"end": 40.13
+},
+{
+"text": "for",
+"start": 40.13,
+"end": 40.33
+},
+{
+"text": "life",
+"start": 40.33,
+"end": 40.57
+},
+{
+"text": "that",
+"start": 40.57,
+"end": 40.81
+},
+{
+"text": "covers",
+"start": 40.81,
+"end": 41.11
+},
+{
+"text": "exactly",
+"start": 41.11,
+"end": 41.73
+},
+{
+"text": "what",
+"start": 41.73,
+"end": 42.33
+},
+{
+"text": "the",
+"start": 42.33,
+"end": 42.45
+},
+{
+"text": "other",
+"start": 42.45,
+"end": 42.71
+},
+{
+"text": "income",
+"start": 42.71,
+"end": 43.11
+},
+{
+"text": "doesn't.",
+"start": 43.11,
+"end": 43.87
+},
+{
+"text": "Step",
+"start": 44.79,
+"end": 44.89
+},
+{
+"text": "three,",
+"start": 44.89,
+"end": 45.23
+},
+{
+"text": "what",
+"start": 46.13,
+"end": 46.27
+},
+{
+"text": "happens",
+"start": 46.27,
+"end": 46.73
+},
+{
+"text": "to",
+"start": 46.73,
+"end": 48.47
+},
+{
+"text": "your",
+"start": 48.47,
+"end": 48.67
+},
+{
+"text": "investment?",
+"start": 48.67,
+"end": 49.07
+},
+{
+"text": "They",
+"start": 50.57,
+"end": 50.69
+},
+{
+"text": "keep",
+"start": 50.69,
+"end": 50.87
+},
+{
+"text": "growing",
+"start": 50.87,
+"end": 51.13
+},
+{
+"text": "in",
+"start": 51.13,
+"end": 51.31
+},
+{
+"text": "the",
+"start": 51.31,
+"end": 51.45
+},
+{
+"text": "market,",
+"start": 51.45,
+"end": 51.71
+},
+{
+"text": "but",
+"start": 51.77,
+"end": 52.77
+},
+{
+"text": "you",
+"start": 52.77,
+"end": 52.91
+},
+{
+"text": "never",
+"start": 52.91,
+"end": 53.19
+},
+{
+"text": "have",
+"start": 53.19,
+"end": 53.41
+},
+{
+"text": "to",
+"start": 53.41,
+"end": 53.67
+},
+{
+"text": "touch",
+"start": 53.67,
+"end": 53.87
+},
+{
+"text": "them",
+"start": 53.87,
+"end": 54.15
+},
+{
+"text": "to",
+"start": 54.15,
+"end": 54.39
+},
+{
+"text": "live.",
+"start": 54.39,
+"end": 54.73
+},
+{
+"text": "They",
+"start": 58.56,
+"end": 58.78
+},
+{
+"text": "keep",
+"start": 58.78,
+"end": 58.98
+},
+{
+"text": "growing",
+"start": 58.98,
+"end": 59.26
+},
+{
+"text": "in",
+"start": 59.26,
+"end": 59.44
+},
+{
+"text": "the",
+"start": 59.44,
+"end": 59.58
+},
+{
+"text": "market,",
+"start": 59.58,
+"end": 59.84
+},
+{
+"text": "but",
+"start": 59.9,
+"end": 60.36
+},
+{
+"text": "you",
+"start": 60.36,
+"end": 60.48
+},
+{
+"text": "never",
+"start": 60.48,
+"end": 60.68
+},
+{
+"text": "have",
+"start": 60.68,
+"end": 60.86
+},
+{
+"text": "to",
+"start": 60.86,
+"end": 61.04
+},
+{
+"text": "touch",
+"start": 61.04,
+"end": 61.26
+},
+{
+"text": "them",
+"start": 61.26,
+"end": 61.46
+},
+{
+"text": "to",
+"start": 61.46,
+"end": 61.72
+},
+{
+"text": "live.",
+"start": 61.72,
+"end": 62.02
+},
+{
+"text": "They",
+"start": 62.36,
+"end": 62.68
+},
+{
+"text": "become",
+"start": 62.68,
+"end": 62.92
+},
+{
+"text": "your",
+"start": 62.92,
+"end": 63.14
+},
+{
+"text": "legacy.",
+"start": 63.14,
+"end": 63.52
+},
+{
+"text": "We",
+"start": 64.18,
+"end": 64.7
+},
+{
+"text": "only",
+"start": 64.7,
+"end": 64.94
+},
+{
+"text": "take",
+"start": 64.94,
+"end": 65.16
+},
+{
+"text": "a",
+"start": 65.16,
+"end": 65.38
+},
+{
+"text": "portion",
+"start": 65.38,
+"end": 65.62
+},
+{
+"text": "of",
+"start": 65.62,
+"end": 65.84
+},
+{
+"text": "what's",
+"start": 65.84,
+"end": 66.04
+},
+{
+"text": "in",
+"start": 66.04,
+"end": 66.12
+},
+{
+"text": "the",
+"start": 66.12,
+"end": 66.26
+},
+{
+"text": "market",
+"start": 66.26,
+"end": 66.52
+},
+{
+"text": "and",
+"start": 66.52,
+"end": 66.88
+},
+{
+"text": "put",
+"start": 66.88,
+"end": 67.08
+},
+{
+"text": "it",
+"start": 67.08,
+"end": 67.18
+},
+{
+"text": "in",
+"start": 67.18,
+"end": 67.32
+},
+{
+"text": "that",
+"start": 67.32,
+"end": 67.46
+},
+{
+"text": "private",
+"start": 67.46,
+"end": 67.82
+},
+{
+"text": "pension.",
+"start": 67.82,
+"end": 68.18
+},
+{
+"text": "Step",
+"start": 69.52,
+"end": 69.6
+},
+{
+"text": "four,",
+"start": 69.6,
+"end": 69.96
+},
+{
+"text": "what",
+"start": 71.38,
+"end": 71.66
+},
+{
+"text": "protects",
+"start": 71.66,
+"end": 72.1
+},
+{
+"text": "you",
+"start": 72.1,
+"end": 72.3
+},
+{
+"text": "if",
+"start": 72.3,
+"end": 72.52
+},
+{
+"text": "you",
+"start": 72.52,
+"end": 72.64
+},
+{
+"text": "get",
+"start": 72.64,
+"end": 72.82
+},
+{
+"text": "sick?",
+"start": 72.82,
+"end": 73.28
+},
+{
+"text": "Well,",
+"start": 75.26,
+"end": 75.26
+},
+{
+"text": "a",
+"start": 75.38,
+"end": 75.44
+},
+{
+"text": "policy",
+"start": 75.44,
+"end": 75.92
+},
+{
+"text": "with",
+"start": 75.92,
+"end": 81.58
+},
+{
+"text": "living",
+"start": 83.86,
+"end": 84.86
+},
+{
+"text": "benefits",
+"start": 84.86,
+"end": 85.38
+},
+{
+"text": "inside",
+"start": 85.38,
+"end": 85.8
+},
+{
+"text": "of",
+"start": 85.8,
+"end": 85.96
+},
+{
+"text": "your",
+"start": 85.96,
+"end": 86.08
+},
+{
+"text": "life",
+"start": 86.08,
+"end": 86.22
+},
+{
+"text": "insurance",
+"start": 86.22,
+"end": 86.56
+},
+{
+"text": "policy.",
+"start": 86.56,
+"end": 87.16
+},
+{
+"text": "Well,",
+"start": 91.12,
+"end": 91.28
+},
+{
+"text": "the",
+"start": 91.46,
+"end": 91.56
+},
+{
+"text": "living",
+"start": 91.56,
+"end": 91.82
+},
+{
+"text": "benefits",
+"start": 91.82,
+"end": 92.22
+},
+{
+"text": "inside",
+"start": 92.22,
+"end": 92.56
+},
+{
+"text": "of",
+"start": 92.56,
+"end": 92.7
+},
+{
+"text": "your",
+"start": 92.7,
+"end": 92.82
+},
+{
+"text": "life",
+"start": 92.82,
+"end": 92.98
+},
+{
+"text": "insurance",
+"start": 92.98,
+"end": 93.3
+},
+{
+"text": "policy,",
+"start": 93.3,
+"end": 93.8
+},
+{
+"text": "long",
+"start": 94.2,
+"end": 94.68
+},
+{
+"text": "-term",
+"start": 94.68,
+"end": 94.92
+},
+{
+"text": "care",
+"start": 94.92,
+"end": 95.18
+},
+{
+"text": "rider,",
+"start": 95.18,
+"end": 95.58
+},
+{
+"text": "critical",
+"start": 96.1,
+"end": 96.5
+},
+{
+"text": "illness",
+"start": 96.5,
+"end": 96.9
+},
+{
+"text": "coverage,",
+"start": 96.9,
+"end": 97.38
+},
+{
+"text": "built",
+"start": 97.68,
+"end": 98.08
+},
+{
+"text": "and",
+"start": 98.08,
+"end": 98.42
+},
+{
+"text": "protection.",
+"start": 98.42,
+"end": 98.88
+},
+{
+"text": "So",
+"start": 99.48,
+"end": 99.48
+},
+{
+"text": "a",
+"start": 99.48,
+"end": 99.66
+},
+{
+"text": "health",
+"start": 99.66,
+"end": 99.88
+},
+{
+"text": "crisis",
+"start": 99.88,
+"end": 100.38
+},
+{
+"text": "doesn't",
+"start": 100.38,
+"end": 100.9
+},
+{
+"text": "become",
+"start": 100.9,
+"end": 101.14
+},
+{
+"text": "a",
+"start": 101.14,
+"end": 101.36
+},
+{
+"text": "financial",
+"start": 101.36,
+"end": 101.76
+},
+{
+"text": "crisis.",
+"start": 101.76,
+"end": 102.4
+},
+{
+"text": "Step",
+"start": 103.44,
+"end": 104.24
+},
+{
+"text": "five,",
+"start": 104.24,
+"end": 104.66
+},
+{
+"text": "what",
+"start": 105.28,
+"end": 105.84
+},
+{
+"text": "happens",
+"start": 105.84,
+"end": 106.12
+},
+{
+"text": "to",
+"start": 106.12,
+"end": 106.3
+},
+{
+"text": "your",
+"start": 106.3,
+"end": 106.44
+},
+{
+"text": "money",
+"start": 106.44,
+"end": 106.68
+},
+{
+"text": "when",
+"start": 106.68,
+"end": 106.86
+},
+{
+"text": "you",
+"start": 106.86,
+"end": 107.04
+},
+{
+"text": "die?",
+"start": 107.04,
+"end": 107.38
+},
+{
+"text": "It",
+"start": 111.02,
+"end": 111.56
+},
+{
+"text": "passes",
+"start": 111.56,
+"end": 111.86
+},
+{
+"text": "to",
+"start": 111.86,
+"end": 112.06
+},
+{
+"text": "your",
+"start": 112.06,
+"end": 112.18
+},
+{
+"text": "family,",
+"start": 112.18,
+"end": 112.7
+},
+{
+"text": "tax",
+"start": 112.84,
+"end": 113.24
+},
+{
+"text": "-free,",
+"start": 113.24,
+"end": 113.54
+},
+{
+"text": "no",
+"start": 114.1,
+"end": 114.32
+},
+{
+"text": "probate,",
+"start": 114.32,
+"end": 114.92
+},
+{
+"text": "no",
+"start": 115.34,
+"end": 115.46
+},
+{
+"text": "delays.",
+"start": 115.46,
+"end": 115.9
+},
+{
+"text": "That's",
+"start": 116.06,
+"end": 116.7
+},
+{
+"text": "it.",
+"start": 116.7,
+"end": 116.92
+},
+{
+"text": "That's",
+"start": 116.94,
+"end": 117.48
+},
+{
+"text": "the",
+"start": 117.48,
+"end": 117.6
+},
+{
+"text": "whole",
+"start": 117.6,
+"end": 117.76
+},
+{
+"text": "blueprint.",
+"start": 117.76,
+"end": 118.18
+},
+{
+"text": "Five",
+"start": 118.92,
+"end": 119.32
+},
+{
+"text": "layers,",
+"start": 119.32,
+"end": 119.76
+},
+{
+"text": "guaranteed",
+"start": 120.42,
+"end": 120.66
+},
+{
+"text": "income,",
+"start": 120.66,
+"end": 121.12
+},
+{
+"text": "growing",
+"start": 124.88,
+"end": 124.88
+},
+{
+"text": "investments,",
+"start": 124.88,
+"end": 125.54
+},
+{
+"text": "living",
+"start": 126.08,
+"end": 126.26
+},
+{
+"text": "protection,",
+"start": 126.26,
+"end": 126.8
+},
+{
+"text": "tax",
+"start": 127.42,
+"end": 127.58
+},
+{
+"text": "-free",
+"start": 127.58,
+"end": 127.76
+},
+{
+"text": "legacy.",
+"start": 127.76,
+"end": 128.18
+},
+{
+"text": "Most",
+"start": 128.97,
+"end": 129.28
+},
+{
+"text": "people",
+"start": 129.28,
+"end": 129.56
+},
+{
+"text": "retire",
+"start": 129.56,
+"end": 130.08
+},
+{
+"text": "with",
+"start": 130.08,
+"end": 130.54
+},
+{
+"text": "one",
+"start": 130.54,
+"end": 130.76
+},
+{
+"text": "of",
+"start": 130.76,
+"end": 130.88
+},
+{
+"text": "those.",
+"start": 130.88,
+"end": 131.18
+},
+{
+"text": "Only",
+"start": 135.64,
+"end": 135.86
+},
+{
+"text": "the",
+"start": 135.86,
+"end": 136.06
+},
+{
+"text": "wise",
+"start": 136.06,
+"end": 136.26
+},
+{
+"text": "people",
+"start": 136.26,
+"end": 136.56
+},
+{
+"text": "retire",
+"start": 136.56,
+"end": 137.0
+},
+{
+"text": "with",
+"start": 137.0,
+"end": 137.28
+},
+{
+"text": "one",
+"start": 137.28,
+"end": 137.44
+},
+{
+"text": "of",
+"start": 137.44,
+"end": 137.6
+},
+{
+"text": "those.",
+"start": 137.6,
+"end": 137.9
+},
+{
+"text": "The",
+"start": 138.68,
+"end": 138.84
+},
+{
+"text": "blueprint",
+"start": 138.84,
+"end": 139.14
+},
+{
+"text": "version",
+"start": 139.14,
+"end": 139.58
+},
+{
+"text": "has",
+"start": 139.58,
+"end": 140.04
+},
+{
+"text": "all",
+"start": 140.04,
+"end": 140.36
+},
+{
+"text": "five.",
+"start": 140.36,
+"end": 140.78
+},
+{
+"text": "Most",
+"start": 144.68,
+"end": 144.9
+},
+{
+"text": "people",
+"start": 144.9,
+"end": 145.16
+},
+{
+"text": "only",
+"start": 145.16,
+"end": 145.5
+},
+{
+"text": "retire",
+"start": 145.5,
+"end": 145.94
+},
+{
+"text": "with",
+"start": 145.94,
+"end": 146.22
+},
+{
+"text": "one",
+"start": 146.22,
+"end": 146.62
+},
+{
+"text": "of",
+"start": 146.62,
+"end": 146.94
+},
+{
+"text": "those.",
+"start": 146.94,
+"end": 147.36
+},
+{
+"text": "Most",
+"start": 148.92,
+"end": 148.92
+},
+{
+"text": "people",
+"start": 148.92,
+"end": 150.16
+},
+{
+"text": "retire",
+"start": 150.16,
+"end": 150.58
+},
+{
+"text": "with",
+"start": 150.58,
+"end": 150.82
+},
+{
+"text": "only",
+"start": 150.82,
+"end": 151.08
+},
+{
+"text": "one",
+"start": 151.08,
+"end": 151.42
+},
+{
+"text": "of",
+"start": 151.42,
+"end": 151.64
+},
+{
+"text": "those.",
+"start": 151.64,
+"end": 152.02
+},
+{
+"text": "The",
+"start": 153.0,
+"end": 153.3
+},
+{
+"text": "blueprint",
+"start": 153.3,
+"end": 153.7
+},
+{
+"text": "version",
+"start": 153.7,
+"end": 154.14
+},
+{
+"text": "has",
+"start": 154.14,
+"end": 154.58
+},
+{
+"text": "all",
+"start": 154.58,
+"end": 154.9
+},
+{
+"text": "five",
+"start": 154.9,
+"end": 155.22
+},
+{
+"text": "layers.",
+"start": 155.22,
+"end": 155.6
+},
+{
+"text": "Comment",
+"start": 156.32,
+"end": 156.54
+},
+{
+"text": "the",
+"start": 156.54,
+"end": 156.76
+},
+{
+"text": "word",
+"start": 156.76,
+"end": 156.94
+},
+{
+"text": "plan,",
+"start": 156.94,
+"end": 157.36
+},
+{
+"text": "and",
+"start": 157.82,
+"end": 157.92
+},
+{
+"text": "let's",
+"start": 157.92,
+"end": 158.16
+},
+{
+"text": "map",
+"start": 158.16,
+"end": 158.32
+},
+{
+"text": "yours",
+"start": 158.32,
+"end": 158.5
+},
+{
+"text": "out",
+"start": 158.5,
+"end": 158.76
+},
+{
+"text": "today.",
+"start": 158.76,
+"end": 159.02
+}
+]
+}

@@ -55,8 +55,8 @@ Supplement`). `spec.script` is what he was asked to say; `spec.postOn` is the da
 
 - Find the file whose name starts with `spec.recording`. **If it isn't there yet, skip the job:** don't `fail` it and don't
   make it from the library. It comes back on a later run.
-- Edit it as a talking head (`fk-edit-talking-head`): open on the hook as a title card in big Outfit, cut it tight,
-  bold captions, glass number cards. Use his take, not the script's wording, for the captions.
+- Edit it as a talking head (`fk-edit-talking-head`): open on the hook as the black-and-white title cover at frame 0
+  (`tools/title_card.py`, as in reel step 6), cut it tight, bold captions, glass number cards. Use his take, not the script's wording, for the captions.
 - CTA by topic, as below, unless `spec.cta` is `false` (then no CTA).
 - **Series** (`spec.series`, `spec.part`): the opening title card reads the series and part in big Outfit
   (e.g. `THE TSP SERIES · PART 2`, with the hook under it). Hakeem says the part on camera too.
@@ -175,6 +175,15 @@ video, or its video in one reel and only its audio in another, so the two look l
    - Look at your snapshot frames; it ships only if it passes the skill's checklist.
    - Length is 20–40 s for most; some very short ones (7–12 s: hook, one point, call to action) are welcome
      (Hakeem, 2026-12-11). Motivational 7–15 s. 1080×1920.
+   - **The black-and-white title cover, every reel (Hakeem, 2026-12-09 to 12-15; `fk-reel` hard rules 11 and 17).**
+     Instagram and Facebook use a reel's **first frame** as its cover on his grid, and Connie posts what you hand back,
+     so frame 0 is the cover. As the last step, stamp the title with
+     `python video-editor/tools/title_card.py edit/final_notitle.mp4 edit/final.mp4 "LINE ONE|*KEYWORD* LINE"`:
+     at frame 0 the footage is black and white and the title (charcoal box, white Outfit 800 ~90 px, one sage keyword)
+     is already fully on screen, no entrance animation. If the title is baked into the render (HyperFrames title,
+     acronym or quote text), make sure it is complete at frame 0 and run `python video-editor/tools/bw_open.py in.mp4
+     out.mp4` instead. Look at frame 0 before reporting. Don't attach a separate cover image to `done`: Connie would post
+     it as a second slide.
 
 7. **Report it.**
 
@@ -183,6 +192,10 @@ video, or its video in one reel and only its audio in another, so the two look l
      --title "<hook as a title>" --transcript <the words json the edit used> \
      --template <template> --duration <seconds> --notes "<library shots used, anything odd>"
    ```
+
+   `done` refuses a reel whose first frame is in colour (no black-and-white cover) and says why: fix it and report again.
+   Only if a reel truly can't open on the cover, add `--skip-cover-check "<why>"`; the reason goes in front of your notes
+   so Hakeem sees it.
 
 ### carousel: `spec.slides` [{heading, body}], `spec.note?`, `spec.title?`, `spec.originalJobId?`, `spec.media?`
 
