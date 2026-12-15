@@ -96,3 +96,6 @@ topic page. If only a news story exists, drop the pick or label it "article only
 - 2026-12-01 — Overlay picks must link to the actual video, not a page of profiles.
 - 2026-12-01 — Spec: overlay content bottom-left/right; sharp cuts, minimal dead space; graphics in the middle 70 %;
   bold captions in the middle 80 %; illustrations explain the current line and can be full-screen animations; on brand.
+- 2026-12-15 — All text and graphics inside the centre 75% of the frame (x 135–945, y 240–1680; fk-reel hard rule 18):
+  his note was that the top text sat too high. Never cover his face. No room? Split screen (graphic canvas in the top
+  half, his face re-centred in the bottom half) or a full-screen canvas for the point, then cut back to him.

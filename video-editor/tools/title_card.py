@@ -23,8 +23,10 @@ r = subprocess.run(["node", os.path.join(T, "title_card.js"), png, str(a.y), str
                    check=True, capture_output=True, text=True).stdout
 x0, y0, x1, y1 = json.loads(r.strip().splitlines()[-1])["box"]
 print("title box", x0, y0, x1, y1)
-if y0 < 240 or y1 > 1680: print("WARNING: box leaves the profile-grid crop (y 240-1680)")
-if x0 < 40 or x1 > 1040: print("WARNING: box is wider than the frame margins; shorten the line or lower --size")
+SAFE = (135, 240, 945, 1680)  # centre 75% of the frame (Hakeem, 2026-12-15; fk-reel hard rule 18)
+if x0 < SAFE[0] or y0 < SAFE[1] or x1 > SAFE[2] or y1 > SAFE[3]:
+    raise SystemExit(f"Title box {x0},{y0}-{x1},{y1} leaves the centre-75% safe area (x 135-945, y 240-1680). "
+                     "Wrap it onto more, shorter lines (never under 80 px) or move --y; keep it off his face.")
 fo = a.hold - 0.2
 # frame 0 grey (t < half a frame), then saturation ramps to 1 by --bw seconds
 bw = "null" if a.no_bw else f"hue=s='if(lt(t,0.016),0,min(1,t/{a.bw}))'"

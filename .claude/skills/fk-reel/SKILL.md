@@ -69,8 +69,8 @@ same shape (what we have / default edit / checklist / Hakeem's notes).
    THAT shot: a vertical band (`text_y`) and a side (L x100-660, R x340-900, C x260-820). Every text block jumps to the
    new spot on each cut (`shots.py` + `place_sets()` in `same-million-reel/edit/build_hf.py`). If a shot has no free
    band, don't put it under a widget (use it where only a caption shows, or not at all).
-   Original rule: faces stay clear of every card, caption and widget. Text lives in the safe band: nothing in the bottom
-   700 px (Reels UI) or the right 180 px (Shorts UI) of a 1080×1920 frame.
+   Original rule: faces stay clear of every card, caption and widget. Text lives in the safe area of hard rule 18
+   (the centre 75% of the frame), which replaces the older "nothing in the bottom 700 px / right 180 px" band.
 8. **Compliance:** use "private pension account", never "annuity". Hypothetical numbers carry "Hypothetical
    example for illustration only. Not investment advice." Anything implying guaranteed income adds "Guarantees are
    subject to the claims-paying ability of the issuing insurer." Flag the reel for compliance review in the
@@ -96,10 +96,22 @@ same shape (what we have / default edit / checklist / Hakeem's notes).
     "Tracy Morgan Secret to NEVER LOSING HIS $200,000,000", "They Mad for What?", "YOU SCARED?"). One CAPS phrase max.
     Acronym / quote / bold-line reels count when their text is fully on screen at frame 0 (no separate box).
 
+18. **Centre 75% safe area (Hakeem, 2026-12-15, standard: "the text at the top of the screen is too high").** All
+    text and graphics (titles, captions, punch words, glass cards, labels, CTA, end cards, logos) stay inside the
+    centre 75% of the 1080×1920 frame: **x 135–945, y 240–1680**. Nothing in the top or bottom 240 px, nothing in the
+    outer 135 px each side. This is the same band as the profile-grid crop, so titles also read on his grid. Still never
+    cover his face. If a shot has no free room inside that area for the point, pick one of these instead of squeezing
+    text onto his face or out to the edges:
+    - **Split screen:** the top half (y 0–960) becomes the canvas for the graphic (its text still inside x 135–945,
+      y 240–960), and his shot is scaled/cropped into the bottom half with his face re-centred there.
+    - **Full-screen canvas:** cut away to a full-frame graphic (charcoal background, Outfit, FK colours, text inside the
+      safe area) to illustrate the point, then cut back to him for the next talking point.
+    `tools/title_card.py` and `tools/cover.py` refuse a title box outside the safe area: wrap to more lines, never shrink
+    under 80 px. Check every snapshot frame against it before shipping.
 17. **Cover art for every reel (Hakeem, 2026-12-13, standard).** Every finished reel ships with a cover image for
     Instagram's "Add from camera roll": `python video-editor/tools/cover.py <final.mp4 or source clip> <out.jpg>
     "LINE ONE|*KEYWORD* LINE" --at <s> [--shift px]`. Look = the 4% Rule cover (`video-editor/projects/covers/`):
-    1080x1920, one strong frame of him (facing camera, from the original clip, not a screenshot) in **black and white**;
+    1080x1920 (title inside the rule-18 safe area), one strong frame of him (facing camera, from the original clip, not a screenshot) in **black and white**;
     title in a charcoal `#20252D` rounded box, **white Outfit 800 caps ~90 px (never under 80)**, one keyword in sage
     `#8FD6AE`, box ~2/3 of the width, top at y ~245 (inside the 3:4 grid crop). Long titles wrap to 3-4 short lines, never
     shrink; if the box reaches his head, `--shift` the shot down. Face always clear. Same title as the reel. Deliver it with

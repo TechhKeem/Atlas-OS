@@ -87,3 +87,6 @@ his extra instructions for a given edit go on top.
 - **2026-12-10 (bank + usage tracking):** the original Voiceover Bank (8 to-camera line banks, 63 line IDs) is indexed in
   `video-editor/vo-library.md` + `vo-library/bank-lines.tsv` (Sheet tab "VO Bank Lines"). After every reel follow the
   "Usage tracking" steps in `vo-library.md`: VO tabs + the Sheet's "B-roll Usage" tab (the shot index counts uses from it).
+- 2026-12-15 — All text and graphics inside the centre 75% of the frame (x 135–945, y 240–1680; fk-reel hard rule 18):
+  his note was that the top text sat too high. Never cover his face. No room? Split screen (graphic canvas in the top
+  half, his face re-centred in the bottom half) or a full-screen canvas for the point, then cut back to him.
