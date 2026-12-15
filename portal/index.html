@@ -7,12 +7,34 @@
 <meta name="claude:search" content="A phone-first content studio portal in charcoal and sage. Approve reels and carousels, read scripts on a teleprompter, browse a footage library, see views, comments, clicks and booked calls, and edit brand, offers and standing preferences. Resembles a social media content approval and scheduling app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap">
+<script>
+// Theme: the same five looks as Runway, remembered under the same key (fkTheme).
+(function(){var P=[['','Match my device'],['earth','Earth; dark'],['earth-light','Earth; light'],['mono','Black on white'],['mono-dark','White on black'],['situation','Situation room']],
+DARK={earth:1,'mono-dark':1,situation:1},r=document.documentElement;
+function set(p,save){if(p){r.setAttribute('data-palette',p);r.setAttribute('data-theme',DARK[p]?'dark':'light')}else{r.removeAttribute('data-palette');r.removeAttribute('data-theme')}
+ if(save){try{p?localStorage.setItem('fkTheme',p):localStorage.removeItem('fkTheme')}catch(e){}}
+ var m=document.querySelector('meta[name=theme-color]');}
+var cur='';try{cur=localStorage.getItem('fkTheme')||''}catch(e){}if(!P.some(function(x){return x[0]===cur}))cur='';set(cur,false);
+window.addEventListener('DOMContentLoaded',function(){var sel=document.getElementById('themePick');if(!sel)return;
+ sel.innerHTML=P.map(function(x){return '<option value="'+x[0]+'"'+(x[0]===cur?' selected':'')+'>'+x[1]+'</option>'}).join('');
+ sel.onchange=function(){set(sel.value,true)}});
+})();
+</script>
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#F6F7F9,#14181e);--card:light-dark(#fff,#20252D);--ink:light-dark(#20252D,#F6F7F9);
 --mute:light-dark(#5b626d,#C1C4C8);--line:light-dark(#e3e5e9,#323944);--sage:#5CA581;--char:#20252D;--plat:#C1C4C8;
 --soft:light-dark(#eef1ef,#1a1f26)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Runway's five themes (same names and colours as Runway's theme.css, same saved choice "fkTheme").
+   Nothing saved = the Studio's original look (follows the device). */
+:root[data-palette=earth]{--bg:#191613;--card:#211d18;--ink:#e9e4da;--mute:#b3aa9c;--line:#332d25;--soft:#2a251f}
+:root[data-palette=earth-light]{--bg:#faf8f4;--card:#f1ede5;--ink:#2b2620;--mute:#5c544a;--line:#ddd6c8;--soft:#e7e1d5}
+:root[data-palette=mono]{--bg:#ffffff;--card:#f7f7f7;--ink:#111111;--mute:#4a4a4a;--line:#d8d8d8;--soft:#ededed}
+:root[data-palette=mono-dark]{--bg:#0d0d0d;--card:#161616;--ink:#f2f2f2;--mute:#b4b4b4;--line:#2c2c2c;--soft:#212121}
+:root[data-palette=situation]{--bg:#0f172a;--card:#151e33;--ink:#f6f7f9;--mute:#c1c4c8;--line:#26334a;--soft:#1e2535}
+.themepick{background:#ffffff1a;color:#fff;border:1px solid #ffffff40;border-radius:10px;padding:4px 8px;font-size:13px;max-width:150px}
+.themepick option{color:#20252D}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
@@ -170,7 +192,7 @@ td.n,th.n{text-align:right}
 </head>
 <body>
 <header>
- <div class="top"><span class="mark"><b>FK</b> MANAGEMENT · Connie's Studio</span><span class="who" aria-label="Hakeem">H</span></div>
+ <div class="top"><span class="mark"><b>FK</b> MANAGEMENT · Connie's Studio</span><span class="row"><select id="themePick" class="themepick" aria-label="Theme"></select><span class="who" aria-label="Hakeem">H</span></span></div>
  <h1 id="hTitle">Good afternoon, Hakeem</h1>
  <p id="hSub">3 pieces are waiting for your approval.</p>
  <p id="src" style="font-size:13px;margin-top:12px;color:#C1C4C8"></p>
