@@ -687,10 +687,25 @@ const PROFILE_FIELDS = [
   ['company', 'Company', '', 'text'],
   ['phone', 'Phone', '', 'tel'],
   ['email', 'Email', '', 'email'],
-  ['booking', 'Booking link', 'Optional: starts with https://', 'url'],
+  ['booking', 'Booking link', 'Optional: for example, booking.financekeem.com', 'text'],
   ['license', 'License line', 'Optional: for example, Licensed insurance agent, NPN 1234567', 'text'],
 ];
 const firstName = () => (profile?.name || '').trim().split(/\s+/)[0] || 'your advisor';
+// Accepts a link typed the way people type it ("booking.financekeem.com", "www.example.com/book"):
+// adds https:// and drops a "www." put in front of a subdomain (www.booking.example.com).
+function normalizeUrl(raw) {
+  let u = String(raw || '').trim();
+  if (!u) return '';
+  if (/^http:\/\//i.test(u)) u = 'https://' + u.slice(7);
+  if (!/^https:\/\//i.test(u)) u = 'https://' + u.replace(/^\/+/, '');
+  try {
+    const url = new URL(u);
+    if (!url.hostname.includes('.')) return '';
+    const parts = url.hostname.split('.');
+    if (parts[0] === 'www' && parts.length > 3) url.hostname = parts.slice(1).join('.');
+    return url.href.replace(/\/$/, url.pathname === '/' && !url.search && !url.hash ? '' : '/');
+  } catch { return ''; }
+}
 const safeUrl = (u) => (/^https:\/\/[^\s"'<>]+$/.test(u || '') ? u : '');
 
 function renderGate(view, kind) {
@@ -721,7 +736,11 @@ function renderProfile(view) {
     e.preventDefault();
     const fd = new FormData(e.target), next = {};
     for (const [k] of PROFILE_FIELDS) next[k] = String(fd.get(k) || '').trim();
-    if (next.booking && !safeUrl(next.booking)) { $('#profileMsg', view).textContent = 'The booking link must start with https://'; return; }
+    if (next.booking) {
+      const fixed = normalizeUrl(next.booking);
+      if (!fixed || !safeUrl(fixed)) { $('#profileMsg', view).textContent = "That booking link doesn't look like a web address. Try booking.financekeem.com"; return; }
+      next.booking = fixed;
+    }
     const btn = e.target.querySelector('button'); btn.disabled = true; $('#profileMsg', view).textContent = 'Saving…';
     try {
       await store.saveProfile(next);
