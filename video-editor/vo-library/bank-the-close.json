@@ -1,0 +1,570 @@
+{
+"text": "Guidance, alignment and protection, that's the plan. Guidance, alignment and protection, that's the plan. It's not about what you have. It's what. It's not about what you have. It's what it does for you. Protect it first, then grow it. Protect it first, then grow it. Retirement on purpose, not by accident. Retirement on purpose, not by accident. Your career built it. Your plan should protect it. Your career built it. Your plan should protect it. Your kids will never remember the policy. They'll remember that they were okay. Your kids will never remember the policy, but they'll remember that they were okay. Love them enough to plan. Love them enough to plan.",
+"words": [
+{
+"text": "Guidance,",
+"start": 0.91,
+"end": 1.87
+},
+{
+"text": "alignment",
+"start": 2.01,
+"end": 2.53
+},
+{
+"text": "and",
+"start": 2.53,
+"end": 2.97
+},
+{
+"text": "protection,",
+"start": 2.97,
+"end": 3.41
+},
+{
+"text": "that's",
+"start": 3.71,
+"end": 4.55
+},
+{
+"text": "the",
+"start": 4.55,
+"end": 4.87
+},
+{
+"text": "plan.",
+"start": 4.87,
+"end": 5.19
+},
+{
+"text": "Guidance,",
+"start": 6.61,
+"end": 7.17
+},
+{
+"text": "alignment",
+"start": 7.23,
+"end": 7.59
+},
+{
+"text": "and",
+"start": 7.59,
+"end": 7.93
+},
+{
+"text": "protection,",
+"start": 7.93,
+"end": 8.43
+},
+{
+"text": "that's",
+"start": 8.81,
+"end": 9.33
+},
+{
+"text": "the",
+"start": 9.33,
+"end": 9.47
+},
+{
+"text": "plan.",
+"start": 9.47,
+"end": 9.77
+},
+{
+"text": "It's",
+"start": 12.79,
+"end": 12.93
+},
+{
+"text": "not",
+"start": 12.93,
+"end": 13.05
+},
+{
+"text": "about",
+"start": 13.05,
+"end": 13.29
+},
+{
+"text": "what",
+"start": 13.29,
+"end": 13.53
+},
+{
+"text": "you",
+"start": 13.53,
+"end": 13.73
+},
+{
+"text": "have.",
+"start": 20.32,
+"end": 33.64
+},
+{
+"text": "It's",
+"start": 35.27,
+"end": 35.75
+},
+{
+"text": "what.",
+"start": 35.75,
+"end": 35.97
+},
+{
+"text": "It's",
+"start": 36.71,
+"end": 37.05
+},
+{
+"text": "not",
+"start": 37.05,
+"end": 37.15
+},
+{
+"text": "about",
+"start": 37.15,
+"end": 37.37
+},
+{
+"text": "what",
+"start": 37.37,
+"end": 37.51
+},
+{
+"text": "you",
+"start": 37.51,
+"end": 37.67
+},
+{
+"text": "have.",
+"start": 37.67,
+"end": 38.05
+},
+{
+"text": "It's",
+"start": 38.91,
+"end": 39.51
+},
+{
+"text": "what",
+"start": 39.51,
+"end": 39.65
+},
+{
+"text": "it",
+"start": 39.65,
+"end": 39.85
+},
+{
+"text": "does",
+"start": 39.85,
+"end": 40.15
+},
+{
+"text": "for",
+"start": 40.15,
+"end": 40.51
+},
+{
+"text": "you.",
+"start": 40.51,
+"end": 41.23
+},
+{
+"text": "Protect",
+"start": 42.67,
+"end": 42.89
+},
+{
+"text": "it",
+"start": 42.89,
+"end": 43.17
+},
+{
+"text": "first,",
+"start": 43.17,
+"end": 43.49
+},
+{
+"text": "then",
+"start": 44.27,
+"end": 44.47
+},
+{
+"text": "grow",
+"start": 44.47,
+"end": 45.03
+},
+{
+"text": "it.",
+"start": 45.03,
+"end": 45.67
+},
+{
+"text": "Protect",
+"start": 46.45,
+"end": 46.61
+},
+{
+"text": "it",
+"start": 46.61,
+"end": 46.85
+},
+{
+"text": "first,",
+"start": 46.85,
+"end": 47.09
+},
+{
+"text": "then",
+"start": 47.33,
+"end": 47.57
+},
+{
+"text": "grow",
+"start": 47.57,
+"end": 47.83
+},
+{
+"text": "it.",
+"start": 47.83,
+"end": 48.51
+},
+{
+"text": "Retirement",
+"start": 49.83,
+"end": 50.31
+},
+{
+"text": "on",
+"start": 50.31,
+"end": 50.55
+},
+{
+"text": "purpose,",
+"start": 50.55,
+"end": 51.03
+},
+{
+"text": "not",
+"start": 51.35,
+"end": 51.59
+},
+{
+"text": "by",
+"start": 51.59,
+"end": 51.97
+},
+{
+"text": "accident.",
+"start": 51.97,
+"end": 52.37
+},
+{
+"text": "Retirement",
+"start": 53.89,
+"end": 54.17
+},
+{
+"text": "on",
+"start": 54.17,
+"end": 54.51
+},
+{
+"text": "purpose,",
+"start": 54.51,
+"end": 54.87
+},
+{
+"text": "not",
+"start": 54.99,
+"end": 55.55
+},
+{
+"text": "by",
+"start": 55.55,
+"end": 56.01
+},
+{
+"text": "accident.",
+"start": 56.01,
+"end": 56.41
+},
+{
+"text": "Your",
+"start": 57.39,
+"end": 58.07
+},
+{
+"text": "career",
+"start": 58.07,
+"end": 58.37
+},
+{
+"text": "built",
+"start": 58.37,
+"end": 58.73
+},
+{
+"text": "it.",
+"start": 58.73,
+"end": 59.05
+},
+{
+"text": "Your",
+"start": 59.43,
+"end": 59.55
+},
+{
+"text": "plan",
+"start": 59.55,
+"end": 59.95
+},
+{
+"text": "should",
+"start": 59.95,
+"end": 60.37
+},
+{
+"text": "protect",
+"start": 60.37,
+"end": 60.77
+},
+{
+"text": "it.",
+"start": 60.77,
+"end": 61.45
+},
+{
+"text": "Your",
+"start": 62.33,
+"end": 62.43
+},
+{
+"text": "career",
+"start": 62.43,
+"end": 62.69
+},
+{
+"text": "built",
+"start": 62.69,
+"end": 62.99
+},
+{
+"text": "it.",
+"start": 62.99,
+"end": 63.31
+},
+{
+"text": "Your",
+"start": 63.51,
+"end": 63.63
+},
+{
+"text": "plan",
+"start": 63.63,
+"end": 64.15
+},
+{
+"text": "should",
+"start": 64.15,
+"end": 64.83
+},
+{
+"text": "protect",
+"start": 64.83,
+"end": 65.11
+},
+{
+"text": "it.",
+"start": 65.11,
+"end": 65.59
+},
+{
+"text": "Your",
+"start": 67.77,
+"end": 67.87
+},
+{
+"text": "kids",
+"start": 67.87,
+"end": 68.11
+},
+{
+"text": "will",
+"start": 68.11,
+"end": 68.31
+},
+{
+"text": "never",
+"start": 68.31,
+"end": 68.59
+},
+{
+"text": "remember",
+"start": 68.59,
+"end": 69.01
+},
+{
+"text": "the",
+"start": 69.01,
+"end": 69.27
+},
+{
+"text": "policy.",
+"start": 69.27,
+"end": 69.67
+},
+{
+"text": "They'll",
+"start": 70.61,
+"end": 70.89
+},
+{
+"text": "remember",
+"start": 70.89,
+"end": 71.25
+},
+{
+"text": "that",
+"start": 71.25,
+"end": 71.69
+},
+{
+"text": "they",
+"start": 71.69,
+"end": 71.85
+},
+{
+"text": "were",
+"start": 71.85,
+"end": 72.03
+},
+{
+"text": "okay.",
+"start": 72.03,
+"end": 72.37
+},
+{
+"text": "Your",
+"start": 73.95,
+"end": 74.15
+},
+{
+"text": "kids",
+"start": 74.15,
+"end": 74.33
+},
+{
+"text": "will",
+"start": 74.33,
+"end": 74.51
+},
+{
+"text": "never",
+"start": 74.51,
+"end": 74.85
+},
+{
+"text": "remember",
+"start": 74.85,
+"end": 75.27
+},
+{
+"text": "the",
+"start": 75.27,
+"end": 75.49
+},
+{
+"text": "policy,",
+"start": 75.49,
+"end": 75.87
+},
+{
+"text": "but",
+"start": 75.95,
+"end": 76.29
+},
+{
+"text": "they'll",
+"start": 76.29,
+"end": 76.51
+},
+{
+"text": "remember",
+"start": 76.51,
+"end": 76.87
+},
+{
+"text": "that",
+"start": 76.87,
+"end": 77.23
+},
+{
+"text": "they",
+"start": 77.23,
+"end": 77.39
+},
+{
+"text": "were",
+"start": 77.39,
+"end": 77.55
+},
+{
+"text": "okay.",
+"start": 77.55,
+"end": 77.93
+},
+{
+"text": "Love",
+"start": 80.34,
+"end": 80.56
+},
+{
+"text": "them",
+"start": 80.56,
+"end": 80.76
+},
+{
+"text": "enough",
+"start": 80.76,
+"end": 80.98
+},
+{
+"text": "to",
+"start": 80.98,
+"end": 81.2
+},
+{
+"text": "plan.",
+"start": 81.2,
+"end": 81.54
+},
+{
+"text": "Love",
+"start": 83.14,
+"end": 83.6
+},
+{
+"text": "them",
+"start": 83.6,
+"end": 83.96
+},
+{
+"text": "enough",
+"start": 83.96,
+"end": 84.58
+},
+{
+"text": "to",
+"start": 84.58,
+"end": 84.82
+},
+{
+"text": "plan.",
+"start": 84.82,
+"end": 85.08
+}
+]
+}

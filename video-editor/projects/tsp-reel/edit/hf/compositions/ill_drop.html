@@ -1,0 +1,38 @@
+<template>
+  <style>
+    @font-face { font-family: 'Outfit'; font-weight: 800; src: url('assets/fonts/outfit-latin-800-normal.woff2') format('woff2'); }
+    #root { position: absolute; inset: 0; font-family: 'Outfit', sans-serif; color: #FFFFFF; }
+    .hl { color: #8FD6AE; }
+    .box { display: inline-block; background: #20252D; border-radius: 22px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+    .glass { background: linear-gradient(140deg, rgba(92,165,129,0.92), rgba(32,37,45,0.94)); border: 2px solid rgba(255,255,255,0.36); border-radius: 30px; box-shadow: 0 18px 44px rgba(0,0,0,0.35); }
+    .panel { position: absolute; left: 70px; right: 70px; top: 1290px; height: 440px; border-radius: 30px; background: rgba(32,37,45,0.82); border: 2px solid rgba(255,255,255,0.18); }
+    .lab { position: absolute; font-weight: 800; white-space: nowrap; }
+    .disc { position: absolute; left: 70px; right: 70px; top: 1742px; text-align: center; }
+    .disc span { font-weight: 400; font-size: 26px; line-height: 1.3; color: rgba(255,255,255,0.92); background: rgba(32,37,45,0.8); padding: 6px 14px; border-radius: 12px; display: inline-block; }
+
+  </style>
+  <div id="root" data-composition-id="ill_drop" data-width="1080" data-height="1920">
+    <div class="panel" id="pn"></div>
+    <div class="lab" style="left:130px; top:1335px; font-size:34px; color:#C1C4C8; letter-spacing:0.12em">YOUR TSP</div>
+    <div class="lab" id="bal" style="left:130px; top:1385px; font-size:110px; line-height:1">$500,000</div>
+    <div class="lab" id="neg" style="left:130px; top:1520px; font-size:96px; line-height:1; color:#8FD6AE; opacity:0">&minus;30%</div>
+    <div class="lab" id="yr" style="left:130px; top:1640px; font-size:36px; opacity:0">THE YEAR YOU RETIRE</div>
+    <svg width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute; inset:0">
+      <polyline id="up" points="650,1480 693,1470 736,1486 780,1466 823,1474 866,1460" fill="none" stroke="#8FD6AE" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+      <polyline id="dn" points="866,1460 895,1510 924,1560 952,1590 981,1608" fill="none" stroke="#F6F7F9" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+    </svg>
+    <div class="disc"><span>Hypothetical example for illustration only. Not investment advice.</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.to("#root", { opacity: 0, duration: 0.15 }, 3.87);
+    tl.fromTo("#pn", { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power2.out" }, 0);
+    tl.to("#up", { strokeDashoffset: 0, duration: 0.6, ease: "none" }, 0.15);
+    tl.to("#dn", { strokeDashoffset: 0, duration: 0.5, ease: "power2.in" }, 0.75);
+    const bv = { v: 500000 };
+    tl.to(bv, { v: 350000, duration: 0.6, ease: "power2.in", onUpdate: () => { document.querySelector("#bal").textContent = "$" + Math.round(bv.v / 1000) + ",000"; } }, 0.75);
+    tl.fromTo("#neg", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.4)", immediateRender: false }, 1.05);
+    tl.fromTo("#yr", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, 1.84);
+    window.__timelines["ill_drop"] = tl;
+  </script>
+</template>

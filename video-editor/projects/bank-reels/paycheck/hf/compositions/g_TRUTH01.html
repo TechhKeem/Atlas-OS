@@ -1,0 +1,30 @@
+<template>
+  <style>
+    @font-face { font-family: 'Outfit'; font-weight: 800; src: url('assets/fonts/outfit-latin-800-normal.woff2') format('woff2'); }
+    #root { position: absolute; inset: 0; font-family: 'Outfit', sans-serif; color: #FFFFFF; }
+    .glass { background: linear-gradient(140deg, rgba(92,165,129,0.92), rgba(32,37,45,0.95)); border: 2px solid rgba(255,255,255,0.36); backdrop-filter: blur(20px); border-radius: 34px; box-shadow: 0 20px 50px rgba(0,0,0,0.35); }
+    .disc { font-weight: 400; font-size: 28px; line-height: 1.3; color: rgba(255,255,255,0.92); display: inline-block; background: rgba(32,37,45,0.82); padding: 8px 16px; border-radius: 12px; }
+    .gcard { position:absolute; left:70px; right:70px; padding:46px 44px 50px; text-align:center; }
+    .glabel { font-weight:600; font-size:34px; letter-spacing:0.16em; color:#8FD6AE; }
+    .grow { font-weight:800; font-size:76px; line-height:1.05; margin-top:26px; }
+    .gsage { color:#8FD6AE; }
+    .gsmall { font-weight:600; font-size:44px; line-height:1.15; margin-top:22px; }
+    .gstrike { position:relative; display:inline-block; color:#C1C4C8; }
+    .gstrike i { position:absolute; left:-6px; right:-6px; top:52%; height:8px; background:#8FD6AE; border-radius:4px; transform-origin:0 50%; }
+  </style>
+  <div id="root" data-composition-id="g_TRUTH01" data-width="1080" data-height="1920">
+    <div id="gc" class="gcard glass" style="top:520px; text-align:left"><div class="glabel" style="text-align:center">WHERE THE TIME GOES</div>
+      <div class="gsmall" style="margin-top:40px">SAVING <span class="gsage">30 YEARS</span></div>
+      <div style="margin-top:14px; background:rgba(255,255,255,0.12); border-radius:32px"><div id="b1" style="height:64px; border-radius:32px; transform-origin:0 50%; background:#5CA581"></div></div>
+      <div class="gsmall" style="margin-top:40px">PLANNING TO SPEND IT</div>
+      <div style="margin-top:14px; background:rgba(255,255,255,0.12); border-radius:32px"><div id="b2" style="height:64px; border-radius:32px; transform-origin:0 50%; background:#C1C4C8; width:4%"></div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#gc", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power3.out" }, 0);
+    tl.fromTo("#b1", { width: "0%" }, { width: "100%", duration: 1.0, ease: "power2.out" }, 0.726);
+    tl.fromTo("#b2", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out" }, 2.976);
+    window.__timelines["g_TRUTH01"] = tl;
+  </script>
+</template>

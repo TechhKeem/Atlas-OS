@@ -49,13 +49,32 @@ his extra instructions for a given edit go on top.
 
 ## Checklist before delivering
 
-- [ ] Every clip ≤ 2.5 s and used once; none used in earlier reels unless the library ran out (say which).
+- [ ] Every clip ≤ 2.5 s and used once; none in `tools/recent_broll.py` (last 25 reels); row added to `broll-usage.md`.
 - [ ] Each clip matches the words over it; one graphics option only (full-screen OR glass cards).
 - [ ] All b-roll muted; the mix is built from `vo.wav` only.
 - [ ] Snapshot each shot: no card/caption over people.
 - [ ] Update `broll-index.md` + the B-Roll Index sheet if new files were reviewed.
 
 ## Hakeem's notes (append new standing instructions here, dated)
+
+
+- **2026-12-10 (standard):** the Voiceover Bank is primarily voiceover material: build most bank reels as VO + b-roll +
+  FK animations (counters, comparisons, step cards, product explainers); graphics encouraged. Cuts land <= 0.2 s from the
+  words (speech-energy measured). Title = bold brand box (Outfit 800, charcoal, sage keyword) over the B&W cover.
+- **2026-12-09:** black-and-white open: footage grey at frame 0, full colour by 0.02 s, title stays in brand
+  colours (fk-reel hard rule 13; `tools/title_card.py` does it, else `tools/bw_open.py`).
+
+- **2026-12-09 (standard):** no b-roll clip used in any of the last 25 reels (fk-reel hard rule 12,
+  `tools/recent_broll.py`, log in `video-editor/broll-usage.md`). VO recordings now live in Drive **Voiceover Library**
+  (`11dgQqjFc4pSA4qJFlrIAW7uWWtURmPAh`).
+
+- **2026-12-09 (rotation):** the Voiceover Library is indexed in `video-editor/vo-library.md` (+ Sheet B-Roll Index,
+  tab "Voiceover Library"; transcripts in `video-editor/vo-library/`). "Make a voiceover reel" with no recording named =
+  take the top **Ready** row, follow its cutting notes, then mark it Used. New uploads: download, transcribe, add rows
+  to both, slot them into the rotation alternating topics.
+
+- **2026-12-08:** opening title box on screen from frame 0, in his manual-post look (fk-reel hard rule 11,
+  `tools/title_card.py`).
 
 - 2026-11-29 — Mute all b-roll clips (voice only).
 - 2026-11-28 — Mostly videos, a few pictures if any; each clip only once; use clips not used before; cut to his words.
@@ -65,3 +84,6 @@ his extra instructions for a given edit go on top.
   minimal graphics as full-screen clips ≤ 2.5 s OR glass cards, one option per video.
 - 2026-12-07 — Evergreen voiceover bank: `video-editor/voiceover-bank.md` (67 lines for both offers). Once he records
   it (Drive: Launch Video / Voiceover Library), build new voiceovers by joining those lines; the file has the recipe.
+- **2026-12-10 (bank + usage tracking):** the original Voiceover Bank (8 to-camera line banks, 63 line IDs) is indexed in
+  `video-editor/vo-library.md` + `vo-library/bank-lines.tsv` (Sheet tab "VO Bank Lines"). After every reel follow the
+  "Usage tracking" steps in `vo-library.md`: VO tabs + the Sheet's "B-roll Usage" tab (the shot index counts uses from it).

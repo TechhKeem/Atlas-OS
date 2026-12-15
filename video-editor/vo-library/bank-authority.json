@@ -1,0 +1,615 @@
+{
+"text": "I'm Hakeem Hooker, aka Finance Keem. I'm Hakeem Hooker, but you also know me as Finance Keem. I'm a licensed fiduciary. I'm a licensed fiduciary. Since 2020, I've helped over 200 families plan their future. Since 2020, I've helped over 200 families plan their future. I own FK Management. This is what I do every single day. I own FK Management. This is what I do every single day. I've spoken on panels and spoken at conferences about exactly this. I've spoken on panels and at conferences about exactly this. My job is simple. Guidance, alignment and protection. My job is simple. Guidance, alignment and protection. My job is simple. Guidance, alignment and protection. My job is simple. Guidance, alignment and protection.",
+"words": [
+{
+"text": "I'm",
+"start": 0.66,
+"end": 1.24
+},
+{
+"text": "Hakeem",
+"start": 1.24,
+"end": 1.6
+},
+{
+"text": "Hooker,",
+"start": 1.6,
+"end": 2.38
+},
+{
+"text": "aka",
+"start": 2.7,
+"end": 3.04
+},
+{
+"text": "Finance",
+"start": 3.04,
+"end": 3.6
+},
+{
+"text": "Keem.",
+"start": 3.6,
+"end": 3.98
+},
+{
+"text": "I'm",
+"start": 5.1,
+"end": 5.26
+},
+{
+"text": "Hakeem",
+"start": 5.26,
+"end": 5.64
+},
+{
+"text": "Hooker,",
+"start": 5.64,
+"end": 6.12
+},
+{
+"text": "but",
+"start": 6.22,
+"end": 6.46
+},
+{
+"text": "you",
+"start": 6.46,
+"end": 6.56
+},
+{
+"text": "also",
+"start": 6.56,
+"end": 6.78
+},
+{
+"text": "know",
+"start": 6.78,
+"end": 6.94
+},
+{
+"text": "me",
+"start": 6.94,
+"end": 7.06
+},
+{
+"text": "as",
+"start": 7.06,
+"end": 7.22
+},
+{
+"text": "Finance",
+"start": 7.22,
+"end": 7.56
+},
+{
+"text": "Keem.",
+"start": 7.56,
+"end": 7.96
+},
+{
+"text": "I'm",
+"start": 10.61,
+"end": 10.77
+},
+{
+"text": "a",
+"start": 10.77,
+"end": 10.97
+},
+{
+"text": "licensed",
+"start": 10.97,
+"end": 11.31
+},
+{
+"text": "fiduciary.",
+"start": 11.31,
+"end": 12.17
+},
+{
+"text": "I'm",
+"start": 13.33,
+"end": 13.45
+},
+{
+"text": "a",
+"start": 13.45,
+"end": 13.57
+},
+{
+"text": "licensed",
+"start": 13.57,
+"end": 13.83
+},
+{
+"text": "fiduciary.",
+"start": 13.83,
+"end": 14.57
+},
+{
+"text": "Since",
+"start": 15.73,
+"end": 16.11
+},
+{
+"text": "2020,",
+"start": 16.11,
+"end": 16.61
+},
+{
+"text": "I've",
+"start": 17.19,
+"end": 17.45
+},
+{
+"text": "helped",
+"start": 17.45,
+"end": 17.63
+},
+{
+"text": "over",
+"start": 17.63,
+"end": 17.87
+},
+{
+"text": "200",
+"start": 17.87,
+"end": 18.25
+},
+{
+"text": "families",
+"start": 18.25,
+"end": 18.81
+},
+{
+"text": "plan",
+"start": 18.81,
+"end": 19.27
+},
+{
+"text": "their",
+"start": 19.27,
+"end": 19.47
+},
+{
+"text": "future.",
+"start": 19.47,
+"end": 19.85
+},
+{
+"text": "Since",
+"start": 21.39,
+"end": 21.57
+},
+{
+"text": "2020,",
+"start": 21.57,
+"end": 22.05
+},
+{
+"text": "I've",
+"start": 22.21,
+"end": 22.55
+},
+{
+"text": "helped",
+"start": 22.55,
+"end": 22.69
+},
+{
+"text": "over",
+"start": 22.69,
+"end": 22.91
+},
+{
+"text": "200",
+"start": 22.91,
+"end": 23.25
+},
+{
+"text": "families",
+"start": 23.25,
+"end": 23.73
+},
+{
+"text": "plan",
+"start": 23.73,
+"end": 24.33
+},
+{
+"text": "their",
+"start": 24.33,
+"end": 24.53
+},
+{
+"text": "future.",
+"start": 24.53,
+"end": 24.83
+},
+{
+"text": "I",
+"start": 25.85,
+"end": 26.07
+},
+{
+"text": "own",
+"start": 26.07,
+"end": 26.33
+},
+{
+"text": "FK",
+"start": 26.33,
+"end": 26.75
+},
+{
+"text": "Management.",
+"start": 26.75,
+"end": 27.13
+},
+{
+"text": "This",
+"start": 27.61,
+"end": 27.77
+},
+{
+"text": "is",
+"start": 27.77,
+"end": 27.91
+},
+{
+"text": "what",
+"start": 27.91,
+"end": 28.01
+},
+{
+"text": "I",
+"start": 28.01,
+"end": 28.11
+},
+{
+"text": "do",
+"start": 28.11,
+"end": 28.31
+},
+{
+"text": "every",
+"start": 28.31,
+"end": 28.83
+},
+{
+"text": "single",
+"start": 28.83,
+"end": 29.17
+},
+{
+"text": "day.",
+"start": 29.17,
+"end": 29.45
+},
+{
+"text": "I",
+"start": 29.45,
+"end": 30.61
+},
+{
+"text": "own",
+"start": 30.61,
+"end": 30.81
+},
+{
+"text": "FK",
+"start": 30.81,
+"end": 31.23
+},
+{
+"text": "Management.",
+"start": 31.23,
+"end": 31.59
+},
+{
+"text": "This",
+"start": 32.05,
+"end": 32.23
+},
+{
+"text": "is",
+"start": 32.23,
+"end": 32.69
+},
+{
+"text": "what",
+"start": 32.69,
+"end": 32.79
+},
+{
+"text": "I",
+"start": 32.79,
+"end": 32.89
+},
+{
+"text": "do",
+"start": 32.89,
+"end": 33.09
+},
+{
+"text": "every",
+"start": 33.09,
+"end": 33.65
+},
+{
+"text": "single",
+"start": 33.65,
+"end": 33.89
+},
+{
+"text": "day.",
+"start": 33.89,
+"end": 34.13
+},
+{
+"text": "I've",
+"start": 37.36,
+"end": 37.62
+},
+{
+"text": "spoken",
+"start": 37.62,
+"end": 37.84
+},
+{
+"text": "on",
+"start": 37.84,
+"end": 38.08
+},
+{
+"text": "panels",
+"start": 38.08,
+"end": 38.46
+},
+{
+"text": "and",
+"start": 38.46,
+"end": 39.22
+},
+{
+"text": "spoken",
+"start": 39.22,
+"end": 39.62
+},
+{
+"text": "at",
+"start": 39.62,
+"end": 39.84
+},
+{
+"text": "conferences",
+"start": 39.84,
+"end": 40.28
+},
+{
+"text": "about",
+"start": 40.28,
+"end": 41.16
+},
+{
+"text": "exactly",
+"start": 41.16,
+"end": 41.76
+},
+{
+"text": "this.",
+"start": 41.76,
+"end": 42.3
+},
+{
+"text": "I've",
+"start": 43.46,
+"end": 43.62
+},
+{
+"text": "spoken",
+"start": 43.62,
+"end": 43.84
+},
+{
+"text": "on",
+"start": 43.84,
+"end": 44.06
+},
+{
+"text": "panels",
+"start": 44.06,
+"end": 44.44
+},
+{
+"text": "and",
+"start": 44.44,
+"end": 44.88
+},
+{
+"text": "at",
+"start": 44.88,
+"end": 45.1
+},
+{
+"text": "conferences",
+"start": 45.1,
+"end": 45.52
+},
+{
+"text": "about",
+"start": 45.52,
+"end": 46.22
+},
+{
+"text": "exactly",
+"start": 46.22,
+"end": 46.66
+},
+{
+"text": "this.",
+"start": 46.66,
+"end": 47.2
+},
+{
+"text": "My",
+"start": 48.28,
+"end": 48.56
+},
+{
+"text": "job",
+"start": 48.56,
+"end": 48.72
+},
+{
+"text": "is",
+"start": 48.72,
+"end": 48.94
+},
+{
+"text": "simple.",
+"start": 48.94,
+"end": 49.26
+},
+{
+"text": "Guidance,",
+"start": 50.04,
+"end": 50.48
+},
+{
+"text": "alignment",
+"start": 50.98,
+"end": 51.3
+},
+{
+"text": "and",
+"start": 51.3,
+"end": 51.86
+},
+{
+"text": "protection.",
+"start": 51.86,
+"end": 52.3
+},
+{
+"text": "My",
+"start": 53.52,
+"end": 53.8
+},
+{
+"text": "job",
+"start": 53.8,
+"end": 54.26
+},
+{
+"text": "is",
+"start": 54.26,
+"end": 54.44
+},
+{
+"text": "simple.",
+"start": 54.44,
+"end": 54.72
+},
+{
+"text": "Guidance,",
+"start": 55.32,
+"end": 55.74
+},
+{
+"text": "alignment",
+"start": 56.34,
+"end": 56.66
+},
+{
+"text": "and",
+"start": 56.66,
+"end": 57.38
+},
+{
+"text": "protection.",
+"start": 57.38,
+"end": 57.8
+},
+{
+"text": "My",
+"start": 57.8,
+"end": 57.8
+},
+{
+"text": "job",
+"start": 57.8,
+"end": 57.8
+},
+{
+"text": "is",
+"start": 57.8,
+"end": 57.8
+},
+{
+"text": "simple.",
+"start": 57.8,
+"end": 57.8
+},
+{
+"text": "Guidance,",
+"start": 57.8,
+"end": 57.9
+},
+{
+"text": "alignment",
+"start": 57.9,
+"end": 57.9
+},
+{
+"text": "and",
+"start": 57.9,
+"end": 58.14
+},
+{
+"text": "protection.",
+"start": 58.14,
+"end": 58.14
+},
+{
+"text": "My",
+"start": 58.14,
+"end": 58.78
+},
+{
+"text": "job",
+"start": 58.78,
+"end": 58.78
+},
+{
+"text": "is",
+"start": 58.78,
+"end": 58.78
+},
+{
+"text": "simple.",
+"start": 58.78,
+"end": 58.78
+},
+{
+"text": "Guidance,",
+"start": 58.78,
+"end": 58.78
+},
+{
+"text": "alignment",
+"start": 58.78,
+"end": 58.78
+},
+{
+"text": "and",
+"start": 58.78,
+"end": 58.78
+},
+{
+"text": "protection.",
+"start": 58.78,
+"end": 58.78
+}
+]
+}

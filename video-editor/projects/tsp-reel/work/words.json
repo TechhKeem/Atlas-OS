@@ -1,0 +1,1430 @@
+[
+ {
+  "text": "You've",
+  "start": 0.0,
+  "end": 0.371,
+  "tag": "hook"
+ },
+ {
+  "text": "worked",
+  "start": 0.371,
+  "end": 0.491,
+  "tag": "hook"
+ },
+ {
+  "text": "20,",
+  "start": 0.491,
+  "end": 0.911,
+  "tag": "hook"
+ },
+ {
+  "text": "25,",
+  "start": 0.911,
+  "end": 1.067,
+  "tag": "hook"
+ },
+ {
+  "text": "maybe",
+  "start": 1.788,
+  "end": 1.928,
+  "tag": "hook"
+ },
+ {
+  "text": "30",
+  "start": 1.928,
+  "end": 2.228,
+  "tag": "hook"
+ },
+ {
+  "text": "years",
+  "start": 2.228,
+  "end": 2.488,
+  "tag": "hook"
+ },
+ {
+  "text": "for",
+  "start": 2.488,
+  "end": 2.668,
+  "tag": "hook"
+ },
+ {
+  "text": "the",
+  "start": 2.668,
+  "end": 2.848,
+  "tag": "hook"
+ },
+ {
+  "text": "government.",
+  "start": 2.848,
+  "end": 3.128,
+  "tag": "hook"
+ },
+ {
+  "text": "You've",
+  "start": 3.253,
+  "end": 3.553,
+  "tag": "hook"
+ },
+ {
+  "text": "got",
+  "start": 3.553,
+  "end": 3.653,
+  "tag": "hook"
+ },
+ {
+  "text": "your",
+  "start": 3.653,
+  "end": 3.853,
+  "tag": "hook"
+ },
+ {
+  "text": "first",
+  "start": 3.853,
+  "end": 4.113,
+  "tag": "hook"
+ },
+ {
+  "text": "pension",
+  "start": 4.113,
+  "end": 4.413,
+  "tag": "hook"
+ },
+ {
+  "text": "coming.",
+  "start": 4.413,
+  "end": 4.773,
+  "tag": "hook"
+ },
+ {
+  "text": "You've",
+  "start": 4.967,
+  "end": 5.295,
+  "tag": "hook"
+ },
+ {
+  "text": "been",
+  "start": 5.295,
+  "end": 5.395,
+  "tag": "hook"
+ },
+ {
+  "text": "contributing",
+  "start": 5.395,
+  "end": 5.755,
+  "tag": "hook"
+ },
+ {
+  "text": "to",
+  "start": 5.755,
+  "end": 6.035,
+  "tag": "hook"
+ },
+ {
+  "text": "your",
+  "start": 6.035,
+  "end": 6.215,
+  "tag": "hook"
+ },
+ {
+  "text": "TSP",
+  "start": 6.215,
+  "end": 6.675,
+  "tag": "hook"
+ },
+ {
+  "text": "this",
+  "start": 6.675,
+  "end": 7.175,
+  "tag": "hook"
+ },
+ {
+  "text": "entire",
+  "start": 7.175,
+  "end": 7.595,
+  "tag": "hook"
+ },
+ {
+  "text": "time.",
+  "start": 7.595,
+  "end": 8.2,
+  "tag": "hook"
+ },
+ {
+  "text": "here's",
+  "start": 8.28,
+  "end": 8.42,
+  "tag": "nobody"
+ },
+ {
+  "text": "what",
+  "start": 8.42,
+  "end": 8.56,
+  "tag": "nobody"
+ },
+ {
+  "text": "no",
+  "start": 8.56,
+  "end": 8.76,
+  "tag": "nobody"
+ },
+ {
+  "text": "one's",
+  "start": 8.76,
+  "end": 8.98,
+  "tag": "nobody"
+ },
+ {
+  "text": "telling",
+  "start": 8.98,
+  "end": 9.14,
+  "tag": "nobody"
+ },
+ {
+  "text": "you",
+  "start": 9.14,
+  "end": 9.28,
+  "tag": "nobody"
+ },
+ {
+  "text": "at",
+  "start": 9.28,
+  "end": 9.42,
+  "tag": "nobody"
+ },
+ {
+  "text": "the",
+  "start": 9.42,
+  "end": 9.56,
+  "tag": "nobody"
+ },
+ {
+  "text": "agency.",
+  "start": 9.56,
+  "end": 9.9,
+  "tag": "nobody"
+ },
+ {
+  "text": "Your",
+  "start": 10.047,
+  "end": 10.207,
+  "tag": "notprot"
+ },
+ {
+  "text": "TSP",
+  "start": 10.207,
+  "end": 10.607,
+  "tag": "notprot"
+ },
+ {
+  "text": "is",
+  "start": 10.607,
+  "end": 10.787,
+  "tag": "notprot"
+ },
+ {
+  "text": "not",
+  "start": 10.787,
+  "end": 10.987,
+  "tag": "notprot"
+ },
+ {
+  "text": "protected.",
+  "start": 10.987,
+  "end": 11.447,
+  "tag": "notprot"
+ },
+ {
+  "text": "If",
+  "start": 11.613,
+  "end": 11.713,
+  "tag": "drop"
+ },
+ {
+  "text": "the",
+  "start": 11.713,
+  "end": 11.873,
+  "tag": "drop"
+ },
+ {
+  "text": "market",
+  "start": 11.873,
+  "end": 12.073,
+  "tag": "drop"
+ },
+ {
+  "text": "drops",
+  "start": 12.073,
+  "end": 12.413,
+  "tag": "drop"
+ },
+ {
+  "text": "30%,",
+  "start": 12.413,
+  "end": 13.153,
+  "tag": "drop"
+ },
+ {
+  "text": "the",
+  "start": 13.28,
+  "end": 13.4,
+  "tag": "drop2"
+ },
+ {
+  "text": "year",
+  "start": 13.4,
+  "end": 13.52,
+  "tag": "drop2"
+ },
+ {
+  "text": "you",
+  "start": 13.52,
+  "end": 13.68,
+  "tag": "drop2"
+ },
+ {
+  "text": "retire,",
+  "start": 13.68,
+  "end": 14.02,
+  "tag": "drop2"
+ },
+ {
+  "text": "your",
+  "start": 14.379,
+  "end": 14.519,
+  "tag": "drop2"
+ },
+ {
+  "text": "TSP",
+  "start": 14.519,
+  "end": 14.899,
+  "tag": "drop2"
+ },
+ {
+  "text": "drops",
+  "start": 14.899,
+  "end": 15.219,
+  "tag": "drop2"
+ },
+ {
+  "text": "with",
+  "start": 15.219,
+  "end": 15.419,
+  "tag": "drop2"
+ },
+ {
+  "text": "it.",
+  "start": 15.419,
+  "end": 15.633,
+  "tag": "drop2"
+ },
+ {
+  "text": "You",
+  "start": 15.675,
+  "end": 15.935,
+  "tag": "window"
+ },
+ {
+  "text": "can't",
+  "start": 15.935,
+  "end": 16.215,
+  "tag": "window"
+ },
+ {
+  "text": "go",
+  "start": 16.215,
+  "end": 16.375,
+  "tag": "window"
+ },
+ {
+  "text": "back,",
+  "start": 16.375,
+  "end": 16.675,
+  "tag": "window"
+ },
+ {
+  "text": "work",
+  "start": 16.897,
+  "end": 17.057,
+  "tag": "window"
+ },
+ {
+  "text": "can't",
+  "start": 17.057,
+  "end": 17.437,
+  "tag": "window"
+ },
+ {
+  "text": "make",
+  "start": 17.437,
+  "end": 17.577,
+  "tag": "window"
+ },
+ {
+  "text": "it",
+  "start": 17.577,
+  "end": 17.697,
+  "tag": "window"
+ },
+ {
+  "text": "up.",
+  "start": 17.697,
+  "end": 17.957,
+  "tag": "window"
+ },
+ {
+  "text": "That",
+  "start": 17.957,
+  "end": 17.967,
+  "tag": "window"
+ },
+ {
+  "text": "window",
+  "start": 18.257,
+  "end": 18.457,
+  "tag": "window"
+ },
+ {
+  "text": "is",
+  "start": 18.457,
+  "end": 18.697,
+  "tag": "window"
+ },
+ {
+  "text": "closed.",
+  "start": 18.697,
+  "end": 19.033,
+  "tag": "window"
+ },
+ {
+  "text": "I",
+  "start": 19.113,
+  "end": 19.173,
+  "tag": "dmv"
+ },
+ {
+  "text": "talk",
+  "start": 19.173,
+  "end": 19.353,
+  "tag": "dmv"
+ },
+ {
+  "text": "to",
+  "start": 19.353,
+  "end": 19.453,
+  "tag": "dmv"
+ },
+ {
+  "text": "federal",
+  "start": 19.453,
+  "end": 19.693,
+  "tag": "dmv"
+ },
+ {
+  "text": "employees",
+  "start": 19.693,
+  "end": 20.193,
+  "tag": "dmv"
+ },
+ {
+  "text": "in",
+  "start": 20.193,
+  "end": 20.413,
+  "tag": "dmv"
+ },
+ {
+  "text": "the",
+  "start": 20.413,
+  "end": 20.533,
+  "tag": "dmv"
+ },
+ {
+  "text": "DMV",
+  "start": 20.533,
+  "end": 20.873,
+  "tag": "dmv"
+ },
+ {
+  "text": "every",
+  "start": 20.873,
+  "end": 21.393,
+  "tag": "dmv"
+ },
+ {
+  "text": "week.",
+  "start": 21.393,
+  "end": 21.713,
+  "tag": "dmv"
+ },
+ {
+  "text": "GS",
+  "start": 21.847,
+  "end": 22.067,
+  "tag": "gs"
+ },
+ {
+  "text": "-12s,",
+  "start": 22.067,
+  "end": 22.767,
+  "tag": "gs"
+ },
+ {
+  "text": "GS",
+  "start": 22.887,
+  "end": 23.127,
+  "tag": "gs"
+ },
+ {
+  "text": "-13s,",
+  "start": 23.127,
+  "end": 23.787,
+  "tag": "gs"
+ },
+ {
+  "text": "people",
+  "start": 23.967,
+  "end": 24.127,
+  "tag": "gs"
+ },
+ {
+  "text": "with",
+  "start": 24.127,
+  "end": 24.327,
+  "tag": "gs"
+ },
+ {
+  "text": "solid",
+  "start": 24.327,
+  "end": 24.627,
+  "tag": "gs"
+ },
+ {
+  "text": "careers,",
+  "start": 24.627,
+  "end": 24.967,
+  "tag": "gs"
+ },
+ {
+  "text": "good",
+  "start": 25.444,
+  "end": 25.564,
+  "tag": "gs"
+ },
+ {
+  "text": "salaries,",
+  "start": 25.564,
+  "end": 26.064,
+  "tag": "gs"
+ },
+ {
+  "text": "and",
+  "start": 26.164,
+  "end": 26.424,
+  "tag": "gs"
+ },
+ {
+  "text": "they're",
+  "start": 26.424,
+  "end": 26.604,
+  "tag": "gs"
+ },
+ {
+  "text": "stressed",
+  "start": 26.604,
+  "end": 26.844,
+  "tag": "gs"
+ },
+ {
+  "text": "because",
+  "start": 26.844,
+  "end": 27.104,
+  "tag": "gs"
+ },
+ {
+  "text": "they",
+  "start": 27.104,
+  "end": 27.224,
+  "tag": "gs"
+ },
+ {
+  "text": "don't",
+  "start": 27.224,
+  "end": 27.384,
+  "tag": "gs"
+ },
+ {
+  "text": "know",
+  "start": 27.384,
+  "end": 27.604,
+  "tag": "gs"
+ },
+ {
+  "text": "if",
+  "start": 27.604,
+  "end": 27.784,
+  "tag": "gs"
+ },
+ {
+  "text": "what's",
+  "start": 27.784,
+  "end": 28.024,
+  "tag": "gs"
+ },
+ {
+  "text": "sitting",
+  "start": 28.024,
+  "end": 28.184,
+  "tag": "gs"
+ },
+ {
+  "text": "in",
+  "start": 28.184,
+  "end": 28.384,
+  "tag": "gs"
+ },
+ {
+  "text": "their",
+  "start": 28.384,
+  "end": 28.504,
+  "tag": "gs"
+ },
+ {
+  "text": "C",
+  "start": 28.504,
+  "end": 28.684,
+  "tag": "gs"
+ },
+ {
+  "text": "Fund",
+  "start": 28.684,
+  "end": 28.984,
+  "tag": "gs"
+ },
+ {
+  "text": "or",
+  "start": 28.984,
+  "end": 29.424,
+  "tag": "gs"
+ },
+ {
+  "text": "their",
+  "start": 29.424,
+  "end": 29.584,
+  "tag": "gs"
+ },
+ {
+  "text": "S",
+  "start": 29.584,
+  "end": 29.804,
+  "tag": "gs"
+ },
+ {
+  "text": "Fund",
+  "start": 29.804,
+  "end": 30.064,
+  "tag": "gs"
+ },
+ {
+  "text": "is",
+  "start": 30.064,
+  "end": 30.2,
+  "tag": "gs"
+ },
+ {
+  "text": "actually",
+  "start": 30.452,
+  "end": 30.752,
+  "tag": "gs"
+ },
+ {
+  "text": "gonna",
+  "start": 30.752,
+  "end": 30.972,
+  "tag": "gs"
+ },
+ {
+  "text": "last",
+  "start": 30.972,
+  "end": 31.352,
+  "tag": "gs"
+ },
+ {
+  "text": "them",
+  "start": 31.352,
+  "end": 31.652,
+  "tag": "gs"
+ },
+ {
+  "text": "25",
+  "start": 31.652,
+  "end": 31.767,
+  "tag": "gs"
+ },
+ {
+  "text": "years",
+  "start": 32.3,
+  "end": 32.64,
+  "tag": "gs"
+ },
+ {
+  "text": "or",
+  "start": 32.64,
+  "end": 32.8,
+  "tag": "gs"
+ },
+ {
+  "text": "more.",
+  "start": 32.8,
+  "end": 33.1,
+  "tag": "gs"
+ },
+ {
+  "text": "Here's",
+  "start": 33.1,
+  "end": 33.4,
+  "tag": "good"
+ },
+ {
+  "text": "the",
+  "start": 33.4,
+  "end": 33.5,
+  "tag": "good"
+ },
+ {
+  "text": "good",
+  "start": 33.5,
+  "end": 33.64,
+  "tag": "good"
+ },
+ {
+  "text": "part.",
+  "start": 33.64,
+  "end": 33.92,
+  "tag": "good"
+ },
+ {
+  "text": "You",
+  "start": 34.016,
+  "end": 34.216,
+  "tag": "good"
+ },
+ {
+  "text": "don't",
+  "start": 34.216,
+  "end": 34.336,
+  "tag": "good"
+ },
+ {
+  "text": "have",
+  "start": 34.336,
+  "end": 34.496,
+  "tag": "good"
+ },
+ {
+  "text": "to",
+  "start": 34.496,
+  "end": 34.696,
+  "tag": "good"
+ },
+ {
+  "text": "gamble",
+  "start": 34.696,
+  "end": 34.976,
+  "tag": "good"
+ },
+ {
+  "text": "with",
+  "start": 34.976,
+  "end": 35.196,
+  "tag": "good"
+ },
+ {
+  "text": "your",
+  "start": 35.196,
+  "end": 35.336,
+  "tag": "good"
+ },
+ {
+  "text": "retirement",
+  "start": 35.336,
+  "end": 35.856,
+  "tag": "good"
+ },
+ {
+  "text": "on",
+  "start": 35.856,
+  "end": 36.236,
+  "tag": "good"
+ },
+ {
+  "text": "the",
+  "start": 36.236,
+  "end": 36.376,
+  "tag": "good"
+ },
+ {
+  "text": "market.",
+  "start": 36.376,
+  "end": 36.716,
+  "tag": "good"
+ },
+ {
+  "text": "there's",
+  "start": 36.88,
+  "end": 37.0,
+  "tag": "way"
+ },
+ {
+  "text": "a",
+  "start": 37.346,
+  "end": 37.466,
+  "tag": "way"
+ },
+ {
+  "text": "way",
+  "start": 37.466,
+  "end": 37.626,
+  "tag": "way"
+ },
+ {
+  "text": "to",
+  "start": 37.626,
+  "end": 37.826,
+  "tag": "way"
+ },
+ {
+  "text": "take",
+  "start": 37.826,
+  "end": 37.986,
+  "tag": "way"
+ },
+ {
+  "text": "a",
+  "start": 37.986,
+  "end": 38.226,
+  "tag": "way"
+ },
+ {
+  "text": "portion",
+  "start": 38.226,
+  "end": 38.446,
+  "tag": "way"
+ },
+ {
+  "text": "of",
+  "start": 38.446,
+  "end": 38.646,
+  "tag": "way"
+ },
+ {
+  "text": "your",
+  "start": 38.646,
+  "end": 38.766,
+  "tag": "way"
+ },
+ {
+  "text": "TSP",
+  "start": 38.766,
+  "end": 39.206,
+  "tag": "way"
+ },
+ {
+  "text": "before",
+  "start": 39.206,
+  "end": 39.666,
+  "tag": "way"
+ },
+ {
+  "text": "or",
+  "start": 39.666,
+  "end": 40.026,
+  "tag": "way"
+ },
+ {
+  "text": "after",
+  "start": 40.026,
+  "end": 40.266,
+  "tag": "way"
+ },
+ {
+  "text": "separation",
+  "start": 40.266,
+  "end": 40.766,
+  "tag": "way"
+ },
+ {
+  "text": "from",
+  "start": 40.766,
+  "end": 41.006,
+  "tag": "way"
+ },
+ {
+  "text": "the",
+  "start": 41.006,
+  "end": 41.146,
+  "tag": "way"
+ },
+ {
+  "text": "service",
+  "start": 41.146,
+  "end": 41.466,
+  "tag": "way"
+ },
+ {
+  "text": "and",
+  "start": 41.466,
+  "end": 41.633,
+  "tag": "way"
+ },
+ {
+  "text": "move",
+  "start": 41.894,
+  "end": 42.114,
+  "tag": "way"
+ },
+ {
+  "text": "it",
+  "start": 42.114,
+  "end": 42.254,
+  "tag": "way"
+ },
+ {
+  "text": "into",
+  "start": 42.254,
+  "end": 42.474,
+  "tag": "way"
+ },
+ {
+  "text": "something",
+  "start": 42.474,
+  "end": 42.874,
+  "tag": "way"
+ },
+ {
+  "text": "that'll",
+  "start": 42.874,
+  "end": 43.067,
+  "tag": "way"
+ },
+ {
+  "text": "give",
+  "start": 43.4,
+  "end": 43.52,
+  "tag": "way"
+ },
+ {
+  "text": "you",
+  "start": 43.52,
+  "end": 43.66,
+  "tag": "way"
+ },
+ {
+  "text": "a",
+  "start": 43.66,
+  "end": 43.94,
+  "tag": "way"
+ },
+ {
+  "text": "guaranteed",
+  "start": 43.94,
+  "end": 44.26,
+  "tag": "way"
+ },
+ {
+  "text": "paycheck",
+  "start": 44.26,
+  "end": 44.62,
+  "tag": "way"
+ },
+ {
+  "text": "for",
+  "start": 44.62,
+  "end": 44.94,
+  "tag": "way"
+ },
+ {
+  "text": "life,",
+  "start": 44.94,
+  "end": 45.233,
+  "tag": "way"
+ },
+ {
+  "text": "no",
+  "start": 45.276,
+  "end": 45.536,
+  "tag": "way"
+ },
+ {
+  "text": "matter",
+  "start": 45.536,
+  "end": 45.776,
+  "tag": "way"
+ },
+ {
+  "text": "the",
+  "start": 45.776,
+  "end": 45.976,
+  "tag": "way"
+ },
+ {
+  "text": "market,",
+  "start": 45.976,
+  "end": 46.316,
+  "tag": "way"
+ },
+ {
+  "text": "no",
+  "start": 46.544,
+  "end": 46.824,
+  "tag": "way"
+ },
+ {
+  "text": "matter",
+  "start": 46.824,
+  "end": 47.044,
+  "tag": "way"
+ },
+ {
+  "text": "how",
+  "start": 47.044,
+  "end": 47.224,
+  "tag": "way"
+ },
+ {
+  "text": "long",
+  "start": 47.224,
+  "end": 47.384,
+  "tag": "way"
+ },
+ {
+  "text": "you",
+  "start": 47.384,
+  "end": 47.564,
+  "tag": "way"
+ },
+ {
+  "text": "live.",
+  "start": 47.564,
+  "end": 47.9,
+  "tag": "way"
+ },
+ {
+  "text": "your",
+  "start": 47.9,
+  "end": 48.18,
+  "tag": "fers"
+ },
+ {
+  "text": "first",
+  "start": 48.18,
+  "end": 48.48,
+  "tag": "fers"
+ },
+ {
+  "text": "pension",
+  "start": 48.48,
+  "end": 48.86,
+  "tag": "fers"
+ },
+ {
+  "text": "covers",
+  "start": 48.86,
+  "end": 49.38,
+  "tag": "fers"
+ },
+ {
+  "text": "some",
+  "start": 49.38,
+  "end": 49.8,
+  "tag": "fers"
+ },
+ {
+  "text": "of",
+  "start": 49.8,
+  "end": 50.12,
+  "tag": "fers"
+ },
+ {
+  "text": "your",
+  "start": 50.12,
+  "end": 50.26,
+  "tag": "fers"
+ },
+ {
+  "text": "expenses.",
+  "start": 50.26,
+  "end": 50.72,
+  "tag": "fers"
+ },
+ {
+  "text": "Social",
+  "start": 50.88,
+  "end": 51.06,
+  "tag": "ss"
+ },
+ {
+  "text": "Security's",
+  "start": 51.06,
+  "end": 51.64,
+  "tag": "ss"
+ },
+ {
+  "text": "covers",
+  "start": 51.64,
+  "end": 51.76,
+  "tag": "ss"
+ },
+ {
+  "text": "some,",
+  "start": 51.76,
+  "end": 52.2,
+  "tag": "ss"
+ },
+ {
+  "text": "but",
+  "start": 52.347,
+  "end": 52.367,
+  "tag": "gap"
+ },
+ {
+  "text": "there's",
+  "start": 52.367,
+  "end": 52.547,
+  "tag": "gap"
+ },
+ {
+  "text": "usually",
+  "start": 52.547,
+  "end": 52.807,
+  "tag": "gap"
+ },
+ {
+  "text": "a",
+  "start": 52.807,
+  "end": 53.047,
+  "tag": "gap"
+ },
+ {
+  "text": "gap.",
+  "start": 53.047,
+  "end": 53.307,
+  "tag": "gap"
+ },
+ {
+  "text": "This",
+  "start": 53.4,
+  "end": 53.779,
+  "tag": "fills"
+ },
+ {
+  "text": "fills",
+  "start": 53.779,
+  "end": 53.967,
+  "tag": "fills"
+ },
+ {
+  "text": "that",
+  "start": 54.33,
+  "end": 54.59,
+  "tag": "fills"
+ },
+ {
+  "text": "gap.",
+  "start": 54.59,
+  "end": 54.93,
+  "tag": "fills"
+ },
+ {
+  "text": "you",
+  "start": 54.933,
+  "end": 55.153,
+  "tag": "serve"
+ },
+ {
+  "text": "spend",
+  "start": 55.153,
+  "end": 55.393,
+  "tag": "serve"
+ },
+ {
+  "text": "decades",
+  "start": 55.393,
+  "end": 55.753,
+  "tag": "serve"
+ },
+ {
+  "text": "serving,",
+  "start": 55.753,
+  "end": 56.193,
+  "tag": "serve"
+ },
+ {
+  "text": "the",
+  "start": 56.367,
+  "end": 56.623,
+  "tag": "serve"
+ },
+ {
+  "text": "last",
+  "start": 56.623,
+  "end": 56.843,
+  "tag": "serve"
+ },
+ {
+  "text": "thing",
+  "start": 56.843,
+  "end": 57.023,
+  "tag": "serve"
+ },
+ {
+  "text": "you",
+  "start": 57.023,
+  "end": 57.123,
+  "tag": "serve"
+ },
+ {
+  "text": "should",
+  "start": 57.123,
+  "end": 57.243,
+  "tag": "serve"
+ },
+ {
+  "text": "be",
+  "start": 57.243,
+  "end": 57.383,
+  "tag": "serve"
+ },
+ {
+  "text": "doing",
+  "start": 57.383,
+  "end": 57.563,
+  "tag": "serve"
+ },
+ {
+  "text": "in",
+  "start": 57.563,
+  "end": 57.723,
+  "tag": "serve"
+ },
+ {
+  "text": "retirement",
+  "start": 57.723,
+  "end": 58.183,
+  "tag": "serve"
+ },
+ {
+  "text": "is",
+  "start": 58.183,
+  "end": 58.503,
+  "tag": "serve"
+ },
+ {
+  "text": "worrying",
+  "start": 58.503,
+  "end": 58.763,
+  "tag": "serve"
+ },
+ {
+  "text": "about",
+  "start": 58.763,
+  "end": 59.023,
+  "tag": "serve"
+ },
+ {
+  "text": "if",
+  "start": 59.023,
+  "end": 59.163,
+  "tag": "serve"
+ },
+ {
+  "text": "you're",
+  "start": 59.163,
+  "end": 59.283,
+  "tag": "serve"
+ },
+ {
+  "text": "gonna",
+  "start": 59.283,
+  "end": 59.423,
+  "tag": "serve"
+ },
+ {
+  "text": "run",
+  "start": 59.423,
+  "end": 59.583,
+  "tag": "serve"
+ },
+ {
+  "text": "out",
+  "start": 59.583,
+  "end": 59.723,
+  "tag": "serve"
+ },
+ {
+  "text": "of",
+  "start": 59.723,
+  "end": 59.903,
+  "tag": "serve"
+ },
+ {
+  "text": "money.",
+  "start": 59.903,
+  "end": 60.123,
+  "tag": "serve"
+ },
+ {
+  "text": "If",
+  "start": 60.211,
+  "end": 60.431,
+  "tag": "cta1"
+ },
+ {
+  "text": "you",
+  "start": 60.431,
+  "end": 60.531,
+  "tag": "cta1"
+ },
+ {
+  "text": "got",
+  "start": 60.531,
+  "end": 60.671,
+  "tag": "cta1"
+ },
+ {
+  "text": "a",
+  "start": 60.671,
+  "end": 60.831,
+  "tag": "cta1"
+ },
+ {
+  "text": "TSP",
+  "start": 60.831,
+  "end": 61.211,
+  "tag": "cta1"
+ },
+ {
+  "text": "and",
+  "start": 61.211,
+  "end": 61.551,
+  "tag": "cta1"
+ },
+ {
+  "text": "you're",
+  "start": 61.551,
+  "end": 61.791,
+  "tag": "cta1"
+ },
+ {
+  "text": "five",
+  "start": 61.791,
+  "end": 62.011,
+  "tag": "cta1"
+ },
+ {
+  "text": "to",
+  "start": 62.011,
+  "end": 62.211,
+  "tag": "cta1"
+ },
+ {
+  "text": "10",
+  "start": 62.211,
+  "end": 62.391,
+  "tag": "cta1"
+ },
+ {
+  "text": "years",
+  "start": 62.391,
+  "end": 62.611,
+  "tag": "cta1"
+ },
+ {
+  "text": "from",
+  "start": 62.611,
+  "end": 62.831,
+  "tag": "cta1"
+ },
+ {
+  "text": "retirement,",
+  "start": 62.831,
+  "end": 63.371,
+  "tag": "cta1"
+ },
+ {
+  "text": "Comment",
+  "start": 63.467,
+  "end": 63.906,
+  "tag": "cta"
+ },
+ {
+  "text": "the",
+  "start": 63.906,
+  "end": 64.106,
+  "tag": "cta"
+ },
+ {
+  "text": "word",
+  "start": 64.106,
+  "end": 64.286,
+  "tag": "cta"
+ },
+ {
+  "text": "plan",
+  "start": 64.286,
+  "end": 64.686,
+  "tag": "cta"
+ },
+ {
+  "text": "and",
+  "start": 64.686,
+  "end": 64.986,
+  "tag": "cta"
+ },
+ {
+  "text": "I'll",
+  "start": 64.986,
+  "end": 65.186,
+  "tag": "cta"
+ },
+ {
+  "text": "reach",
+  "start": 65.186,
+  "end": 65.306,
+  "tag": "cta"
+ },
+ {
+  "text": "out",
+  "start": 65.306,
+  "end": 65.446,
+  "tag": "cta"
+ },
+ {
+  "text": "to",
+  "start": 65.446,
+  "end": 65.566,
+  "tag": "cta"
+ },
+ {
+  "text": "you",
+  "start": 65.566,
+  "end": 65.726,
+  "tag": "cta"
+ },
+ {
+  "text": "personally.",
+  "start": 65.726,
+  "end": 66.126,
+  "tag": "cta"
+ },
+ {
+  "text": "Let's",
+  "start": 66.59,
+  "end": 66.71,
+  "tag": "cta"
+ },
+ {
+  "text": "talk.",
+  "start": 66.71,
+  "end": 66.91,
+  "tag": "cta"
+ }
+]

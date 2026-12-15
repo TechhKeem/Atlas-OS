@@ -1,0 +1,105 @@
+<template>
+  <style>
+    @font-face { font-family: 'Outfit'; font-weight: 300; src: url('assets/fonts/outfit-latin-300-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'Outfit'; font-weight: 400; src: url('assets/fonts/outfit-latin-400-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'Outfit'; font-weight: 600; src: url('assets/fonts/outfit-latin-600-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'Outfit'; font-weight: 700; src: url('assets/fonts/outfit-latin-700-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'Outfit'; font-weight: 800; src: url('assets/fonts/outfit-latin-800-normal.woff2') format('woff2'); }
+    #root { position: absolute; inset: 0; font-family: 'Outfit', sans-serif; color: #fff; }
+    .hl { color: #8FD6AE; }
+    .glass { background: linear-gradient(140deg, rgba(92,165,129,0.92), rgba(32,37,45,0.94)); border: 2px solid rgba(255,255,255,0.36); border-radius: 30px; box-shadow: 0 18px 44px rgba(0,0,0,0.35); }
+    .kick { font-weight: 600; font-size: 30px; letter-spacing: .18em; color: #8FD6AE; }
+    .disc { font-weight: 400; font-size: 28px; line-height: 1.3; color: rgba(255,255,255,0.88); }
+
+    .cap { position: absolute; left: 100px; width: 800px; text-align: center; }
+    .cap span { display: inline-block; white-space: nowrap; padding: 8px 22px; border-radius: 18px; background: rgba(32,37,45,0.92); font-weight: 600; line-height: 1.15; }
+    .cap em { font-style: normal; color: #8FD6AE; }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div class="cap clip" id="cp0" data-start="-0.040" data-duration="1.120" data-track-index="0" style="top:330px"><span>What does <em>retirement</em> actually</span></div>
+    <div class="cap clip" id="cp1" data-start="1.080" data-duration="0.960" data-track-index="0" style="top:330px"><span>feel like when you</span></div>
+    <div class="cap clip" id="cp2" data-start="2.040" data-duration="0.860" data-track-index="0" style="top:1090px"><span>never have to worry</span></div>
+    <div class="cap clip" id="cp3" data-start="2.900" data-duration="0.780" data-track-index="0" style="top:1090px"><span>about <em>money?</em></span></div>
+    <div class="cap clip" id="cp4" data-start="3.680" data-duration="1.040" data-track-index="0" style="top:1090px"><span>It feels like sleeping</span></div>
+    <div class="cap clip" id="cp5" data-start="4.720" data-duration="1.000" data-track-index="0" style="top:1090px"><span>with no <em>alarm.</em></span></div>
+    <div class="cap clip" id="cp6" data-start="5.720" data-duration="0.940" data-track-index="0" style="top:1090px"><span>No, can I <em>afford</em></span></div>
+    <div class="cap clip" id="cp7" data-start="6.660" data-duration="1.100" data-track-index="0" style="top:1090px"><span>this this <em>month?</em></span></div>
+    <div class="cap clip" id="cp8" data-start="7.760" data-duration="0.760" data-track-index="0" style="top:1090px"><span>But how do most</span></div>
+    <div class="cap clip" id="cp9" data-start="8.520" data-duration="1.420" data-track-index="0" style="top:1090px"><span>people actually get there?</span></div>
+    <div class="cap clip" id="cp10" data-start="9.940" data-duration="0.720" data-track-index="0" style="top:1090px"><span>They set up what's</span></div>
+    <div class="cap clip" id="cp11" data-start="10.660" data-duration="1.140" data-track-index="0" style="top:1090px"><span>called a private <em>pension,</em></span></div>
+    <div class="cap clip" id="cp12" data-start="11.800" data-duration="1.220" data-track-index="0" style="top:1090px"><span>a <em>guaranteed</em> paycheck that</span></div>
+    <div class="cap clip" id="cp13" data-start="13.020" data-duration="1.380" data-track-index="0" style="top:1090px"><span>hits every single <em>month</em></span></div>
+    <div class="cap clip" id="cp14" data-start="14.400" data-duration="0.700" data-track-index="0" style="top:1090px"><span>for the rest of</span></div>
+    <div class="cap clip" id="cp15" data-start="15.100" data-duration="0.580" data-track-index="0" style="top:1090px"><span>your <em>life.</em></span></div>
+    <div class="cap clip" id="cp16" data-start="15.680" data-duration="0.940" data-track-index="0" style="top:1090px"><span>So what happens when</span></div>
+    <div class="cap clip" id="cp17" data-start="16.620" data-duration="1.100" data-track-index="0" style="top:1090px"><span>the <em>market</em> crashes?</span></div>
+    <div class="cap clip" id="cp18" data-start="18.360" data-duration="0.960" data-track-index="0" style="top:1090px"><span>Absolutely <em>nothing.</em></span></div>
+    <div class="cap clip" id="cp19" data-start="19.320" data-duration="1.140" data-track-index="0" style="top:1090px"><span>Your <em>check</em> still comes.</span></div>
+    <div class="cap clip" id="cp20" data-start="20.460" data-duration="0.840" data-track-index="0" style="top:1090px"><span>The <em>market</em> is irrelevant</span></div>
+    <div class="cap clip" id="cp21" data-start="21.300" data-duration="0.960" data-track-index="0" style="top:1090px"><span>to you now.</span></div>
+    <div class="cap clip" id="cp22" data-start="22.260" data-duration="0.560" data-track-index="0" style="top:1090px"><span>But what if you</span></div>
+    <div class="cap clip" id="cp23" data-start="22.820" data-duration="1.020" data-track-index="0" style="top:1090px"><span><em>live</em> longer than expected?</span></div>
+    <div class="cap clip" id="cp24" data-start="23.840" data-duration="1.000" data-track-index="0" style="top:1090px"><span>That's the whole <em>point.</em></span></div>
+    <div class="cap clip" id="cp25" data-start="24.840" data-duration="1.060" data-track-index="0" style="top:1090px"><span>The <em>longer</em> you live,</span></div>
+    <div class="cap clip" id="cp26" data-start="25.900" data-duration="0.800" data-track-index="0" style="top:1090px"><span>the more you <em>collect.</em></span></div>
+    <div class="cap clip" id="cp27" data-start="26.700" data-duration="1.960" data-track-index="0" style="top:1090px"><span>You literally cannot <em>outlive</em> it.</span></div>
+    <div class="cap clip" id="cp28" data-start="28.660" data-duration="0.880" data-track-index="0" style="top:1090px"><span>So what does that</span></div>
+    <div class="cap clip" id="cp29" data-start="29.540" data-duration="0.860" data-track-index="0" style="top:1090px"><span>do to your <em>day</em></span></div>
+    <div class="cap clip" id="cp30" data-start="30.400" data-duration="0.480" data-track-index="0" style="top:1090px"><span>to <em>day?</em></span></div>
+    <div class="cap clip" id="cp31" data-start="30.880" data-duration="0.920" data-track-index="0" style="top:1090px"><span>You stop making decisions</span></div>
+    <div class="cap clip" id="cp32" data-start="31.800" data-duration="1.060" data-track-index="0" style="top:1090px"><span>based on <em>fear.</em></span></div>
+    <div class="cap clip" id="cp33" data-start="32.860" data-duration="0.920" data-track-index="0" style="top:1090px"><span>You book the <em>trip.</em></span></div>
+    <div class="cap clip" id="cp34" data-start="33.780" data-duration="1.200" data-track-index="0" style="top:1090px"><span>You help your <em>grandkids.</em></span></div>
+    <div class="cap clip" id="cp35" data-start="34.980" data-duration="0.960" data-track-index="0" style="top:1090px"><span>You <em>live.</em></span></div>
+    <div class="cap clip" id="cp36" data-start="36.060" data-duration="0.800" data-track-index="0" style="top:1090px"><span>How do you set</span></div>
+    <div class="cap clip" id="cp37" data-start="36.860" data-duration="0.420" data-track-index="0" style="top:1090px"><span>one up?</span></div>
+    <div class="cap clip" id="cp38" data-start="37.280" data-duration="1.000" data-track-index="0" style="top:1300px"><span>Comment the word <em>PLAN</em></span></div>
+    <div class="cap clip" id="cp39" data-start="38.280" data-duration="2.720" data-track-index="0" style="top:1300px"><span>and let's build <em>yours.</em></span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    document.querySelectorAll(".cap span").forEach(el => { let s = 56; el.style.fontSize = s + "px"; while (el.offsetWidth > 800 && s > 36) { s -= 2; el.style.fontSize = s + "px"; } });
+    tl.fromTo("#cp0", { opacity: 0 }, { opacity: 1, duration: 0.06 }, -0.040);
+    tl.fromTo("#cp1", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 1.080);
+    tl.fromTo("#cp2", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 2.040);
+    tl.fromTo("#cp3", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 2.900);
+    tl.fromTo("#cp4", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 3.680);
+    tl.fromTo("#cp5", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 4.720);
+    tl.fromTo("#cp6", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 5.720);
+    tl.fromTo("#cp7", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 6.660);
+    tl.fromTo("#cp8", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 7.760);
+    tl.fromTo("#cp9", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 8.520);
+    tl.fromTo("#cp10", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 9.940);
+    tl.fromTo("#cp11", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 10.660);
+    tl.fromTo("#cp12", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 11.800);
+    tl.fromTo("#cp13", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 13.020);
+    tl.fromTo("#cp14", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 14.400);
+    tl.fromTo("#cp15", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 15.100);
+    tl.fromTo("#cp16", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 15.680);
+    tl.fromTo("#cp17", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 16.620);
+    tl.fromTo("#cp18", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 18.360);
+    tl.fromTo("#cp19", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 19.320);
+    tl.fromTo("#cp20", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 20.460);
+    tl.fromTo("#cp21", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 21.300);
+    tl.fromTo("#cp22", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 22.260);
+    tl.fromTo("#cp23", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 22.820);
+    tl.fromTo("#cp24", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 23.840);
+    tl.fromTo("#cp25", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 24.840);
+    tl.fromTo("#cp26", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 25.900);
+    tl.fromTo("#cp27", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 26.700);
+    tl.fromTo("#cp28", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 28.660);
+    tl.fromTo("#cp29", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 29.540);
+    tl.fromTo("#cp30", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 30.400);
+    tl.fromTo("#cp31", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 30.880);
+    tl.fromTo("#cp32", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 31.800);
+    tl.fromTo("#cp33", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 32.860);
+    tl.fromTo("#cp34", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 33.780);
+    tl.fromTo("#cp35", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 34.980);
+    tl.fromTo("#cp36", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 36.060);
+    tl.fromTo("#cp37", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 36.860);
+    tl.fromTo("#cp38", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 37.280);
+    tl.fromTo("#cp39", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 38.280);
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

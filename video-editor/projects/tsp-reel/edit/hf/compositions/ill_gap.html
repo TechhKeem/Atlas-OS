@@ -1,0 +1,35 @@
+<template>
+  <style>
+    @font-face { font-family: 'Outfit'; font-weight: 800; src: url('assets/fonts/outfit-latin-800-normal.woff2') format('woff2'); }
+    #root { position: absolute; inset: 0; font-family: 'Outfit', sans-serif; color: #FFFFFF; }
+    .hl { color: #8FD6AE; }
+    .box { display: inline-block; background: #20252D; border-radius: 22px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+    .glass { background: linear-gradient(140deg, rgba(92,165,129,0.92), rgba(32,37,45,0.94)); border: 2px solid rgba(255,255,255,0.36); border-radius: 30px; box-shadow: 0 18px 44px rgba(0,0,0,0.35); }
+    .panel { position: absolute; left: 70px; right: 70px; top: 1290px; height: 440px; border-radius: 30px; background: rgba(32,37,45,0.82); border: 2px solid rgba(255,255,255,0.18); }
+    .lab { position: absolute; font-weight: 800; white-space: nowrap; }
+    .disc { position: absolute; left: 70px; right: 70px; top: 1742px; text-align: center; }
+    .disc span { font-weight: 400; font-size: 26px; line-height: 1.3; color: rgba(255,255,255,0.92); background: rgba(32,37,45,0.8); padding: 6px 14px; border-radius: 12px; display: inline-block; }
+    .blk { position: absolute; left: 610px; width: 300px; border-radius: 16px; font-weight: 800; font-size: 32px; display: flex; align-items: center; justify-content: center; box-sizing: border-box; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="ill_gap" data-width="1080" data-height="1920">
+    <div class="panel" id="pn"></div>
+    <div class="lab" style="left:150px; top:1330px; font-size:38px">EXPENSES</div>
+    <div style="position:absolute; left:150px; top:1385px; width:300px; height:320px; border-radius:18px; background:rgba(255,255,255,0.16); border:4px solid #C1C4C8; font-weight:800; font-size:34px; color:#C1C4C8; display:flex; align-items:center; justify-content:center; text-align:center">BILLS IN<br>RETIREMENT</div>
+    <div class="lab" style="left:610px; top:1330px; font-size:38px">INCOME</div>
+    <div class="blk" id="b1" style="top:1585px; height:120px; background:#C1C4C8; color:#20252D">FERS PENSION</div>
+    <div class="blk" id="b2" style="top:1485px; height:96px; background:#F6F7F9; color:#20252D">SOCIAL SECURITY</div>
+    <div class="blk" id="b3" style="top:1385px; height:96px; background:transparent; border:4px dashed #8FD6AE; color:#8FD6AE">THE GAP</div>
+    <div class="blk" id="b4" style="top:1385px; height:96px; background:#5CA581; color:#FFFFFF">LIFETIME INCOME</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.to("#root", { opacity: 0, duration: 0.15 }, 6.78);
+    tl.fromTo("#pn", { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power2.out" }, 0);
+    tl.fromTo("#b1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.25, immediateRender: false }, 0.43);
+    tl.fromTo("#b2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.25, immediateRender: false }, 2.93);
+    tl.fromTo("#b3", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, 4.90);
+    tl.to("#b3", { opacity: 0, duration: 0.1 }, 5.98);
+    tl.fromTo("#b4", { opacity: 0, scaleY: 0 }, { opacity: 1, scaleY: 1, duration: 0.3, ease: "back.out(1.6)", transformOrigin: "50% 100%", immediateRender: false }, 5.83);
+    window.__timelines["ill_gap"] = tl;
+  </script>
+</template>
