@@ -25,3 +25,4 @@ Finished Reels when over 3 MB).
 | 11 | They Forgot to Tell Us About Retirement | Short reel + text (template H), 11 s | `projects/short-text-reels/out/boomers.mp4` | Ready | |
 | 12 | I Think I Can Help Everyone | Short reel + text (template H), 10 s | `projects/short-text-reels/out/help-everyone.mp4` | Ready | |
 | 13 | Acronym - Purpose (Pray Understand Rise Plan Own Serve Elevate) | Series: acronym, 8 s | `projects/acronym-reels/out/purpose.mp4` | Ready | |
+| 14 | The Life Insurance You Use While Alive | Talking head + illustrations, 73 s | `projects/lbir-reel/work/final.mp4` | Ready | |

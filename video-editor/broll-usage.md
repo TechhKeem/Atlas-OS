@@ -11,6 +11,7 @@ python video-editor/tools/recent_broll.py        # keys used in the last 25 reel
 
 | Date | Reel | Project | Clips |
 |---|---|---|---|
+| 2026-12-15 | The Life Insurance You Use While Alive | lbir-reel | - |
 | 2026-12-13 | I Think I Can Help Everyone | short-text-reels | IMG_2913 |
 | 2026-12-13 | They Forgot to Tell Us About Retirement | short-text-reels | IMG_2964 |
 | 2026-12-13 | Your 401(k) Isn't a Retirement Plan | short-text-reels | copy_813EE23A |
