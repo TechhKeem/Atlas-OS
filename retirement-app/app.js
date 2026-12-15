@@ -385,7 +385,7 @@ function renderCompare(view) {
     </div></details>
   ${legend(false)}
   <div class="panels">${panelHtml('trad', r.traditional, c, r, scaleMax)}${panelHtml('bp', r.blueprint, c, r, scaleMax)}</div>
-  <section class="card"><h2>Net worth over time</h2><div class="note">What they own each year under their current plan and under the proposed plan with the Private Pension Account.</div>${netWorthHtml(c)}</section>
+  <section class="card"><h2>Net worth over time</h2><div class="note">What they own each year under their current plan and under the proposed plan with the Private Pension Account, ${c.showInflation === false ? 'in the dollars of each year' : "in today's dollars"}.</div>${netWorthHtml(c)}</section>
   <p class="fine">${NW_NOTE} ${MARKET_NOTE} ${inflNote()} ${TAX_NOTE} With the percentage method, each year's withdrawal is that percentage of the balance at the start of the year. ${DISCLOSURE}</p>`;
 
   const set = (patch) => { Object.assign(current().market, patch); save(); render(); };
@@ -400,7 +400,7 @@ function renderCompare(view) {
 }
 
 // ---------- Net worth over time (3D) ----------
-const NW_NOTE = "Net worth here is what the household owns each year, in today's dollars: the investment balance, plus, in the proposed plan, the Private Pension Account's contract value (index credits: the market's return each year, never below 0%, up to the product's cap, less rider fees and lifetime income paid out). Lifetime income keeps being paid after the contract value reaches zero; guarantees depend on the insurer's claims-paying ability. A typed-in quote is treated as income only, with no cash value. Before taxes owed on pre-tax money; surrender charges not taken out.";
+const NW_NOTE = "Net worth here is what the household owns at the end of each year, by the same rules as the income charts (same market years and withdrawals; today's dollars when \"Show the risk of inflation\" is on, the dollars of each year when it is off): the investment balance, plus, in the proposed plan, the Private Pension Account's contract value (index credits: the market's return each year, never below 0%, up to the product's cap, less rider fees and lifetime income paid out). Lifetime income payments come out of the contract value, so that value goes down once income starts; the payments keep coming for life after it reaches zero; guarantees depend on the insurer's claims-paying ability. A typed-in quote is treated as income only, with no cash value. Before taxes owed on pre-tax money; surrender charges not taken out.";
 function netWorthHtml(c, dark = false) {
   const nw = netWorth(c, c.market), r = nw.r;
   const ages = [75, 85, 95].filter((a) => a >= c.retireAge);

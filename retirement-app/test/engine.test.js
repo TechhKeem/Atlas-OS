@@ -283,7 +283,9 @@ test('Net worth: proposed plan counts the Private Pension Account value', async 
   const m = { ...SAMPLE_CLIENT.market, start: 0 };
   const is = netWorth({ ...SAMPLE_CLIENT, ppaProduct: 'IS10' }, m);
   assert.equal(is.rows.length, 31);
-  assert.ok(Math.abs(is.rows[0].annuity - SAMPLE_CLIENT.ppaAmount) < 1, 'starts at the premium');
+  assert.ok(is.rows[0].annuity > 0 && is.rows[0].annuity <= SAMPLE_CLIENT.ppaAmount * 1.06, 'first year ends near the premium');
+  const flat = netWorth({ ...SAMPLE_CLIENT, ppaProduct: 'IS10', showInflation: false }, m);
+  assert.ok(flat.at(80).current > is.at(80).current, 'inflation switch off: dollars of each year, like the income charts');
   assert.ok(is.at(95).annuity < is.rows[0].annuity, 'income payouts draw the contract value down');
   assert.ok(is.at(95).paid > 0);
   const quote = netWorth({ ...SAMPLE_CLIENT, ppaProduct: 'custom' }, m);
