@@ -412,6 +412,7 @@ function renderCompare(view) {
       ${c.filing === 'joint' ? `<div class="row"><b style="font-size:13px">If the spouse with the pension passes away</b>
         ${[0, 70, 75, 80, 85].map((a) => `<button type="button" class="pill" data-death="${a}" aria-pressed="${(m.deathAge || 0) === a}">${a ? 'At ' + a : 'Both live to 95'}</button>`).join('')}</div>` : ''}
     </div></details>
+  <section class="card"><h2>What each plan gives them</h2>${planSummaryHtml(c)}</section>
   ${legend(false)}
   <div class="panels">${panelHtml('trad', r.traditional, c, r, scaleMax)}${panelHtml('bp', r.blueprint, c, r, scaleMax)}</div>
   <section class="card"><h2>Net worth over time</h2><div class="note">The traditional plan keeps everything in the investment accounts. The proposed plan adds the Private Pension annuity and life insurance, so what's left for family comes from the investments and the death benefits. ${c.dollars === 'today' ? "In today's dollars." : 'In the dollars of each year.'}</div>${netWorthHtml(c)}</section>
@@ -426,6 +427,29 @@ function renderCompare(view) {
   $('#anyYear', view).onchange = (e) => set({ start: Number(e.target.value) });
   view.querySelectorAll('[data-m]').forEach((inp) => (inp.onchange = () => set({ [inp.dataset.m]: Number(inp.value) })));
   mountNetWorth(view, c);
+}
+
+// What each plan gives the client, in three lines, and why the proposed plan is built in that order.
+const WHY_PLAN = 'Monthly income comes first: guaranteed income for life pays the must-pay bills, so expenses are taken care of whatever the market does. The money in the Private Pension Account is protected from market losses (index credits never go below 0%), the investment accounts stay in the market to grow, and life insurance protects the family.';
+function planSummaryHtml(c, dark = false) {
+  const nw = netWorth(c, c.market), r = nw.r, t = r.traditional, b = r.blueprint;
+  const k = (row) => (c.dollars === 'today' ? 1 : row.price);
+  const gT = t.summary.guaranteedFirstYear * k(t.rows[0]), gB = b.summary.guaranteedFirstYear * k(b.rows[0]);
+  const ret = nw.at(c.retireAge), end = nw.at(95);
+  const termEnd = (nw.rows[0]?.age ?? c.retireAge) + (c.lifeYears ?? 0);
+  const life = c.lifeType && c.lifeType !== 'none' && c.lifeDb > 0
+    ? [money(c.lifeDb), c.lifeType === 'term' ? `Term: paid to family if they pass away before ${termEnd}` : 'Permanent: paid to family whenever they pass away']
+    : ['Not included', 'Add life insurance on Client\'s numbers'];
+  const sub = dark ? 'color:#C1C4C8' : 'color:var(--slate, #6B7480)';
+  const cell = (big, small, hi) => `<td><div class="ps-big"${hi ? ' style="color:var(--sage)"' : ''}>${big}</div><div class="ps-sub" style="${sub}">${small}</div></td>`;
+  return `<div class="plan-sum${dark ? ' dark' : ''}"><table>
+    <thead><tr><th></th><th>Traditional plan</th><th>Bulletproof Retirement Blueprint</th></tr></thead>
+    <tbody>
+      <tr><th><span class="ps-n">1</span>Guaranteed monthly income for life</th>${cell(money(gT) + '/mo', `${t.summary.coveredPct}% of must-pay bills covered`)}${cell(money(gB) + '/mo', `${b.summary.coveredPct}% of must-pay bills covered`, true)}</tr>
+      <tr><th><span class="ps-n">2</span>Investment accounts, kept in the market to grow</th>${cell(`${money(ret.current)} → ${money(end.current)}`, `at ${c.retireAge} → at 95; pays all of the income above guaranteed income`)}${cell(`${money(ret.invest)} → ${money(end.invest)}`, `at ${c.retireAge} → at 95; the Private Pension money is protected from market losses`)}</tr>
+      <tr><th><span class="ps-n">3</span>Life insurance benefit</th>${cell('None', 'Family receives what is left in the investments')}${cell(life[0], life[1], life[0] !== 'Not included')}</tr>
+    </tbody></table>
+    <p class="ps-why"><b>Why:</b> ${WHY_PLAN} Guarantees depend on the insurer's claims-paying ability.</p></div>`;
 }
 
 // ---------- Net worth over time (3D) ----------
@@ -499,6 +523,8 @@ function renderReport(view) {
     <header class="rep-head"><div class="brand-mark"><b>FK</b> MANAGEMENT</div><div class="note" style="text-align:right">Prepared ${today}${profile?.name ? `<br>by <b>${esc(profile.name)}</b>${profile.title ? ', ' + esc(profile.title) : ''}` : ''}</div></header>
     <div><div class="kicker">Retirement Paycheck Plan</div><h1>${esc(c.name)}</h1>
       <p class="lede">How your income sources work together once work stops, and how a Private Pension Account helps cover your must-pay bills for life. Amounts are monthly, ${basisWord(c)}, ${c.dollars === 'today' ? "in today's dollars" : 'in the dollars paid each year, with bills rising with prices'}.</p></div>
+
+    <section class="rep-sec"><h2>What each plan gives you</h2>${planSummaryHtml(c)}</section>
 
     <section class="rep-sec"><h2>Your retirement paycheck at ${c.retireAge}</h2>
       <div class="tiles">
@@ -707,6 +733,7 @@ function renderMeeting(view) {
     () => `<div class="eyebrow">What you own and what family receives</div><div class="huge" style="font-size:44px">Traditional plan vs the proposed plan, over time</div><div style="margin-top:14px">${netWorthHtml(c, true)}</div>`,
     ...(rothOpts(c).inPresentation ? [() => { const p = rothPlan(c, c.market, rothOpts(c)), h = rothHeadline(p); return `<div class="eyebrow">Keep more of it after taxes: Roth conversions</div><div class="huge" style="font-size:52px">${h.big}</div><div class="say">${h.say}</div><div style="margin-top:22px">${p.bonus ? bonusHtml(p, true) : rothTiles(p, true)}</div>`; }] : []),
     ...(survivorResult() ? [() => { const sv = survivorResult(); return `<div class="eyebrow">If one of you passes away at ${sv.age}</div><div class="huge" style="font-size:52px">Will the one left behind still have their bills covered?</div><div style="margin-top:24px">${survivorCompare(sv, true)}</div>`; }] : []),
+    () => `<div class="eyebrow">What you get with each plan</div><div class="huge" style="font-size:52px">Income first. Your money protected. Room to grow.</div><div style="margin-top:24px">${planSummaryHtml(c, true)}</div>`,
     () => `<div class="eyebrow">Your next step</div><div class="huge">Pick the Private Pension option that fits you.</div>
       <div class="row" style="margin-top:36px"><a class="btn primary" style="min-height:60px;font-size:20px;color:#20252D" href="${esc(safeUrl(profile?.booking) || 'https://booking.financekeem.com')}" target="_blank" rel="noopener">Book our follow-up</a></div>`,
   ];
