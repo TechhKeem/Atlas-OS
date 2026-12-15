@@ -10,6 +10,7 @@
 //                                       upload the files and hand the finished job back to Connie; a reel whose
 //                                       first frame is not the black-and-white title cover is refused
 //   node studio/studio.mjs fail <jobId> "<why>"        tell Connie a job could not be made
+//   node studio/studio.mjs cover-check <file.mp4>...   is frame 0 the black-and-white title cover? (no upload)
 //
 // Mailbox format (matches Runway's src/studio-mailbox.js):
 //   "EDDY JOB {json}"   left by Connie: { id, kind, spec, tries }. Taking a job deletes it.
@@ -171,12 +172,16 @@ try {
       notes: notes.slice(0, 1000), durationSec: f.duration ? Number(f.duration) : null,
     }, media.map((m) => m.id));
     console.log(`Done: ${id} (${media.length} file${media.length === 1 ? '' : 's'}) handed to Connie.`);
+  } else if (cmd === 'cover-check') {
+    let bad = 0;
+    for (const f of rest) { const why = coverProblem(f); if (why) bad++; console.log(`${basename(f)}: ${why || 'ok, frame 0 is black and white'}`); }
+    if (bad || !rest.length) process.exitCode = 1;
   } else if (cmd === 'fail') {
     const [id, ...why] = rest;
     await leaveDone({ id, ok: false, error: why.join(' ') || 'failed' });
     console.log(`Reported failure: ${id}`);
   } else {
-    console.log('Commands: check | jobs | upload <file>... | done <jobId> --files ... | fail <jobId> "<why>"');
+    console.log('Commands: check | jobs | upload <file>... | done <jobId> --files ... | fail <jobId> "<why>" | cover-check <file>...');
     process.exitCode = 1;
   }
 } catch (e) {
