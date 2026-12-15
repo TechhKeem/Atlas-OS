@@ -12,11 +12,8 @@
 <div class="shell">
   <nav class="side" aria-label="Main">
     <div class="brand"><b>FK</b> MANAGEMENT</div>
-    <div class="client-pick">
-      <label for="clientSelect">Client</label>
-      <select id="clientSelect"></select>
-      <div class="row" style="gap:6px"><button type="button" id="newClient" class="ghost" style="flex:1">+ New client</button><button type="button" id="deleteClient" class="ghost" title="Delete this client" aria-label="Delete this client">Delete</button></div>
-    </div>
+    <a href="#clients" data-route="clients">Clients</a>
+    <div class="client-now" id="clientNow" aria-live="polite"></div>
     <a href="#numbers" data-route="numbers">1 · Client's numbers</a>
     <a href="#paycheck" data-route="paycheck">2 · Retirement paycheck</a>
     <a href="#compare" data-route="compare">3 · Compare plans</a>

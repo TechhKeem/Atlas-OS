@@ -32,9 +32,9 @@ const CUR_KEY = 'fk-retirement-current';
 const save = () => {
   if (mode === 'cloud') {
     const c = current();
-    if (c) store.saveClient(c);
+    if (c) { c.updated = Date.now(); store.saveClient(c); }
     try { localStorage.setItem(CUR_KEY, state.current); } catch { /* fine */ }
-  } else saveLocal();
+  } else { const c = current(); if (c) c.updated = Date.now(); saveLocal(); }
 };
 let settingsOpen = false;
 const safeSession = (op) => { if (op === 'get') return settingsOpen; settingsOpen = op === 'set'; };
@@ -760,7 +760,7 @@ function renderProfile(view) {
       await store.saveProfile(next);
       profile = next;
       document.body.classList.remove('gate');
-      location.hash = state.clients.length ? '#numbers' : '#welcome';
+      location.hash = '#clients';
       render();
     } catch (err) {
       btn.disabled = false;
@@ -787,18 +787,45 @@ function addClient(sample) {
   state.clients.push(c); state.current = c.id; save(); location.hash = '#numbers'; render();
 }
 
-function renderWelcome(view) {
+// Clients tab: the starting page. Start a new client or open a saved one.
+const fmtDate = (t) => (t ? new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '');
+function renderClients(view) {
   const n = importable().length;
-  view.innerHTML = `<div class="head"><div><div class="kicker">Welcome${profile?.name ? ', ' + esc(firstName()) : ''}</div><h1>Add your first client</h1>
-    <p class="lede">Each client's numbers, scenarios and reports are saved to your account.</p></div></div>
-    <div class="row" style="gap:12px">
-      <button type="button" class="btn primary" id="wNew">+ New client</button>
-      <button type="button" class="btn" id="wSample">Add the sample household</button>
-      ${n ? `<button type="button" class="btn" id="wImport">Bring in ${n} client${n > 1 ? 's' : ''} saved in this browser</button>` : ''}
-    </div>`;
+  const q = (clientsQuery || '').toLowerCase();
+  const list = [...state.clients].sort((a, b) => (b.updated || 0) - (a.updated || 0)).filter((c) => !q || (c.name || '').toLowerCase().includes(q));
+  view.innerHTML = `<div class="head"><div><div class="kicker">${profile?.name ? 'Welcome, ' + esc(firstName()) : 'Clients'}</div><h1>Who are we planning for?</h1>
+    <p class="lede">Start a new client, or open a saved one to pick up where you left off.${mode === 'cloud' ? ' Clients are saved to your account.' : ''}</p></div></div>
+    <div class="start-grid">
+      <button type="button" class="start-card primary" id="wNew"><span class="plus">+</span><b>New client</b><span>Start with a blank plan</span></button>
+      <button type="button" class="start-card" id="wSample"><span class="plus">★</span><b>Sample household</b><span>A filled-in example to practice or demo with</span></button>
+      ${n ? `<button type="button" class="start-card" id="wImport"><span class="plus">↓</span><b>Bring in ${n} client${n > 1 ? 's' : ''}</b><span>Saved earlier in this browser</span></button>` : ''}
+    </div>
+    <section class="card"><div class="row" style="justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <h2 style="margin:0">Saved clients <span class="note">(${state.clients.length})</span></h2>
+      ${state.clients.length > 4 ? `<input class="text-input" id="clientSearch" type="search" placeholder="Search by name" aria-label="Search clients by name" value="${esc(clientsQuery || '')}" style="max-width:260px">` : ''}</div>
+      ${state.clients.length ? `<ul class="client-list">${list.map((c) => `<li class="${c.id === state.current ? 'on' : ''}">
+        <button type="button" class="open" data-open="${esc(c.id)}"><b>${esc(c.name || 'Unnamed client')}</b>
+          <span>${esc(EMPLOYERS[c.employer]?.label || '')} · retires at ${esc(String(c.retireAge))}${c.updated ? ' · updated ' + fmtDate(c.updated) : ''}</span></button>
+        <button type="button" class="ghost-d" data-open="${esc(c.id)}">Open</button>
+        <button type="button" class="ghost-d" data-del="${esc(c.id)}" aria-label="Delete ${esc(c.name || 'this client')}">Delete</button></li>`).join('')}</ul>
+        ${list.length ? '' : '<p class="note">No client matches that name.</p>'}`
+      : '<p class="note">No saved clients yet. Start a new client above.</p>'}</section>`;
   $('#wNew', view).onclick = () => addClient(false);
   $('#wSample', view).onclick = () => addClient(true);
-  if (n) $('#wImport', view).onclick = () => { importLocal(); state.current = state.clients[0]?.id; save(); location.hash = '#numbers'; render(); };
+  if (n) $('#wImport', view).onclick = () => { importLocal(); state.current = state.clients[0]?.id; save(); render(); };
+  view.querySelectorAll('[data-open]').forEach((b) => (b.onclick = () => { state.current = b.dataset.open; save(); location.hash = '#numbers'; }));
+  view.querySelectorAll('[data-del]').forEach((b) => (b.onclick = () => deleteClient(b.dataset.del)));
+  const s = $('#clientSearch', view);
+  if (s) s.oninput = () => { clientsQuery = s.value; const pos = s.selectionStart; render(); const s2 = $('#clientSearch'); if (s2) { s2.focus(); s2.setSelectionRange(pos, pos); } };
+}
+let clientsQuery = '';
+async function deleteClient(id) {
+  const c = state.clients.find((x) => x.id === id);
+  if (!c || !confirm(`Delete ${c.name || 'this client'}? This can't be undone.`)) return;
+  state.clients = state.clients.filter((x) => x.id !== id);
+  if (state.current === id) state.current = state.clients[0]?.id;
+  if (mode === 'cloud') { try { await store.deleteClient(id); } catch { alert("Couldn't delete it from your account. Try again."); } }
+  save(); render();
 }
 
 function renderAccountBox() {
@@ -819,24 +846,16 @@ store.onSaveStatus((st) => {
 });
 
 // ---------- Shell ----------
-function renderClientList() {
-  const sel = $('#clientSelect');
-  sel.innerHTML = state.clients.length ? state.clients.map((c) => `<option value="${esc(c.id)}"${c.id === state.current ? ' selected' : ''}>${esc(c.name || 'Unnamed client')}</option>`).join('') : '<option>No clients yet</option>';
-  sel.disabled = !state.clients.length;
-  const del = $('#deleteClient'); if (del) del.hidden = !state.clients.length || mode === 'connecting';
-}
-$('#clientSelect').onchange = (e) => { state.current = e.target.value; save(); render(); };
-$('#newClient').onclick = () => addClient(false);
-$('#deleteClient').onclick = async () => {
+function renderClientList(r) {
+  const box = $('#clientNow');
   const c = current();
-  if (!c || !confirm(`Delete ${c.name || 'this client'}? This can't be undone.`)) return;
-  state.clients = state.clients.filter((x) => x.id !== c.id);
-  state.current = state.clients[0]?.id;
-  if (mode === 'cloud') { try { await store.deleteClient(c.id); } catch { alert("Couldn't delete it from your account. Try again."); } }
-  save(); render();
-};
+  const inClient = r !== 'clients' && c;
+  box.innerHTML = inClient ? `<span class="lbl">Working on</span><b>${esc(c.name || 'Unnamed client')}</b>` : '';
+  // the plan pages need a client: hide them on the Clients tab until one is open
+  document.querySelectorAll('.side a[data-route]').forEach((a) => { if (a.dataset.route !== 'clients') a.hidden = !inClient; });
+}
 
-const route = () => (location.hash.slice(1) || 'numbers');
+const route = () => (location.hash.slice(1) || 'clients');
 function render() {
   const view = $('#view');
   let r = route();
@@ -846,16 +865,17 @@ function render() {
   if (mode === 'connecting') return renderGate(fresh, 'connecting');
   if (mode === 'signin') return renderGate(fresh, 'signin');
   if (mode === 'cloud' && (!profile || r === 'profile')) { renderAccountBox(); return renderProfile(fresh); }
-  if (!state.clients.length) r = 'welcome';
+  if (r === 'welcome' || (r !== 'clients' && !current())) r = 'clients';
   document.querySelectorAll('.side a[data-route]').forEach((a) => a.classList.toggle('on', a.dataset.route === r));
-  renderClientList();
+  renderClientList(r);
   renderAccountBox();
-  ({ welcome: renderWelcome, numbers: renderNumbers, paycheck: renderPaycheck, compare: renderCompare, report: renderReport, roth: renderRoth, meeting: renderMeeting }[r] || renderNumbers)(fresh);
+  ({ clients: renderClients, numbers: renderNumbers, paycheck: renderPaycheck, compare: renderCompare, report: renderReport, roth: renderRoth, meeting: renderMeeting }[r] || renderNumbers)(fresh);
 }
 window.addEventListener('hashchange', () => { if (route() === 'meeting') slide = 1; render(); });
 
 // Start: sign in through Claude when the page runs on claude.ai; otherwise this browser only.
 async function boot() {
+  history.replaceState(null, '', '#clients'); // every visit starts on the Clients tab
   if (!window.claude || typeof window.claude.use !== 'function') { mode = 'local'; render(); return; }
   render(); // "Signing you in…"
   const acct = await store.connect();
