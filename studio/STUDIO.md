@@ -195,6 +195,7 @@ video, or its video in one reel and only its audio in another, so the two look l
      --template <template> --duration <seconds> --notes "<library shots used, anything odd>"
    ```
 
+   `node studio/studio.mjs cover-check <file>` runs the same check on its own.
    `done` refuses a reel whose first frame is in colour (no black-and-white cover) and says why: fix it and report again.
    Only if a reel truly can't open on the cover, add `--skip-cover-check "<why>"`; the reason goes in front of your notes
    so Hakeem sees it.
@@ -229,6 +230,22 @@ Hakeem asked for a change to a reel.
 2. Apply `spec.note` exactly, and nothing else.
 3. If the note is a lasting preference, also add it to the style skill's "Hakeem's notes" log, dated.
 4. Re-render and report with `done`, as for a reel.
+
+**Cover redo (`spec.coverRedo: true`, Hakeem 2026-12-15).** The reel was made before the black-and-white title cover
+rule reached you and has been taken out of the posting pipeline until it has one. `spec.title` is its title; the
+note says the same. Change only the opening, nothing else:
+
+1. Download `spec.media[0].url` and run `node studio/studio.mjs cover-check <file>`. If it passes and frame 0 already
+   shows the title in its box inside the safe area (look at it), report it with `done` as it is.
+2. Otherwise give it the cover, best option first:
+   - its sources are in `video-editor/projects/studio/<originalJobId>/` (branch `claude/studio`): re-render with the
+     title on screen from frame 0, then `tools/title_card.py`;
+   - the opening has no title or text of its own in the title area: `tools/title_card.py` on the downloaded file with
+     `spec.title` (bold box, keyword in sage, inside the safe area, off his face);
+   - its own title is already complete at frame 0: `tools/bw_open.py`;
+   - its own title animates in: cover it with `tools/title_card.py` placed over that title so only one title shows.
+3. Look at frame 0 and the first 3 seconds, then report with `done` (same title). Its slot in the schedule is
+   filled again by Connie once it is back.
 
 ### Can't make it
 
