@@ -3,6 +3,8 @@ import { LAST_YEAR, FIRST_YEAR } from './engine/history.js';
 import { STATES, stateSummary } from './engine/stateTax.js';
 import { PRODUCTS, PRODUCTS_AS_OF } from './engine/products.js';
 import * as store from './store.js';
+import { netWorth } from './engine/networth.js';
+import { netWorth3d } from './chart3d.js';
 import { rothPlan, rothWindow, DEFAULT_ROTH, IRMAA_2026, HEIR_TAX_PCT } from './engine/roth.js';
 import { BONUS_PRODUCTS, BONUS_TERMS } from './engine/products.js';
 
@@ -383,7 +385,8 @@ function renderCompare(view) {
     </div></details>
   ${legend(false)}
   <div class="panels">${panelHtml('trad', r.traditional, c, r, scaleMax)}${panelHtml('bp', r.blueprint, c, r, scaleMax)}</div>
-  <p class="fine">${MARKET_NOTE} ${inflNote()} ${TAX_NOTE} With the percentage method, each year's withdrawal is that percentage of the balance at the start of the year. ${DISCLOSURE}</p>`;
+  <section class="card"><h2>Net worth over time</h2><div class="note">What they own each year under their current plan and under the proposed plan with the Private Pension Account.</div>${netWorthHtml(c)}</section>
+  <p class="fine">${NW_NOTE} ${MARKET_NOTE} ${inflNote()} ${TAX_NOTE} With the percentage method, each year's withdrawal is that percentage of the balance at the start of the year. ${DISCLOSURE}</p>`;
 
   const set = (patch) => { Object.assign(current().market, patch); save(); render(); };
   $('details', view).addEventListener('toggle', (e) => safeSession(e.target.open ? 'set' : 'del'));
@@ -393,6 +396,28 @@ function renderCompare(view) {
   wireBasis(view);
   $('#anyYear', view).onchange = (e) => set({ start: Number(e.target.value) });
   view.querySelectorAll('[data-m]').forEach((inp) => (inp.onchange = () => set({ [inp.dataset.m]: Number(inp.value) })));
+  mountNetWorth(view, c);
+}
+
+// ---------- Net worth over time (3D) ----------
+const NW_NOTE = "Net worth here is what the household owns each year, in today's dollars: the investment balance, plus, in the proposed plan, the Private Pension Account's contract value (index credits: the market's return each year, never below 0%, up to the product's cap, less rider fees and lifetime income paid out). Lifetime income keeps being paid after the contract value reaches zero; guarantees depend on the insurer's claims-paying ability. A typed-in quote is treated as income only, with no cash value. Before taxes owed on pre-tax money; surrender charges not taken out.";
+function netWorthHtml(c, dark = false) {
+  const nw = netWorth(c, c.market), r = nw.r;
+  const ages = [75, 85, 95].filter((a) => a >= c.retireAge);
+  const gIn = r.blueprint.summary.guaranteedFirstYear - r.traditional.summary.guaranteedFirstYear;
+  const ink = dark ? ' style="color:#DDE0E3"' : '';
+  const sw = (col) => `<i class="sw" style="background:${col}"></i>`;
+  return `<div class="legend"${ink}><span>${sw('#5CA581')}Proposed plan: Private Pension Account value</span><span>${sw('#C1C4C8')}Proposed plan: investments</span><span>${sw('#6B7480')}Current plan: everything stays invested</span></div>
+    <div class="nw3d" style="margin-top:8px"></div>
+    <div class="note"${ink}>Drag to turn the chart, hover a bar for the numbers, double-click to reset.</div>
+    <div class="tiles" style="margin-top:12px">${ages.map((a) => { const x = nw.at(a); const d = x.proposed - x.current; return `<div class="tile"${dark ? ' style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15);color:#fff"' : ''}><div class="lbl"${ink}>Net worth at ${a}</div><div class="val" style="font-size:19px"><span style="opacity:.65;font-weight:500">${money(x.current)}</span> → <span style="color:${d >= 0 ? 'var(--sage)' : 'inherit'}">${money(x.proposed)}</span></div><div class="note"${ink}>${d >= 0 ? '+' : '−'}${money(Math.abs(d))} with the proposed plan</div></div>`; }).join('')}
+    <div class="tile"${dark ? ' style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15);color:#fff"' : ''}><div class="lbl"${ink}>Guaranteed income for life</div><div class="val" style="font-size:22px;color:var(--sage)">+${money(gIn)}/mo</div><div class="note"${ink}>${money(nw.at(95).paid)} paid by the Private Pension Account by 95</div></div></div>`;
+}
+function mountNetWorth(view, c, dark = false, height = 440) {
+  const host = view.querySelector('.nw3d');
+  if (!host) return;
+  const nw = netWorth(c, c.market);
+  netWorth3d(host, nw.rows, { dark, height, money, labels: { current: 'Current plan', proposed: 'Proposed plan', annuity: 'Private Pension Account' } });
 }
 
 // ---------- Meeting mode ----------
@@ -631,6 +656,7 @@ function renderMeeting(view) {
       <div class="row">${[[1966, 'Retire into 1966'], [2000, 'Retire into 2000'], [2008, 'Retire into 2008'], [0, 'Steady average']].map(([v, l]) => `<button type="button" class="pill" data-start="${v}" aria-pressed="${v === m.start}">${l}</button>`).join('')}</div></div>
       <div class="panels">${panelHtml('trad', r.traditional, c, r, scaleFor(r.traditional, r.blueprint), true)}${panelHtml('bp', r.blueprint, c, r, scaleFor(r.traditional, r.blueprint), true)}</div>
       <div style="margin-top:14px">${legend(true)}</div>`,
+    () => `<div class="eyebrow">What you own over time</div><div class="huge" style="font-size:44px">Your net worth, current plan vs proposed plan</div><div style="margin-top:14px">${netWorthHtml(c, true)}</div>`,
     ...(rothOpts(c).inPresentation ? [() => { const p = rothPlan(c, c.market, rothOpts(c)), h = rothHeadline(p); return `<div class="eyebrow">Keep more of it after taxes: Roth conversions</div><div class="huge" style="font-size:52px">${h.big}</div><div class="say">${h.say}</div><div style="margin-top:22px">${p.bonus ? bonusHtml(p, true) : rothTiles(p, true)}</div>`; }] : []),
     ...(survivorResult() ? [() => { const sv = survivorResult(); return `<div class="eyebrow">If one of you passes away at ${sv.age}</div><div class="huge" style="font-size:52px">Will the one left behind still have their bills covered?</div><div style="margin-top:24px">${survivorCompare(sv, true)}</div>`; }] : []),
     () => `<div class="eyebrow">Your next step</div><div class="huge">Pick the Private Pension option that fits you.</div>
@@ -640,11 +666,12 @@ function renderMeeting(view) {
   view.innerHTML = `<div class="meeting" role="dialog" aria-label="Meeting mode">
     <div class="top"><div class="brand" style="font-size:22px;margin:0"><b>FK</b> MANAGEMENT</div><div style="color:#C1C4C8">${esc(c.name)} · Retirement plan review</div><a class="btn" href="#paycheck" style="background:transparent;color:#fff;border-color:rgba(255,255,255,0.3)">Exit meeting mode</a></div>
     <div class="stage">${slides[slide - 1]()}</div>
-    <div class="bottom"><p class="fine">${slide === 4 ? MARKET_NOTE + ' ' : ''}${rothOpts(c).inPresentation && slide === 5 ? ROTH_NOTE + ' ' + (BONUS_PRODUCTS[rothOpts(c).bonus] ? bonusNote(rothOpts(c).bonus) + ' ' : '') : ''}Hypothetical example in today's dollars. Not a carrier illustration or investment advice. A Private Pension Account is an annuity contract issued by an insurance company; its guarantees depend on the insurer's claims-paying ability.</p>
+    <div class="bottom"><p class="fine">${slide === 4 ? MARKET_NOTE + ' ' : ''}${slide === 5 ? NW_NOTE + ' ' : ''}${rothOpts(c).inPresentation && slide === 6 ? ROTH_NOTE + ' ' + (BONUS_PRODUCTS[rothOpts(c).bonus] ? bonusNote(rothOpts(c).bonus) + ' ' : '') : ''}Hypothetical example in today's dollars. Not a carrier illustration or investment advice. A Private Pension Account is an annuity contract issued by an insurance company; its guarantees depend on the insurer's claims-paying ability.</p>
       <div class="nav"><button type="button" id="prev" aria-label="Previous slide">‹</button><div class="dots">${slides.map((_, i) => `<i class="${i + 1 === slide ? 'on' : ''}"></i>`).join('')}</div><button type="button" id="next" class="next" aria-label="Next slide">›</button></div></div></div>`;
   $('#prev', view).onclick = () => { slide--; render(); };
   $('#next', view).onclick = () => { slide++; render(); };
   view.querySelectorAll('[data-start]').forEach((btn) => (btn.onclick = () => { current().market.start = Number(btn.dataset.start); save(); render(); }));
+  if (slide === 5) mountNetWorth(view, c, true, 400);
 }
 document.addEventListener('keydown', (e) => {
   if (route() !== 'meeting') return;

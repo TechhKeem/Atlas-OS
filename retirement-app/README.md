@@ -71,6 +71,14 @@ window (Save as PDF). `sample-client-report.pdf` is the sample household.
 npm test
 ```
 
+## Net worth over time (3D)
+
+On Compare plans and as a meeting slide: a 3D bar chart (`chart3d.js`, plain canvas, no library) of net worth by age.
+The proposed plan's bars stack its investments over the Private Pension Account's contract value; the current plan's
+bars are the investment balance. Drag to turn, hover for numbers, double-click to reset. `engine/networth.js` tracks the
+contract value with the plan's market years (index credits floored at 0% and capped, less rider fees and lifetime income
+paid out). A typed-in quote has no cash value. Before taxes owed on pre-tax money and without surrender charges.
+
 ## Roth conversions (page 4)
 
 A simple planner for moving pre-tax savings to a Roth in the low-tax years between retirement and required withdrawals

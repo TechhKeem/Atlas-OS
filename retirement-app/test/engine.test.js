@@ -277,3 +277,17 @@ test('Roth bonus options: 10% income roll-up and 35% legacy bonus are not cash',
   assert.ok(Math.abs(leg.bonus.total - leg.with.converted * 0.35) < 1);
   for (const k of leg.bonus.contracts) assert.ok(k.toFamily <= k.premium * 2.5 + 1, 'death benefit capped at 250% of premium');
 });
+
+test('Net worth: proposed plan counts the Private Pension Account value', async () => {
+  const { netWorth } = await import('../engine/networth.js');
+  const m = { ...SAMPLE_CLIENT.market, start: 0 };
+  const is = netWorth({ ...SAMPLE_CLIENT, ppaProduct: 'IS10' }, m);
+  assert.equal(is.rows.length, 31);
+  assert.ok(Math.abs(is.rows[0].annuity - SAMPLE_CLIENT.ppaAmount) < 1, 'starts at the premium');
+  assert.ok(is.at(95).annuity < is.rows[0].annuity, 'income payouts draw the contract value down');
+  assert.ok(is.at(95).paid > 0);
+  const quote = netWorth({ ...SAMPLE_CLIENT, ppaProduct: 'custom' }, m);
+  assert.ok(quote.rows.every((x) => x.annuity === 0), 'a typed-in quote has no cash value');
+  const growth = netWorth({ ...SAMPLE_CLIENT, ppaProduct: 'AS10' }, m);
+  for (const x of growth.rows) assert.ok(Math.abs(x.proposed - (x.invest + x.annuity)) < 0.01);
+});
