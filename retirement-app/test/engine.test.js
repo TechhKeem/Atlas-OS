@@ -216,12 +216,12 @@ test('AssetShield: no lifetime income, no losses, surrender schedule by state', 
   assert.equal(contractLedger(300000, { ...SAMPLE_CLIENT, ppaProduct: 'AS10', state: 'TX' })[0].surrenderPct, 9.2);
 });
 
-test('hiding inflation risk shows a level payout at its check amount every year', () => {
-  const shown = compare({ ...SAMPLE_CLIENT }, { start: 2000, basis: 'before' });
-  const hidden = compare({ ...SAMPLE_CLIENT, showInflation: false }, { start: 2000, basis: 'before' });
-  const last = (r) => r.blueprint.rows[r.blueprint.rows.length - 1].sources.ppa;
-  assert.ok(last(shown) < 1650 * 0.7);
-  assert.equal(Math.round(last(hidden)), 1650);
+test('rows carry the price level: a level payout is the same dollars on each check', () => {
+  const r = compare({ ...SAMPLE_CLIENT }, { start: 2000, basis: 'before' });
+  const rows = r.blueprint.rows, last = rows[rows.length - 1];
+  assert.equal(rows[0].price, 1);
+  assert.ok(last.sources.ppa < 1650 * 0.7, "today's dollars: buys less");
+  assert.equal(Math.round(last.sources.ppa * last.price), 1650, 'dollars on the check: the same every year');
 });
 
 // ---------- Roth conversions ----------
@@ -284,8 +284,8 @@ test('Net worth: proposed plan counts the Private Pension Account value', async 
   const is = netWorth({ ...SAMPLE_CLIENT, ppaProduct: 'IS10' }, m);
   assert.equal(is.rows.length, 31);
   assert.ok(is.rows[0].annuity > 0 && is.rows[0].annuity <= SAMPLE_CLIENT.ppaAmount * 1.06, 'first year ends near the premium');
-  const flat = netWorth({ ...SAMPLE_CLIENT, ppaProduct: 'IS10', showInflation: false }, m);
-  assert.ok(flat.at(80).current > is.at(80).current, 'inflation switch off: dollars of each year, like the income charts');
+  const today = netWorth({ ...SAMPLE_CLIENT, ppaProduct: 'IS10', dollars: 'today' }, m);
+  assert.ok(is.at(80).current > today.at(80).current, 'default: dollars of each year, like the income charts');
   assert.ok(is.at(95).annuity < is.rows[0].annuity, 'income payouts draw the contract value down');
   assert.ok(is.at(95).paid > 0);
   const quote = netWorth({ ...SAMPLE_CLIENT, ppaProduct: 'custom' }, m);

@@ -4,8 +4,7 @@
 // balance). Lifetime income keeps being paid after a contract's value reaches zero, so the proposed
 // plan also reports the income it has paid so far. Before taxes owed on pre-tax money.
 // Same rules as the income charts: the same market years and withdrawals, values at the end of each
-// year, and, like their "Show the risk of inflation" switch, today's dollars when it is on and the
-// dollars of each year when it is off.
+// year, and the same "Show amounts as" choice: the dollars of each year (default) or today's dollars.
 import { compare, marketYear, DEFAULT_MARKET } from './plan.js';
 import { PRODUCTS, productInputs } from './products.js';
 
@@ -58,7 +57,7 @@ export function ppaValues(r, marketIn = {}) {
 export function netWorth(clientIn, marketIn = {}) {
   const r = compare(clientIn, { ...marketIn, deathAge: null });
   const ppa = ppaValues(r, marketIn);
-  const nominal = r.client.showInflation === false;
+  const nominal = r.client.dollars !== 'today';
   const m = { ...DEFAULT_MARKET, ...marketIn, startAge: r.client.retireAge };
   const t = r.traditional.rows, b = r.blueprint.rows;
   let price = 1;

@@ -51,7 +51,7 @@ export function rothPlan(clientIn, marketIn = {}, optsIn = {}) {
     for (let i = 0; i < years; i++) {
       const mk = marketYear(m, i);
       const age = mk.age;
-      const fixed = (x) => (c.showInflation === false ? x : x / price);
+      const fixed = (x) => x / price;
       const ss = c.ss;
       const pension = c.pensionCola ? c.pension : fixed(c.pension);
       const ppa = age >= ppaStart ? (c.ppaCola ? r.client.ppaPayout : fixed(r.client.ppaPayout)) : 0;

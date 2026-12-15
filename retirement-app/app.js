@@ -47,7 +47,7 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '
 const C = { ss: '#20252D', pension: '#6B7480', ppa: '#5CA581', inv: '#C1C4C8', short: '#D9822B' };
 const DISCLOSURE = "Hypothetical example for illustration only, in today's dollars. Not a carrier illustration or investment advice. A Private Pension Account is an annuity contract issued by an insurance company; its guarantees depend on the insurer's claims-paying ability, and fees and early-withdrawal charges may apply. Use the payout from a current carrier quote.";
 const TAX_NOTE = 'Taxes are estimates using 2026 federal brackets and standard deductions (plus the extra amount for people 65 and over) and the IRS formula for taxable Social Security. State tax uses each state\'s 2026 brackets, deductions and exemptions (Tax Foundation, 2026 State Income Tax Rates and Brackets) and a simplified version of its main breaks for retirees, without income limits or phase-outs. Not included: the temporary federal senior deduction, capital gains, Medicare surcharges and local taxes. Not tax advice: confirm with a CPA.';
-const inflNote = () => (current().showInflation === false ? 'Inflation risk is hidden: a level payout and pension are shown at the dollars on each check, which buy less as prices rise.' : '');
+const inflNote = () => (current().dollars === 'today' ? "Amounts are in today's dollars (what each year's income buys), so a level payout or pension shrinks as prices rise and the bills line stays flat." : "Amounts are the dollars paid each year: Social Security rises with its cost-of-living raises, a level payout or pension stays the same, and the must-pay bills line rises with actual inflation.");
 const MARKET_NOTE = 'Market returns: a balanced portfolio of 60% S&P 500 (dividends included) and 40% 10-year US Treasury bonds, rebalanced yearly, after inflation, using actual annual returns 1928–2025 from Aswath Damodaran, NYU Stern (dataset updated Aug 2026). Payouts without an inflation rider are shown losing value to actual inflation. Years after 2025 use the average growth and 2.5% inflation. Past performance does not guarantee future results; fees and taxes are not included.';
 
 const EMPLOYERS = {
@@ -82,13 +82,25 @@ function result() {
 }
 
 // ---------- Chart ----------
-function chart(rows, { bills, scaleMax, dark = false, height = 280, strip = true }) {
+// Rows as the chart shows them: the dollars paid each year (today's dollars x that year's prices),
+// or today's dollars. Every money field scales together, so coverage and shortfalls don't change.
+function viewRows(rows, bills) {
+  if (current()?.dollars === 'today') return rows;
+  return rows.map((r) => {
+    const k = r.price ?? 1, sc = {};
+    for (const [key, v] of Object.entries(r.sources)) sc[key] = v * k;
+    return { ...r, sources: sc, fromInvestments: r.fromInvestments * k, income: r.income * k, guaranteed: r.guaranteed * k, shortfall: r.shortfall * k, bills: (r.bills ?? bills) * k };
+  });
+}
+function chart(rowsIn, { bills, scaleMax, dark = false, height = 280, strip = true }) {
+  const rows = viewRows(rowsIn, bills);
   const W = 640, axis = 56, top = 10, H = height, n = rows.length;
   const plotW = W - axis - 4, bw = plotW / n, gap = Math.min(3, bw * 0.2);
   const y = (v) => top + H - (v / scaleMax) * H;
   const text = dark ? '#C1C4C8' : '#4A515C', grid = dark ? 'rgba(255,255,255,0.12)' : '#ECEEF0';
   let s = '';
-  for (let t = 0; t <= scaleMax; t += 2000) {
+  const tick = scaleMax > 16000 ? 4000 : 2000;
+  for (let t = 0; t <= scaleMax; t += tick) {
     s += `<line x1="${axis}" x2="${W}" y1="${y(t)}" y2="${y(t)}" stroke="${grid}"/>`;
     s += `<text x="${axis - 8}" y="${y(t) + 4}" text-anchor="end" font-size="11" fill="${text}">${money(t)}</text>`;
   }
@@ -119,7 +131,7 @@ function chart(rows, { bills, scaleMax, dark = false, height = 280, strip = true
   const totalH = top + H + (strip ? 78 : 24);
   return `<svg viewBox="0 0 ${W} ${totalH}" role="img" aria-label="Monthly income by age"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="6" fill="${C.short}"/></pattern></defs>${s}</svg>`;
 }
-const scaleFor = (...plans) => Math.max(8000, Math.ceil(Math.max(...plans.flatMap((p) => p.rows.map((r) => Math.max(r.income, r.guaranteed)))) / 2000) * 2000);
+const scaleFor = (...plans) => Math.max(8000, Math.ceil(Math.max(...plans.flatMap((p) => viewRows(p.rows, 0).map((r) => Math.max(r.income, r.guaranteed, r.bills || 0)))) / 2000) * 2000);
 
 const legend = (dark) => `<div class="legend"${dark ? ' style="color:#DDE0E3"' : ''}>
   <span><i class="sw" style="background:${dark ? '#fff' : C.ss}"></i>Social Security</span>
@@ -222,10 +234,11 @@ function renderNumbers(view) {
   <div class="head"><div><div class="kicker">Step 1 of 3</div><h1>Client's numbers</h1>
     <p class="lede">Type in their figures from statements, their Social Security estimate and a pay stub. Every screen uses these numbers.</p></div>
     <button type="button" class="btn" id="resetSample">Use sample household</button></div>
-  <section class="card inflation-toggle"><label class="switch"><input type="checkbox" data-k="showInflation"${c.showInflation === false ? '' : ' checked'}><span class="track" aria-hidden="true"></span>
-    <span><b>Show the risk of inflation</b><span class="note" style="display:block">${c.showInflation === false
-      ? 'Off: graphs show the dollars on each check, so a level payout and pension look the same every year. Prices still rise, so those dollars buy less over time.'
-      : "On: graphs show what each year's income buys in today's dollars. Social Security rises with inflation; a level payout or pension buys less each year."}</span></span></label></section>
+  <section class="card inflation-toggle"><div class="row" style="gap:16px;align-items:center"><b>Show amounts as</b>
+    <div class="row" role="group" aria-label="Show amounts as"><button type="button" class="pill" data-dollars="check" aria-pressed="${c.dollars !== 'today'}">Dollars on each check</button><button type="button" class="pill" data-dollars="today" aria-pressed="${c.dollars === 'today'}">Today's dollars</button></div></div>
+    <span class="note" style="display:block;margin-top:6px">${c.dollars === 'today'
+      ? "What each year's income buys at today's prices: the bills line stays flat and a level payout or pension shrinks as prices rise."
+      : 'The monthly amount actually paid each year against the monthly bills: a level payout stays the same, Social Security gets its cost-of-living raises, and the bills line rises with prices.'}</span></section>
   <div class="grid3">
     <section class="card"><div><h2>About them</h2><div class="sub">Who the plan is for</div></div>
       <label class="field"><span>Name</span><input class="text-input" data-k="name" value="${esc(c.name)}"></label>
@@ -284,13 +297,14 @@ function renderNumbers(view) {
     const k = e.target.dataset.k;
     if (!k || e.target.tagName === 'SELECT') return; // selects are handled on change
     const c2 = current();
-    if (e.target.type === 'checkbox') { c2[k] = e.target.checked; if (k === 'showInflation') { save(); render(); return; } }
+    if (e.target.type === 'checkbox') c2[k] = e.target.checked;
     else if (k === 'name' || k === 'employer') c2[k] = e.target.value;
     else c2[k] = e.target.value === '' ? 0 : Math.max(0, Number(e.target.value));
     save();
     refresh();
   });
   view.addEventListener('change', (e) => { if (e.target.tagName === 'SELECT') { const k = e.target.dataset.k; if (k === 'ppaProduct') { const c3 = current(); c3.ppaPayoutPct = 0; delete c3.ppaCreditPct; } current()[k] = ['retireAge', 'pensionSurvivorPct', 'survivorBillsPct'].includes(k) ? Number(e.target.value) : e.target.value; save(); render(); } });
+  view.querySelectorAll('[data-dollars]').forEach((b) => (b.onclick = () => { current().dollars = b.dataset.dollars; save(); render(); }));
   $('#resetSample', view).onclick = () => { const c2 = current(); Object.assign(c2, SAMPLE_CLIENT, { name: c2.id === 'sample' ? SAMPLE_CLIENT.name : c2.name }); save(); render(); };
 }
 
@@ -365,7 +379,7 @@ function renderCompare(view) {
     <span class="chip">${m.method === 'pct' ? m.rate + '% withdrawals' : 'Steady ' + money(c.goal)}</span>
     <span class="chip">${m.drop ? 'Extra ' + m.drop + '% drop at ' + m.dropAge : 'No extra drop'}</span>
     <span class="chip">${c.ppaCola ? 'Payout rises with inflation' : 'Level payout'}</span>
-    <span class="chip${c.showInflation === false ? '' : ' warnchip'}">${c.showInflation === false ? 'Inflation risk hidden' : 'Inflation risk shown'}</span>
+    <span class="chip">${c.dollars === 'today' ? "Today's dollars" : 'Dollars on each check'}</span>
     <span class="chip">Income ${basisWord(c)}</span>
     ${c.filing === 'joint' && m.deathAge ? `<span class="chip" style="background:#FBE3CF">Spouse passes away at ${m.deathAge}</span>` : ''}</summary>
     <div class="body">
@@ -385,7 +399,7 @@ function renderCompare(view) {
     </div></details>
   ${legend(false)}
   <div class="panels">${panelHtml('trad', r.traditional, c, r, scaleMax)}${panelHtml('bp', r.blueprint, c, r, scaleMax)}</div>
-  <section class="card"><h2>Net worth over time</h2><div class="note">What they own each year under their current plan and under the proposed plan with the Private Pension Account, ${c.showInflation === false ? 'in the dollars of each year' : "in today's dollars"}.</div>${netWorthHtml(c)}</section>
+  <section class="card"><h2>Net worth over time</h2><div class="note">What they own each year under their current plan and under the proposed plan with the Private Pension Account, ${c.dollars === 'today' ? "in today's dollars" : 'in the dollars of each year'}.</div>${netWorthHtml(c)}</section>
   <p class="fine">${NW_NOTE} ${MARKET_NOTE} ${inflNote()} ${TAX_NOTE} With the percentage method, each year's withdrawal is that percentage of the balance at the start of the year. ${DISCLOSURE}</p>`;
 
   const set = (patch) => { Object.assign(current().market, patch); save(); render(); };
@@ -450,7 +464,7 @@ function renderReport(view) {
   <article class="report">
     <header class="rep-head"><div class="brand-mark"><b>FK</b> MANAGEMENT</div><div class="note" style="text-align:right">Prepared ${today}${profile?.name ? `<br>by <b>${esc(profile.name)}</b>${profile.title ? ', ' + esc(profile.title) : ''}` : ''}</div></header>
     <div><div class="kicker">Retirement Paycheck Plan</div><h1>${esc(c.name)}</h1>
-      <p class="lede">How your income sources work together once work stops, and how a Private Pension Account helps cover your must-pay bills for life. Amounts are monthly, ${basisWord(c)}, in today's dollars${c.showInflation === false ? ' (shown at the dollars on each check)' : ''}.</p></div>
+      <p class="lede">How your income sources work together once work stops, and how a Private Pension Account helps cover your must-pay bills for life. Amounts are monthly, ${basisWord(c)}, ${c.dollars === 'today' ? "in today's dollars" : 'in the dollars paid each year, with bills rising with prices'}.</p></div>
 
     <section class="rep-sec"><h2>Your retirement paycheck at ${c.retireAge}</h2>
       <div class="tiles">
