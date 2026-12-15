@@ -53,7 +53,9 @@ h = r["box"][3] - r["box"][1]
 r = json.loads(subprocess.run(["node", os.path.join(T, "title_card.js"), png, str(a.top + h // 2), str(a.size), *lines],
                               capture_output=True, text=True, check=True).stdout)
 x0, y0, x1, y1 = r["box"]
+if x0 < 135 or y0 < 240 or x1 > 945 or y1 > 1680:  # centre 75% of the frame (Hakeem, 2026-12-15; fk-reel rule 18)
+    raise SystemExit(f"Cover title box {x0},{y0}-{x1},{y1} leaves the centre-75% safe area (x 135-945, y 240-1680): "
+                     "wrap onto more, shorter lines (never under 80 px) and --shift the shot if it reaches his head.")
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", base, "-i", png, "-filter_complex", "[0][1]overlay=0:0",
                 "-q:v", "2", a.out], check=True)
 print(json.dumps({"out": a.out, "box": [x0, y0, x1, y1], "box_width_pct": round((x1 - x0) / 10.8)}))
-if x0 < 40 or x1 > 1040: print("WARNING: box wider than the frame margins; wrap onto more lines")

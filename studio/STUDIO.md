@@ -126,7 +126,9 @@ video, or its video in one reel and only its audio in another, so the two look l
      make it as `voiceover-broll` and say so in `--notes`.
 
    Their rules are the rules here: Outfit (Deco) bold style, `#20252D` caption boxes, sage keyword, glass widgets,
-   muted b-roll, captions never on his face.
+   muted b-roll, captions never on his face. **Every word and graphic sits in the centre 75% of the frame (x 135–945,
+   y 240–1680, `fk-reel` hard rule 18, Hakeem 2026-12-15).** When his shot leaves no room there, split the screen
+   (graphic on top, his face re-centred in the bottom half) or cut to a full-screen canvas for that point and back.
    **Music (Hakeem, 2026-12-11):** some reels get a quiet background track under his voice, about 1 in 3 besides
    motivational. Licensed instrumentals first (royalty-free, cleared for social media); otherwise instrumental hip hop,
    R&B or jazz. Keep it well under his voice. CTA by audience: retirement topics

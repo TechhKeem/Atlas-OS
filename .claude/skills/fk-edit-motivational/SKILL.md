@@ -146,3 +146,6 @@ black-and-white first frame. Write the words for his audience (money, family, fa
 - 2026-12-07 — Standing rule: every motivational reel opens like his "Motivational Intro" (letterbox opening from a
   thin centre band, first line on screen from frame 0, lines building underneath). Acronym words fill about 75% of the
   centre of the frame. Footage brightness 10% lower.
+- 2026-12-15 — All text and graphics inside the centre 75% of the frame (x 135–945, y 240–1680; fk-reel hard rule 18):
+  his note was that the top text sat too high. Never cover his face. No room? Split screen (graphic canvas in the top
+  half, his face re-centred in the bottom half) or a full-screen canvas for the point, then cut back to him.
