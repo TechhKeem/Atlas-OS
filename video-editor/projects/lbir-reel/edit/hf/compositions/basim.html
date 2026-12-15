@@ -1,0 +1,45 @@
+<template>
+  <style>
+    @font-face { font-family: 'Outfit'; font-weight: 800; src: url('assets/fonts/outfit-latin-800-normal.woff2') format('woff2'); }
+    #root { position: absolute; inset: 0; font-family: 'Outfit', sans-serif; color: #FFFFFF; }
+    .hl { color: #8FD6AE; }
+    .glass { background: linear-gradient(140deg, rgba(92,165,129,0.93), rgba(32,37,45,0.95)); border: 2px solid rgba(255,255,255,0.36); border-radius: 30px; box-shadow: 0 18px 44px rgba(0,0,0,0.35); }
+    .bg { position: absolute; inset: 0; background: radial-gradient(120% 70% at 50% 30%, #2B3A3A 0%, #20252D 60%); }
+    .kick { font-weight: 800; font-size: 30px; letter-spacing: .16em; text-align: center; }
+    .disc { font-weight: 400; font-size: 28px; line-height: 1.3; color: rgba(255,255,255,0.9); background: rgba(32,37,45,0.8); padding: 6px 14px; border-radius: 12px; display: inline-block; }
+    .lbl { font-weight: 800; font-size: 34px; letter-spacing: .06em; text-align: center; }
+    svg { overflow: visible; }
+
+
+  </style>
+  <div id="root" data-composition-id="basim" data-width="1080" data-height="1920">
+    <div class="bg"></div>
+    <div class="kick hl" style="position:absolute; left:0; right:0; top:170px">BASIM · PILOT</div>
+    <svg style="position:absolute; left:90px; top:300px" width="900" height="300" viewBox="0 0 900 300"><path id="route" d="M20 260 Q450 -60 880 260" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="6" stroke-dasharray="18 16"/></svg>
+    <div id="pl" style="position:absolute; left:0; top:0; width:120px; height:120px"><svg width="120" height="120" viewBox="0 0 120 120"><path d="M60 6 C66 6 68 14 68 22 V46 L112 72 V84 L68 70 V96 L84 108 V116 L60 110 L36 116 V108 L52 96 V70 L8 84 V72 L52 46 V22 C52 14 54 6 60 6 Z" fill="#FFFFFF"/></svg></div>
+    <div id="hrs" style="position:absolute; left:0; right:0; top:470px; text-align:center; opacity:0"><span id="hn" style="font-weight:800; font-size:120px">0</span><span style="font-weight:800; font-size:56px"> HOUR FLIGHT</span></div>
+    <div id="ht" style="position:absolute; left:0; right:0; top:660px; text-align:center; opacity:0"><svg width="150" height="135" viewBox="0 0 150 135"><path d="M75 128 C20 88 6 62 6 40 C6 20 22 6 42 6 C56 6 68 14 75 26 C82 14 94 6 108 6 C128 6 144 20 144 40 C144 62 130 88 75 128 Z" fill="#8FD6AE"/></svg></div>
+    <svg style="position:absolute; left:90px; top:820px" width="900" height="160" viewBox="0 0 900 160"><path id="ecg" d="M0 90 H300 L330 90 L350 20 L380 150 L410 60 L430 90 H900" fill="none" stroke="#8FD6AE" stroke-width="8" stroke-linejoin="round" stroke-dasharray="1100" stroke-dashoffset="1100"/></svg>
+    <div id="ha" class="lbl" style="position:absolute; left:0; right:0; top:990px; font-size:56px; opacity:0">MASSIVE <span class="hl">HEART ATTACK</span></div>
+    <div id="sh" style="position:absolute; inset:0; background:#20252D; opacity:0"><div style="position:absolute; left:0; right:0; top:330px; text-align:center"><svg width="200" height="230" viewBox="0 0 200 230"><path d="M100 10 L184 42 V112 Q184 180 100 222 Q16 180 16 112 V42 Z" fill="rgba(92,165,129,0.25)" stroke="#8FD6AE" stroke-width="10" stroke-linejoin="round"/><path d="M62 116 L90 144 L142 88" fill="none" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="lbl" style="position:absolute; left:60px; right:60px; top:600px; font-size:54px; line-height:1.2">HIS WIFE MADE SURE HE HAD<br><span class="hl">LIVING BENEFITS</span></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#root", { opacity: 0 }, { opacity: 1, duration: 0.14 }, 0);
+    tl.to("#root", { opacity: 0, duration: 0.14 }, 7.38);
+    gsap.set("#pl", { x: 90, y: 520, rotation: 45 });
+    { const fp = { p: 0 }; tl.to(fp, { p: 1, duration: 3.55, ease: "none", onUpdate: () => { const p = fp.p; const x = 20 + 860 * p, y = 260 - 640 * p * (1 - p); const ang = Math.atan2(-(1 - 2 * p) * 640, 860) * 180 / Math.PI; gsap.set("#pl", { x: 90 + x - 60, y: 300 + y - 60, rotation: 90 + ang }); } }, 0.1); }
+    tl.fromTo("#ha", { opacity: 0, y: 10, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.8)" }, 1.19);
+    tl.fromTo("#ht", { opacity: 0, y: 0, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.8)" }, 1.51);
+    tl.to("#ecg", { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 1.19);
+    tl.fromTo("#ht", { scale: 1 }, { scale: 1.15, duration: 0.25, yoyo: true, repeat: 3, ease: "sine.inOut" }, 1.77);
+    tl.fromTo("#hrs", { opacity: 0, y: 0, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.8)" }, 2.41);
+    { const o = { v: 0 }; const el = document.querySelector("#hn"); el.textContent = "0";
+      tl.to(o, { v: 36, duration: 0.6, ease: "power2.out", onUpdate: () => el.textContent = "" + Math.round(o.v) }, 2.91); }
+    tl.to("#sh", { opacity: 1, duration: 0.25 }, 4.16);
+    tl.fromTo("#sh svg", { opacity: 0, y: 0, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, 4.26);
+
+    window.__timelines["basim"] = tl;
+  </script>
+</template>
