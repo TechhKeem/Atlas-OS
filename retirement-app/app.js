@@ -149,9 +149,18 @@ const FIELDS = {
   ],
   savings: [
     ['invest', 'Investment accounts', 'total', 10000, (c) => EMPLOYERS[c.employer].accounts],
+    ['contrib', 'Yearly contributions until retirement', '/yr', 1000, (c, r) => (r.accumulation.length ? `They're ${r.client.ageToday}: ${r.accumulation.length} years of growth and contributions before retirement` : 'Retiring now: no years left to contribute')],
     ['ppaAmount', 'Into Private Pension Account', 'total', 10000, (c, r) => (r.ppaAmountCapped ? 'More than they have: capped at ' + money(c.invest) : 'Moved from investments')],
     ['ppaPayout', 'Private Pension payout', '/mo', 10, (c, r) => (r.client.ppaAmount > 0 ? 'Payout rate ' + r.payoutRatePct.toFixed(1) + '% a year, from the carrier quote' : 'Enter an amount first'), 'ppaCola', 'Payout rises with inflation (rider)', (c) => (c.ppaProduct ?? 'custom') === 'custom'],
     ['pretaxPct', 'Share in pre-tax accounts', '%', 5, () => '401(k), TSP, traditional IRA: taxed when withdrawn', 'ppaPretax', 'Private Pension bought with pre-tax money (IRA rollover)'],
+  ],
+  legacy: [
+    ['lifeDb', 'Death benefit', 'total', 10000, (c) => (c.lifeType === 'term' ? 'Paid to family if they pass away during the term' : 'Paid to family whenever they pass away')],
+    ['lifePremium', 'Yearly premium', '/yr', 100, () => 'Paid from the investment accounts in the proposed plan'],
+    ['lifeYears', 'Years of premiums', 'yrs', 1, (c) => (c.lifeType === 'term' ? 'Term length: the coverage ends after these years' : 'How long premiums are paid, from today')],
+    ['lifeCv', 'Cash value today', 'total', 1000, () => 'From the policy statement (0 for a new policy)', null, null, (c) => c.lifeType === 'perm'],
+    ['lifeCvRate', 'Cash value growth, after policy charges', '%', 0.25, () => 'From the carrier illustration', null, null, (c) => c.lifeType === 'perm'],
+    ['esAmount', 'Into EstateShield 10, for family', 'total', 10000, (c, r) => (c.esAmount > 0 ? `Moved from investments and left to grow for family; ${money(r.client.esAmount * 1.35)} Benefits Account to start` : 'Optional: moved from investments, left to grow for family')],
   ],
   budget: [
     ['takeHome', 'Take-home pay today', '/mo', 50, () => 'From a recent pay stub'],
@@ -164,7 +173,7 @@ function fieldHtml(c, r, [k, label, unit, step, note, toggle, toggleLabel, show]
   if (show && !show(c)) return '';
   const warn = k === 'ppaAmount' && r.ppaAmountCapped;
   return `<label class="field"><span>${label}</span>
-    <span class="money${warn ? ' warn' : ''}">${unit === '%' ? '' : '$'}<input type="number" min="0" step="${step}" value="${c[k]}" data-k="${k}" aria-label="${label}"><small>${unit}</small></span>
+    <span class="money${warn ? ' warn' : ''}">${unit === '%' || unit === 'yrs' ? '' : '$'}<input type="number" min="0" step="${step}" value="${c[k]}" data-k="${k}" aria-label="${label}"><small>${unit}</small></span>
     <span class="note${warn ? ' warn' : ''}" data-note="${k}">${esc(note(c, r))}</span></label>
     ${toggle ? `<label class="check"><input type="checkbox" data-k="${toggle}"${c[toggle] ? ' checked' : ''}>${toggleLabel}</label>` : ''}`;
 }
@@ -262,9 +271,9 @@ function renderNumbers(view) {
       <div class="note" data-note="ssAt">${ssLine(c, r)}</div>
     </section>
     <section class="card accent"><div><h2>Savings</h2><div class="sub">Investments, and what moves into the Private Pension Account</div></div>
-      ${fieldHtml(c, r, FIELDS.savings[0])}${fieldHtml(c, r, FIELDS.savings[1])}
+      ${fieldHtml(c, r, FIELDS.savings[0])}${fieldHtml(c, r, FIELDS.savings[1])}${fieldHtml(c, r, FIELDS.savings[2])}
       ${productPicker(c, r)}
-      ${FIELDS.savings.slice(2).map((f) => fieldHtml(c, r, f)).join('')}
+      ${FIELDS.savings.slice(3).map((f) => fieldHtml(c, r, f)).join('')}
       ${c.filing === 'joint' ? `<label class="check"><input type="checkbox" data-k="ppaJoint"${c.ppaJoint ? ' checked' : ''}>Joint life: payout keeps paying the surviving spouse</label>` : ''}
     </section>
     <section class="card"><div><h2>Monthly budget</h2><div class="sub">Today's paycheck and what retirement costs</div></div>
@@ -272,6 +281,11 @@ function renderNumbers(view) {
       ${c.filing === 'joint' ? `<label class="field"><span>A surviving spouse's bills</span><select class="text-input" data-k="survivorBillsPct">${[60, 70, 80, 90, 100].map((v) => `<option value="${v}"${v === Number(c.survivorBillsPct) ? ' selected' : ''}>${v}% of the couple's</option>`).join('')}</select></label>` : ''}
     </section>
   </div>
+  <section class="card"><div><h2>Life insurance and legacy</h2><div class="sub">Part of the proposed plan: what family receives, on top of what's left in the investments</div></div>
+    <label class="field" style="max-width:520px"><span>Will the proposed plan include life insurance coverage?</span><select class="text-input" data-k="lifeType">
+      ${[['none', 'No life insurance'], ['term', 'Yes: term (death benefit for a set number of years)'], ['perm', 'Yes: permanent (IUL or whole life, with cash value)']].map(([v, l]) => `<option value="${v}"${v === (c.lifeType ?? 'none') ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
+    <div class="grid3">${(c.lifeType ?? 'none') === 'none' ? '' : FIELDS.legacy.slice(0, 5).map((f) => fieldHtml(c, r, f)).join('')}${fieldHtml(c, r, FIELDS.legacy[5])}</div>
+  </section>
   <div class="summary" id="sum">${summaryHtml(r)}</div>
   <section class="card" id="contract"${(c.ppaProduct ?? 'custom') === 'custom' ? ' hidden' : ''}>${contractHtml(c, r)}</section>
   <p class="fine">${DISCLOSURE} ${TAX_NOTE}</p>`;
@@ -372,7 +386,8 @@ function renderCompare(view) {
   const scaleMax = scaleFor(r.traditional, r.blueprint);
   const years = []; for (let y = LAST_YEAR; y >= FIRST_YEAR; y--) years.push(y);
   view.innerHTML = `
-  <div class="head"><div><div class="kicker">Step 3 of 3 · ${esc(c.name)} · ${money(c.invest)} saved</div><h1>Traditional retirement vs the Bulletproof Retirement Blueprint</h1></div>
+  <div class="head"><div><div class="kicker">Step 3 of 3 · ${esc(c.name)} · ${money(c.invest)} saved</div><h1>Traditional retirement vs the Bulletproof Retirement Blueprint</h1>
+    <p class="lede">Monthly income, year by year: what each plan pays every month and whether it covers the must-pay bills.</p></div>
     <div class="row">${basisToggle(c)}<a class="btn" href="#numbers">← Edit client's numbers</a><a class="btn dark" href="#report">Client report</a></div></div>
   <details class="settings"${safeSession('get') ? ' open' : ''}><summary>Scenario settings
     <span class="chip">${m.start ? 'Real markets from ' + m.start : 'Steady ' + m.growth + '% a year'}</span>
@@ -399,7 +414,7 @@ function renderCompare(view) {
     </div></details>
   ${legend(false)}
   <div class="panels">${panelHtml('trad', r.traditional, c, r, scaleMax)}${panelHtml('bp', r.blueprint, c, r, scaleMax)}</div>
-  <section class="card"><h2>Net worth over time</h2><div class="note">What they own each year under their current plan and under the proposed plan with the Private Pension Account, ${c.dollars === 'today' ? "in today's dollars" : 'in the dollars of each year'}.</div>${netWorthHtml(c)}</section>
+  <section class="card"><h2>Net worth over time</h2><div class="note">The traditional plan keeps everything in the investment accounts. The proposed plan adds the Private Pension annuity and life insurance, so what's left for family comes from the investments and the death benefits. ${c.dollars === 'today' ? "In today's dollars." : 'In the dollars of each year.'}</div>${netWorthHtml(c)}</section>
   <p class="fine">${NW_NOTE} ${MARKET_NOTE} ${inflNote()} ${TAX_NOTE} With the percentage method, each year's withdrawal is that percentage of the balance at the start of the year. ${DISCLOSURE}</p>`;
 
   const set = (patch) => { Object.assign(current().market, patch); save(); render(); };
@@ -414,24 +429,43 @@ function renderCompare(view) {
 }
 
 // ---------- Net worth over time (3D) ----------
-const NW_NOTE = "Net worth here is what the household owns at the end of each year, by the same rules as the income charts (same market years and withdrawals; today's dollars when \"Show the risk of inflation\" is on, the dollars of each year when it is off): the investment balance, plus, in the proposed plan, the Private Pension Account's contract value (index credits: the market's return each year, never below 0%, up to the product's cap, less rider fees and lifetime income paid out). Lifetime income payments come out of the contract value, so that value goes down once income starts; the payments keep coming for life after it reaches zero; guarantees depend on the insurer's claims-paying ability. A typed-in quote is treated as income only, with no cash value. Before taxes owed on pre-tax money; surrender charges not taken out.";
+const NW_NOTE = "Net worth over time follows the same rules as the income charts: the same market years, withdrawals and taxes, values at the end of each year, in the dollars chosen under \"Show amounts as\". Years before retirement grow at the steady growth rate with the yearly contributions. Current plan: everything stays in the investment accounts. Proposed plan: the Private Pension annuity (the Private Pension Account and any EstateShield 10), the investments left after buying them and paying life insurance premiums, and life insurance. \"Value to family\" counts each annuity's death benefit and the life insurance death benefit (a term policy only while the term lasts); \"What they own\" counts account values and a permanent policy's cash value. Lifetime income payments come out of an income annuity's account value, so that value goes down once income starts while the payments keep coming for life. Index credits: the market's return each year, never below 0%, up to the product's cap. Permanent life cash value uses the growth rate from the carrier illustration; the carrier illustration governs. Guarantees depend on the insurer's claims-paying ability. Before taxes owed on pre-tax money; surrender charges not taken out.";
+let nwView = 'family'; // 'family' = value to family (with life insurance), 'own' = what they own
+const NW_VIEWS = { family: 'Value to family', own: 'What they own' };
+function nwData(nw) {
+  const fam = nwView === 'family';
+  return nw.rows.map((x) => ({
+    age: x.age, year: x.year, paid: x.paid,
+    current: x.current,
+    annuity: fam ? x.family.ppa + x.family.estate : x.annuity + x.estate,
+    invest: x.invest,
+    life: fam ? x.family.life : x.cash,
+  }));
+}
 function netWorthHtml(c, dark = false) {
-  const nw = netWorth(c, c.market), r = nw.r;
-  const ages = [75, 85, 95].filter((a) => a >= c.retireAge);
+  const nw = netWorth(c, c.market), r = nw.r, data = nwData(nw);
+  const ages = [...new Set([c.retireAge, 85, 95])].filter((a) => a >= nw.rows[0].age);
   const gIn = r.blueprint.summary.guaranteedFirstYear - r.traditional.summary.guaranteedFirstYear;
   const ink = dark ? ' style="color:#DDE0E3"' : '';
+  const tileStyle = dark ? ' style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15);color:#fff"' : '';
   const sw = (col) => `<i class="sw" style="background:${col}"></i>`;
-  return `<div class="legend"${ink}><span>${sw('#5CA581')}Proposed plan: Private Pension Account value</span><span>${sw('#C1C4C8')}Proposed plan: investments</span><span>${sw('#6B7480')}Current plan: everything stays invested</span></div>
+  const tot = (d) => d.annuity + d.invest + d.life;
+  const fam = nwView === 'family';
+  const lifeWord = c.lifeType === 'term' ? 'Life insurance (term death benefit)' : c.lifeType === 'perm' ? (fam ? 'Life insurance death benefit' : 'Life insurance cash value') : 'Life insurance (none entered)';
+  return `<div class="row" role="group" aria-label="Net worth view" style="margin-bottom:8px">${Object.entries(NW_VIEWS).map(([k, l]) => `<button type="button" class="pill" data-nwview="${k}" aria-pressed="${k === nwView}">${l}</button>`).join('')}
+      <span class="note"${ink}>${fam ? 'What family would receive at each age: investments plus death benefits.' : 'What they own: investments, annuity account values and life insurance cash value.'}</span></div>
+    <div class="legend"${ink}><span>${sw('#6B7480')}Traditional plan: investment accounts</span><span>${sw('#5CA581')}Private Pension annuity${nw.hasEstate ? ' (with EstateShield 10)' : ''}</span><span>${sw('#C1C4C8')}Investment accounts</span><span>${sw(dark ? '#F6F7F9' : '#20252D')}${lifeWord}</span></div>
     <div class="nw3d" style="margin-top:8px"></div>
-    <div class="note"${ink}>Drag to turn the chart, hover a bar for the numbers, double-click to reset.</div>
-    <div class="tiles" style="margin-top:12px">${ages.map((a) => { const x = nw.at(a); const d = x.proposed - x.current; return `<div class="tile"${dark ? ' style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15);color:#fff"' : ''}><div class="lbl"${ink}>Net worth at ${a}</div><div class="val" style="font-size:19px"><span style="opacity:.65;font-weight:500">${money(x.current)}</span> → <span style="color:${d >= 0 ? 'var(--sage)' : 'inherit'}">${money(x.proposed)}</span></div><div class="note"${ink}>${d >= 0 ? '+' : '−'}${money(Math.abs(d))} with the proposed plan</div></div>`; }).join('')}
-    <div class="tile"${dark ? ' style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15);color:#fff"' : ''}><div class="lbl"${ink}>Guaranteed income for life</div><div class="val" style="font-size:22px;color:var(--sage)">+${money(gIn)}/mo</div><div class="note"${ink}>${money(nw.at(95).paid)} paid by the Private Pension Account by 95</div></div></div>`;
+    <div class="note"${ink}>Starts at age ${nw.rows[0].age}${nw.rows[0].age < c.retireAge ? ` (today), with growth and contributions until retirement at ${c.retireAge}` : ''}. Drag to turn the chart, hover a bar for the numbers, double-click to reset.</div>
+    <div class="tiles" style="margin-top:12px">${ages.map((a) => { const i = nw.rows.findIndex((x) => x.age === a); const d = data[i < 0 ? data.length - 1 : i]; const diff = tot(d) - d.current; return `<div class="tile"${tileStyle}><div class="lbl"${ink}>${fam ? 'Value to family' : 'Net worth'} at ${a}</div><div class="val" style="font-size:19px"><span style="opacity:.65;font-weight:500">${money(d.current)}</span> → <span style="color:${diff >= 0 ? 'var(--sage)' : 'inherit'}">${money(tot(d))}</span></div><div class="note"${ink}>${diff >= 0 ? '+' : '−'}${money(Math.abs(diff))} with the proposed plan</div></div>`; }).join('')}
+    <div class="tile"${tileStyle}><div class="lbl"${ink}>Guaranteed income for life</div><div class="val" style="font-size:22px;color:var(--sage)">+${money(gIn)}/mo</div><div class="note"${ink}>${nw.at(95).paid ? money(nw.at(95).paid) + ' paid by the Private Pension Account by 95' : 'with the proposed plan'}</div></div></div>`;
 }
 function mountNetWorth(view, c, dark = false, height = 440) {
   const host = view.querySelector('.nw3d');
   if (!host) return;
   const nw = netWorth(c, c.market);
-  netWorth3d(host, nw.rows, { dark, height, money, labels: { current: 'Current plan', proposed: 'Proposed plan', annuity: 'Private Pension Account' } });
+  netWorth3d(host, nwData(nw), { dark, height, money, labels: { current: 'Traditional plan', proposed: 'Proposed plan', annuity: 'Private Pension annuity', life: 'Life insurance' } });
+  view.querySelectorAll('[data-nwview]').forEach((b) => (b.onclick = () => { nwView = b.dataset.nwview; render(); }));
 }
 
 // ---------- Meeting mode ----------
@@ -670,7 +704,7 @@ function renderMeeting(view) {
       <div class="row">${[[1966, 'Retire into 1966'], [2000, 'Retire into 2000'], [2008, 'Retire into 2008'], [0, 'Steady average']].map(([v, l]) => `<button type="button" class="pill" data-start="${v}" aria-pressed="${v === m.start}">${l}</button>`).join('')}</div></div>
       <div class="panels">${panelHtml('trad', r.traditional, c, r, scaleFor(r.traditional, r.blueprint), true)}${panelHtml('bp', r.blueprint, c, r, scaleFor(r.traditional, r.blueprint), true)}</div>
       <div style="margin-top:14px">${legend(true)}</div>`,
-    () => `<div class="eyebrow">What you own over time</div><div class="huge" style="font-size:44px">Your net worth, current plan vs proposed plan</div><div style="margin-top:14px">${netWorthHtml(c, true)}</div>`,
+    () => `<div class="eyebrow">What you own and what family receives</div><div class="huge" style="font-size:44px">Traditional plan vs the proposed plan, over time</div><div style="margin-top:14px">${netWorthHtml(c, true)}</div>`,
     ...(rothOpts(c).inPresentation ? [() => { const p = rothPlan(c, c.market, rothOpts(c)), h = rothHeadline(p); return `<div class="eyebrow">Keep more of it after taxes: Roth conversions</div><div class="huge" style="font-size:52px">${h.big}</div><div class="say">${h.say}</div><div style="margin-top:22px">${p.bonus ? bonusHtml(p, true) : rothTiles(p, true)}</div>`; }] : []),
     ...(survivorResult() ? [() => { const sv = survivorResult(); return `<div class="eyebrow">If one of you passes away at ${sv.age}</div><div class="huge" style="font-size:52px">Will the one left behind still have their bills covered?</div><div style="margin-top:24px">${survivorCompare(sv, true)}</div>`; }] : []),
     () => `<div class="eyebrow">Your next step</div><div class="huge">Pick the Private Pension option that fits you.</div>

@@ -33,7 +33,22 @@ export const SAMPLE_CLIENT = {
   ppaPretax: true, // Private Pension Account bought with pre-tax (IRA/401(k)) money
   state: 'GA', // state of residence (two-letter code); '' = use the flat rate below
   stateTax: 4, // flat state rate, %, used only when no state is picked
+  contrib: 0, // yearly contributions to the investment accounts until retirement, in today's dollars
+  // Also in the proposed plan (0 / 'none' = not used):
+  esAmount: 0, // EstateShield 10 bought today for family, moved from investments (held, no income taken)
+  lifeType: 'none', // 'none' | 'term' | 'perm' (permanent: IUL or whole life, with cash value)
+  lifeDb: 0, // death benefit
+  lifePremium: 0, // yearly premium, level dollars, paid from investments in the proposed plan
+  lifeYears: 20, // years of premiums from today (term: also the length of the coverage)
+  lifeCv: 0, // permanent: cash value today
+  lifeCvRate: 5, // permanent: cash value growth % a year, net of policy charges (from the carrier illustration)
 };
+
+/** The client's age this year (never past the retirement age: already retired = retiring now). */
+export const ageToday = (c) => Math.min(c.retireAge, Math.max(18, new Date().getFullYear() - c.birthYear));
+
+/** Is a life insurance premium due at this age (premiums run for lifeYears from today)? */
+export const lifePremiumDue = (c, age) => c.lifeType !== 'none' && c.lifePremium > 0 && age < ageToday(c) + (c.lifeYears ?? 0);
 
 export const DEFAULT_MARKET = {
   start: 2000, // first calendar year of real history; 0 = steady average every year
@@ -114,7 +129,7 @@ export function project(p, marketIn = {}) {
   let bal = p.invest;
   // A safe-growth contract (AssetShield): index credits never below 0%, up to a yearly cap.
   let safe = p.safe?.balance ?? 0;
-  let priceLevel = 1; // prices relative to the first year of retirement
+  let priceLevel = p.price0 ?? 1; // prices relative to today (1 when retiring now)
   let ranOutAt = null;
   for (let i = 0; i < years; i++) {
     const mk = marketYear(m, i);
@@ -161,7 +176,9 @@ export function project(p, marketIn = {}) {
     const rmdTopUp = Math.max(0, rmd - draw * pretax);
     draw = Math.min(bal, draw + rmdTopUp);
     const tx = yearTax(parts(draw), t);
-    bal = Math.max(0, (bal - draw) * (1 + mk.ret / 100));
+    // Other money out of the investments that isn't spending (life insurance premiums), in today's dollars.
+    const out = p.outflow ? p.outflow(mk.age) / priceLevel : 0;
+    bal = Math.max(0, (bal - draw - out) * (1 + mk.ret / 100));
     if (p.safe) {
       // Index credit: the nominal market return, floored at 0% and capped, then back to today's dollars.
       const nominal = (1 + mk.ret / 100) * (1 + mk.inflation / 100) - 1;
@@ -195,7 +212,7 @@ export function project(p, marketIn = {}) {
       shortfall: Math.max(0, bills - income),
       balance: bal + safe,
       safeBalance: safe,
-      price: priceLevel, // prices this year, relative to the first year: today's dollars x price = dollars of that year
+      price: priceLevel, // prices this year, relative to today: today's dollars x price = dollars of that year
     });
     priceLevel *= 1 + mk.inflation / 100;
   }
@@ -247,21 +264,43 @@ export function compare(clientIn = {}, marketIn = {}) {
     { key: 'pension', amount: c.pension, afterDeath: (c.pension * (c.pensionSurvivorPct ?? 0)) / 100, cola: !!c.pensionCola, tax: 'full' },
   ];
   const pretaxDollars = (c.invest * Math.min(100, Math.max(0, c.pretaxPct))) / 100;
-  const rest = c.invest - ppaAmount;
+  const esAmount = Math.min(Math.max(0, c.esAmount ?? 0), c.invest - ppaAmount);
+  const restToday = c.invest - ppaAmount - esAmount;
   // A Private Pension bought with pre-tax money comes out of the pre-tax accounts.
-  const restPretax = c.ppaPretax ? Math.max(0, pretaxDollars - ppaAmount) : Math.min(rest, pretaxDollars);
+  const restPretaxToday = Math.min(restToday, c.ppaPretax ? Math.max(0, pretaxDollars - ppaAmount) : pretaxDollars);
+  // From today to retirement: investments grow at the steady return, with yearly contributions, and the
+  // proposed plan pays its life insurance premiums from them. A safe-growth contract (AssetShield) bought
+  // today earns capped index credits, never below 0%. All in today's dollars.
+  const m0 = { ...DEFAULT_MARKET, ...marketIn };
+  const now = ageToday(c);
+  const g = m0.growth / 100, inf = m0.inflation / 100, nomCredit = (1 + g) * (1 + inf) - 1;
+  const lifePremium = (age) => (lifePremiumDue(c, age) ? c.lifePremium : 0); // level dollars of that year
+  let tBal = c.invest, bBal = restToday, safe0 = growth ? ppaAmount : 0, price0 = 1;
+  const accumulation = [];
+  for (let age = now; age < c.retireAge; age++) {
+    tBal = (tBal + (c.contrib ?? 0)) * (1 + g);
+    bBal = Math.max(0, (bBal + (c.contrib ?? 0) - lifePremium(age) / price0) * (1 + g));
+    if (growth) safe0 *= (1 + Math.min((product.capPct ?? 0) / 100, Math.max(0, nomCredit))) / (1 + inf);
+    price0 *= 1 + inf;
+    accumulation.push({ age, year: new Date().getFullYear() + age - now, traditional: tBal, blueprint: bBal, safe: safe0, price: price0 });
+  }
+  const tShare = c.invest ? pretaxDollars / c.invest : 0, bShare = restToday ? restPretaxToday / restToday : 0;
+  const rest = bBal, restPretax = bBal * bShare;
   const taxFor = (pretaxPct) => ({ filing: c.filing, state: c.state, stateTax: c.stateTax, government: ['federal', 'state', 'teacher'].includes(c.employer), military: c.employer === 'military', pretaxPct, rmdAge: rmdStartAge(c.birthYear) });
   const exempt = !c.ppaPretax && ppaPayout > 0 ? exclusionPerMonth(ppaAmount, c.retireAge) : 0;
   const ppaStart = product.kind === 'income' || product.kind === 'legacy' ? productInputs(c).startAge : null;
   const ppa = { key: 'ppa', startAge: ppaStart && ppaStart > c.retireAge ? ppaStart : null, amount: ppaPayout, afterDeath: c.ppaJoint ? ppaPayout : 0, cola: !!c.ppaCola, tax: 'full', exemptMonthly: exempt, exemptYears: exempt ? Math.round(ppaAmount / (exempt * 12)) : 0 };
   const survivor = { deathAge, survivorBillsPct: c.survivorBillsPct ?? 100 };
-  const traditional = project({ ...survivor, sources: base, invest: c.invest, bills: c.bills, goal: c.goal, tax: taxFor(c.invest ? (pretaxDollars / c.invest) * 100 : 0) }, market);
+  const traditional = project({ ...survivor, price0, sources: base, invest: tBal, bills: c.bills, goal: c.goal, tax: taxFor(tShare * 100) }, market);
   const blueprint = project(
-    { ...survivor, sources: growth ? base : [...base, ppa], invest: rest, safe: growth && ppaAmount > 0 ? { balance: ppaAmount, capPct: product.capPct, pretax: !!c.ppaPretax } : null, bills: c.bills, goal: c.goal, tax: taxFor(rest ? (restPretax / rest) * 100 : 0) },
+    { ...survivor, price0, outflow: lifePremium, sources: growth ? base : [...base, ppa], invest: rest, safe: growth && ppaAmount > 0 ? { balance: safe0, capPct: product.capPct, pretax: !!c.ppaPretax } : null, bills: c.bills, goal: c.goal, tax: taxFor(bShare * 100) },
     market,
   );
   return {
-    client: { ...c, ppaAmount, ppaPayout, ssOwn: own, ssSpouse: spouse, ssAfterDeath },
+    client: { ...c, ppaAmount, ppaPayout, esAmount, ssOwn: own, ssSpouse: spouse, ssAfterDeath, ageToday: now, investAtRetire: tBal, investPretaxAtRetire: tBal * tShare },
+    accumulation,
+    price0,
+    atRetirement: { traditional: tBal, traditionalPretax: tBal * tShare, blueprint: rest, blueprintPretax: restPretax, safe: safe0 },
     ppaAmountCapped: ppaAmount < c.ppaAmount,
     payoutRatePct: ppaAmount > 0 ? (ppaPayout * 12 * 100) / ppaAmount : 0,
     product: { key: c.ppaProduct in PRODUCTS ? c.ppaProduct : 'custom', ...product, inputs: productInputs(c), incomeBase: incomeBaseAtStart(ppaAmount, c), ledger: contractLedger(ppaAmount, c) },

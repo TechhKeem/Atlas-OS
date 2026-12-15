@@ -1,11 +1,12 @@
 // 3D bar chart of net worth by age: two rows of bars (proposed plan in front, current plan behind),
-// the proposed bars stacked investments over the Private Pension Account's value. Plain canvas,
+// the proposed bars stacked: Private Pension annuity value, investments, then life insurance. Plain canvas,
 // no library: drag to turn it, hover for the numbers, double-click to reset the view.
 
 const COL = {
   current: '#6B7480',
   invest: '#C1C4C8',
   annuity: '#5CA581',
+  life: '#20252D',
   hover: '#20252D',
 };
 
@@ -38,7 +39,9 @@ export function netWorth3d(host, data, opts = {}) {
   host.appendChild(tip);
 
   const n = data.length;
-  const maxV = Math.max(1, ...data.map((d) => Math.max(d.current, d.invest + d.annuity)));
+  const total = (d) => d.invest + d.annuity + (d.life || 0);
+  const lifeCol = dark ? '#F6F7F9' : COL.life;
+  const maxV = Math.max(1, ...data.map((d) => Math.max(d.current, total(d))));
   const step = (() => { const raw = maxV / 4; const p = 10 ** Math.floor(Math.log10(raw)); return [1, 2, 2.5, 5, 10].map((k) => k * p).find((k) => k >= raw); })();
   const top = Math.ceil(maxV / step) * step;
   // World units: x along ages, y up (value), z depth (row 0 front, row 1 back).
@@ -57,7 +60,9 @@ export function netWorth3d(host, data, opts = {}) {
       out.push({ i, x0, x1: x0 + bw, z0: zc - bd / 2, z1: zc + bd / 2, y0: 0, y1: hy(d.current), color: COL.current });
       const ya = hy(d.annuity);
       if (d.annuity > 0) out.push({ i, x0, x1: x0 + bw, z0: zp - bd / 2, z1: zp + bd / 2, y0: 0, y1: ya, color: COL.annuity });
-      out.push({ i, x0, x1: x0 + bw, z0: zp - bd / 2, z1: zp + bd / 2, y0: ya, y1: ya + hy(d.invest), color: COL.invest });
+      const yi = ya + hy(d.invest);
+      out.push({ i, x0, x1: x0 + bw, z0: zp - bd / 2, z1: zp + bd / 2, y0: ya, y1: yi, color: COL.invest });
+      if (d.life > 0) out.push({ i, x0, x1: x0 + bw, z0: zp - bd / 2, z1: zp + bd / 2, y0: yi, y1: yi + hy(d.life), color: lifeCol });
     });
     return out.filter((b) => b.y1 - b.y0 > 0.001);
   }
@@ -149,7 +154,7 @@ export function netWorth3d(host, data, opts = {}) {
   function nearest(px, py) {
     let best = -1, bestD = Infinity;
     data.forEach((d, i) => {
-      for (const [z, v] of [[rowZ.current, d.current], [rowZ.proposed, d.invest + d.annuity]]) {
+      for (const [z, v] of [[rowZ.current, d.current], [rowZ.proposed, total(d)]]) {
         const top3 = project(i + 0.5, (v / top) * Hy, z);
         const base3 = project(i + 0.5, 0, z);
         // Distance to the bar's vertical segment on screen.
@@ -165,11 +170,11 @@ export function netWorth3d(host, data, opts = {}) {
   function showTip(i, px, py) {
     if (i < 0) { tip.style.display = 'none'; opts.onHover?.(null); return; }
     const d = data[i];
-    const diff = d.invest + d.annuity - d.current;
+    const diff = total(d) - d.current;
     tip.innerHTML = `<b>Age ${d.age}${d.year ? ` · ${d.year}` : ''}</b><br>
       <span style="color:#C1C4C8">${opts.labels?.current ?? 'Current plan'}:</span> ${money(d.current)}<br>
-      <span style="color:#7CC4A0">${opts.labels?.proposed ?? 'Proposed plan'}:</span> ${money(d.invest + d.annuity)}<br>
-      <span style="color:#C1C4C8;font-size:12px">&nbsp;&nbsp;Investments ${money(d.invest)} · ${opts.labels?.annuity ?? 'Private Pension Account'} ${money(d.annuity)}</span>
+      <span style="color:#7CC4A0">${opts.labels?.proposed ?? 'Proposed plan'}:</span> ${money(total(d))}<br>
+      <span style="color:#C1C4C8;font-size:12px">&nbsp;&nbsp;${opts.labels?.annuity ?? 'Private Pension Account'} ${money(d.annuity)} · Investments ${money(d.invest)}${d.life ? ` · ${opts.labels?.life ?? 'Life insurance'} ${money(d.life)}` : ''}</span>
       ${d.paid ? `<br><span style="color:#C1C4C8;font-size:12px">&nbsp;&nbsp;Lifetime income paid so far: ${money(d.paid)}</span>` : ''}
       <br><span style="font-size:12px;color:${diff >= 0 ? '#7CC4A0' : '#F0B27A'}">${diff >= 0 ? '+' : '−'}${money(Math.abs(diff))} ${diff >= 0 ? 'more' : 'less'} with the proposed plan</span>`;
     tip.style.display = 'block';

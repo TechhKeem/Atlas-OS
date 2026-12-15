@@ -31,10 +31,10 @@ export function rothPlan(clientIn, marketIn = {}, optsIn = {}) {
   const product = PRODUCTS[c.ppaProduct] ?? PRODUCTS.custom;
   const growth = product.kind === 'growth';
   // Same split of savings as the Blueprint plan.
-  const pretaxDollars = (c.invest * Math.min(100, Math.max(0, c.pretaxPct))) / 100;
-  const ppaAmount = growth ? 0 : r.client.ppaAmount;
-  const rest = c.invest - ppaAmount;
-  const restPretax = c.ppaPretax && !growth ? Math.max(0, pretaxDollars - ppaAmount) : Math.min(rest, pretaxDollars);
+  // Same savings as the Blueprint plan at retirement (grown from today; a growth contract counts as investments here).
+  const at = r.atRetirement;
+  const rest = at.blueprint + (growth ? at.safe : 0);
+  const restPretax = Math.min(rest, at.blueprintPretax + (growth && c.ppaPretax ? at.safe : 0));
   const ppaStart = !growth && (product.kind === 'income' || product.kind === 'legacy') ? productInputs(c).startAge : c.retireAge;
   const top = BRACKETS[c.filing].find(([, rate]) => Math.round(rate * 100) === o.bracket)?.[0] ?? 0;
   const years = m.endAge - m.startAge + 1;
@@ -43,7 +43,7 @@ export function rothPlan(clientIn, marketIn = {}, optsIn = {}) {
   // its first-year premium bonus, growing at capped index credits (never below 0%), less any rider fee.
   function run(convert, bonusKey = null) {
     const bp = BONUS_PRODUCTS[bonusKey] ?? null;
-    let P = restPretax, F = rest - restPretax, price = 1;
+    let P = restPretax, F = rest - restPretax, price = r.price0 ?? 1;
     const contracts = [];
     const B = () => contracts.reduce((a, k) => a + k.nom, 0) / price; // contracts are kept in dollars of each year
     let lifetimeTax = 0, converted = 0;

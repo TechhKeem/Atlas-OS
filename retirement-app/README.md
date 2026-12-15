@@ -73,11 +73,21 @@ npm test
 
 ## Net worth over time (3D)
 
-On Compare plans and as a meeting slide: a 3D bar chart (`chart3d.js`, plain canvas, no library) of net worth by age.
-The proposed plan's bars stack its investments over the Private Pension Account's contract value; the current plan's
-bars are the investment balance. Drag to turn, hover for numbers, double-click to reset. `engine/networth.js` tracks the
-contract value with the plan's market years (index credits floored at 0% and capped, less rider fees and lifetime income
-paid out). A typed-in quote has no cash value. Before taxes owed on pre-tax money and without surrender charges.
+On Compare plans (below the monthly income charts) and as a meeting slide: a 3D bar chart (`chart3d.js`, plain canvas,
+no library) by age, from the client's age today to 95. Drag to turn, hover for numbers, double-click to reset.
+
+- **Traditional plan:** everything stays in the investment accounts.
+- **Proposed plan, stacked:** the Private Pension annuity (the Private Pension Account plus any EstateShield 10), the
+  investment accounts left after buying them and paying life insurance premiums, and life insurance.
+- **Two views:** "Value to family" (default: annuity death benefits and the life insurance death benefit; a term policy
+  only while the term lasts) and "What they own" (account values and a permanent policy's cash value).
+- **Before retirement:** investments grow at the steady growth rate with the yearly contributions; contracts bought
+  today earn capped index credits. The income charts start from these grown balances.
+
+`engine/networth.js` tracks each contract with the plan's market years (index credits floored at 0% and capped, less
+rider fees and lifetime income paid out). EstateShield 10: Benefits Account = premium + 35% plus 150% of the interest
+credited; death benefit = 75% of it within the contract limits. Permanent life cash value grows at the net rate from the
+carrier illustration. A typed-in quote has no cash value. Before taxes owed on pre-tax money and without surrender charges.
 
 ## Roth conversions (page 4)
 
