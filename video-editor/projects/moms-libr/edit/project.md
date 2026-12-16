@@ -9,3 +9,6 @@ Pipeline: `python edit/cut.py a|b` → `edit/render.sh a|b` (build_hf → render
 Illustrations: survivors icons, recovery/no paycheck/bills → $0, Amanda card, Alliance Group testimonial + $343,000
 check, $1M policy two outcomes, toys vs protected mom, CTA card. No library b-roll.
 Caption fixes: ensure→INSURE, lunch pack→LUNCHES PACKED.
+
+**Use: paid ads, split test (Hakeem, 2026-12-16).** Not in the organic posting rotation. Variant A = link in bio,
+variant B = Comment LIFE. Spoken CTAs stay as recorded (ads, not the organic Comment PLAN rule).
