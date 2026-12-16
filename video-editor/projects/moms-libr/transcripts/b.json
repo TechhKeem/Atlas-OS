@@ -1,0 +1,1828 @@
+{
+ "language_code": "en",
+ "text": "Most life insurance only pays when you die, but as a mom, that's the thing that should keep you up at night. You see, most women who get cancer today survive it. The same with a stroke, a heart attack, or even a bad car accident. So, picture surviving months of recovery with no paycheck, and your kids still need lunch pack, the rent paid, and Christmas morning. Regular life insurance pays nothing for that. Amanda was 33, a nurse, and a mother of five. Cancer took her ability to work, not her life. Her policy had living benefits. It paid 343 ,000 while she was alive, and she didn't have to choose between her treatment and her kids. Now, picture a million dollar policy on you, mom. If you get sick, part of it can pay while you're alive. If something happens to you, your kids are still protected. They need a mom covered if she gets sick or in an accident. That's what I call a million dollar policy. So, this year, your kids don't need more toys. I ensure moms with young children just like you. Comment life, and I'll DM you my booking link.",
+ "words": [
+  {
+   "type": "word",
+   "text": "Most",
+   "start": 0.0,
+   "end": 0.28,
+   "speaker_id": "speaker_0",
+   "p": 0.89
+  },
+  {
+   "type": "word",
+   "text": "life",
+   "start": 0.28,
+   "end": 0.54,
+   "speaker_id": "speaker_0",
+   "p": 0.97
+  },
+  {
+   "type": "word",
+   "text": "insurance",
+   "start": 0.54,
+   "end": 0.8,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "only",
+   "start": 0.8,
+   "end": 1.08,
+   "speaker_id": "speaker_0",
+   "p": 0.97
+  },
+  {
+   "type": "word",
+   "text": "pays",
+   "start": 1.08,
+   "end": 1.36,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "when",
+   "start": 1.36,
+   "end": 1.56,
+   "speaker_id": "speaker_0",
+   "p": 0.97
+  },
+  {
+   "type": "word",
+   "text": "you",
+   "start": 1.56,
+   "end": 1.66,
+   "speaker_id": "speaker_0",
+   "p": 0.95
+  },
+  {
+   "type": "word",
+   "text": "die,",
+   "start": 1.66,
+   "end": 1.92,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 1.92,
+   "end": 2.2,
+   "speaker_id": "speaker_0"
+  },
+  {
+   "type": "word",
+   "text": "but",
+   "start": 2.2,
+   "end": 2.56,
+   "speaker_id": "speaker_0",
+   "p": 0.98
+  },
+  {
+   "type": "word",
+   "text": "as",
+   "start": 2.56,
+   "end": 2.7,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "a",
+   "start": 2.7,
+   "end": 2.84,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "mom,",
+   "start": 2.84,
+   "end": 3.16,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 3.16,
+   "end": 4.04,
+   "speaker_id": "speaker_0"
+  },
+  {
+   "type": "word",
+   "text": "that's",
+   "start": 4.04,
+   "end": 4.1,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "the",
+   "start": 4.1,
+   "end": 4.26,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "thing",
+   "start": 4.26,
+   "end": 4.5,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "that",
+   "start": 4.5,
+   "end": 4.66,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "should",
+   "start": 4.66,
+   "end": 4.86,
+   "speaker_id": "speaker_0",
+   "p": 0.98
+  },
+  {
+   "type": "word",
+   "text": "keep",
+   "start": 4.86,
+   "end": 5.04,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "you",
+   "start": 5.04,
+   "end": 5.26,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "up",
+   "start": 5.26,
+   "end": 5.5,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "at",
+   "start": 5.5,
+   "end": 5.7,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "night.",
+   "start": 5.7,
+   "end": 5.96,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 5.96,
+   "end": 6.4,
+   "speaker_id": "speaker_0"
+  },
+  {
+   "type": "word",
+   "text": "You",
+   "start": 6.4,
+   "end": 6.42,
+   "speaker_id": "speaker_0",
+   "p": 0.92
+  },
+  {
+   "type": "word",
+   "text": "see,",
+   "start": 6.42,
+   "end": 6.58,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 6.58,
+   "end": 6.66,
+   "speaker_id": "speaker_0"
+  },
+  {
+   "type": "word",
+   "text": "most",
+   "start": 6.66,
+   "end": 6.76,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "women",
+   "start": 6.76,
+   "end": 6.98,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "who",
+   "start": 6.98,
+   "end": 7.1,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "get",
+   "start": 7.1,
+   "end": 7.26,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "cancer",
+   "start": 7.26,
+   "end": 7.56,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "today",
+   "start": 7.56,
+   "end": 7.94,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "survive",
+   "start": 7.94,
+   "end": 8.54,
+   "speaker_id": "speaker_0",
+   "p": 0.64
+  },
+  {
+   "type": "word",
+   "text": "it.",
+   "start": 8.54,
+   "end": 8.8,
+   "speaker_id": "speaker_0",
+   "p": 0.92
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 8.8,
+   "end": 9.26,
+   "speaker_id": "speaker_0"
+  },
+  {
+   "type": "word",
+   "text": "The",
+   "start": 9.26,
+   "end": 9.3,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "same",
+   "start": 9.3,
+   "end": 9.46,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "with",
+   "start": 9.46,
+   "end": 9.62,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "a",
+   "start": 9.62,
+   "end": 9.72,
+   "speaker_id": "speaker_0",
+   "p": 0.61
+  },
+  {
+   "type": "word",
+   "text": "stroke,",
+   "start": 9.72,
+   "end": 10.06,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 10.06,
+   "end": 10.5,
+   "speaker_id": "speaker_0"
+  },
+  {
+   "type": "word",
+   "text": "a",
+   "start": 10.5,
+   "end": 10.76,
+   "speaker_id": "speaker_0",
+   "p": 0.98
+  },
+  {
+   "type": "word",
+   "text": "heart",
+   "start": 10.76,
+   "end": 10.9,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "attack,",
+   "start": 10.9,
+   "end": 11.24,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 11.24,
+   "end": 11.56,
+   "speaker_id": "speaker_0"
+  },
+  {
+   "type": "word",
+   "text": "or",
+   "start": 11.56,
+   "end": 11.84,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "even",
+   "start": 11.84,
+   "end": 12.16,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "a",
+   "start": 12.16,
+   "end": 12.32,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "bad",
+   "start": 12.32,
+   "end": 12.62,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "car",
+   "start": 12.62,
+   "end": 12.94,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "accident.",
+   "start": 12.94,
+   "end": 13.32,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 13.32,
+   "end": 13.6,
+   "speaker_id": "speaker_0"
+  },
+  {
+   "type": "word",
+   "text": "So,",
+   "start": 13.6,
+   "end": 13.66,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 13.66,
+   "end": 13.74,
+   "speaker_id": "speaker_0"
+  },
+  {
+   "type": "word",
+   "text": "picture",
+   "start": 13.74,
+   "end": 13.9,
+   "speaker_id": "speaker_0",
+   "p": 0.75
+  },
+  {
+   "type": "word",
+   "text": "surviving",
+   "start": 13.9,
+   "end": 14.64,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "months",
+   "start": 14.64,
+   "end": 15.22,
+   "speaker_id": "speaker_0",
+   "p": 0.84
+  },
+  {
+   "type": "word",
+   "text": "of",
+   "start": 15.22,
+   "end": 15.4,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "recovery",
+   "start": 15.4,
+   "end": 15.84,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "with",
+   "start": 15.84,
+   "end": 16.3,
+   "speaker_id": "speaker_0",
+   "p": 0.94
+  },
+  {
+   "type": "word",
+   "text": "no",
+   "start": 16.3,
+   "end": 16.66,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "paycheck,",
+   "start": 16.66,
+   "end": 17.04,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 17.04,
+   "end": 17.3,
+   "speaker_id": "speaker_0"
+  },
+  {
+   "type": "word",
+   "text": "and",
+   "start": 17.3,
+   "end": 17.46,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "your",
+   "start": 17.46,
+   "end": 17.6,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "kids",
+   "start": 17.6,
+   "end": 17.96,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "still",
+   "start": 17.96,
+   "end": 18.48,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "need",
+   "start": 18.48,
+   "end": 18.74,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "lunch",
+   "start": 18.74,
+   "end": 19.06,
+   "speaker_id": "speaker_0",
+   "p": 0.95
+  },
+  {
+   "type": "word",
+   "text": "pack,",
+   "start": 19.06,
+   "end": 19.32,
+   "speaker_id": "speaker_0",
+   "p": 0.68
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 19.32,
+   "end": 19.48,
+   "speaker_id": "speaker_0"
+  },
+  {
+   "type": "word",
+   "text": "the",
+   "start": 19.48,
+   "end": 19.56,
+   "speaker_id": "speaker_0",
+   "p": 0.96
+  },
+  {
+   "type": "word",
+   "text": "rent",
+   "start": 19.56,
+   "end": 19.74,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "paid,",
+   "start": 19.74,
+   "end": 20.08,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 20.08,
+   "end": 20.38,
+   "speaker_id": "speaker_0"
+  },
+  {
+   "type": "word",
+   "text": "and",
+   "start": 20.38,
+   "end": 20.48,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "Christmas",
+   "start": 20.48,
+   "end": 20.82,
+   "speaker_id": "speaker_0",
+   "p": 0.98
+  },
+  {
+   "type": "word",
+   "text": "morning.",
+   "start": 20.82,
+   "end": 21.2,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 21.2,
+   "end": 21.74,
+   "speaker_id": "speaker_0"
+  },
+  {
+   "type": "word",
+   "text": "Regular",
+   "start": 21.74,
+   "end": 21.96,
+   "speaker_id": "speaker_0",
+   "p": 0.98
+  },
+  {
+   "type": "word",
+   "text": "life",
+   "start": 21.96,
+   "end": 22.28,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "insurance",
+   "start": 22.28,
+   "end": 22.7,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "pays",
+   "start": 22.7,
+   "end": 23.3,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "nothing",
+   "start": 23.3,
+   "end": 23.72,
+   "speaker_id": "speaker_0",
+   "p": 0.29
+  },
+  {
+   "type": "word",
+   "text": "for",
+   "start": 23.72,
+   "end": 24.16,
+   "speaker_id": "speaker_0",
+   "p": 0.92
+  },
+  {
+   "type": "word",
+   "text": "that.",
+   "start": 24.16,
+   "end": 24.46,
+   "speaker_id": "speaker_0",
+   "p": 0.98
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 24.46,
+   "end": 25.02,
+   "speaker_id": "speaker_0"
+  },
+  {
+   "type": "word",
+   "text": "Amanda",
+   "start": 25.02,
+   "end": 25.08,
+   "speaker_id": "speaker_0",
+   "p": 0.98
+  },
+  {
+   "type": "word",
+   "text": "was",
+   "start": 25.08,
+   "end": 25.6,
+   "speaker_id": "speaker_0",
+   "p": 0.98
+  },
+  {
+   "type": "word",
+   "text": "33,",
+   "start": 25.6,
+   "end": 25.92,
+   "speaker_id": "speaker_0",
+   "p": 0.96
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 25.92,
+   "end": 26.5,
+   "speaker_id": "speaker_0"
+  },
+  {
+   "type": "word",
+   "text": "a",
+   "start": 26.5,
+   "end": 26.56,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "nurse,",
+   "start": 26.56,
+   "end": 26.84,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 26.84,
+   "end": 27.06,
+   "speaker_id": "speaker_0"
+  },
+  {
+   "type": "word",
+   "text": "and",
+   "start": 27.06,
+   "end": 27.28,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "a",
+   "start": 27.28,
+   "end": 27.38,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "mother",
+   "start": 27.38,
+   "end": 27.52,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "of",
+   "start": 27.52,
+   "end": 27.88,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "five.",
+   "start": 27.88,
+   "end": 28.14,
+   "speaker_id": "speaker_0",
+   "p": 0.8
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 28.14,
+   "end": 28.7,
+   "speaker_id": "speaker_0"
+  },
+  {
+   "type": "word",
+   "text": "Cancer",
+   "start": 28.7,
+   "end": 28.76,
+   "speaker_id": "speaker_0",
+   "p": 0.95
+  },
+  {
+   "type": "word",
+   "text": "took",
+   "start": 28.76,
+   "end": 29.04,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "her",
+   "start": 29.04,
+   "end": 29.22,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "ability",
+   "start": 29.22,
+   "end": 29.44,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "to",
+   "start": 29.44,
+   "end": 29.82,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "work,",
+   "start": 29.82,
+   "end": 30.1,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 30.1,
+   "end": 30.4,
+   "speaker_id": "speaker_0"
+  },
+  {
+   "type": "word",
+   "text": "not",
+   "start": 30.4,
+   "end": 30.66,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "her",
+   "start": 30.66,
+   "end": 30.84,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "life.",
+   "start": 30.84,
+   "end": 31.1,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 31.1,
+   "end": 31.38,
+   "speaker_id": "speaker_0"
+  },
+  {
+   "type": "word",
+   "text": "Her",
+   "start": 31.38,
+   "end": 31.48,
+   "speaker_id": "speaker_0",
+   "p": 0.98
+  },
+  {
+   "type": "word",
+   "text": "policy",
+   "start": 31.48,
+   "end": 31.86,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "had",
+   "start": 31.86,
+   "end": 32.16,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "living",
+   "start": 32.16,
+   "end": 32.42,
+   "speaker_id": "speaker_0",
+   "p": 0.83
+  },
+  {
+   "type": "word",
+   "text": "benefits.",
+   "start": 32.42,
+   "end": 32.92,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 32.92,
+   "end": 33.4,
+   "speaker_id": "speaker_0"
+  },
+  {
+   "type": "word",
+   "text": "It",
+   "start": 33.4,
+   "end": 33.62,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "paid",
+   "start": 33.62,
+   "end": 33.92,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "343",
+   "start": 33.92,
+   "end": 34.74,
+   "speaker_id": "speaker_0",
+   "p": 0.38
+  },
+  {
+   "type": "word",
+   "text": ",000",
+   "start": 34.74,
+   "end": 35.76,
+   "speaker_id": "speaker_0",
+   "p": 0.95
+  },
+  {
+   "type": "word",
+   "text": "while",
+   "start": 35.76,
+   "end": 36.32,
+   "speaker_id": "speaker_0",
+   "p": 0.96
+  },
+  {
+   "type": "word",
+   "text": "she",
+   "start": 36.32,
+   "end": 36.54,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "was",
+   "start": 36.54,
+   "end": 36.7,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "alive,",
+   "start": 36.7,
+   "end": 37.18,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "and",
+   "start": 37.18,
+   "end": 37.54,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "she",
+   "start": 37.54,
+   "end": 37.7,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "didn't",
+   "start": 37.7,
+   "end": 38.04,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "have",
+   "start": 38.04,
+   "end": 38.2,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "to",
+   "start": 38.2,
+   "end": 38.4,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "choose",
+   "start": 38.4,
+   "end": 38.8,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "between",
+   "start": 38.8,
+   "end": 39.24,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "her",
+   "start": 39.24,
+   "end": 39.46,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "treatment",
+   "start": 39.46,
+   "end": 39.94,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "and",
+   "start": 39.94,
+   "end": 40.78,
+   "speaker_id": "speaker_0",
+   "p": 0.98
+  },
+  {
+   "type": "word",
+   "text": "her",
+   "start": 40.78,
+   "end": 41.02,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "kids.",
+   "start": 41.02,
+   "end": 41.36,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 41.36,
+   "end": 41.9,
+   "speaker_id": "speaker_0"
+  },
+  {
+   "type": "word",
+   "text": "Now,",
+   "start": 41.9,
+   "end": 41.94,
+   "speaker_id": "speaker_0",
+   "p": 0.98
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 41.94,
+   "end": 42.08,
+   "speaker_id": "speaker_0"
+  },
+  {
+   "type": "word",
+   "text": "picture",
+   "start": 42.08,
+   "end": 42.26,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "a",
+   "start": 42.26,
+   "end": 42.6,
+   "speaker_id": "speaker_0",
+   "p": 0.98
+  },
+  {
+   "type": "word",
+   "text": "million",
+   "start": 42.6,
+   "end": 42.82,
+   "speaker_id": "speaker_0",
+   "p": 0.84
+  },
+  {
+   "type": "word",
+   "text": "dollar",
+   "start": 42.82,
+   "end": 43.06,
+   "speaker_id": "speaker_0",
+   "p": 0.68
+  },
+  {
+   "type": "word",
+   "text": "policy",
+   "start": 43.06,
+   "end": 43.6,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "on",
+   "start": 43.6,
+   "end": 43.92,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "you,",
+   "start": 43.92,
+   "end": 44.24,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 44.24,
+   "end": 44.62,
+   "speaker_id": "speaker_0"
+  },
+  {
+   "type": "word",
+   "text": "mom.",
+   "start": 44.62,
+   "end": 44.66,
+   "speaker_id": "speaker_0",
+   "p": 0.36
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 44.66,
+   "end": 44.9,
+   "speaker_id": "speaker_0"
+  },
+  {
+   "type": "word",
+   "text": "If",
+   "start": 44.9,
+   "end": 45.04,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "you",
+   "start": 45.04,
+   "end": 45.26,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "get",
+   "start": 45.26,
+   "end": 45.44,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "sick,",
+   "start": 45.44,
+   "end": 45.66,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 45.66,
+   "end": 45.94,
+   "speaker_id": "speaker_0"
+  },
+  {
+   "type": "word",
+   "text": "part",
+   "start": 45.94,
+   "end": 46.14,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "of",
+   "start": 46.14,
+   "end": 46.26,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "it",
+   "start": 46.26,
+   "end": 46.38,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "can",
+   "start": 46.38,
+   "end": 46.52,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "pay",
+   "start": 46.52,
+   "end": 46.8,
+   "speaker_id": "speaker_0",
+   "p": 0.97
+  },
+  {
+   "type": "word",
+   "text": "while",
+   "start": 46.8,
+   "end": 47.18,
+   "speaker_id": "speaker_0",
+   "p": 0.98
+  },
+  {
+   "type": "word",
+   "text": "you're",
+   "start": 47.18,
+   "end": 47.36,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "alive.",
+   "start": 47.36,
+   "end": 47.8,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 47.8,
+   "end": 48.38,
+   "speaker_id": "speaker_0"
+  },
+  {
+   "type": "word",
+   "text": "If",
+   "start": 48.38,
+   "end": 48.56,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "something",
+   "start": 48.56,
+   "end": 48.74,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "happens",
+   "start": 48.74,
+   "end": 49.1,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "to",
+   "start": 49.1,
+   "end": 49.36,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "you,",
+   "start": 49.36,
+   "end": 49.72,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "your",
+   "start": 49.72,
+   "end": 50.12,
+   "speaker_id": "speaker_0",
+   "p": 0.4
+  },
+  {
+   "type": "word",
+   "text": "kids",
+   "start": 50.12,
+   "end": 50.42,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "are",
+   "start": 50.42,
+   "end": 50.66,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "still",
+   "start": 50.66,
+   "end": 50.9,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "protected.",
+   "start": 50.9,
+   "end": 51.38,
+   "speaker_id": "speaker_0",
+   "p": 0.98
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 51.38,
+   "end": 52.06,
+   "speaker_id": "speaker_0"
+  },
+  {
+   "type": "word",
+   "text": "They",
+   "start": 52.06,
+   "end": 52.08,
+   "speaker_id": "speaker_0",
+   "p": 0.96
+  },
+  {
+   "type": "word",
+   "text": "need",
+   "start": 52.08,
+   "end": 52.22,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "a",
+   "start": 52.22,
+   "end": 52.38,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "mom",
+   "start": 52.38,
+   "end": 52.78,
+   "speaker_id": "speaker_0",
+   "p": 0.79
+  },
+  {
+   "type": "word",
+   "text": "covered",
+   "start": 52.78,
+   "end": 53.66,
+   "speaker_id": "speaker_0",
+   "p": 0.55
+  },
+  {
+   "type": "word",
+   "text": "if",
+   "start": 53.66,
+   "end": 54.1,
+   "speaker_id": "speaker_0",
+   "p": 0.83
+  },
+  {
+   "type": "word",
+   "text": "she",
+   "start": 54.1,
+   "end": 54.24,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "gets",
+   "start": 54.24,
+   "end": 54.42,
+   "speaker_id": "speaker_0",
+   "p": 0.95
+  },
+  {
+   "type": "word",
+   "text": "sick",
+   "start": 54.42,
+   "end": 54.74,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "or",
+   "start": 54.74,
+   "end": 55.48,
+   "speaker_id": "speaker_0",
+   "p": 0.95
+  },
+  {
+   "type": "word",
+   "text": "in",
+   "start": 55.48,
+   "end": 55.64,
+   "speaker_id": "speaker_0",
+   "p": 0.97
+  },
+  {
+   "type": "word",
+   "text": "an",
+   "start": 55.64,
+   "end": 55.78,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "accident.",
+   "start": 55.78,
+   "end": 56.12,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 56.12,
+   "end": 56.58,
+   "speaker_id": "speaker_0"
+  },
+  {
+   "type": "word",
+   "text": "That's",
+   "start": 56.58,
+   "end": 56.74,
+   "speaker_id": "speaker_0",
+   "p": 0.97
+  },
+  {
+   "type": "word",
+   "text": "what",
+   "start": 56.74,
+   "end": 56.86,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "I",
+   "start": 56.86,
+   "end": 57.0,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "call",
+   "start": 57.0,
+   "end": 57.28,
+   "speaker_id": "speaker_0",
+   "p": 0.98
+  },
+  {
+   "type": "word",
+   "text": "a",
+   "start": 57.28,
+   "end": 57.54,
+   "speaker_id": "speaker_0",
+   "p": 0.93
+  },
+  {
+   "type": "word",
+   "text": "million",
+   "start": 57.54,
+   "end": 57.72,
+   "speaker_id": "speaker_0",
+   "p": 0.9
+  },
+  {
+   "type": "word",
+   "text": "dollar",
+   "start": 57.72,
+   "end": 58.0,
+   "speaker_id": "speaker_0",
+   "p": 0.87
+  },
+  {
+   "type": "word",
+   "text": "policy.",
+   "start": 58.0,
+   "end": 58.46,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 58.46,
+   "end": 58.86,
+   "speaker_id": "speaker_0"
+  },
+  {
+   "type": "word",
+   "text": "So,",
+   "start": 58.86,
+   "end": 58.94,
+   "speaker_id": "speaker_0",
+   "p": 0.97
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 58.94,
+   "end": 59.1,
+   "speaker_id": "speaker_0"
+  },
+  {
+   "type": "word",
+   "text": "this",
+   "start": 59.1,
+   "end": 59.2,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "year,",
+   "start": 59.2,
+   "end": 59.48,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 59.48,
+   "end": 59.66,
+   "speaker_id": "speaker_0"
+  },
+  {
+   "type": "word",
+   "text": "your",
+   "start": 59.66,
+   "end": 59.78,
+   "speaker_id": "speaker_0",
+   "p": 0.73
+  },
+  {
+   "type": "word",
+   "text": "kids",
+   "start": 59.78,
+   "end": 60.02,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "don't",
+   "start": 60.02,
+   "end": 60.26,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "need",
+   "start": 60.26,
+   "end": 60.42,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "more",
+   "start": 60.42,
+   "end": 60.64,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "toys.",
+   "start": 60.64,
+   "end": 60.96,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 60.96,
+   "end": 61.4,
+   "speaker_id": "speaker_0"
+  },
+  {
+   "type": "word",
+   "text": "I",
+   "start": 61.4,
+   "end": 61.6,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "ensure",
+   "start": 61.6,
+   "end": 62.02,
+   "speaker_id": "speaker_0",
+   "p": 0.59
+  },
+  {
+   "type": "word",
+   "text": "moms",
+   "start": 62.02,
+   "end": 62.42,
+   "speaker_id": "speaker_0",
+   "p": 0.96
+  },
+  {
+   "type": "word",
+   "text": "with",
+   "start": 62.42,
+   "end": 62.7,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "young",
+   "start": 62.7,
+   "end": 62.92,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "children",
+   "start": 62.92,
+   "end": 63.32,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "just",
+   "start": 63.32,
+   "end": 63.72,
+   "speaker_id": "speaker_0",
+   "p": 0.54
+  },
+  {
+   "type": "word",
+   "text": "like",
+   "start": 63.72,
+   "end": 64.04,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "you.",
+   "start": 64.04,
+   "end": 64.36,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 64.36,
+   "end": 64.42,
+   "speaker_id": "speaker_0"
+  },
+  {
+   "type": "word",
+   "text": "Comment",
+   "start": 64.42,
+   "end": 64.7,
+   "speaker_id": "speaker_0",
+   "p": 0.97
+  },
+  {
+   "type": "word",
+   "text": "life,",
+   "start": 64.7,
+   "end": 65.06,
+   "speaker_id": "speaker_0",
+   "p": 0.3
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 65.06,
+   "end": 65.38,
+   "speaker_id": "speaker_0"
+  },
+  {
+   "type": "word",
+   "text": "and",
+   "start": 65.38,
+   "end": 65.4,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "I'll",
+   "start": 65.4,
+   "end": 65.58,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "DM",
+   "start": 65.58,
+   "end": 65.76,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "you",
+   "start": 65.76,
+   "end": 66.14,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "my",
+   "start": 66.14,
+   "end": 66.5,
+   "speaker_id": "speaker_0",
+   "p": 0.87
+  },
+  {
+   "type": "word",
+   "text": "booking",
+   "start": 66.5,
+   "end": 66.84,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "link.",
+   "start": 66.84,
+   "end": 67.08,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  }
+ ]
+}

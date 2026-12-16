@@ -1,0 +1,43 @@
+<template>
+  <style>
+    @font-face { font-family: 'Outfit'; font-weight: 800; src: url('assets/fonts/outfit-latin-800-normal.woff2') format('woff2'); }
+    #root { position: absolute; inset: 0; font-family: 'Outfit', sans-serif; color: #FFFFFF; }
+    .hl { color: #8FD6AE; } .rd { color: #E07A6A; }
+    .glass { background: linear-gradient(140deg, rgba(92,165,129,0.93), rgba(32,37,45,0.95)); border: 2px solid rgba(255,255,255,0.36); border-radius: 30px; box-shadow: 0 18px 44px rgba(0,0,0,0.35); }
+    .bg { position: absolute; inset: 0; background: radial-gradient(120% 70% at 50% 30%, #2B3A3A 0%, #20252D 60%); }
+    .kick { font-weight: 800; font-size: 30px; letter-spacing: .16em; text-align: center; }
+    .disc { font-weight: 400; font-size: 28px; line-height: 1.3; color: rgba(255,255,255,0.9); background: rgba(32,37,45,0.8); padding: 6px 14px; border-radius: 12px; display: inline-block; }
+    .lbl { font-weight: 800; font-size: 34px; letter-spacing: .05em; text-align: center; }
+    svg { overflow: visible; }
+
+
+  </style>
+  <div id="root" data-composition-id="bills" data-width="1080" data-height="1920">
+    <div class="bg"></div>
+    <div class="kick hl" style="position:absolute; left:0; right:0; top:170px">YOU SURVIVED. NOW WHAT?</div>
+    <div style="position:absolute; left:110px; right:110px; top:250px; display:flex; gap:18px; justify-content:center">
+      <div id="mo" style="text-align:center"><div id="mn" style="font-weight:800; font-size:120px; line-height:1">0</div><div class="lbl">MONTHS OF RECOVERY</div></div></div>
+    <div id="pc" style="position:absolute; left:110px; right:110px; top:470px; text-align:center; opacity:0"><span style="display:inline-block; border:5px solid #E07A6A; color:#E07A6A; border-radius:16px; padding:6px 24px; font-weight:800; font-size:64px">PAYCHECK: $0</span></div>
+    <div style="position:absolute; left:130px; right:130px; top:640px"><div id="b1" style="opacity:0; display:flex; align-items:center; margin:16px 0"><svg width="110" height="110" viewBox="0 0 110 110"><path d="M22 40 H88 L82 96 H28 Z" stroke="#FFFFFF" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 40 C38 24 72 24 72 40" stroke="#FFFFFF" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="55" cy="66" r="9" fill="#8FD6AE"/></svg><div class="lbl" style="font-size:44px; margin-left:26px; text-align:left">LUNCHES PACKED</div><div class="lbl rd" style="font-size:44px; margin-left:auto">DUE</div></div><div id="b2" style="opacity:0; display:flex; align-items:center; margin:16px 0"><svg width="110" height="110" viewBox="0 0 110 110"><path d="M12 54 L55 16 L98 54" stroke="#FFFFFF" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 48 V96 H86 V48" stroke="#FFFFFF" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="46" y="66" width="18" height="30" fill="#8FD6AE"/></svg><div class="lbl" style="font-size:44px; margin-left:26px; text-align:left">RENT PAID</div><div class="lbl rd" style="font-size:44px; margin-left:auto">DUE</div></div><div id="b3" style="opacity:0; display:flex; align-items:center; margin:16px 0"><svg width="110" height="110" viewBox="0 0 110 110"><path d="M55 10 L84 54 H68 L92 86 H18 L42 54 H26 Z" fill="#5CA581" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/><rect x="48" y="86" width="14" height="16" fill="#FFFFFF"/><circle cx="55" cy="10" r="7" fill="#F2D06B"/></svg><div class="lbl" style="font-size:44px; margin-left:26px; text-align:left">CHRISTMAS MORNING</div><div class="lbl rd" style="font-size:44px; margin-left:auto">DUE</div></div></div>
+    <div id="ri" style="position:absolute; inset:0; background:#20252D; opacity:0">
+      <div class="kick" style="position:absolute; left:0; right:0; top:420px">REGULAR LIFE INSURANCE PAYS</div>
+      <div class="rd" style="position:absolute; left:0; right:0; top:480px; text-align:center; font-weight:800; font-size:260px; line-height:1">$0</div>
+      <div class="lbl" style="position:absolute; left:80px; right:80px; top:780px; font-size:44px">IF YOU <span class="hl">SURVIVE</span></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#root", { opacity: 0 }, { opacity: 1, duration: 0.14 }, 0);
+    tl.to("#root", { opacity: 0, duration: 0.14 }, 10.85);
+    { const o = { v: 0 }; const el = document.querySelector("#mn"); el.textContent = "0";
+      tl.to(o, { v: 6, duration: 1.8500000000000014, ease: "power2.out", onUpdate: () => el.textContent = "" + Math.round(o.v).toLocaleString("en-US") }, 0.10); }
+    tl.fromTo("#pc", { opacity: 0, y: 0, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.8)" }, 2.75);
+    tl.fromTo("#b1", { opacity: 0, y: 12, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.8)" }, 4.93);
+    tl.fromTo("#b2", { opacity: 0, y: 12, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.8)" }, 5.93);
+    tl.fromTo("#b3", { opacity: 0, y: 12, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.8)" }, 6.83);
+    tl.to("#pc, #b1, #b2, #b3, #mo", { opacity: 0, duration: 0.15 }, 8.02);
+    tl.to("#ri", { opacity: 1, duration: 0.2 }, 8.02);
+    tl.fromTo("#ri .rd", { scale: 1.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2)" }, 8.98);
+
+    window.__timelines["bills"] = tl;
+  </script>
+</template>

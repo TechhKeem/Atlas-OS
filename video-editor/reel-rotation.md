@@ -26,3 +26,5 @@ Finished Reels when over 3 MB).
 | 12 | I Think I Can Help Everyone | Short reel + text (template H), 10 s | `projects/short-text-reels/out/help-everyone.mp4` | Ready | |
 | 13 | Acronym - Purpose (Pray Understand Rise Plan Own Serve Elevate) | Series: acronym, 8 s | `projects/acronym-reels/out/purpose.mp4` | Ready | |
 | 14 | The Life Insurance You Use While Alive | Talking head + illustrations, 73 s | `projects/lbir-reel/work/final.mp4` | Ready | |
+| 15 | Moms, Most Life Insurance Only Pays If You Die (Comment LIFE) | Talking head + illustrations, 65 s | `projects/moms-libr/work/b/final.mp4` | Ready | |
+| 16 | Moms, Most Life Insurance Only Pays If You Die (Link in Bio) | Talking head + illustrations, 65 s | `projects/moms-libr/work/a/final.mp4` | Ready | |
