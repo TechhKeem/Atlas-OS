@@ -269,3 +269,7 @@ The job goes back on the list and is set aside after 3 tries.
   - jobs done and failed (with why)
   - which library shots were used
   - anything Hakeem should do (e.g. "share the B Roll folder with anyone with the link" if downloads came back HTML)
+
+## New looks (2026-12-17)
+
+Hakeem is choosing a new editing style from the three in [`styles.md`](styles.md). Until he picks, vary styles from reel to reel. Once he picks, use his look on about half the reels and vary the rest. You now make 3 library reels a day.
