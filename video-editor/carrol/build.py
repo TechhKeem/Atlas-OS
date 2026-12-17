@@ -14,11 +14,24 @@ n = len(spec["slides"])
 # --photos same = the first picture on every slide. Black shade over the picture: 16% on slide 1 (light cover), 65% on the rest.
 mode = sys.argv[sys.argv.index("--photos") + 1] if "--photos" in sys.argv else None
 photos = spec.get("photos", [])
+def lum(p):  # 90th-percentile relative luminance of the picture where text sits (lower 65% of frame), after the base shade
+    from PIL import Image
+    im = Image.open(os.path.join(out, "photos", p)).convert("L"); w, h = im.size
+    c = im.crop((0, int(h * 0.35), w, h)).resize((64, 64)); v = sorted(c.getdata())[int(64 * 64 * 0.9)] / 255
+    return v ** 2.2
+def scrim(i, p):
+    # Legibility guard, whatever the picture: lower the text zone's brightness until white text has contrast >= 4.5:1
+    # (background luminance <= 0.18). The scrim fades in from 35% down the frame, so his face stays lighter.
+    base = 0.16 if i == 1 else 0.65
+    L = lum(p) * (1 - base) ** 2.2; need = 0.15
+    a = 0 if L <= need else min(0.85, 1 - (need / L) ** (1 / 2.2))
+    return a
 def photo_layer(i):
     if not mode or not photos: return ""
     p = photos[0] if mode == "same" else photos[(i - 1) % len(photos)]
     return (f"<div style=\"position:absolute;inset:0;background:url('photos/{p}') 50% 25%/cover\"></div>"
-            f"<div style=\"position:absolute;inset:0;background:rgba(0,0,0,{0.16 if i == 1 else 0.65})\"></div>")
+            f"<div style=\"position:absolute;inset:0;background:rgba(0,0,0,{0.16 if i == 1 else 0.65})\"></div>"
+            f"<div style=\"position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0) 35%,rgba(0,0,0,{scrim(i, p):.2f}) 62%,rgba(0,0,0,{scrim(i, p):.2f}) 100%)\"></div>")
 PHOTO_CSS = ".ph .top,.ph .brand,.ph .k,.ph h1,.ph .body,.ph .num,.ph .foot,.ph .cta,.ph .count{color:#fff!important;border-color:rgba(255,255,255,.55)!important}.ph h1,.ph .body,.ph .top,.ph .num,.ph .k,.ph .brand{text-shadow:0 2px 14px rgba(0,0,0,.65)}.ph .num{color:rgba(255,255,255,.45)!important}.ph .top b,.ph .brand b,.ph .k{color:#5CA581!important}" if mode and photos else ""
 for i, s in enumerate(spec["slides"], 1):
     open(os.path.join(out, f"slide-{i}.html"), "w").write(
