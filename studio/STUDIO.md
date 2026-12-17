@@ -75,7 +75,11 @@ Supplement`). `spec.script` is what he was asked to say; `spec.postOn` is the da
 - Title the reel `spec.title`. Report it with `done` like any reel.
 - Flagships don't count toward the 6 reels per run.
 
-Voiceover lines he records on Sunday land in the same folder as `VO <date> <n>` (about 45 a week: hooks, single
+**Voiceover limit (Hakeem, 2026-12-17): at most 1 voiceover reel in every 21 reels** (his voice over b-roll, including bank mixes), so b-roll stays fresh. Check your last 20 reports before making one; if there was a voiceover, cut the job as a talking head instead.
+
+**Takes:** a `talking-head` reel job with `spec.recording` (named `Take <date> <n>`) is one of the short on-camera takes he records from Sunday's list. Find the file whose name starts with it in the Voiceover Library; if it isn't there yet, skip the job (don't `fail` it). Cut it in the next look of the rotation; `spec.script` is what he was asked to say, but caption his actual words.
+
+Voiceover lines he records on Sunday land in the same folder as `VO <date> <n>` (about 10 a week now; it was 45: hooks, single
 points, share and follow closers). Add them to the voiceover bank and mix and match them: a hook from one, points from
 others and a closer make an entirely new voiceover (Hakeem, 2026-12-11). You may use a recording's audio without its
 video, or its video in one reel and only its audio in another, so the two look like different videos.
