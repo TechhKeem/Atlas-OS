@@ -22,3 +22,12 @@ Rotate styles across the week; same words, different look. Hakeem says which wor
 Outfit only. Brand colours: sage #5CA581, charcoal #20252D, white; silver #C1C4C8 and soft white #F6F7F9 as tints.
 Hypothetical numbers carry "Hypothetical example for illustration only. Not investment advice." Never name his licensed
 states. Delivery: Drive "Finished Carousels" (see `CLAUDE.md`). Nothing posts without Hakeem's tap.
+
+## Hakeem's locked rules (2026-12-17)
+1. Three styles: original, editorial, scribble. Keep all three in rotation.
+2. Text styles may overlay coordinated pictures of him. One style (editorial) can use the same picture on every slide.
+3. Slide 1: light shade (16%); slides 2 and up: 65% black shade. He approved these exact levels.
+4. Cards/widgets are solid, never see-through.
+5. Text must be readable on any picture: the legibility scrim in `build.py` is mandatory. Keep his face clear of text.
+6. Scribble stays on ruled paper, no photo. Outfit only unless he allows a handwriting font.
+7. Nothing posts without his tap.
