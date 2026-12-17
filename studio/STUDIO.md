@@ -272,4 +272,4 @@ The job goes back on the list and is set aside after 3 tries.
 
 ## New looks (2026-12-17)
 
-Hakeem is choosing a new editing style from the three in [`styles.md`](styles.md). Until he picks, vary styles from reel to reel. Once he picks, use his look on about half the reels and vary the rest. You now make 3 library reels a day.
+Hakeem picked **A (Editorial) and B (Studio White)** from [`styles.md`](styles.md). Of your 3 library reels a day, make one in A, one in B, and one in another style (vary it). Pick the look that fits the footage (A: wide shot with room top left; B: face in the top half). You make 3 library reels a day.

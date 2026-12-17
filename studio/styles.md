@@ -4,8 +4,13 @@ Views fell, so Hakeem asked for a new editing style: new graphics, colours and w
 (plus black and charcoal). These are the three looks he is choosing between. Sample frames:
 https://claude.ai/artifact/CNHTf3TwKoFcetcDHqNTQS
 
-**Status: waiting for his pick.** Until he picks, keep varying styles. Once he picks, use the chosen look on about half
-the reels and keep varying the rest. Never cover his face with text.
+**His pick (2026-12-17): A (Editorial) and B (Studio White).** About half of each day's reels use one of these two,
+alternating A and B (with 3 reels a day: one A, one B, one in another style; swap which is which day to day). The rest
+keep varying. C (Silver Doc) is not in use. Never cover his face with text.
+
+Fit the look to the footage: **A** needs a wide shot with room top left for the title (seated or standing, him lower
+right); **B** needs his face in the top half of the frame (the white panel covers the bottom). If a clip suits neither,
+use another style rather than forcing it.
 
 Palette for all three: white `#FFFFFF`, silver `#C1C4C8`, soft white `#F6F7F9`, black/charcoal `#14161A`/`#20252D`.
 Silver text = a white→silver vertical gradient (`linear-gradient(180deg,#FFF 0%,#F2F3F5 38%,#C1C4C8 100%)` clipped to the text).
