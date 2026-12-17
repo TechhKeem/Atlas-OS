@@ -1,18 +1,26 @@
-# New looks (Hakeem, 2026-12-17)
+# Reel looks: the rotation of 8 (Hakeem, 2026-12-17)
 
-Views fell, so Hakeem asked for a new editing style: new graphics, colours and widgets, in white and silver
-(plus black and charcoal). These are the three looks he is choosing between. Sample frames:
+Views fell when reels looked alike, so Eddy keeps **8 looks in rotation at all times**. Samples:
 https://claude.ai/artifact/CNHTf3TwKoFcetcDHqNTQS
 
-**His pick (2026-12-17): A (Editorial) and B (Studio White).** About half of each day's reels use one of these two,
-alternating A and B (with 3 reels a day: one A, one B, one in another style; swap which is which day to day). The rest
-keep varying. C (Silver Doc) is not in use. Never cover his face with text.
+**Rotation rule.** Never the same look twice in a row; the 3 reels each day are 3 different looks; all 8 appear at
+least once every 3 days. Log each reel's look in its `done` report (`--style <name>`) or notes, and check the last few
+before picking. Pick the look that fits the footage and topic. Never cover his face with text.
 
-Fit the look to the footage: **A** needs a wide shot with room top left for the title (seated or standing, him lower
-right); **B** needs his face in the top half of the frame (the white panel covers the bottom). If a clip suits neither,
-use another style rather than forcing it.
+| # | Look | Fits |
+|---|---|---|
+| 1 | **Just Cuts** | Raw, honest takes and stories. Tight jump cuts, simple white captions, no graphics. |
+| 2 | **Editorial** (spec A below) | Wide shot with room top left. Cinematic, the Whatnot look. |
+| 3 | **Half Frame** (spec B below, "Studio White") | His face in the top half. Clean and bright. |
+| 4 | **Original Eddy** | The fk-reel / fk-edit-* house style: charcoal caption boxes, sage keyword, punch words, glass number cards, COMMENT / PLAN card. |
+| 5 | **Color Doc** (spec D) | Stories, series chapters, events footage. |
+| 6 | **Kinetic Type** (spec E) | Hooks, myths, short punchy reels. |
+| 7 | **Picture in Picture** (spec F) | Explaining funds, steps, numbers, a chart. |
+| 8 | **Notepad** (spec G) | Checklists, "before you retire" steps. |
 
-Palette for all three: white `#FFFFFF`, silver `#C1C4C8`, soft white `#F6F7F9`, black/charcoal `#14161A`/`#20252D`.
+Silver Doc (black and white) was tried and **dropped** (he didn't like it).
+
+Palette for the new looks (2, 3, 5–8): white, black and charcoal, with silver for 2 and 3 and sage `#5CA581` for 5–8. Exact values: white `#FFFFFF`, silver `#C1C4C8`, soft white `#F6F7F9`, black/charcoal `#14161A`/`#20252D`.
 Silver text = a white→silver vertical gradient (`linear-gradient(180deg,#FFF 0%,#F2F3F5 38%,#C1C4C8 100%)` clipped to the text).
 
 ## A · Editorial (the Whatnot ad he liked)
@@ -31,10 +39,26 @@ Silver text = a white→silver vertical gradient (`linear-gradient(180deg,#FFF 0
 - Widget: white card with a light grey border, giant Outfit 700 number, grey label, and a 5 segment progress bar
   (series part or step). Frame him so his face sits in the top half.
 
-## C · Silver Doc
-- Footage black and white (grayscale, contrast up), film grain, top and bottom dark gradients.
-- Viewfinder corners in white, a "● FILE 01 · <topic>" label top left.
-- Lower third: silver gradient chip (series and part) + Outfit 700 silver title + a white hairline fading out + a
-  light "Hakeem Hooker · FK Management" line.
-- Captions word by word (spoken words white, upcoming words at 35%), key word with a thick silver underline.
-- Numbers: Outfit 700 silver figure top right with a letterspaced label under it.
+## D · Color Doc
+- Warm colour grade (saturation up ~15%, slight warmth), light film grain, black cinema bars (~110 px) top and bottom,
+  dark gradient at the bottom.
+- Top left: "● CHAPTER 1 · <topic>" in letterspaced Outfit, the dot in sage. Series: a white outlined "1 of 5" pill top right.
+- Lower third: white letterspaced kicker, Outfit 700 title (~100 px), light Outfit name line.
+- Key lines as quotes in Outfit 600 with the key word in sage.
+
+## E · Kinetic Type
+- 3–4 stacked lines of Outfit 700 caps (~150 px) over dimmed footage, set in the lower half so his face stays clear;
+  one line in sage, one outlined (white stroke, no fill).
+- Between clips, a single word slams full screen in charcoal on a sage card, with a short white line under it.
+- Fast cuts on the beat of his voice.
+
+## F · Picture in Picture
+- Soft white `#F6F7F9` screen: headline in Outfit 700 charcoal (key words sage), then a list or chart of white rounded
+  rows (letter tile in charcoal, the one being explained in sage).
+- His clip in a rounded bubble (~360×480, white 8 px border, shadow) bottom right, never covering a row.
+- Alternate with full screen him + a white card at the top naming the current point.
+
+## G · Notepad
+- A lined off-white notepad card (rounded, shadow) in the top ~45%, his footage below fading into it.
+- Title in Outfit 700 with a sage highlighter on the key words; items tick off in sage (box fills, line struck through)
+  as he covers each one.

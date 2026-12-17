@@ -118,7 +118,7 @@ point: `build.py`, `render.js`, `fonts/`).
   (`@fontsource/outfit`, Google Fonts). This applies to carousels AND to
   on-screen text in videos (titles, widgets, captions, end cards). No other
   typefaces (no Inter, Limelight, Josefin, Poiret, etc.). **One exception (Hakeem, 2026-12-17):** the "Editorial"
-  reel look in `studio/styles.md` uses Anton for its big titles and captions.
+  reel look in `studio/styles.md` (one of 8 looks in rotation) uses Anton for its big titles and captions.
   - Titles: Outfit 600. Body/descriptions: Outfit 300–400. Numbers, buttons,
     labels: Outfit 600–700. Brand mark "FK MANAGEMENT": Outfit 300 with "FK"
     in Outfit 700 sage.

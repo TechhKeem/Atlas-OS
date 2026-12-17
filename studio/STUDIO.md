@@ -270,6 +270,6 @@ The job goes back on the list and is set aside after 3 tries.
   - which library shots were used
   - anything Hakeem should do (e.g. "share the B Roll folder with anyone with the link" if downloads came back HTML)
 
-## New looks (2026-12-17)
+## Looks in rotation (2026-12-17)
 
-Hakeem picked **A (Editorial) and B (Studio White)** from [`styles.md`](styles.md). Of your 3 library reels a day, make one in A, one in B, and one in another style (vary it). Pick the look that fits the footage (A: wide shot with room top left; B: face in the top half). You make 3 library reels a day.
+Keep all **8 looks** in [`styles.md`](styles.md) in rotation: Just Cuts, Editorial, Half Frame, Original Eddy, Color Doc, Kinetic Type, Picture in Picture, Notepad. Never the same look twice in a row, your 3 reels a day are 3 different looks, and all 8 appear at least once every 3 days. Say which look each reel used in its report. You make 3 library reels a day.
