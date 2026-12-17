@@ -11,15 +11,15 @@ exec(open(os.path.join(HERE, "styles", f"{style}.py")).read())  # defines CSS an
 e = lambda t: html.escape(t or "")
 n = len(spec["slides"])
 # Photos (Hakeem, 2026-12-17): spec.photos = files in OUT/photos. --photos varied = a different coordinated picture per slide,
-# --photos same = the first picture on every slide. Black shade over the picture: 65% on slide 1, 45% on the rest.
+# --photos same = the first picture on every slide. Black shade over the picture: 16% on slide 1 (light cover), 65% on the rest.
 mode = sys.argv[sys.argv.index("--photos") + 1] if "--photos" in sys.argv else None
 photos = spec.get("photos", [])
 def photo_layer(i):
     if not mode or not photos: return ""
     p = photos[0] if mode == "same" else photos[(i - 1) % len(photos)]
     return (f"<div style=\"position:absolute;inset:0;background:url('photos/{p}') 50% 25%/cover\"></div>"
-            f"<div style=\"position:absolute;inset:0;background:rgba(0,0,0,{0.65 if i == 1 else 0.45})\"></div>")
-PHOTO_CSS = ".ph .top,.ph .brand,.ph .k,.ph h1,.ph .body,.ph .num,.ph .foot,.ph .cta,.ph .count{color:#fff!important;border-color:rgba(255,255,255,.55)!important}.ph .num{color:rgba(255,255,255,.45)!important}.ph .top b,.ph .brand b,.ph .k{color:#5CA581!important}" if mode and photos else ""
+            f"<div style=\"position:absolute;inset:0;background:rgba(0,0,0,{0.16 if i == 1 else 0.65})\"></div>")
+PHOTO_CSS = ".ph .top,.ph .brand,.ph .k,.ph h1,.ph .body,.ph .num,.ph .foot,.ph .cta,.ph .count{color:#fff!important;border-color:rgba(255,255,255,.55)!important}.ph h1,.ph .body,.ph .top,.ph .num,.ph .k,.ph .brand{text-shadow:0 2px 14px rgba(0,0,0,.65)}.ph .num{color:rgba(255,255,255,.45)!important}.ph .top b,.ph .brand b,.ph .k{color:#5CA581!important}" if mode and photos else ""
 for i, s in enumerate(spec["slides"], 1):
     open(os.path.join(out, f"slide-{i}.html"), "w").write(
         f"<!doctype html><html><head><meta charset='utf-8'><style>{FONTS}*{{margin:0;padding:0;box-sizing:border-box}}"
