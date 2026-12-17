@@ -5,6 +5,7 @@ Eddy keeps video only.
 
 ## Build
     python -I video-editor/carrol/build.py SPEC.json STYLE OUTDIR && node video-editor/carrol/render.js OUTDIR
+Photos: `spec.photos` (files in OUTDIR/photos) + `--photos varied|same` (different coordinated picture per slide, or the first on every slide). Black shade: 65% on slide 1, 45% on the rest. Never put text over his face.
 Spec: `{title, slides:[{heading, body, kicker?, cta?}]}` (see `spec.sample.json`). One CTA per deck, on the last slide,
 exactly as Connie wrote it. Look at every PNG before delivering.
 
