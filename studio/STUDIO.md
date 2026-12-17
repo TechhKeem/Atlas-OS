@@ -269,3 +269,7 @@ The job goes back on the list and is set aside after 3 tries.
   - jobs done and failed (with why)
   - which library shots were used
   - anything Hakeem should do (e.g. "share the B Roll folder with anyone with the link" if downloads came back HTML)
+
+## New looks (2026-12-17)
+
+Hakeem picked **A (Editorial) and B (Studio White)** from [`styles.md`](styles.md). Of your 3 library reels a day, make one in A, one in B, and one in another style (vary it). Pick the look that fits the footage (A: wide shot with room top left; B: face in the top half). You make 3 library reels a day.
