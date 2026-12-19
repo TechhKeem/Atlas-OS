@@ -11,6 +11,10 @@
 //                                       first frame is not the black-and-white title cover is refused
 //   node studio/studio.mjs fail <jobId> "<why>"        tell Connie a job could not be made
 //   node studio/studio.mjs cover-check <file.mp4>...   is frame 0 the black-and-white title cover? (no upload)
+//   node studio/studio.mjs slide-check <slide.png>...  Carrol's check: every slide a 1080x1350 PNG, 3 to 10 of them (no upload)
+//
+// A carousel (all files .png) is checked the same way by done, which refuses slides that fail and tells
+// Runway the check passed (Stacy's quality check there looks for it). Give it --design <look> too.
 //
 // Mailbox format (matches Runway's src/studio-mailbox.js):
 //   "EDDY JOB {json}"   left by Connie: { id, kind, spec, tries }. Taking a job deletes it.
@@ -121,6 +125,21 @@ export function coverProblem(file, { ffmpeg = 'ffmpeg' } = {}) {
     : null;
 }
 
+// Carrol's slide check (Hakeem's carousel rules: portrait 1080x1350, Runway src/quality.js wants 3 to 10).
+// Reads each PNG's own header, so nothing is installed. Returns a list of problems (empty = passes).
+export async function slideProblems(files) {
+  const out = [];
+  if (files.length < 3 || files.length > 10) out.push(`${files.length} slides; a carousel has 3 to 10`);
+  for (const f of files) {
+    let b;
+    try { b = await readFile(f); } catch (e) { out.push(`${basename(f)}: cannot read it (${e.message})`); continue; }
+    if (b.length < 24 || b.toString('ascii', 1, 4) !== 'PNG') { out.push(`${basename(f)}: not a PNG`); continue; }
+    const w = b.readUInt32BE(16), h = b.readUInt32BE(20);
+    if (w !== 1080 || h !== 1350) out.push(`${basename(f)}: ${w}x${h}, must be 1080x1350`);
+  }
+  return out;
+}
+
 async function transcriptText(path) {
   if (!path) return '';
   const raw = await readFile(path, 'utf8');
@@ -165,23 +184,33 @@ try {
         + 'frame 0: run video-editor/tools/title_card.py (or tools/bw_open.py if the title is baked in) and report again. '
         + 'Only if this reel truly cannot have one, pass --skip-cover-check "<why>" so Hakeem sees the reason.');
     }
+    const slides = files.length && files.every((x) => extname(x).toLowerCase() === '.png');
+    if (slides) {
+      const bad = await slideProblems(files);
+      if (bad.length) throw new Error(`Not handed back: ${bad.join('; ')}. Fix the slides (fk-carousel skill) and report again.`);
+    }
     const media = [];
     for (const file of files) media.push(await upload(file));
     await leaveDone({
       id, title: f.title || '', transcript: (await transcriptText(f.transcript)).slice(0, 6000), template: f.template || null,
       notes: notes.slice(0, 1000), durationSec: f.duration ? Number(f.duration) : null,
+      ...(slides ? { check: 'passed', design: f.design || null } : {}),
     }, media.map((m) => m.id));
     console.log(`Done: ${id} (${media.length} file${media.length === 1 ? '' : 's'}) handed to Connie.`);
   } else if (cmd === 'cover-check') {
     let bad = 0;
     for (const f of rest) { const why = coverProblem(f); if (why) bad++; console.log(`${basename(f)}: ${why || 'ok, frame 0 is black and white'}`); }
     if (bad || !rest.length) process.exitCode = 1;
+  } else if (cmd === 'slide-check') {
+    const bad = await slideProblems(rest);
+    console.log(bad.length ? bad.join('\n') : `ok, ${rest.length} slides, all 1080x1350 PNG`);
+    if (bad.length) process.exitCode = 1;
   } else if (cmd === 'fail') {
     const [id, ...why] = rest;
     await leaveDone({ id, ok: false, error: why.join(' ') || 'failed' });
     console.log(`Reported failure: ${id}`);
   } else {
-    console.log('Commands: check | jobs | upload <file>... | done <jobId> --files ... | fail <jobId> "<why>" | cover-check <file>...');
+    console.log('Commands: check | jobs | upload <file>... | done <jobId> --files ... | fail <jobId> "<why>" | cover-check <file>... | slide-check <png>...');
     process.exitCode = 1;
   }
 } catch (e) {
