@@ -711,9 +711,9 @@ function applyRunway(d){
   notes:[p.counsel&&('Counsel: '+p.counsel),p.note,p.substack,p.edits?`Edited ${p.edits} time${p.edits>1?'s':''}`:''].filter(Boolean).join(' · '),
   rw:{canApprove:p.canApprove,canSkip:p.canSkip,canEdit:p.canEdit}}));
  const cap=t=>String(t||'').charAt(0).toUpperCase()+String(t||'').slice(1);
- const making=d.making.map(j=>({id:'m'+j.id,kind:j.kind==='carousel'?'Carousel':'Reel',title:cap(j.title),style:'Eddy',day:'In the works',time:j.started?'Started':'Next run',status:'making',notes:j.note||''}));
+ const making=d.making.map(j=>({id:'m'+j.id,kind:j.kind==='carousel'?'Carousel':'Reel',title:cap(j.title),style:j.kind==='carousel'?'Carrol':'Eddy',day:'In the works',time:j.started?'Started':'Next run',status:'making',notes:j.note||''}));
  const ready=d.finishedNotScheduled.map(j=>({id:'f'+j.id,kind:j.kind==='carousel'?'Carousel':'Reel',title:j.title||'Untitled',style:j.style||'',day:'Finished, not scheduled yet',status:'ready',link:j.watch}));
- const failed=d.failed.map(j=>({id:'x'+j.id,kind:j.kind==='carousel'?'Carousel':'Reel',title:j.title||'A '+j.kind+' Eddy could not make',style:'Eddy',day:'Could not be made',status:'attention',notes:j.why||''}));
+ const failed=d.failed.map(j=>({id:'x'+j.id,kind:j.kind==='carousel'?'Carousel':'Reel',title:j.title||'A '+j.kind+' '+(j.kind==='carousel'?'Carrol':'Eddy')+' could not make',style:j.kind==='carousel'?'Carrol':'Eddy',day:'Could not be made',status:'attention',notes:j.why||''}));
  const ideas=d.ideas.map(x=>({id:'i'+x.id,kind:'Idea',title:x.note||x.topic||'Idea',style:[x.kind==='carousel'?'Carousel':'Reel',x.style].filter(Boolean).join(' · '),day:'In the rotation',status:'idea'}));
  pieces=[...week,...failed,...ready,...making,...ideas];
  scripts=d.scripts.map((f,i)=>({id:'s'+i,day:f.day+' · 3 PM',title:(f.series?f.series+': ':'')+f.title,name:f.file,

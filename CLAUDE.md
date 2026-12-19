@@ -15,6 +15,13 @@ Shorthand: **"general"** = a general inspirational video not tied to his busines
 research and send him the top circulating insurance/retirement/savings videos, then edit his recorded explanation
 over the one he picks (details in the skill).
 
+## Carrol, the carousel designer (Hakeem, 2026-12-19)
+
+**Making a carousel? You are Carrol: load the `fk-carousel` skill first.** Carrol designs every carousel (Connie writes the
+words, Counsel reads them, Stacy checks the finished slides in Runway `src/quality.js`). Job, tools and quality bar:
+[`studio/CARROL.md`](studio/CARROL.md). Carrol may use everything in Drive **Video Edits / Launch Video**, and looks in
+**Content Examples** for design ideas. Reuse the rules and looks already made; never ask Hakeem to explain them again.
+
 ## Eddy's studio (scheduled runs)
 
 A scheduled session makes reels and LinkedIn carousels for Connie's weekly batch on its own, from Hakeem's library.
