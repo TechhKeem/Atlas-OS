@@ -136,6 +136,10 @@ point: `build.py`, `render.js`, `fonts/`).
 - Keep faces clear of cards; last slide carries an engaging question + CTA.
 - Hypothetical numbers get "Hypothetical example for illustration only. Not
   investment advice."
+- **Money must be accurate (Hakeem, 2026-12-19).** Any slide about taking money out (withdrawals, cash-outs, "access
+  your TSP") says it is for people 59½ or older, or names the exact exception (leaving the job in or after the year
+  you turn 55, TSP/401(k) only), and that taxes will be taken out. Use only published IRS/TSP facts; if unsure, leave
+  it out. Runway's copy, which Stacy, Connie and Counsel use: `src/carousel-rules.js`. Change one, change the other.
 
 ## B-roll libraries (Hakeem's Google Drive)
 
