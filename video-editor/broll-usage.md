@@ -11,6 +11,9 @@ python video-editor/tools/recent_broll.py        # keys used in the last 25 reel
 
 | Date | Reel | Project | Clips |
 |---|---|---|---|
+| 2026-12-24 | FB ad: Feds, Don't Burn Your Sick Leave | fed-quiz-ads | IMG_4020 |
+| 2026-12-24 | FB ad: Feds: You Probably Can't Retire at 55 | fed-quiz-ads | IMG_4021 |
+| 2026-12-24 | FB ad: Most Feds Get Their Pension Math Wrong | fed-quiz-ads | IMG_4019 |
 | 2026-12-24 | Approaching 73? Your RMD Deadline Is Dec 31 | rmd-editorial | - |
 | 2026-12-23 | She Retired at 62 and Actually Used It | graphic-retirement | - |
 | 2026-12-16 | Moms, Most Life Insurance Only Pays If You Die (Comment LIFE) | moms-libr (b) | - |
