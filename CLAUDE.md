@@ -96,6 +96,7 @@ cut, that is fine; Connie only needs to know what he said.
   **LIFE** (calendar, booking.financekeem.com). Email and LinkedIn: give the link itself.
 - Never promise money "can't be lost" or "won't run out" without "depends on the product and the insurer's
   claims-paying ability". Runway's copy of this kit: `src/brand.js`.
+- **Never say "annuity"; say "private pension"** (Hakeem's standing rule) in every reel, caption, title and slide.
 
 ## Brand colours (Hakeem's brand kit — exact hex codes)
 
@@ -147,6 +148,9 @@ point: `build.py`, `render.js`, `fonts/`).
   your TSP") says it is for people 59½ or older, or names the exact exception (leaving the job in or after the year
   you turn 55, TSP/401(k) only), and that taxes will be taken out. Use only published IRS/TSP facts; if unsure, leave
   it out. Runway's copy, which Stacy, Connie and Counsel use: `src/carousel-rules.js`. Change one, change the other.
+- **His words (standing rule, 2026-12-19):** never write "annuity" or "annuities" on a slide, caption or title; say
+  **"private pension"**. No hyphens and no em dashes. Talk to one person ("you", "I"); no fear hooks, fake urgency or
+  jargon in a hook; one CTA.
 
 ## B-roll libraries (Hakeem's Google Drive)
 
