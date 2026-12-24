@@ -28,3 +28,5 @@ Finished Reels when over 3 MB).
 | 14 | The Life Insurance You Use While Alive | Talking head + illustrations, 73 s | `projects/lbir-reel/work/final.mp4` | Ready | |
 | 15 | She Retired at 62 and Actually Used It | All graphic (illustrated story), 26 s, no voice | `projects/graphic-retirement/work/final.mp4` | Ready | |
 | 16 | Approaching 73? Your RMD Deadline Is Dec 31 | Talking head, editorial style, 25 s | `projects/rmd-editorial/work/final.mp4` | Ready | |
+| 17 | Moms: Don't Leave Your Kids' Money to a Court | Talking head + graphics (holding the present), 53 s | `projects/holiday-reels/work/kids/final.mp4` | Ready | |
+| 18 | Your 3.6% Raise Is Already Spent | Talking head + graphics (Christmas tree), 24 s | `projects/holiday-reels/work/raise/final.mp4` | Ready | |
