@@ -1,0 +1,754 @@
+{
+ "language_code": "en",
+ "text": "If you're approaching 73, you may have a deadline on your hands on December 31st. You require minimum distributions. Miss it. Miss it, and the penalty can be steep. Take it the wrong way, and you could pay more in taxes than you need to. And as just one more sign, your money needs a plan, not just a balance. Comment the word plan, and I'll send you my free retirement quiz. It takes two minutes, and you'll know exactly where you stand.",
+ "words": [
+  {
+   "type": "word",
+   "text": "If",
+   "start": 0.0,
+   "end": 0.52,
+   "speaker_id": "speaker_0",
+   "p": 0.6
+  },
+  {
+   "type": "word",
+   "text": "you're",
+   "start": 0.52,
+   "end": 0.66,
+   "speaker_id": "speaker_0",
+   "p": 0.93
+  },
+  {
+   "type": "word",
+   "text": "approaching",
+   "start": 0.66,
+   "end": 0.96,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "73,",
+   "start": 0.96,
+   "end": 1.4,
+   "speaker_id": "speaker_0",
+   "p": 0.89
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 1.4,
+   "end": 1.96,
+   "speaker_id": "speaker_0"
+  },
+  {
+   "type": "word",
+   "text": "you",
+   "start": 1.96,
+   "end": 2.04,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "may",
+   "start": 2.04,
+   "end": 2.16,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "have",
+   "start": 2.16,
+   "end": 2.3,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "a",
+   "start": 2.3,
+   "end": 2.44,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "deadline",
+   "start": 2.44,
+   "end": 2.66,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "on",
+   "start": 2.66,
+   "end": 2.86,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "your",
+   "start": 2.86,
+   "end": 2.96,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "hands",
+   "start": 2.96,
+   "end": 3.16,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "on",
+   "start": 3.16,
+   "end": 3.32,
+   "speaker_id": "speaker_0",
+   "p": 0.1
+  },
+  {
+   "type": "word",
+   "text": "December",
+   "start": 3.32,
+   "end": 3.5,
+   "speaker_id": "speaker_0",
+   "p": 0.98
+  },
+  {
+   "type": "word",
+   "text": "31st.",
+   "start": 3.5,
+   "end": 4.66,
+   "speaker_id": "speaker_0",
+   "p": 0.94
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 4.66,
+   "end": 4.86,
+   "speaker_id": "speaker_0"
+  },
+  {
+   "type": "word",
+   "text": "You",
+   "start": 4.86,
+   "end": 4.86,
+   "speaker_id": "speaker_0",
+   "p": 0.86
+  },
+  {
+   "type": "word",
+   "text": "require",
+   "start": 4.86,
+   "end": 5.32,
+   "speaker_id": "speaker_0",
+   "p": 0.8
+  },
+  {
+   "type": "word",
+   "text": "minimum",
+   "start": 5.32,
+   "end": 5.82,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "distributions.",
+   "start": 5.82,
+   "end": 6.6,
+   "speaker_id": "speaker_0",
+   "p": 0.97
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 6.6,
+   "end": 7.46,
+   "speaker_id": "speaker_0"
+  },
+  {
+   "type": "word",
+   "text": "Miss",
+   "start": 7.46,
+   "end": 7.5,
+   "speaker_id": "speaker_0",
+   "p": 0.89
+  },
+  {
+   "type": "word",
+   "text": "it.",
+   "start": 7.5,
+   "end": 7.86,
+   "speaker_id": "speaker_0",
+   "p": 0.98
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 7.86,
+   "end": 8.9,
+   "speaker_id": "speaker_0"
+  },
+  {
+   "type": "word",
+   "text": "Miss",
+   "start": 8.9,
+   "end": 9.4,
+   "speaker_id": "speaker_0",
+   "p": 0.76
+  },
+  {
+   "type": "word",
+   "text": "it,",
+   "start": 9.4,
+   "end": 9.66,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 9.66,
+   "end": 9.8,
+   "speaker_id": "speaker_0"
+  },
+  {
+   "type": "word",
+   "text": "and",
+   "start": 9.8,
+   "end": 9.98,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "the",
+   "start": 9.98,
+   "end": 10.1,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "penalty",
+   "start": 10.1,
+   "end": 10.46,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "can",
+   "start": 10.46,
+   "end": 10.78,
+   "speaker_id": "speaker_0",
+   "p": 0.77
+  },
+  {
+   "type": "word",
+   "text": "be",
+   "start": 10.78,
+   "end": 10.92,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "steep.",
+   "start": 10.92,
+   "end": 11.2,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 11.2,
+   "end": 11.94,
+   "speaker_id": "speaker_0"
+  },
+  {
+   "type": "word",
+   "text": "Take",
+   "start": 11.94,
+   "end": 12.22,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "it",
+   "start": 12.22,
+   "end": 12.36,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "the",
+   "start": 12.36,
+   "end": 12.46,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "wrong",
+   "start": 12.46,
+   "end": 12.64,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "way,",
+   "start": 12.64,
+   "end": 13.02,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 13.02,
+   "end": 13.3,
+   "speaker_id": "speaker_0"
+  },
+  {
+   "type": "word",
+   "text": "and",
+   "start": 13.3,
+   "end": 13.62,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "you",
+   "start": 13.62,
+   "end": 13.74,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "could",
+   "start": 13.74,
+   "end": 14.02,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "pay",
+   "start": 14.02,
+   "end": 14.26,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "more",
+   "start": 14.26,
+   "end": 14.52,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "in",
+   "start": 14.52,
+   "end": 14.64,
+   "speaker_id": "speaker_0",
+   "p": 0.66
+  },
+  {
+   "type": "word",
+   "text": "taxes",
+   "start": 14.64,
+   "end": 15.02,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "than",
+   "start": 15.02,
+   "end": 15.58,
+   "speaker_id": "speaker_0",
+   "p": 0.96
+  },
+  {
+   "type": "word",
+   "text": "you",
+   "start": 15.58,
+   "end": 15.72,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "need",
+   "start": 15.72,
+   "end": 15.92,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "to.",
+   "start": 15.92,
+   "end": 16.16,
+   "speaker_id": "speaker_0",
+   "p": 0.98
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 16.16,
+   "end": 20.34,
+   "speaker_id": "speaker_0"
+  },
+  {
+   "type": "word",
+   "text": "And",
+   "start": 20.34,
+   "end": 20.84,
+   "speaker_id": "speaker_0",
+   "p": 0.93
+  },
+  {
+   "type": "word",
+   "text": "as",
+   "start": 20.84,
+   "end": 20.94,
+   "speaker_id": "speaker_0",
+   "p": 0.11
+  },
+  {
+   "type": "word",
+   "text": "just",
+   "start": 20.94,
+   "end": 21.12,
+   "speaker_id": "speaker_0",
+   "p": 0.95
+  },
+  {
+   "type": "word",
+   "text": "one",
+   "start": 21.12,
+   "end": 21.42,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "more",
+   "start": 21.42,
+   "end": 21.62,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "sign,",
+   "start": 21.62,
+   "end": 22.06,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 22.06,
+   "end": 22.44,
+   "speaker_id": "speaker_0"
+  },
+  {
+   "type": "word",
+   "text": "your",
+   "start": 22.44,
+   "end": 22.56,
+   "speaker_id": "speaker_0",
+   "p": 0.97
+  },
+  {
+   "type": "word",
+   "text": "money",
+   "start": 22.56,
+   "end": 22.74,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "needs",
+   "start": 22.74,
+   "end": 23.0,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "a",
+   "start": 23.0,
+   "end": 23.22,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "plan,",
+   "start": 23.22,
+   "end": 23.54,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 23.54,
+   "end": 23.74,
+   "speaker_id": "speaker_0"
+  },
+  {
+   "type": "word",
+   "text": "not",
+   "start": 23.74,
+   "end": 24.14,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "just",
+   "start": 24.14,
+   "end": 24.38,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "a",
+   "start": 24.38,
+   "end": 24.56,
+   "speaker_id": "speaker_0",
+   "p": 0.82
+  },
+  {
+   "type": "word",
+   "text": "balance.",
+   "start": 24.56,
+   "end": 24.86,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 24.86,
+   "end": 25.44,
+   "speaker_id": "speaker_0"
+  },
+  {
+   "type": "word",
+   "text": "Comment",
+   "start": 25.44,
+   "end": 25.76,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "the",
+   "start": 25.76,
+   "end": 25.98,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "word",
+   "start": 25.98,
+   "end": 26.16,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "plan,",
+   "start": 26.16,
+   "end": 26.58,
+   "speaker_id": "speaker_0",
+   "p": 0.35
+  },
+  {
+   "type": "spacing",
+   "text": " ",
+   "start": 26.58,
+   "end": 26.78,
+   "speaker_id": "speaker_0"
+  },
+  {
+   "type": "word",
+   "text": "and",
+   "start": 26.78,
+   "end": 26.92,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "I'll",
+   "start": 26.92,
+   "end": 27.1,
+   "speaker_id": "speaker_0",
+   "p": 0.98
+  },
+  {
+   "type": "word",
+   "text": "send",
+   "start": 27.1,
+   "end": 27.24,
+   "speaker_id": "speaker_0",
+   "p": 0.98
+  },
+  {
+   "type": "word",
+   "text": "you",
+   "start": 27.24,
+   "end": 27.38,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "my",
+   "start": 27.38,
+   "end": 27.68,
+   "speaker_id": "speaker_0",
+   "p": 0.93
+  },
+  {
+   "type": "word",
+   "text": "free",
+   "start": 27.68,
+   "end": 27.98,
+   "speaker_id": "speaker_0",
+   "p": 0.96
+  },
+  {
+   "type": "word",
+   "text": "retirement",
+   "start": 27.98,
+   "end": 28.42,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "quiz.",
+   "start": 28.42,
+   "end": 28.76,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "It",
+   "start": 28.76,
+   "end": 29.3,
+   "speaker_id": "speaker_0",
+   "p": 0.85
+  },
+  {
+   "type": "word",
+   "text": "takes",
+   "start": 29.3,
+   "end": 29.5,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "two",
+   "start": 29.5,
+   "end": 29.8,
+   "speaker_id": "speaker_0",
+   "p": 0.86
+  },
+  {
+   "type": "word",
+   "text": "minutes,",
+   "start": 29.8,
+   "end": 30.12,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "and",
+   "start": 30.12,
+   "end": 30.44,
+   "speaker_id": "speaker_0",
+   "p": 0.99
+  },
+  {
+   "type": "word",
+   "text": "you'll",
+   "start": 30.44,
+   "end": 30.62,
+   "speaker_id": "speaker_0",
+   "p": 0.71
+  },
+  {
+   "type": "word",
+   "text": "know",
+   "start": 30.62,
+   "end": 30.72,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "exactly",
+   "start": 30.72,
+   "end": 31.12,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "where",
+   "start": 31.12,
+   "end": 31.76,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "you",
+   "start": 31.76,
+   "end": 31.94,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  },
+  {
+   "type": "word",
+   "text": "stand.",
+   "start": 31.94,
+   "end": 32.24,
+   "speaker_id": "speaker_0",
+   "p": 1.0
+  }
+ ]
+}
