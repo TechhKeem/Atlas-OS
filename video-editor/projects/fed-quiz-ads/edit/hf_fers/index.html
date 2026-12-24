@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: 'Outfit'; font-weight: 400; src: url('assets/fonts/outfit-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Outfit'; font-weight: 800; src: url('assets/fonts/outfit-latin-800-normal.woff2') format('woff2'); }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #20252D; }
+      #root { position: relative; width: 100%; height: 100%; font-family: 'Outfit', sans-serif; background: #20252D; overflow: hidden; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="46.033" data-width="1080" data-height="1920">
+      <video id="main" class="clip" src="assets/main.mp4" data-start="0" data-duration="44.733" data-track-index="0" muted playsinline style="position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; z-index:1"></video>
+      <video id="ins" class="clip" src="assets/IMG_4019.mp4" data-start="37.283" data-duration="2.884" data-track-index="1" muted playsinline style="position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; z-index:3"></video>
+      <audio id="vo" class="clip" src="assets/vo.m4a" data-start="0" data-duration="44.733" data-track-index="2" data-volume="1"></audio>
+      <div id="formula" data-composition-id="formula" data-composition-src="compositions/formula.html" data-start="5.000" data-duration="13.010" data-track-index="4" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:5"></div>
+      <div id="t11" data-composition-id="t11" data-composition-src="compositions/t11.html" data-start="17.990" data-duration="5.977" data-track-index="5" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:6"></div>
+      <div id="t10" data-composition-id="t10" data-composition-src="compositions/t10.html" data-start="24.017" data-duration="4.563" data-track-index="6" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:6"></div>
+      <div id="example" data-composition-id="example" data-composition-src="compositions/example.html" data-start="28.367" data-duration="9.170" data-track-index="7" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:5"></div>
+      <div id="quiz" data-composition-id="quiz" data-composition-src="compositions/quiz.html" data-start="40.167" data-duration="4.566" data-track-index="8" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:7"></div>
+      <div id="endcard" data-composition-id="endcard" data-composition-src="compositions/endcard.html" data-start="44.683" data-duration="1.350" data-track-index="9" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:8"></div>
+      <div id="disc" data-composition-id="disc" data-composition-src="compositions/disc.html" data-start="40.167" data-duration="4.566" data-track-index="10" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:7"></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0.000" data-duration="44.733" data-track-index="11" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:9"></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#main", { scale: 1.0, transformOrigin: "50% 35%" }, 0);
+      tl.to("#main", { scale: 1.08, duration: 3.0, ease: "sine.inOut" }, 0);
+      tl.set("#main", { scale: 1.0 }, 3.0);
+      tl.set("#main", { scale: 1.08 }, 5.100);
+      tl.set("#main", { scale: 1.0 }, 17.867);
+      tl.set("#main", { scale: 1.08 }, 28.467);
+      tl.set("#main", { scale: 1.0 }, 37.267);
+      tl.fromTo("#main", { scale: 1.0 }, { scale: 1.120, duration: 6.03, ease: "none" }, 18.040);
+      tl.to("#main", { scale: 1.0, duration: 0.22, ease: "power4.out" }, 24.067);
+      tl.set("#main", { scale: 1.14 }, 37.333);
+      tl.set("#main", { scale: 1.0 }, 40.167);
+      tl.set("#main", { scale: 1.14 }, 41.767);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

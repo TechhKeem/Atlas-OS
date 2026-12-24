@@ -1,0 +1,45 @@
+<template>
+  <style>
+    @font-face { font-family: 'Outfit'; font-weight: 400; src: url('assets/fonts/outfit-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Outfit'; font-weight: 800; src: url('assets/fonts/outfit-latin-800-normal.woff2') format('woff2'); }
+
+    #root { position: absolute; inset: 0; font-family: 'Outfit', sans-serif; color: #FFFFFF; }
+    .hl { color: #8FD6AE; } .rd { color: #E07A6A; }
+    .glass { background: linear-gradient(140deg, rgba(92,165,129,0.93), rgba(32,37,45,0.95)); border: 2px solid rgba(255,255,255,0.36); border-radius: 30px; box-shadow: 0 18px 44px rgba(0,0,0,0.35); }
+    .bg { position: absolute; inset: 0; background: radial-gradient(120% 70% at 50% 30%, #2B3A3A 0%, #20252D 62%); }
+    .kick { font-weight: 800; font-size: 32px; letter-spacing: .16em; text-align: center; }
+    .big { font-weight: 800; line-height: 1; text-align: center; }
+    .sm { font-weight: 400; font-size: 34px; line-height: 1.3; text-align: center; color: rgba(255,255,255,0.92); }
+    .disc { position: absolute; left: 0; right: 0; text-align: center; font-weight: 400; font-size: 26px; color: rgba(255,255,255,0.8); }
+    .row { display: flex; align-items: center; justify-content: space-between; padding: 26px 34px; margin: 18px 0; border-radius: 24px; background: rgba(255,255,255,0.07); border: 2px solid rgba(255,255,255,0.18); }
+
+    .row .sm { font-size: 38px !important; }
+    .kick { font-size: 38px; }
+  </style>
+  <div id="root" data-composition-id="example" data-width="1080" data-height="1920">
+    <div class="bg"></div>
+    <div style="position:absolute; inset:0; transform:translateY(150px)">
+    <div class="kick hl" style="position:absolute; left:0; right:0; top:200px">EXAMPLE</div>
+    <div class="sm" id="eq" style="position:absolute; left:0; right:0; top:262px; font-size:46px; opacity:0">$90,000 high-3 × 30 years</div>
+    <div style="position:absolute; left:90px; right:90px; top:360px">
+      <div class="row" id="e1" style="opacity:0"><div class="sm" style="text-align:left">at <b>1%</b></div><div class="big" style="font-size:96px"><span id="n1">$27,000</span><span style="font-size:40px">/yr</span></div></div>
+      <div class="row" id="e2" style="opacity:0; border-color:#8FD6AE"><div class="sm" style="text-align:left">at <b class="hl">1.1%</b></div><div class="big hl" style="font-size:96px"><span id="n2">$29,700</span><span style="font-size:40px">/yr</span></div></div>
+    </div>
+    <div class="disc" style="top:760px">Hypothetical example for illustration only.</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#root", { opacity: 0 }, { opacity: 1, duration: 0.12 }, 0);
+    tl.to("#root", { opacity: 0, duration: 0.12 }, 9.05);
+    tl.fromTo("#eq", { opacity: 0, y: 24, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.7)" }, 0.91);
+    tl.fromTo("#e1", { opacity: 0, y: 24, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.7)" }, 3.57);
+    { const o = { v: 0 }; const el = document.querySelector("#n1"); el.textContent = "$0";
+      tl.to(o, { v: 27000, duration: 0.8, ease: "power2.out", onUpdate: () => el.textContent = "$" + Math.round(o.v).toLocaleString("en-US") + "" }, 4.76); }
+    tl.fromTo("#e2", { opacity: 0, y: 24, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.7)" }, 6.34);
+    { const o = { v: 0 }; const el = document.querySelector("#n2"); el.textContent = "$0";
+      tl.to(o, { v: 29700, duration: 0.8, ease: "power2.out", onUpdate: () => el.textContent = "$" + Math.round(o.v).toLocaleString("en-US") + "" }, 7.48); }
+
+    window.__timelines["example"] = tl;
+  </script>
+</template>

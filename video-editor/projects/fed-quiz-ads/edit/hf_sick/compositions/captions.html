@@ -1,0 +1,132 @@
+<template>
+  <style>
+    @font-face { font-family: 'Outfit'; font-weight: 400; src: url('assets/fonts/outfit-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Outfit'; font-weight: 800; src: url('assets/fonts/outfit-latin-800-normal.woff2') format('woff2'); }
+
+    #root { position: absolute; inset: 0; font-family: 'Outfit', sans-serif; color: #FFFFFF; }
+    .hl { color: #8FD6AE; } .rd { color: #E07A6A; }
+    .glass { background: linear-gradient(140deg, rgba(92,165,129,0.93), rgba(32,37,45,0.95)); border: 2px solid rgba(255,255,255,0.36); border-radius: 30px; box-shadow: 0 18px 44px rgba(0,0,0,0.35); }
+    .bg { position: absolute; inset: 0; background: radial-gradient(120% 70% at 50% 30%, #2B3A3A 0%, #20252D 62%); }
+    .kick { font-weight: 800; font-size: 32px; letter-spacing: .16em; text-align: center; }
+    .big { font-weight: 800; line-height: 1; text-align: center; }
+    .sm { font-weight: 400; font-size: 34px; line-height: 1.3; text-align: center; color: rgba(255,255,255,0.92); }
+    .disc { position: absolute; left: 0; right: 0; text-align: center; font-weight: 400; font-size: 26px; color: rgba(255,255,255,0.8); }
+    .row { display: flex; align-items: center; justify-content: space-between; padding: 26px 34px; margin: 18px 0; border-radius: 24px; background: rgba(255,255,255,0.07); border: 2px solid rgba(255,255,255,0.18); }
+
+    .cap { position: absolute; left: 90px; width: 900px; text-align: center; }
+    .cap span { display: inline-block; white-space: nowrap; padding: 6px 20px; border-radius: 18px; background: rgba(32,37,45,0.6); font-weight: 800; line-height: 1.1;
+                 -webkit-text-stroke: 3px #20252D; paint-order: stroke fill; }
+    .cap em { font-style: normal; color: #8FD6AE; }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div class="cap clip" id="cp0" data-start="3.100" data-duration="0.547" data-track-index="0" style="top:1120px"><span>THAN YOU THINK</span></div>
+    <div class="cap clip" id="cp1" data-start="3.647" data-duration="0.833" data-track-index="0" style="top:1120px"><span>AND HERE'S WHY</span></div>
+    <div class="cap clip" id="cp2" data-start="4.480" data-duration="1.070" data-track-index="0" style="top:1120px"><span>UNDER <em>FERS</em></span></div>
+    <div class="cap clip" id="cp3" data-start="5.627" data-duration="1.140" data-track-index="0" style="top:1120px"><span>UNUSED <em>SICK</em> LEAVE</span></div>
+    <div class="cap clip" id="cp4" data-start="6.767" data-duration="1.080" data-track-index="0" style="top:1120px"><span>GETS ADDED TO</span></div>
+    <div class="cap clip" id="cp5" data-start="7.847" data-duration="0.880" data-track-index="0" style="top:1120px"><span>YOUR <em>SERVICE</em> TIME</span></div>
+    <div class="cap clip" id="cp6" data-start="8.727" data-duration="0.800" data-track-index="0" style="top:1120px"><span>WHEN YOUR <em>PENSION</em></span></div>
+    <div class="cap clip" id="cp7" data-start="9.527" data-duration="1.050" data-track-index="0" style="top:1120px"><span>IS CALCULATED</span></div>
+    <div class="cap clip" id="cp8" data-start="10.653" data-duration="0.320" data-track-index="0" style="top:1120px"><span>SO</span></div>
+    <div class="cap clip" id="cp9" data-start="10.973" data-duration="1.700" data-track-index="0" style="top:1120px"><span>ABOUT <em>2,087</em> HOURS</span></div>
+    <div class="cap clip" id="cp10" data-start="12.673" data-duration="1.200" data-track-index="0" style="top:1120px"><span>EQUALS ONE <em>FULL</em></span></div>
+    <div class="cap clip" id="cp11" data-start="13.873" data-duration="1.130" data-track-index="0" style="top:1120px"><span>YEAR OF <em>CREDIT</em></span></div>
+    <div class="cap clip" id="cp12" data-start="15.073" data-duration="0.180" data-track-index="0" style="top:1120px"><span>SO</span></div>
+    <div class="cap clip" id="cp13" data-start="15.253" data-duration="0.720" data-track-index="0" style="top:1120px"><span>IF YOU RETIRE</span></div>
+    <div class="cap clip" id="cp14" data-start="15.973" data-duration="0.940" data-track-index="0" style="top:1120px"><span>WITH <em>SIX</em> MONTHS</span></div>
+    <div class="cap clip" id="cp15" data-start="16.913" data-duration="5.254" data-track-index="0" style="top:1120px"><span>OF <em>SICK</em> LEAVE</span></div>
+    <div class="cap clip" id="cp16" data-start="22.167" data-duration="0.753" data-track-index="0" style="top:1120px"><span>YOUR <em>PENSION</em> IS</span></div>
+    <div class="cap clip" id="cp17" data-start="22.920" data-duration="0.560" data-track-index="0" style="top:1120px"><span>FIGURED AS IF</span></div>
+    <div class="cap clip" id="cp18" data-start="23.480" data-duration="0.880" data-track-index="0" style="top:1120px"><span>YOU WORK <em>SIX</em></span></div>
+    <div class="cap clip" id="cp19" data-start="24.360" data-duration="0.913" data-track-index="0" style="top:1120px"><span>MORE MONTHS</span></div>
+    <div class="cap clip" id="cp20" data-start="25.273" data-duration="1.240" data-track-index="0" style="top:1120px"><span>EVERY MONTH OF</span></div>
+    <div class="cap clip" id="cp21" data-start="26.513" data-duration="0.910" data-track-index="0" style="top:1120px"><span>YOUR <em>LIFE</em></span></div>
+    <div class="cap clip" id="cp22" data-start="27.453" data-duration="1.150" data-track-index="0" style="top:1120px"><span>HERE'S TWO CATCHES</span></div>
+    <div class="cap clip" id="cp23" data-start="28.720" data-duration="0.540" data-track-index="0" style="top:1120px"><span>IT COUNTS TOWARD</span></div>
+    <div class="cap clip" id="cp24" data-start="29.260" data-duration="0.720" data-track-index="0" style="top:1120px"><span>THE AMOUNT OF</span></div>
+    <div class="cap clip" id="cp25" data-start="29.980" data-duration="0.780" data-track-index="0" style="top:1120px"><span>YOUR <em>PENSION</em></span></div>
+    <div class="cap clip" id="cp26" data-start="30.760" data-duration="1.180" data-track-index="0" style="top:1120px"><span>NOT TOWARDS WHETHER</span></div>
+    <div class="cap clip" id="cp27" data-start="31.940" data-duration="0.860" data-track-index="0" style="top:1120px"><span>YOU'RE <em>ELIGIBLE</em> TO</span></div>
+    <div class="cap clip" id="cp28" data-start="32.800" data-duration="0.633" data-track-index="0" style="top:1120px"><span>RETIRE</span></div>
+    <div class="cap clip" id="cp29" data-start="33.433" data-duration="0.760" data-track-index="0" style="top:1120px"><span>IT WON'T GET</span></div>
+    <div class="cap clip" id="cp30" data-start="34.193" data-duration="0.660" data-track-index="0" style="top:1120px"><span>YOU A RETIREMENT</span></div>
+    <div class="cap clip" id="cp31" data-start="34.853" data-duration="0.940" data-track-index="0" style="top:1120px"><span>DATE <em>SOONER</em></span></div>
+    <div class="cap clip" id="cp32" data-start="35.793" data-duration="1.067" data-track-index="0" style="top:1120px"><span>AND IT DOESN'T</span></div>
+    <div class="cap clip" id="cp33" data-start="36.860" data-duration="0.580" data-track-index="0" style="top:1120px"><span>PAY OUT AS</span></div>
+    <div class="cap clip" id="cp34" data-start="37.440" data-duration="0.690" data-track-index="0" style="top:1120px"><span><em>CASH</em></span></div>
+    <div class="cap clip" id="cp35" data-start="38.300" data-duration="0.340" data-track-index="0" style="top:1120px"><span>SO IF YOU'RE</span></div>
+    <div class="cap clip" id="cp36" data-start="38.640" data-duration="0.660" data-track-index="0" style="top:1120px"><span><em>HEALTHY</em></span></div>
+    <div class="cap clip" id="cp37" data-start="39.300" data-duration="0.440" data-track-index="0" style="top:1120px"><span>DON'T <em>BURN</em> IT</span></div>
+    <div class="cap clip" id="cp38" data-start="39.740" data-duration="0.500" data-track-index="0" style="top:1120px"><span>IN YOUR LAST</span></div>
+    <div class="cap clip" id="cp39" data-start="40.240" data-duration="0.700" data-track-index="0" style="top:1120px"><span>YEAR JUST BECAUSE</span></div>
+    <div class="cap clip" id="cp40" data-start="40.940" data-duration="0.767" data-track-index="0" style="top:1120px"><span>IT'S THERE</span></div>
+    <div class="cap clip" id="cp41" data-start="41.707" data-duration="0.880" data-track-index="0" style="top:1120px"><span>EVERY HOUR YOU</span></div>
+    <div class="cap clip" id="cp42" data-start="42.587" data-duration="0.893" data-track-index="0" style="top:1120px"><span>KEEP CAN BE</span></div>
+    <div class="cap clip" id="cp43" data-start="43.480" data-duration="0.640" data-track-index="0" style="top:1120px"><span>A <em>BIGGER</em> CHECK</span></div>
+    <div class="cap clip" id="cp44" data-start="44.120" data-duration="0.853" data-track-index="0" style="top:1120px"><span>FOR THE REST</span></div>
+    <div class="cap clip" id="cp45" data-start="44.973" data-duration="1.350" data-track-index="0" style="top:1120px"><span>OF YOUR <em>LIFE</em></span></div>
+    <div class="cap clip" id="cp46" data-start="46.323" data-duration="0.970" data-track-index="0" style="top:1150px"><span><em>FREE</em> RETIREMENT QUIZ</span></div>
+    <div class="cap clip" id="cp47" data-start="47.293" data-duration="0.974" data-track-index="0" style="top:1150px"><span>IT TAKES TWO</span></div>
+    <div class="cap clip" id="cp48" data-start="48.267" data-duration="0.320" data-track-index="0" style="top:1150px"><span><em>MINUTES</em></span></div>
+    <div class="cap clip" id="cp49" data-start="48.587" data-duration="0.600" data-track-index="0" style="top:1150px"><span>AND YOU'LL KNOW</span></div>
+    <div class="cap clip" id="cp50" data-start="49.187" data-duration="1.220" data-track-index="0" style="top:1150px"><span>EXACTLY WHERE YOU</span></div>
+    <div class="cap clip" id="cp51" data-start="50.407" data-duration="0.460" data-track-index="0" style="top:1150px"><span><em>STAND</em></span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    document.querySelectorAll(".cap span").forEach(el => { let s = 84; el.style.fontSize = s + "px"; while (el.offsetWidth > 900 && s > 40) { s -= 2; el.style.fontSize = s + "px"; } });
+    tl.fromTo("#cp0", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 3.100);
+    tl.fromTo("#cp1", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 3.647);
+    tl.fromTo("#cp2", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 4.480);
+    tl.fromTo("#cp3", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 5.627);
+    tl.fromTo("#cp4", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 6.767);
+    tl.fromTo("#cp5", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 7.847);
+    tl.fromTo("#cp6", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 8.727);
+    tl.fromTo("#cp7", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 9.527);
+    tl.fromTo("#cp8", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 10.653);
+    tl.fromTo("#cp9", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 10.973);
+    tl.fromTo("#cp10", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 12.673);
+    tl.fromTo("#cp11", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 13.873);
+    tl.fromTo("#cp12", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 15.073);
+    tl.fromTo("#cp13", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 15.253);
+    tl.fromTo("#cp14", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 15.973);
+    tl.fromTo("#cp15", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 16.913);
+    tl.fromTo("#cp16", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 22.167);
+    tl.fromTo("#cp17", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 22.920);
+    tl.fromTo("#cp18", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 23.480);
+    tl.fromTo("#cp19", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 24.360);
+    tl.fromTo("#cp20", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 25.273);
+    tl.fromTo("#cp21", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 26.513);
+    tl.fromTo("#cp22", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 27.453);
+    tl.fromTo("#cp23", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 28.720);
+    tl.fromTo("#cp24", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 29.260);
+    tl.fromTo("#cp25", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 29.980);
+    tl.fromTo("#cp26", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 30.760);
+    tl.fromTo("#cp27", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 31.940);
+    tl.fromTo("#cp28", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 32.800);
+    tl.fromTo("#cp29", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 33.433);
+    tl.fromTo("#cp30", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 34.193);
+    tl.fromTo("#cp31", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 34.853);
+    tl.fromTo("#cp32", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 35.793);
+    tl.fromTo("#cp33", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 36.860);
+    tl.fromTo("#cp34", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 37.440);
+    tl.fromTo("#cp35", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 38.300);
+    tl.fromTo("#cp36", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 38.640);
+    tl.fromTo("#cp37", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 39.300);
+    tl.fromTo("#cp38", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 39.740);
+    tl.fromTo("#cp39", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 40.240);
+    tl.fromTo("#cp40", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 40.940);
+    tl.fromTo("#cp41", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 41.707);
+    tl.fromTo("#cp42", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 42.587);
+    tl.fromTo("#cp43", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 43.480);
+    tl.fromTo("#cp44", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 44.120);
+    tl.fromTo("#cp45", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 44.973);
+    tl.fromTo("#cp46", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 46.323);
+    tl.fromTo("#cp47", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 47.293);
+    tl.fromTo("#cp48", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 48.267);
+    tl.fromTo("#cp49", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 48.587);
+    tl.fromTo("#cp50", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 49.187);
+    tl.fromTo("#cp51", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 50.407);
+    window.__timelines["captions"] = tl;
+  </script>
+</template>
