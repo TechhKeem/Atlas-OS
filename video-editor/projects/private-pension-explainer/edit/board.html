@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:'Outfit';font-weight:400;src:url('assets/fonts/outfit-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Outfit';font-weight:600;src:url('assets/fonts/outfit-latin-600-normal.woff2') format('woff2')}
+@font-face{font-family:'Outfit';font-weight:800;src:url('assets/fonts/outfit-latin-800-normal.woff2') format('woff2')}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#20252D}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:'Outfit',sans-serif;color:#20252D;background:#20252D}
+#aroll{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:0}
+#world{position:absolute;left:0;top:0;width:10800px;height:1920px;z-index:1}
+.sc{position:absolute;top:0;width:1080px;height:1920px}
+.abs{position:absolute}
+.card{position:absolute;background:#fff;border-radius:34px;box-shadow:0 18px 50px rgba(20,16,12,.34)}
+.lab{font-weight:600;line-height:1.08}.sub{font-weight:400;color:#4a515c;line-height:1.15}
+.big{font-weight:800;line-height:1;letter-spacing:-2px}.c{text-align:center}
+.sage{color:#5CA581}.fl{display:flex;align-items:center;justify-content:center}
+svg{position:absolute;overflow:visible}
+.cap{position:absolute;left:135px;width:810px;top:1565px;text-align:center;z-index:8;opacity:0;transform:translateY(-50%)}
+.cap span{display:inline-block;background:#20252D;color:#fff;font-weight:600;font-size:58px;line-height:1.1;padding:14px 30px 18px;border-radius:22px;white-space:nowrap}
+.cap b{color:#5CA581;font-weight:600}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="{{DUR}}" data-width="1080" data-height="1920">
+<svg width="0" height="0"><defs>
+ <g id="coin"><circle r="27" fill="#5CA581" stroke="#fff" stroke-width="4"/><circle r="19" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.5"/><text y="10.5" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="29" fill="#fff">$</text></g>
+ <g id="check"><rect width="250" height="124" rx="14" fill="#fff" stroke="#5CA581" stroke-width="6"/><rect x="20" y="22" width="92" height="13" rx="6" fill="#20252D"/><rect x="20" y="56" width="132" height="9" rx="4" fill="#C1C4C8"/><rect x="20" y="78" width="104" height="9" rx="4" fill="#C1C4C8"/><path d="M20 105 q12 -12 22 0 t22 0 t22 0" stroke="#20252D" stroke-width="4" fill="none" stroke-linecap="round"/><g transform="translate(200 66)"><use href="#coin"/></g></g>
+ <g id="bank"><path d="M8 78 L120 12 L232 78 Z" fill="#20252D" stroke="#20252D" stroke-width="10" stroke-linejoin="round"/><circle cx="120" cy="54" r="13" fill="#5CA581"/><rect x="24" y="96" width="30" height="92" rx="5" fill="#20252D"/><rect x="76" y="96" width="30" height="92" rx="5" fill="#20252D"/><rect x="134" y="96" width="30" height="92" rx="5" fill="#20252D"/><rect x="186" y="96" width="30" height="92" rx="5" fill="#20252D"/><rect x="4" y="198" width="232" height="26" rx="8" fill="#20252D"/></g>
+</defs></svg>
+<video id="aroll" class="clip" src="assets/aroll.mp4" data-start="0" data-duration="{{DUR}}" data-track-index="0" muted playsinline></video>
+<div id="world">
+
+ <!-- 0: name it -->
+ <div class="sc" style="left:0"><div class="card c" id="a0" style="left:135px;top:300px;width:810px;height:286px;background:#20252D;color:#fff">
+  <div class="abs lab" style="left:0;width:810px;top:40px;font-size:42px;color:#C1C4C8" id="a0k">How it works</div>
+  <div class="abs big" style="left:0;width:810px;top:104px;font-size:100px;line-height:.92"><span class="sage">Private</span> pension</div>
+  <div class="abs lab" style="left:0;width:810px;top:212px;font-size:42px;color:#fff">account</div></div></div>
+
+ <!-- 1: a portion of savings moves to an insurance company -->
+ <div class="sc" style="left:1080px">
+  <div class="card" id="b1" style="left:135px;top:270px;width:376px;height:470px"><div class="abs lab c" style="left:0;width:376px;top:30px;font-size:44px">Your savings</div>
+   <svg style="left:58px;top:104px" width="260" height="340"><rect x="42" y="4" width="176" height="34" rx="12" fill="#20252D"/><path d="M56 42 H204 Q206 66 226 82 Q246 98 246 126 V292 Q246 326 212 326 H48 Q14 326 14 292 V126 Q14 98 34 82 Q54 66 56 42 Z" fill="#EEF5F1" stroke="#20252D" stroke-width="8" stroke-linejoin="round"/>{{JAR}}</svg></div>
+  <div class="card" id="b2" style="left:569px;top:270px;width:376px;height:470px"><svg style="left:68px;top:66px" width="240" height="230"><use href="#bank"/></svg><div class="abs lab c" style="left:0;width:376px;top:336px;font-size:46px">Insurance<br>company</div></div>
+  <svg style="left:0;top:0;z-index:3" width="1080" height="800">{{FLY}}</svg></div>
+
+ <!-- 2: a check every month -->
+ <div class="sc" style="left:2160px"><div class="card" id="c1" style="left:135px;top:270px;width:810px;height:470px">
+   <svg style="left:46px;top:44px" width="170" height="160"><g transform="scale(.66)"><use href="#bank"/></g></svg>
+   <div class="abs" style="left:262px;top:44px;width:500px"><div class="big" style="font-size:78px">A check</div><div class="big sage" id="c1m" style="font-size:78px;margin-top:4px">every month</div></div>
+   <div class="abs" style="left:40px;top:232px;display:grid;grid-template-columns:repeat(3,234px);gap:14px">{{MONTHS}}</div></div></div>
+
+ <!-- 3: pile of money becomes a paycheck -->
+ <div class="sc" style="left:3240px"><div class="card" id="d1" style="left:135px;top:270px;width:810px;height:470px">
+   <svg style="left:0;top:0" width="810" height="380">{{PILE}}<g id="dk" transform="translate(405 190)"><g transform="scale(2.05) translate(-125 -62)"><use href="#check"/></g></g></svg>
+   <div class="abs lab c" id="dl1" style="left:0;width:810px;top:372px;font-size:56px">A pile of money</div><div class="abs lab c" id="dl2" style="left:0;width:810px;top:372px;font-size:56px">A <span class="sage">paycheck</span></div></div></div>
+
+ <!-- 4: who it can fit -->
+ <div class="sc" style="left:4320px"><div class="card" id="e0" style="left:135px;top:270px;width:810px;height:470px"><div class="abs big" style="left:44px;top:38px;font-size:66px">Who can it fit?</div>{{ROWS}}</div></div>
+
+ <!-- 5: bills come every month -->
+ <div class="sc" style="left:5400px"><div class="card" id="f1" style="left:135px;top:270px;width:810px;height:470px;overflow:hidden"><div class="abs lab fl" style="left:0;top:0;width:810px;height:104px;background:#20252D;color:#fff;font-size:48px">Bills, <span class="sage" style="margin-left:14px">every month</span></div>{{BILLS}}</div></div>
+
+ <!-- 6: two checks cover the basics -->
+ <div class="sc" style="left:6480px"><div class="card" id="g1" style="left:135px;top:270px;width:810px;height:470px">
+   <div class="abs lab fl" id="g2" style="left:40px;top:44px;width:357px;height:176px;border-radius:26px 8px 8px 8px;background:#20252D;color:#fff;font-size:48px;text-align:center">Social<br>Security</div>
+   <div class="abs lab fl" id="g3" style="left:413px;top:44px;width:357px;height:176px;border-radius:8px 26px 8px 8px;background:#5CA581;color:#fff;font-size:48px;text-align:center">Private<br>pension</div>
+   <div class="abs" id="g4" style="left:40px;top:236px;width:730px;height:112px;border-radius:8px 8px 26px 26px;background:#EEF5F1;border:5px solid #C1C4C8"></div>
+   <div class="abs lab fl" style="left:40px;top:236px;width:730px;height:112px;font-size:50px">The basics</div>
+   <div class="abs lab c" id="g5" style="left:0;width:810px;top:376px;font-size:48px"><span class="sage">Covered</span></div></div></div>
+
+ <!-- 7: grocery money stays out of a bad market day -->
+ <div class="sc" style="left:7560px"><div class="card" id="h1" style="left:135px;top:270px;width:810px;height:470px">
+   <div class="abs lab" style="left:44px;top:34px;font-size:42px">A bad day in the market</div>
+   <svg style="left:44px;top:96px" width="450" height="330"><path d="M0 326 H440" stroke="#C1C4C8" stroke-width="5" stroke-linecap="round"/><path id="hl" d="M4 60 L70 40 L130 78 L190 56 L250 120 L300 104 L350 210 L428 286" stroke="#20252D" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path id="ha" d="M384 290 L430 288 L424 242" stroke="#20252D" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   <div class="abs" id="h2" style="left:530px;top:112px;width:236px;height:314px;border-radius:28px;background:#EEF5F1"><svg style="left:53px;top:24px" width="130" height="150"><path d="M30 44 Q20 8 44 14 Q52 -8 66 14 Q92 0 92 44" fill="#5CA581"/><rect x="92" y="4" width="17" height="60" rx="8" transform="rotate(14 100 34)" fill="#C1C4C8"/><path d="M8 44 H122 L114 146 H16 Z" fill="#20252D"/><circle cx="65" cy="94" r="24" fill="#5CA581"/><path d="M54 95 L62 103 L77 85" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="abs lab c" style="left:0;width:236px;top:196px;font-size:42px">Grocery<br>money</div></div></div></div>
+
+ <!-- 8: not for money you may need soon -->
+ <div class="sc" style="left:8640px"><div class="card" id="i1" style="left:135px;top:270px;width:810px;height:470px">
+   <div class="abs" style="left:40px;top:40px;width:350px;height:390px;border-radius:28px;background:#EDEFF2" id="i2"><svg style="left:105px;top:36px" width="140" height="140"><circle cx="70" cy="70" r="66" fill="#20252D"/><path id="ix" d="M46 46 L94 94 M94 46 L46 94" stroke="#fff" stroke-width="14" stroke-linecap="round"/></svg><div class="abs lab c" style="left:0;width:350px;top:206px;font-size:46px">Money you<br>may need<br>soon</div></div>
+   <div class="abs" id="i3" style="left:420px;top:40px;width:350px;height:390px;border-radius:28px;background:#EDEFF2"><svg style="left:0;top:0" width="350" height="190">{{STACK}}</svg><div class="abs lab c" style="left:0;width:350px;top:206px;font-size:46px">Taken out<br>early</div><div class="abs lab c" id="i4" style="left:0;width:350px;top:320px;font-size:42px;color:#4a515c">Can cost you</div></div></div></div>
+
+ <!-- 9: comment PLAN -->
+ <div class="sc" style="left:9720px"><div class="card c" id="j1" style="left:135px;top:260px;width:810px;height:316px"><div class="abs lab" style="left:0;width:810px;top:28px;font-size:68px">COMMENT</div><div class="abs big sage" id="j2" style="left:0;width:810px;top:92px;font-size:212px;letter-spacing:-4px">PLAN</div></div>
+  <div class="card" id="j3" style="left:135px;top:606px;width:810px;height:146px;border-radius:73px"><div class="abs" id="jp" style="left:52px;top:46px;font-size:44px;color:#4a515c">Add a comment</div><div class="abs lab" style="left:52px;top:43px;font-size:54px"><span id="k0">P</span><span id="k1">L</span><span id="k2">A</span><span id="k3">N</span></div><div class="abs lab fl" id="js" style="right:18px;top:18px;width:170px;height:110px;border-radius:55px;background:#5CA581;color:#fff;font-size:42px">Post</div></div></div>
+</div>
+{{CAPS}}
+</div>
+<script>
+const tl=gsap.timeline({paused:true}), q=s=>document.querySelector(s);
+const pop=(s,t,o={})=>tl.from(s,{opacity:0,y:46,scale:.94,duration:.36,ease:'power3.out',...o},t);
+const set=(s,v)=>tl.set(s,v,0);
+const draw=(s,t,d=.3,e='power2.out')=>{const L=q(s).getTotalLength();tl.fromTo(s,{strokeDasharray:L+2,strokeDashoffset:L+2,opacity:0},{strokeDashoffset:0,opacity:1,duration:d,ease:e},t);};
+const at=(n,t)=>tl.set('#world',{x:-1080*n,y:0},t);                                            // appear in place
+const fly=(n,t,d=.46)=>tl.to('#world',{x:-1080*n,duration:d,ease:'power2.inOut'},t);            // slide to the next picture
+const lift=t=>tl.to('#world',{y:-860,duration:.24,ease:'power2.in'},t-.24);                    // leave upward before he takes the frame
+// 0
+pop('#a0',4.3); lift(6.02);
+// 1 savings to insurer
+at(1,6.05); pop('#b1',6.3); tl.to('.mv',{scale:1.16,transformOrigin:'50% 50%',duration:.16,stagger:.03,yoyo:true,repeat:1,ease:'power1.inOut'},6.85);
+pop('#b2',7.75); set('.fly',{opacity:0});
+document.querySelectorAll('.fly').forEach((e,i)=>{const t=8.12+i*.13;tl.set(e,{opacity:1},t);tl.set('#m'+i,{opacity:0},t);
+ tl.to(e,{x:757-e.dataset.x*1,duration:.62,ease:'power1.inOut'},t);tl.to(e,{y:-120-i*6,duration:.31,ease:'power2.out'},t);tl.to(e,{y:440-e.dataset.y*1,duration:.31,ease:'power2.in'},t+.31);tl.to(e,{opacity:0,scale:.5,transformOrigin:'50% 50%',duration:.1},t+.56);});
+tl.to('#b2',{scale:1.035,duration:.14,yoyo:true,repeat:1},9.15);
+// 2 check every month
+fly(2,9.62); set('.mck',{opacity:0});
+tl.fromTo('.mck',{opacity:0,x:-60,y:-70,scale:.6},{opacity:1,x:0,y:0,scale:1,duration:.32,stagger:.17,ease:'power2.out'},11.75);
+tl.from('#c1m',{opacity:0,x:-24,duration:.24,ease:'power2.out'},12.3);
+// 3 pile -> paycheck
+fly(3,13.78); tl.from('.pc',{y:-260,opacity:0,duration:.3,stagger:.016,ease:'power2.in'},14.25); set(['#dk','#dl2'],{opacity:0});
+tl.to('.pc',{x:(i,e)=>405-e.dataset.x,y:(i,e)=>190-e.dataset.y,scale:.4,duration:.34,stagger:.006,ease:'power2.in'},15.22); tl.set('.pc',{opacity:0},15.74); tl.to('#dl1',{opacity:0,duration:.12},15.5);
+tl.to('#dk',{opacity:1,duration:.06},15.64); tl.from('#dk',{scale:.55,svgOrigin:'405 190',duration:.3,ease:'back.out(1.7)'},15.64); tl.to('#dl2',{opacity:1,duration:.12},15.7);
+lift(16.2);
+// 4 who
+at(4,16.3); pop('#e0',17.35); [18.42,20.0,22.72].forEach((t,i)=>{tl.from('#r'+i,{opacity:0,x:-34,duration:.3,ease:'power3.out'},t);draw('#ck'+i,t+.12,.24);});
+lift(24.12);
+// 5 bills
+at(5,24.3); pop('#f1',25.38); tl.from('.bill',{opacity:0,y:-90,rotation:(i)=>i%2?7:-7,duration:.3,stagger:.14,ease:'power3.out'},25.72);
+// 6 basics
+fly(6,26.72); tl.from('#g2',{x:-90,opacity:0,duration:.3,ease:'power3.out'},27.1); tl.from('#g3',{x:90,opacity:0,duration:.3,ease:'power3.out'},28.5);
+tl.to('#g4',{backgroundColor:'#CFE6DA',borderColor:'#5CA581',duration:.22},29.32); pop('#g5',29.45,{y:18});
+// 7 market
+fly(7,30.24); draw('#hl',30.95,1.9,'power1.inOut'); draw('#ha',32.8,.14); tl.to('#h2',{scale:1.06,duration:.18,yoyo:true,repeat:1,ease:'power1.inOut'},31.05);
+lift(33.78);
+// 8 not for everyone
+at(8,33.9); pop('#i1',35.3); tl.from('#i2',{opacity:0,y:24,duration:.28},35.85); draw('#ix',36.6,.3); tl.from('#i3',{opacity:0,y:24,duration:.28},37.6);
+tl.to('.st',{y:60,opacity:0,duration:.28,stagger:.12,ease:'power2.in'},38.45); tl.from('#i4',{opacity:0,duration:.2},38.3);
+lift(39.45);
+// 9 comment
+at(9,39.6); pop('#j1',41.05); tl.from('#j2',{scale:.7,opacity:0,duration:.26,ease:'back.out(1.9)'},41.76); pop('#j3',41.9,{y:26});
+set(['#k0','#k1','#k2','#k3'],{opacity:0}); tl.set('#jp',{opacity:0},42.3); [0,1,2,3].forEach(i=>tl.set('#k'+i,{opacity:1},42.3+i*.1)); tl.to('#js',{scale:.9,duration:.09,yoyo:true,repeat:1},42.85);
+({{CAPJ}}).forEach(([s,a,b])=>{tl.set(s,{opacity:1},a);tl.set(s,{opacity:0},b)});
+tl.set({}, {}, {{DUR}});
+window.__timelines=window.__timelines||{}; window.__timelines['main']=tl;
+</script></body></html>
