@@ -192,6 +192,9 @@ Formats mix: A with a C-style hook, or C with a few talking-head seconds. Glass 
 
 ## 2. Script — the formula all three references share
 
+**Hooks and winners:** before writing, read `studio/winners-playbook.md` (§3 remake a winner, §4 the opening, §5 hook menu
+in his voice). Draft three hooks from different formulas, use the best.
+
 Target **55–75 s**, ~150–190 words. Write it before touching footage (or map an existing recording onto it).
 
 1. **Proof hook (0–7 s)** — personal proof before advice, from the approved list, said fast:

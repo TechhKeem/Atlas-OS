@@ -6,7 +6,7 @@
 //   node studio/studio.mjs jobs                        take the waiting jobs -> studio/work/jobs.json
 //   node studio/studio.mjs upload <file>...            upload files to Content360 media, print {id,url}
 //   node studio/studio.mjs done <jobId> --files a.mp4[,b.png] [--title T] [--transcript words.json|txt]
-//                                       [--template T] [--notes N] [--duration S] [--skip-cover-check "<why>"]
+//                                       [--template T] [--notes N] [--duration S] [--hook TAG] [--skip-cover-check "<why>"]
 //                                       upload the files and hand the finished job back to Connie; a reel whose
 //                                       first frame is not the black-and-white title cover is refused
 //   node studio/studio.mjs fail <jobId> "<why>"        tell Connie a job could not be made
@@ -184,6 +184,8 @@ try {
         + 'frame 0: run video-editor/tools/title_card.py (or tools/bw_open.py if the title is baked in) and report again. '
         + 'Only if this reel truly cannot have one, pass --skip-cover-check "<why>" so Hakeem sees the reason.');
     }
+    // The hook formula (winners-playbook.md §5) goes in front of the notes, so results can be compared by hook.
+    if (f.hook) notes = `[hook: ${f.hook}] ${notes}`;
     const slides = files.length && files.every((x) => extname(x).toLowerCase() === '.png');
     if (slides) {
       const bad = await slideProblems(files);

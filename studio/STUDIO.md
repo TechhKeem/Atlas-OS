@@ -149,7 +149,8 @@ video, or its video in one reel and only its audio in another, so the two look l
 
 3. **Lean into what works.** If the job has `spec.learn`, read it first: it lists his best-performing reels from his
    weekly insights, with their style and topic. Make this reel more like the top ones (the kind of hook, topic and
-   pace), without copying their words.
+   pace), without copying their words. How to remake a winner, the opening, and the hook menu:
+   [`winners-playbook.md`](winners-playbook.md) §3 to §5. Write three hooks from different formulas and use the best.
 
 4. **Rotate the main topic across the last 100 reels** (Hakeem, 2026-12-11). `spec.avoid` lists the titles of the last
    100 reels, newest first. Reels that did well (`spec.learn`) can shape a new reel, but every reel is new. This reel's main topic (what it is about, e.g. "the FERS supplement", "we insure mom") must not
@@ -192,7 +193,7 @@ video, or its video in one reel and only its audio in another, so the two look l
    ```bash
    node studio/studio.mjs done <jobId> --files video-editor/projects/studio/<jobId>/edit/final.mp4 \
      --title "<hook as a title>" --transcript <the words json the edit used> \
-     --template <template> --duration <seconds> --notes "<library shots used, anything odd>"
+     --template <template> --duration <seconds> --hook <tag from winners-playbook.md §5> --notes "<library shots used, anything odd>"
    ```
 
    `node studio/studio.mjs cover-check <file>` runs the same check on its own.
