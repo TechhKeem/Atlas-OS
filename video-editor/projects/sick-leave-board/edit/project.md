@@ -1,0 +1,5 @@
+# Don't Burn Your Sick Leave (sample, 2026-12-27)
+Sample for Hakeem of the `demo-board-shorts` look (picked at random), not posted and not in the rotation. 42.9 s, no music.
+- Picture and voice: "Unused Sick Leave" (Drive Voiceover Library). Closing line, voice only: "Raise Already Spent".
+- Order: `build_cut.py` (CTA_GAIN=1.5) -> `build_hf.py` -> `hyperframes@0.9.86 render --sdr -o ../render.mp4` in `hf/` -> `finish.sh`.
+- `board.html` holds the board pictures and camera moves; `raw/` needs sick.mp4 and raise.mp4.
