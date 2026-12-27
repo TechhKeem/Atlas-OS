@@ -31,6 +31,10 @@ Mixed requests: use the main style's skill and borrow the specific piece from an
 A new style that fits none: use the nearest, and after Hakeem approves it, write a new `fk-edit-<style>` skill in the
 same shape (what we have / default edit / checklist / Hakeem's notes).
 
+**Ideas and craft for any of them: `reels-edit`** (the style pack Hakeem sent, 2026-12-27). Load it when planning: it has the
+picture-per-sentence method, which outside layouts suit which job, and the phone check (`video-editor/tools/phoneview.py`)
+to run on every finished reel. The rules in this file win over it.
+
 ## Additional instructions (how Hakeem's extra direction is handled)
 
 1. **For this edit, his words win.** Apply anything he adds on top of the style defaults, even when it contradicts them.

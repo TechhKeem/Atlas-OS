@@ -175,6 +175,7 @@ video, or its video in one reel and only its audio in another, so the two look l
 
 6. **Build it.** Make the project in `video-editor/projects/studio/<jobId>/`, following the pipeline in `fk-reel` §7.
    - Look at your snapshot frames; it ships only if it passes the skill's checklist.
+   - Plan one picture per sentence before building, and run the phone check on the finished file (`reels-edit` skill).
    - Length is 20–40 s for most; some very short ones (7–12 s: hook, one point, call to action) are welcome
      (Hakeem, 2026-12-11). Motivational 7–15 s. 1080×1920.
    - **The black-and-white title cover, every reel (Hakeem, 2026-12-09 to 12-15; `fk-reel` hard rules 11 and 17).**
@@ -259,4 +260,4 @@ The job goes back on the list and is set aside after 3 tries.
 
 ## New looks (2026-12-17)
 
-Hakeem picked **A (Editorial) and B (Studio White)** from [`styles.md`](styles.md). Of your 3 library reels a day, make one in A, one in B, and one in another style (vary it). Pick the look that fits the footage (A: wide shot with room top left; B: face in the top half). You make 3 library reels a day.
+Hakeem picked **A (Editorial) and B (Studio White)** from [`styles.md`](styles.md). Of your 3 library reels a day, make one in A, one in B, and one in another style (vary it; the `reels-edit` skill's job table has layouts to draw from). Pick the look that fits the footage (A: wide shot with room top left; B: face in the top half). You make 3 library reels a day.
