@@ -80,8 +80,8 @@ to run on every finished reel. The rules in this file win over it.
    subject to the claims-paying ability of the issuing insurer." Flag the reel for compliance review in the
    hand-off message.
 9. **Render SDR** (`hyperframes render --sdr`); tone-map iPhone HLG clips to bt709 first.
-10. **Deliver** per `CLAUDE.md`. In a session with Hakeem: final → Finished Reels (`<Title>.mp4`; > ~3 MB → Hakeem
-    uploads), transcript → Transcripts (`<Title>.transcript.json`, application/json, no conversion). On a studio run
+10. **Deliver** per `CLAUDE.md`. In a session with Hakeem: final → Finished Reels (`<Title>.mp4`; you upload it,
+    using `video-editor/tools/drive_copy.py` to get it under the 7 MB limit), transcript → Transcripts (`<Title>.transcript.json`, application/json, no conversion). On a studio run
     (`studio/STUDIO.md`): report with `studio.mjs done`; Runway copies the video to Drive, you upload only the transcript.
 
 11. **Opening title at frame 0 (Hakeem, 2026-12-08; bold since 2026-12-10).** **2026-12-10 standard: the title is BOLD
@@ -323,4 +323,4 @@ Storytelling reels always; educational/CTA talking heads where the beats fit. De
 ## Hand-off message
 
 Short: what the reel is, length, format used, which library shots, CTA keyword, anything needing his action
-(upload > 3 MB file, compliance review, a re-record that would improve it), and where the files are.
+(compliance review, a re-record that would improve it), and where the files are.

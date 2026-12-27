@@ -7,8 +7,8 @@ so the same format/topic doesn't run twice in a row.
 **Series reels go every 3rd post (Hakeem, 2026-12-12, standard).** His profile grid is 3 wide, so a series (acronyms,
 and any future numbered/recurring series) sits at rotation #1, 4, 7, 10, ... and lines up in one column. The two slots
 between are filled with non-series reels. If a slot has no Ready non-series reel, it is marked **(open slot)**: fill
-it before posting the next series reel, and anything posted outside this rotation shifts the column (tell Eddy). Files: `projects/<project>/...` (full quality; Hakeem uploads to
-Finished Reels when over 3 MB).
+it before posting the next series reel, and anything posted outside this rotation shifts the column (tell Eddy). Files: `projects/<project>/...` (full quality; Eddy uploads
+a copy to Finished Reels with `tools/drive_copy.py`).
 
 | # | Reel | Format | File | Status | Posted |
 |---|---|---|---|---|---|

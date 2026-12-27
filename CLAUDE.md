@@ -50,9 +50,10 @@ subfolders for delivery:
 As the last step of every finished edit made in a session with Hakeem (studio runs follow `studio/STUDIO.md`:
 Runway copies their videos and carousels to Drive, so they upload only the transcript):
 
-- Upload `edit/final.mp4` to **Finished Reels** as `<Title>.mp4`. The Drive
-  connector only uploads files up to ~3 MB per call, so for larger videos tell
-  Hakeem to drop the file there himself and say so in one line.
+- Upload `edit/final.mp4` to **Finished Reels** as `<Title>.mp4`. Eddy uploads it
+  himself (Hakeem, 2026-12-27). The Drive connector takes files up to about 7 MB, so run
+  `python video-editor/tools/drive_copy.py edit/final.mp4` and upload the copy it prints. Only when it says the reel is
+  too long, give Hakeem the original to upload and say so in one line.
 - Make the reel's **cover art** (`video-editor/tools/cover.py`: black-and-white frame, big bold brand title ~90 px,
   standard since 2026-12-13, see fk-reel hard rule 17) and upload it to **Finished Reels** as `<Title> - cover.jpg`
   (small enough for the connector); send it to Hakeem with the video.

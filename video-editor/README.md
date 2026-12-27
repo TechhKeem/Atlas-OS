@@ -19,6 +19,7 @@ It combines two open-source projects. Their skills are installed as **project sk
 - `motion-doctrine`, `cut-the-curve`, `seam-craft`: transition and motion craft (velocity-matched seams, zoom-throughs, whip cuts, render-safe crossfades)
 - `captions-overlay`: caption styling doctrine
 - `tools/background.py` + `backgrounds/`: cuts Hakeem out of a to-camera clip and puts one of his 9 scenes behind him (offices, sunny parks, content studios, conference rooms), a different kind of place each reel. Needs onnxruntime, numpy, opencv-python-headless; the cutout model is RobustVideoMatting (GPL-3.0), downloaded when used, not copied here
+- `tools/drive_copy.py`: makes a copy of a finished reel under 7 MB (same 1080x1920 size) so Eddy can put it in Drive Finished Reels himself; works up to about 65 seconds
 - `reels-edit`: guides to 32 reel styles from [ryansimmpson/reels-edit](https://github.com/ryansimmpson/reels-edit) (MIT) @ `811b5a5`, with notes on fitting them to Hakeem's rules. Text only; `tools/reels_edit.sh` fetches a style's code when needed, and `tools/phoneview.py` is copied from it
 - `remotion-to-hyperframes`, `reverse-any-video`, `style-sampling`, `slideshow`, `figma`: extras from the HyperFrames set
 
