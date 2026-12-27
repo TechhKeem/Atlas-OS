@@ -1,0 +1,11 @@
+{
+  "office-glass": {"kind": "office", "what": "Bright office, window left, glass meeting room", "file": "office-glass.png", "crop": [0.1, 0.19, 0.9, 1.0]},
+  "office-executive": {"kind": "office", "what": "Executive office, walnut desk and bookshelves", "file": "office-executive.png", "crop": [0.1, 0.2, 0.9, 1.0]},
+  "office-open": {"kind": "office", "what": "Open office with desks, plants and tall windows", "file": "office-open.png", "crop": [0.1, 0.2, 0.9, 1.0], "gain": 0.88},
+  "park-path": {"kind": "park", "what": "Sunny park, walking path under the trees", "file": "park-path.png", "crop": [0.14, 0.27, 0.86, 0.99], "bgr": [0.97, 0.98, 1.0], "gain": 0.95, "him_bgr": [1.05, 1.07, 1.08]},
+  "park-pond": {"kind": "park", "what": "Sunny park with a pond", "file": "park-pond.png", "crop": [0.1, 0.2, 0.9, 1.0], "bgr": [0.97, 0.98, 1.0], "gain": 0.95, "him_bgr": [1.05, 1.07, 1.08]},
+  "studio-dark": {"kind": "content-studio", "what": "Content studio, charcoal panels, lamp and plants", "file": "studio-dark.png", "crop": [0.04, 0.1, 0.84, 0.9], "bgr": [1.0, 1.0, 1.0], "gain": 1.15},
+  "studio-bright": {"kind": "content-studio", "what": "Bright studio, two armchairs and a microphone", "file": "studio-bright.png", "crop": [0.1, 0.17, 0.9, 0.97]},
+  "conference-long": {"kind": "conference-room", "what": "Conference room, long table and windows", "file": "conference-long.png", "crop": [0.1, 0.06, 0.9, 0.86]},
+  "conference-wood": {"kind": "conference-room", "what": "Boardroom, wood wall and gray chairs", "file": "conference-wood.png", "crop": [0.0, 0.14, 0.74, 0.88], "bgr": [1.0, 1.0, 1.0], "gain": 1.05}
+}

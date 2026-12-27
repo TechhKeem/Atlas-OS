@@ -38,6 +38,9 @@ asks for headlines/logos/screenshots over it, also follow the "talking head + ov
      CTA.
   - Elsewhere: alternate punch-in 1.0 / 1.08 at each cut so jump cuts read as edits (never during a slow push).
 
+**Background**: swap in one of his scenes after the cut and before the text (`fk-reel` hard rule 19,
+`video-editor/tools/background.py`). Camera moves then scale the finished shot, him and scene together.
+
 **Text** (map his face on a gridded frame first; nothing over eyes, nose, mouth)
 - Hook title: `#20252D` box, Outfit 600 ~50 px, sage keyword, in the band above his head, for the first line or two.
 - **Captions: bold, spanning the width of the screen.** Outfit 800 caps, 2–4 words per caption, each caption
