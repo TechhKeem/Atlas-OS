@@ -120,6 +120,19 @@ to run on every finished reel. The rules in this file win over it.
     `#8FD6AE`, box ~2/3 of the width, top at y ~245 (inside the 3:4 grid crop). Long titles wrap to 3-4 short lines, never
     shrink; if the box reaches his head, `--shift` the shot down. Face always clear. Same title as the reel. Deliver it with
     the video: Finished Reels as `<Title> - cover.jpg`, send it to Hakeem, keep a copy in `video-editor/projects/covers/`.
+19. **A new background behind him, every video (Hakeem, 2026-12-27, standard: "from now on create my videos with
+    backgrounds").** To-camera footage of him gets one of his four kinds of place behind him: **various offices, a park on
+    a sunny day, a content studio, a business conference room**. Run it on the cut footage before graphics and title:
+    `python video-editor/tools/background.py cut.mp4 cut_bg.mp4 --scene auto --reel "<Title>" --sheet check.jpg`
+    (`--list` shows the scenes in `video-editor/backgrounds/`; `auto` changes the kind of place from reel to reel).
+    - One scene per reel, for every take in it, so lines from different recordings look like one room.
+    - Look at the sheet: hair, hands, the gap between arm and shirt, the bottom corners. If the cutout is rough, try a
+      tighter crop; if it is still rough, keep the footage as filmed and say so in the hand-off.
+    - Graphics float in the scene above him (he slides down under them, then back to full frame for the hook and the
+      payoff). The approved example is `video-editor/projects/sick-leave-board/edit/office/` ("This looks great").
+    - **Leave as filmed:** b-roll, Authority and event footage, anyone else in the shot, and any shot that proves
+      something. The scenes are made up: never a real or recognizable place, and never say or caption that he is there.
+    - If he asks for the original background on a video, that wins for that video.
 16. **Series reels every 3rd post (Hakeem, 2026-12-12, standard).** Reels in a series (acronyms, any recurring
     numbered series) go at every 3rd slot of the posting rotation (#1, 4, 7, ...) so they line up in one column of his
     3-wide profile grid; non-series reels fill the two slots between. Rules + layout: `video-editor/reel-rotation.md`.

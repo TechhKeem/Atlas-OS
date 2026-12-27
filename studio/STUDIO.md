@@ -174,6 +174,11 @@ video, or its video in one reel and only its audio in another, so the two look l
    - Use only the approved proof lines from `fk-reel`. Hypothetical numbers carry the disclaimer.
 
 6. **Build it.** Make the project in `video-editor/projects/studio/<jobId>/`, following the pipeline in `fk-reel` §7.
+   - **Background (Hakeem, 2026-12-27, standard):** every to-camera shot of him gets one of his scenes behind him (offices,
+     sunny park, content studio, conference room): `video-editor/tools/background.py`, `fk-reel` hard rule 19. That
+     includes flagships, news reels and the face-first 2 seconds of a b-roll reel. Cut first, since only what stays on
+     screen needs it (about 0.8 s of work per frame). Never hold a reel for it: if the cutout is rough or the tool can't
+     run, use the footage as filmed and say so in `--notes`.
    - Look at your snapshot frames; it ships only if it passes the skill's checklist.
    - Plan one picture per sentence before building, and run the phone check on the finished file (`reels-edit` skill).
    - Length is 20–40 s for most; some very short ones (7–12 s: hook, one point, call to action) are welcome
