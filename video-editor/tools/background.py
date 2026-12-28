@@ -8,7 +8,7 @@ Usage:
 Run it on the CUT footage before graphics, captions and title. --scene auto takes the scene used longest ago and never the
 kind used last (backgrounds/log.md); --reel writes this reel into that log. Audio is copied untouched.
 --sheet saves stills from the result: look at hair, hands, the gap between arm and shirt, and the bottom corners.
-The podcast scenes also put a microphone in front of him ("front" in scenes.json). They are used only when named, never by
+The podcast scene also puts a microphone in front of him ("front" in scenes.json). It is used only when named, never by
 auto ("auto": false), because the microphone sits where chest-height titles and captions go.
 For footage of him alone, talking to camera. Leave real events, other people and proof shots exactly as filmed.
 

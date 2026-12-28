@@ -8,6 +8,5 @@
   "studio-bright": {"kind": "content-studio", "what": "Bright studio, two armchairs and a microphone", "file": "studio-bright.png", "crop": [0.1, 0.17, 0.9, 0.97]},
   "conference-long": {"kind": "conference-room", "what": "Conference room, long table and windows", "file": "conference-long.png", "crop": [0.1, 0.06, 0.9, 0.86]},
   "conference-wood": {"kind": "conference-room", "what": "Boardroom, wood wall and gray chairs", "file": "conference-wood.png", "crop": [0.0, 0.14, 0.74, 0.88], "bgr": [1.0, 1.0, 1.0], "gain": 1.05},
-  "podcast-brick": {"kind": "podcast", "what": "Podcast guest: brick and walnut, two globe lights, microphone in front of him", "file": "podcast-brick.png", "crop": [0.09, 0.03, 0.79, 0.73], "bgr": [1.0, 1.0, 1.0], "gain": 1.0, "him_bgr": [0.92, 0.97, 1.0], "front": "podcast-mic.png", "auto": false},
-  "podcast-lounge": {"kind": "podcast", "what": "Podcast guest: dark studio, lamp and leather chair, microphone in front of him", "file": "podcast-lounge.png", "crop": [0.0, 0.0, 0.9, 0.9], "bgr": [1.0, 1.0, 1.0], "gain": 1.1, "him_bgr": [0.92, 0.97, 1.0], "front": "podcast-mic.png", "auto": false}
+  "podcast-brick": {"kind": "podcast", "what": "Podcast guest: brick and walnut, two globe lights, microphone in front of him", "file": "podcast-brick.png", "crop": [0.09, 0.03, 0.79, 0.73], "bgr": [1.0, 1.0, 1.0], "gain": 1.0, "him_bgr": [0.92, 0.97, 1.0], "front": "podcast-mic.png", "auto": false}
 }
