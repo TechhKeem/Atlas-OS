@@ -11,6 +11,7 @@ python video-editor/tools/recent_broll.py        # keys used in the last 25 reel
 
 | Date | Reel | Project | Clips |
 |---|---|---|---|
+| 2026-12-28 | 2 Neighbors, Same Savings | two-neighbors | - |
 | 2026-12-27 | Don't Burn Your Sick Leave | sick-leave-board | - |
 | 2026-12-13 | I Think I Can Help Everyone | short-text-reels | IMG_2913 |
 | 2026-12-13 | They Forgot to Tell Us About Retirement | short-text-reels | IMG_2964 |

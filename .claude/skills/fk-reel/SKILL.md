@@ -125,7 +125,10 @@ to run on every finished reel. The rules in this file win over it.
     a sunny day, a content studio, a business conference room**. Run it on the cut footage before graphics and title:
     `python video-editor/tools/background.py cut.mp4 cut_bg.mp4 --scene auto --reel "<Title>" --sheet check.jpg`
     (`--list` shows the scenes in `video-editor/backgrounds/`; `auto` changes the kind of place from reel to reel).
-    - One scene per reel, for every take in it, so lines from different recordings look like one room.
+    - One scene for all takes in the same clothes, so lines from different recordings look like one room. **When his clothes
+      change, the scene changes with them (Hakeem, 2026-12-28):** cut to a different kind of place on that same frame (park in
+      the black tee, office in the sweater), and go back to the first scene when the first outfit returns. Example:
+      `video-editor/projects/two-neighbors/edit/base.py`.
     - Look at the sheet: hair, hands, the gap between arm and shirt, the bottom corners. If the cutout is rough, try a
       tighter crop; if it is still rough, keep the footage as filmed and say so in the hand-off.
     - Graphics float in the scene above him (he slides down under them, then back to full frame for the hook and the
