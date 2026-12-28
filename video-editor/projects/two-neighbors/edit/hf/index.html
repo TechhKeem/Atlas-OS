@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:'Outfit';font-weight:400;src:url('assets/fonts/outfit-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Outfit';font-weight:600;src:url('assets/fonts/outfit-latin-600-normal.woff2') format('woff2')}
+@font-face{font-family:'Outfit';font-weight:800;src:url('assets/fonts/outfit-latin-800-normal.woff2') format('woff2')}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#20252D}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:'Outfit',sans-serif;color:#20252D;background:#20252D}
+#aroll{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:0}
+.card{position:absolute;left:135px;top:270px;width:810px;height:480px;background:#fff;border-radius:34px;box-shadow:0 18px 50px rgba(20,24,16,.34);z-index:2;overflow:hidden}
+.abs{position:absolute}.lab{font-weight:600;line-height:1.08}.c{text-align:center}.sage{color:#5CA581}
+.big{font-weight:800;line-height:1;letter-spacing:-2px}.fl{display:flex;align-items:center;justify-content:center}
+.fine{position:absolute;left:36px;width:738px;font-weight:400;font-size:28px;line-height:1.14;color:#4a515c;text-align:center}
+svg{position:absolute;overflow:visible}
+.cap{position:absolute;left:190px;width:700px;top:1540px;text-align:center;z-index:8;opacity:0;transform:translateY(-50%)}
+.cap span{display:inline-block;background:#20252D;color:#fff;font-weight:600;font-size:60px;line-height:1.1;padding:14px 30px 18px;border-radius:22px;white-space:nowrap}
+.cap b{color:#5CA581;font-weight:600}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="41.2" data-width="1080" data-height="1920">
+<svg width="0" height="0"><defs>
+ <g id="check"><rect width="250" height="124" rx="14" fill="#fff" stroke="#5CA581" stroke-width="6"/><rect x="20" y="22" width="92" height="13" rx="6" fill="#20252D"/><rect x="20" y="56" width="132" height="9" rx="4" fill="#C1C4C8"/><rect x="20" y="78" width="104" height="9" rx="4" fill="#C1C4C8"/><path d="M20 105 q12 -12 22 0 t22 0 t22 0" stroke="#20252D" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="200" cy="66" r="29" fill="#5CA581"/><text x="200" y="77" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="32" fill="#fff">$</text></g>
+</defs></svg>
+<video id="aroll" class="clip" src="assets/aroll.mp4" data-start="0" data-duration="41.2" data-track-index="0" muted playsinline></video>
+
+<!-- 1: two houses, same savings, same market -->
+<div class="card" id="s1">
+ <div class="abs" style="left:0;top:382px;width:810px;height:98px;background:#EEF5F1"></div>
+ <svg id="h1" style="left:70px;top:132px;transform-origin:50% 100%" width="250" height="252"><rect x="176" y="26" width="30" height="70" fill="#20252D"/><path d="M8 122 L125 22 L242 122 Z" fill="#20252D" stroke="#20252D" stroke-width="14" stroke-linejoin="round"/>
+ <rect x="30" y="120" width="190" height="132" fill="#C1C4C8"/><rect class="win" x="48" y="146" width="46" height="46" rx="6" fill="#FFE9A8"/><rect class="win" x="156" y="146" width="46" height="46" rx="6" fill="#FFE9A8"/><path d="M71 146 V192 M48 169 H94 M179 146 V192 M156 169 H202" stroke="#20252D" stroke-width="5"/><rect x="104" y="172" width="42" height="80" rx="6" fill="#20252D"/><circle cx="136" cy="214" r="4" fill="#fff"/></svg><svg id="h2" style="left:490px;top:132px;transform-origin:50% 100%" width="250" height="252"><rect x="176" y="26" width="30" height="70" fill="#20252D"/><path d="M8 122 L125 22 L242 122 Z" fill="#20252D" stroke="#20252D" stroke-width="14" stroke-linejoin="round"/>
+ <rect x="30" y="120" width="190" height="132" fill="#5CA581"/><rect class="win" x="48" y="146" width="46" height="46" rx="6" fill="#FFE9A8"/><rect class="win" x="156" y="146" width="46" height="46" rx="6" fill="#FFE9A8"/><path d="M71 146 V192 M48 169 H94 M179 146 V192 M156 169 H202" stroke="#20252D" stroke-width="5"/><rect x="104" y="172" width="42" height="80" rx="6" fill="#20252D"/><circle cx="136" cy="214" r="4" fill="#fff"/></svg>
+ <div class="abs fl big" id="t1" style="left:62px;top:28px;width:266px;height:92px;border-radius:46px;background:#20252D;color:#fff;font-size:58px;letter-spacing:-1px"><span id="n1">$500K</span></div>
+ <div class="abs fl big" id="t2" style="left:482px;top:28px;width:266px;height:92px;border-radius:46px;background:#5CA581;color:#fff;font-size:58px;letter-spacing:-1px"><span id="t2s">$500K</span></div>
+ <div class="abs" id="mk" style="left:325px;top:150px;width:160px"><svg style="left:20px;top:0" width="120" height="80"><path id="mkl" d="M4 66 L30 44 L50 56 L76 24 L92 34 L116 6" stroke="#5CA581" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="abs lab c" style="left:0;top:92px;width:160px;font-size:36px">Same<br>market</div></div>
+ <div class="fine" style="top:441px">Hypothetical example for illustration only</div>
+ <div class="abs lab c" id="l1a" style="left:20px;top:392px;width:350px;font-size:42px">Neighbor 1</div><div class="abs lab c" id="l1b" style="left:20px;top:392px;width:350px;font-size:42px">Ran out at 78</div>
+ <div class="abs lab c" id="l2a" style="left:440px;top:392px;width:350px;font-size:42px">Neighbor 2</div><div class="abs lab c sage" id="l2b" style="left:440px;top:392px;width:350px;font-size:42px;color:#3f8463">Still has money</div>
+</div>
+
+<!-- 2: same returns, opposite order -->
+<div class="card" id="s2">
+ <div class="abs lab" style="left:40px;top:28px;font-size:46px">When the market dropped</div>
+ <svg style="left:0;top:0" width="810" height="480"><rect id="early" x="60" y="96" width="162" height="246" fill="#C1C4C8" opacity=".45"/>
+  <path d="M60 342 H760" stroke="#C1C4C8" stroke-width="5" stroke-linecap="round"/>
+  <path id="p2" d="M60.0 115.1 L113.8 116.0 L167.7 117.1 L221.5 118.2 L275.4 119.4 L329.2 120.7 L383.1 122.1 L436.9 123.7 L490.8 125.3 L544.6 127.1 L598.5 129.0 L652.3 156.5 L706.2 191.0 L760.0 228.7" stroke="#5CA581" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="p1" d="M60.0 115.1 L113.8 164.2 L167.7 197.9 L221.5 221.9 L275.4 231.4 L329.2 241.7 L383.1 252.8 L436.9 264.7 L490.8 277.7 L544.6 291.6 L598.5 306.7 L652.3 323.0 L706.2 340.6 L760.0 342.0" stroke="#20252D" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle id="dot" cx="760.0" cy="342" r="15" fill="#20252D" stroke="#fff" stroke-width="5"/></svg>
+ <div class="abs lab" id="k1" style="left:226px;top:266px;font-size:38px">Early drop</div>
+ <div class="abs lab" id="k2" style="left:425px;top:132px;font-size:38px;color:#3f8463">Late drop</div>
+ <div class="abs lab" style="left:42px;top:352px;font-size:34px">Age 65</div><div class="abs lab" style="right:42px;top:352px;font-size:34px">78</div>
+ <div class="abs lab c" id="k3" style="left:180px;top:350px;width:450px;font-size:36px">$39K out every year</div>
+ <div class="fine" style="top:402px">Hypothetical example for illustration only. Not investment advice. Same yearly returns, opposite order.</div>
+</div>
+
+<!-- 3: retired, then back to work -->
+<div class="abs" id="s3" style="left:135px;top:270px;width:810px;height:480px;z-index:2">
+ <svg style="left:0;top:0" width="810" height="200"><path d="M190 172 L405 26 L620 172" stroke="#20252D" stroke-width="9" fill="none" stroke-linejoin="round"/><circle cx="405" cy="24" r="17" fill="#20252D" stroke="#fff" stroke-width="5"/></svg>
+ <div class="abs fl big" id="sg1" style="left:85px;top:160px;width:640px;height:190px;border-radius:30px;background:#5CA581;color:#fff;border:8px solid #fff;font-size:112px;box-shadow:0 18px 50px rgba(20,24,16,.34)">RETIRED</div>
+ <div class="abs fl big" id="sg2" style="left:85px;top:160px;width:640px;height:190px;border-radius:30px;background:#20252D;color:#fff;border:8px solid #fff;font-size:73px;letter-spacing:0;box-shadow:0 18px 50px rgba(20,24,16,.34)">BACK TO WORK</div>
+ <div class="abs fl lab" id="sv" style="left:225px;top:376px;width:360px;height:92px;border-radius:46px;background:#fff;font-size:46px;box-shadow:0 12px 34px rgba(20,24,16,.3)"><svg style="position:static;margin-right:18px" width="54" height="54"><circle cx="27" cy="27" r="27" fill="#5CA581"/><path d="M15 28 L24 37 L40 19" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>They saved</div>
+</div>
+
+<!-- 4: private pension account -->
+<div class="card" id="s4">
+ <div class="abs fl lab" style="left:0;top:0;width:810px;height:104px;background:#20252D;color:#fff;font-size:54px"><span class="sage" style="margin-right:14px">Private pension</span>account</div>
+ <div id="mo" class="abs" style="left:34px;top:126px;display:grid;grid-template-columns:repeat(4,177px);gap:11px"><div style="position:relative;height:80px;border-radius:18px;background:#EDEFF2"><div class="abs lab" style="left:18px;top:20px;font-size:38px">Jan</div><svg class="mt" style="position:absolute;right:14px;top:50%;margin-top:-22px" width="44" height="44" viewBox="0 0 54 54"><circle cx="27" cy="27" r="27" fill="#5CA581"/><path d="M15 28 L24 37 L40 19" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div style="position:relative;height:80px;border-radius:18px;background:#EDEFF2"><div class="abs lab" style="left:18px;top:20px;font-size:38px">Feb</div><svg class="mt" style="position:absolute;right:14px;top:50%;margin-top:-22px" width="44" height="44" viewBox="0 0 54 54"><circle cx="27" cy="27" r="27" fill="#5CA581"/><path d="M15 28 L24 37 L40 19" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div style="position:relative;height:80px;border-radius:18px;background:#EDEFF2"><div class="abs lab" style="left:18px;top:20px;font-size:38px">Mar</div><svg class="mt" style="position:absolute;right:14px;top:50%;margin-top:-22px" width="44" height="44" viewBox="0 0 54 54"><circle cx="27" cy="27" r="27" fill="#5CA581"/><path d="M15 28 L24 37 L40 19" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div style="position:relative;height:80px;border-radius:18px;background:#EDEFF2"><div class="abs lab" style="left:18px;top:20px;font-size:38px">Apr</div><svg class="mt" style="position:absolute;right:14px;top:50%;margin-top:-22px" width="44" height="44" viewBox="0 0 54 54"><circle cx="27" cy="27" r="27" fill="#5CA581"/><path d="M15 28 L24 37 L40 19" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div style="position:relative;height:80px;border-radius:18px;background:#EDEFF2"><div class="abs lab" style="left:18px;top:20px;font-size:38px">May</div><svg class="mt" style="position:absolute;right:14px;top:50%;margin-top:-22px" width="44" height="44" viewBox="0 0 54 54"><circle cx="27" cy="27" r="27" fill="#5CA581"/><path d="M15 28 L24 37 L40 19" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div style="position:relative;height:80px;border-radius:18px;background:#EDEFF2"><div class="abs lab" style="left:18px;top:20px;font-size:38px">Jun</div><svg class="mt" style="position:absolute;right:14px;top:50%;margin-top:-22px" width="44" height="44" viewBox="0 0 54 54"><circle cx="27" cy="27" r="27" fill="#5CA581"/><path d="M15 28 L24 37 L40 19" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div style="position:relative;height:80px;border-radius:18px;background:#EDEFF2"><div class="abs lab" style="left:18px;top:20px;font-size:38px">Jul</div><svg class="mt" style="position:absolute;right:14px;top:50%;margin-top:-22px" width="44" height="44" viewBox="0 0 54 54"><circle cx="27" cy="27" r="27" fill="#5CA581"/><path d="M15 28 L24 37 L40 19" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div style="position:relative;height:80px;border-radius:18px;background:#EDEFF2"><div class="abs lab" style="left:18px;top:20px;font-size:38px">Aug</div><svg class="mt" style="position:absolute;right:14px;top:50%;margin-top:-22px" width="44" height="44" viewBox="0 0 54 54"><circle cx="27" cy="27" r="27" fill="#5CA581"/><path d="M15 28 L24 37 L40 19" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div style="position:relative;height:80px;border-radius:18px;background:#EDEFF2"><div class="abs lab" style="left:18px;top:20px;font-size:38px">Sep</div><svg class="mt" style="position:absolute;right:14px;top:50%;margin-top:-22px" width="44" height="44" viewBox="0 0 54 54"><circle cx="27" cy="27" r="27" fill="#5CA581"/><path d="M15 28 L24 37 L40 19" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div style="position:relative;height:80px;border-radius:18px;background:#EDEFF2"><div class="abs lab" style="left:18px;top:20px;font-size:38px">Oct</div><svg class="mt" style="position:absolute;right:14px;top:50%;margin-top:-22px" width="44" height="44" viewBox="0 0 54 54"><circle cx="27" cy="27" r="27" fill="#5CA581"/><path d="M15 28 L24 37 L40 19" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div style="position:relative;height:80px;border-radius:18px;background:#EDEFF2"><div class="abs lab" style="left:18px;top:20px;font-size:38px">Nov</div><svg class="mt" style="position:absolute;right:14px;top:50%;margin-top:-22px" width="44" height="44" viewBox="0 0 54 54"><circle cx="27" cy="27" r="27" fill="#5CA581"/><path d="M15 28 L24 37 L40 19" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div style="position:relative;height:80px;border-radius:18px;background:#EDEFF2"><div class="abs lab" style="left:18px;top:20px;font-size:38px">Dec</div><svg class="mt" style="position:absolute;right:14px;top:50%;margin-top:-22px" width="44" height="44" viewBox="0 0 54 54"><circle cx="27" cy="27" r="27" fill="#5CA581"/><path d="M15 28 L24 37 L40 19" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+ <div id="fl" class="abs fl" style="left:0;top:104px;width:810px;height:290px;background:#fff"><svg style="position:static" width="290" height="150"><g transform="scale(1.16)"><use href="#check"/></g></svg><div class="big" style="margin-left:40px;font-size:112px;line-height:.92">For<br><span class="sage">life</span></div></div>
+ <div class="fine" style="top:402px">Guarantees are subject to the claims-paying ability of the issuing insurer.</div>
+</div>
+
+<!-- 5: bills covered, whatever the market does -->
+<div class="card" id="s5">
+ <div class="abs lab" style="left:34px;top:26px;font-size:46px">The bills</div><div class="abs lab" style="left:480px;top:26px;font-size:46px">The market</div>
+ <div class="abs" style="left:34px;top:96px;width:420px;height:66px;border-radius:18px;background:#EEF5F1"><div class="abs lab" style="left:24px;top:11px;font-size:40px">Housing</div><svg class="bt" style="position:absolute;right:14px;top:50%;margin-top:-22px" width="44" height="44" viewBox="0 0 54 54"><circle cx="27" cy="27" r="27" fill="#5CA581"/><path d="M15 28 L24 37 L40 19" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="abs" style="left:34px;top:170px;width:420px;height:66px;border-radius:18px;background:#EEF5F1"><div class="abs lab" style="left:24px;top:11px;font-size:40px">Groceries</div><svg class="bt" style="position:absolute;right:14px;top:50%;margin-top:-22px" width="44" height="44" viewBox="0 0 54 54"><circle cx="27" cy="27" r="27" fill="#5CA581"/><path d="M15 28 L24 37 L40 19" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="abs" style="left:34px;top:244px;width:420px;height:66px;border-radius:18px;background:#EEF5F1"><div class="abs lab" style="left:24px;top:11px;font-size:40px">Power</div><svg class="bt" style="position:absolute;right:14px;top:50%;margin-top:-22px" width="44" height="44" viewBox="0 0 54 54"><circle cx="27" cy="27" r="27" fill="#5CA581"/><path d="M15 28 L24 37 L40 19" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="abs" style="left:34px;top:318px;width:420px;height:66px;border-radius:18px;background:#EEF5F1"><div class="abs lab" style="left:24px;top:11px;font-size:40px">Health care</div><svg class="bt" style="position:absolute;right:14px;top:50%;margin-top:-22px" width="44" height="44" viewBox="0 0 54 54"><circle cx="27" cy="27" r="27" fill="#5CA581"/><path d="M15 28 L24 37 L40 19" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+ <svg style="left:480px;top:96px" width="290" height="290"><rect width="290" height="290" rx="26" fill="#EDEFF2"/><path id="m5" d="M26 70 L66 48 L98 104 L132 82 L170 168 L204 146 L256 240" stroke="#20252D" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path id="m5a" d="M212 240 L258 242 L256 196" stroke="#20252D" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ <div class="fine" style="top:402px">Guarantees are subject to the claims-paying ability of the issuing insurer.</div>
+</div>
+
+<!-- 6: no need to sell low, let it grow -->
+<div class="card" id="s6">
+ <div class="abs lab" id="g0" style="left:40px;top:28px;font-size:46px">Your investments</div>
+ <div class="abs lab" id="g1" style="left:40px;top:28px;font-size:46px">Let it <span style="color:#3f8463">grow</span></div>
+ <svg style="left:0;top:0" width="810" height="480"><path d="M46 380 H764" stroke="#C1C4C8" stroke-width="5" stroke-linecap="round"/>
+  <path id="q1" d="M50 210 L120 176 L180 200 L240 160 L300 250 L352 226 L420 330" stroke="#20252D" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="q2" d="M420 330 L486 262 L532 284 L600 196 L648 214 L742 112" stroke="#5CA581" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="q3" d="M692 110 L744 110 L744 162" stroke="#5CA581" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ <div class="abs fl lab" id="sell" style="left:500px;top:120px;width:246px;height:104px;border-radius:26px;background:#20252D;color:#fff;font-size:52px">Sell now<svg style="left:0;top:0" width="246" height="104"><path id="sx" d="M18 88 L228 16" stroke="#5CA581" stroke-width="15" stroke-linecap="round" fill="none"/></svg></div>
+ <div class="fine" style="top:404px">Investments can lose value. Guarantees depend on the issuing insurer&#39;s claims-paying ability.</div>
+</div>
+
+<!-- 7: comment PLAN -->
+<div class="card c" id="s7" style="height:316px"><div class="abs lab" style="left:0;width:810px;top:28px;font-size:68px">COMMENT</div><div class="abs big sage" id="pl" style="left:0;width:810px;top:92px;font-size:212px;letter-spacing:-4px">PLAN</div></div>
+<div class="card" id="s8" style="top:606px;height:146px;border-radius:50px"><div class="abs lab c" id="u1" style="left:0;width:810px;top:24px;font-size:48px">Free Retirement Quiz</div><div class="abs lab c" id="u1b" style="left:0;width:810px;top:82px;font-size:38px;color:#3f8463">hello.financekeem.com</div>
+ <div class="abs lab c" id="u2" style="left:0;width:810px;top:44px;font-size:54px">About <span style="color:#3f8463">2 minutes</span></div></div>
+<div class="cap" id="cap0"><span>Okay, so listen</span></div>
+<div class="cap" id="cap1"><span>to <b>this.</b></span></div>
+<div class="cap" id="cap2"><span>I got <b>two</b> neighbors,</span></div>
+<div class="cap" id="cap3"><span>the same <b>savings,</b></span></div>
+<div class="cap" id="cap4"><span>the same <b>market.</b></span></div>
+<div class="cap" id="cap5"><span><b>One</b> ran out</span></div>
+<div class="cap" id="cap6"><span>of money at <b>78.</b></span></div>
+<div class="cap" id="cap7"><span>The <b>other</b> one</span></div>
+<div class="cap" id="cap8"><span><b>didn't.</b></span></div>
+<div class="cap" id="cap9"><span>The difference</span></div>
+<div class="cap" id="cap10"><span><b>wasn't</b> how much</span></div>
+<div class="cap" id="cap11"><span>they <b>saved.</b></span></div>
+<div class="cap" id="cap12"><span>It was <b>when</b></span></div>
+<div class="cap" id="cap13"><span>the market <b>dropped</b></span></div>
+<div class="cap" id="cap14"><span>and <b>how</b> they took</span></div>
+<div class="cap" id="cap15"><span>their <b>income.</b></span></div>
+<div class="cap" id="cap16"><span>A lot of people</span></div>
+<div class="cap" id="cap17"><span><b>retire</b> when</span></div>
+<div class="cap" id="cap18"><span>the market <b>drops</b></span></div>
+<div class="cap" id="cap19"><span>and then they</span></div>
+<div class="cap" id="cap20"><span>go back to <b>work.</b></span></div>
+<div class="cap" id="cap21"><span><b>Not</b> because</span></div>
+<div class="cap" id="cap22"><span>they didn't <b>save,</b></span></div>
+<div class="cap" id="cap23"><span>but because</span></div>
+<div class="cap" id="cap24"><span>their <b>income</b></span></div>
+<div class="cap" id="cap25"><span><b>depended</b> on</span></div>
+<div class="cap" id="cap26"><span>the <b>market.</b></span></div>
+<div class="cap" id="cap27"><span>Retirement <b>income</b></span></div>
+<div class="cap" id="cap28"><span>should come from</span></div>
+<div class="cap" id="cap29"><span>somewhere that</span></div>
+<div class="cap" id="cap30"><span>the <b>market</b></span></div>
+<div class="cap" id="cap31"><span><b>can't</b> <b>touch.</b></span></div>
+<div class="cap" id="cap32"><span>A <b>private</b> <b>pension</b></span></div>
+<div class="cap" id="cap33"><span>account.</span></div>
+<div class="cap" id="cap34"><span>That's just</span></div>
+<div class="cap" id="cap35"><span>an account that</span></div>
+<div class="cap" id="cap36"><span>pays you a <b>check</b></span></div>
+<div class="cap" id="cap37"><span><b>every</b> single <b>month</b></span></div>
+<div class="cap" id="cap38"><span>for <b>life.</b></span></div>
+<div class="cap" id="cap39"><span>It covers the <b>bills</b></span></div>
+<div class="cap" id="cap40"><span><b>no</b> <b>matter</b> what</span></div>
+<div class="cap" id="cap41"><span>the <b>market</b> does.</span></div>
+<div class="cap" id="cap42"><span>Because your <b>bills</b></span></div>
+<div class="cap" id="cap43"><span>are <b>covered,</b></span></div>
+<div class="cap" id="cap44"><span>you <b>never</b> have</span></div>
+<div class="cap" id="cap45"><span>to <b>sell</b> when</span></div>
+<div class="cap" id="cap46"><span>the market is <b>down.</b></span></div>
+<div class="cap" id="cap47"><span>You can let it <b>grow.</b></span></div>
+<div class="cap" id="cap48"><span>Comment <b>PLAN</b></span></div>
+<div class="cap" id="cap49"><span>and I'll send you</span></div>
+<div class="cap" id="cap50"><span>my <b>free</b></span></div>
+<div class="cap" id="cap51"><span>retirement <b>quiz.</b></span></div>
+<div class="cap" id="cap52"><span>It only takes about</span></div>
+<div class="cap" id="cap53"><span><b>two</b> <b>minutes,</b></span></div>
+<div class="cap" id="cap54"><span>but you'll know</span></div>
+<div class="cap" id="cap55"><span><b>exactly</b> where</span></div>
+<div class="cap" id="cap56"><span>you <b>stand</b></span></div>
+<div class="cap" id="cap57"><span>and <b>how</b> to take</span></div>
+<div class="cap" id="cap58"><span>your <b>income.</b></span></div>
+
+</div>
+<script>
+const tl=gsap.timeline({paused:true}), q=s=>document.querySelector(s);
+const pop=(s,t,o={})=>tl.from(s,{opacity:0,y:46,scale:.94,duration:.34,ease:'power3.out',...o},t);
+const out=(s,t)=>tl.to(s,{y:-820,duration:.24,ease:'power2.in'},t-.24);
+const draw=(s,t,d=.3,e='power2.out')=>{const L=q(s).getTotalLength();tl.set(s,{opacity:0},0);tl.fromTo(s,{strokeDasharray:L+2,strokeDashoffset:L+2},{strokeDashoffset:0,duration:d,ease:e},t);tl.set(s,{opacity:1},t);};
+const swap=(a,b,t)=>{tl.set(b,{opacity:0},0);tl.to(a,{opacity:0,duration:.1},t);tl.fromTo(b,{opacity:0,y:14},{opacity:1,y:0,duration:.2,ease:'power2.out',immediateRender:false},t+.08);};
+const hit=(s,t,k=1.07)=>tl.to(s,{scale:k,duration:.13,yoyo:true,repeat:1,ease:'power1.inOut'},t);
+// 1
+pop('#s1',2.34); pop('#t1',2.56,{y:-30}); pop('#t2',2.7,{y:-30}); pop('#mk',3.2,{y:20}); draw('#mkl',3.4,.4);
+const m={v:500}; tl.to(m,{v:0,duration:.85,ease:'power1.in',onUpdate:()=>{q('#n1').textContent='$'+Math.round(m.v)+(m.v>=.5?'K':'');}},4.5);
+tl.to('#h1 .win',{fill:'#3a404a',duration:.12},5.35); tl.to('#h1',{opacity:.55,duration:.25},5.35); tl.to('#t1',{backgroundColor:'#7b828c',duration:.2},5.35); swap('#l1a','#l1b',5.3);
+hit('#h2',6.62,1.05); tl.set('#t2s',{textContent:'$250K'},6.72); hit('#t2',6.72,1.08); swap('#l2a','#l2b',6.9);
+out('#s1',8.95);
+// 2
+pop('#s2',8.96,{duration:.26}); draw('#p1',9.3,1.9,'none'); draw('#p2',9.3,1.9,'none'); tl.from('#early',{opacity:0,duration:.2},9.5);
+tl.from('#k1',{opacity:0,duration:.2},9.95); tl.from('#k2',{opacity:0,duration:.2},10.15); tl.from('#k3',{opacity:0,y:14,duration:.24},10.7);
+tl.from('#dot',{scale:0,transformOrigin:'50% 50%',duration:.24,ease:'back.out(2)'},11.2); tl.to('#early',{opacity:.9,duration:.16,yoyo:true,repeat:3},12.7);
+out('#s2',13.66);
+// 3
+tl.set(['#s3'],{opacity:0},0); tl.set('#s3',{opacity:1},13.66); tl.fromTo('#s3',{y:-520,rotation:-5},{y:0,rotation:0,duration:.4,ease:'back.out(1.3)',transformOrigin:'50% 5%',immediateRender:false},13.66);
+tl.set('#sg2',{scaleY:0},0); tl.to('#sg1',{scaleY:0,duration:.13,ease:'power2.in'},14.42); tl.to('#sg2',{scaleY:1,duration:.24,ease:'back.out(1.8)'},14.55);
+pop('#sv',15.66,{y:26}); out('#s3',16.36);
+// 4
+pop('#s4',21.56,{duration:.26}); tl.from('.mt',{scale:0,transformOrigin:'50% 50%',duration:.2,stagger:.085,ease:'back.out(2)'},24.5);
+tl.from('#fl',{opacity:0,duration:.14},25.74); tl.from('#fl svg',{x:-40,duration:.3,ease:'power3.out'},25.74); out('#s4',26.4);
+// 5
+pop('#s5',26.42,{duration:.26}); tl.from('.bt',{scale:0,transformOrigin:'50% 50%',duration:.2,stagger:.13,ease:'back.out(2)'},26.8); draw('#m5',27.55,.95,'power1.inOut'); draw('#m5a',28.45,.12); out('#s5',28.94);
+// 6
+pop('#s6',28.96,{duration:.26}); draw('#q1',29.2,2.2,'none'); pop('#sell',30.0,{y:20}); draw('#sx',30.45,.2); tl.to('#sell',{opacity:0,y:-20,duration:.2},31.95);
+swap('#g0','#g1',32.0); draw('#q2',32.02,.45,'power1.in'); draw('#q3',32.45,.1);
+tl.set('#s6',{opacity:0},32.933);
+// 7
+tl.from('#s7',{opacity:0,y:30,duration:.22,ease:'power3.out'},32.94); tl.from('#pl',{scale:.7,opacity:0,duration:.26,ease:'back.out(1.9)'},33.42); pop('#s8',34.3,{y:26});
+tl.to('#u1b',{opacity:0,duration:.1},36.3); swap('#u1','#u2',36.3); tl.to('#u2',{opacity:0,duration:.1},38.1); tl.to(['#u1','#u1b'],{opacity:1,duration:.2},38.2); hit('#pl',39.45,1.05);
+([["#cap0", 0.13, 0.69], ["#cap1", 0.69, 1.09], ["#cap2", 1.09, 2.21], ["#cap3", 2.21, 3.25], ["#cap4", 3.25, 4.13], ["#cap5", 4.13, 4.77], ["#cap6", 4.77, 6.45], ["#cap7", 6.45, 6.93], ["#cap8", 6.93, 7.33], ["#cap9", 7.33, 7.73], ["#cap10", 7.73, 8.29], ["#cap11", 8.29, 9.01], ["#cap12", 9.01, 9.41], ["#cap13", 9.41, 10.29], ["#cap14", 10.29, 10.93], ["#cap15", 10.93, 11.65], ["#cap16", 11.65, 12.21], ["#cap17", 12.21, 12.85], ["#cap18", 12.85, 13.89], ["#cap19", 13.89, 14.29], ["#cap20", 14.29, 15.17], ["#cap21", 15.17, 15.57], ["#cap22", 15.57, 16.37], ["#cap23", 16.37, 16.69], ["#cap24", 16.69, 17.41], ["#cap25", 17.41, 18.05], ["#cap26", 18.05, 18.61], ["#cap27", 18.61, 19.41], ["#cap28", 19.41, 19.97], ["#cap29", 19.97, 20.45], ["#cap30", 20.45, 20.93], ["#cap31", 20.93, 21.57], ["#cap32", 21.57, 22.45], ["#cap33", 22.45, 22.85], ["#cap34", 22.85, 23.25], ["#cap35", 23.25, 23.97], ["#cap36", 23.97, 24.93], ["#cap37", 24.93, 25.73], ["#cap38", 25.73, 26.37], ["#cap39", 26.37, 27.49], ["#cap40", 27.49, 28.05], ["#cap41", 28.05, 28.93], ["#cap42", 28.93, 29.57], ["#cap43", 29.57, 30.05], ["#cap44", 30.05, 30.61], ["#cap45", 30.61, 31.17], ["#cap46", 31.17, 32.05], ["#cap47", 32.05, 32.93], ["#cap48", 32.93, 33.73], ["#cap49", 33.73, 34.37], ["#cap50", 34.37, 34.93], ["#cap51", 34.93, 35.89], ["#cap52", 35.89, 36.61], ["#cap53", 36.61, 37.09], ["#cap54", 37.09, 37.65], ["#cap55", 37.65, 38.29], ["#cap56", 38.29, 39.09], ["#cap57", 39.09, 39.97], ["#cap58", 39.97, 41.17]]).forEach(([s,a,b])=>{tl.set(s,{opacity:1},a);tl.set(s,{opacity:0},b)});
+tl.set({}, {}, 41.2);
+window.__timelines=window.__timelines||{}; window.__timelines['main']=tl;
+</script></body></html>

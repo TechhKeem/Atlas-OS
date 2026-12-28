@@ -26,3 +26,4 @@ a copy to Finished Reels with `tools/drive_copy.py`).
 | 12 | I Think I Can Help Everyone | Short reel + text (template H), 10 s | `projects/short-text-reels/out/help-everyone.mp4` | Ready | |
 | 13 | Acronym - Purpose (Pray Understand Rise Plan Own Serve Elevate) | Series: acronym, 8 s | `projects/acronym-reels/out/purpose.mp4` | Ready | |
 | 19 | Don't Burn Your Sick Leave | Talking head in an office scene + board graphics, 43 s | `projects/sick-leave-board/edit/office/final.mp4` | Ready | |
+| 20 | 2 Neighbors, Same Savings | Talking head story in a park scene + graphics, 41 s | `projects/two-neighbors/edit/final.mp4` | Ready | |
