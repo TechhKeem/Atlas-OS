@@ -133,6 +133,10 @@ to run on every finished reel. The rules in this file win over it.
     - **Leave as filmed:** b-roll, Authority and event footage, anyone else in the shot, and any shot that proves
       something. The scenes are made up: never a real or recognizable place, and never say or caption that he is there.
     - If he asks for the original background on a video, that wins for that video.
+    - **Podcast guest (Hakeem, 2026-12-28):** when he asks for the podcast look, use `--scene podcast-brick`
+      (the room he picked): a brick podcast room behind him and a microphone on an arm in front of him. `auto` never
+      picks it. Keep the title, captions and cards off the microphone (chest height, y 1050-1450): title above his head,
+      captions in the lower third. Never name a show or a host, and never say or caption that he was a guest on a podcast.
 16. **Series reels every 3rd post (Hakeem, 2026-12-12, standard).** Reels in a series (acronyms, any recurring
     numbered series) go at every 3rd slot of the posting rotation (#1, 4, 7, ...) so they line up in one column of his
     3-wide profile grid; non-series reels fill the two slots between. Rules + layout: `video-editor/reel-rotation.md`.

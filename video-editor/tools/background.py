@@ -8,6 +8,8 @@ Usage:
 Run it on the CUT footage before graphics, captions and title. --scene auto takes the scene used longest ago and never the
 kind used last (backgrounds/log.md); --reel writes this reel into that log. Audio is copied untouched.
 --sheet saves stills from the result: look at hair, hands, the gap between arm and shirt, and the bottom corners.
+The podcast scene also puts a microphone in front of him ("front" in scenes.json). It is used only when named, never by
+auto ("auto": false), because the microphone sits where chest-height titles and captions go.
 For footage of him alone, talking to camera. Leave real events, other people and proof shots exactly as filmed.
 
 Needs: pip install onnxruntime numpy opencv-python-headless (and ffmpeg). The cutout model (RobustVideoMatting, 103 MB) is
@@ -43,7 +45,8 @@ def used():
 def pick():
     u = used(); last = SCENES[u[0]]["kind"] if u else None
     kinds = {}
-    for n, s in SCENES.items(): kinds.setdefault(s["kind"], []).append(n)
+    for n, s in SCENES.items():
+        if s.get("auto", True): kinds.setdefault(s["kind"], []).append(n)
     age = lambda n: u.index(n) if n in u else 10**6
     kind = max((k for k in kinds if k != last), key=lambda k: min(age(n) for n in kinds[k]))
     return max(kinds[kind], key=age)
@@ -57,6 +60,16 @@ def plate(name):
     im = cv2.GaussianBlur(cv2.resize(im, (W//2, H//2), interpolation=cv2.INTER_CUBIC), (0, 0), 5)
     im = cv2.resize(im, (W, H), interpolation=cv2.INTER_CUBIC).astype(np.float32)
     return np.clip(im * np.float32(s.get("bgr", [.93, .96, .985])) * s.get("gain", .95), 0, 255)
+
+
+def front(name):
+    """What stands between him and the camera (the podcast microphone): its picture, its cover, and the soft shadow it casts."""
+    f = SCENES[name].get("front")
+    if not f: return None
+    im = cv2.imread(os.path.join(BG, f), cv2.IMREAD_UNCHANGED).astype(np.float32); al = im[:, :, 3] / 255
+    sh = cv2.resize(cv2.GaussianBlur(cv2.resize(al, (W//4, H//4), interpolation=cv2.INTER_AREA), (0, 0), 9), (W, H))
+    sh = cv2.warpAffine(sh, np.float32([[1, 0, 22], [0, 1, 46]]), (W, H))  # his light comes from above, so it falls below
+    return im[:, :, :3], al[..., None], 1 - .45 * sh[..., None]
 
 
 def main():
@@ -74,7 +87,7 @@ def main():
     import onnxruntime as ort
     opt = ort.SessionOptions(); opt.log_severity_level = 3
     net = ort.InferenceSession(model(), opt, providers=["CPUExecutionProvider"])
-    bg = plate(name); him = np.float32(SCENES[name].get("him_bgr", [1, 1, 1]))
+    bg, mic = plate(name), front(name); him = np.float32(SCENES[name].get("him_bgr", [1, 1, 1]))
     grain = np.random.default_rng(1).normal(0, 1.6, (H + 80, W + 80, 1)).astype(np.float32)
     rd = subprocess.Popen(["ffmpeg", "-v", "error", "-i", a.src, "-vf",
         f"fps=30,scale={W}:{H}:force_original_aspect_ratio=increase:in_color_matrix=bt709,crop={W}:{H},format=rgb24", "-f", "rawvideo", "-"], stdout=subprocess.PIPE)
@@ -99,6 +112,7 @@ def main():
         # a little of the scene's light on his outline, so he sits in the room
         wrap = cv2.resize(cv2.GaussianBlur(cv2.resize(1 - al, (270, 480), interpolation=cv2.INTER_AREA), (0, 0), 4), (W, H))[..., None] * .16
         al = al[..., None]; r = (fg + (back - fg) * wrap) * al + back * (1 - al)
+        if mic: r = r * (1 - al * (1 - mic[2])) * (1 - mic[1]) + mic[0] * mic[1]
         wr.stdin.write(np.clip(r, 0, 255).astype(np.uint8).tobytes()); i += 1
         if i % 150 == 0: print(f"{i} frames, {(time.time() - t0) / i:.2f} s each", flush=True)
     wr.stdin.close()
