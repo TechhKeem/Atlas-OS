@@ -1,4 +1,5 @@
-"""Him, cut out, in the sunny park, with every camera move. Usage: python base.py <work> <scene> <out.mp4> [t,t,...]   (times = test sheet base.jpg)"""
+"""Him, cut out, with every camera move: the park in his black tee, an office in his sweater (Hakeem, 2026-12-28: when the clothes
+change, the place changes too). Usage: python base.py <work> <tee scene>,<sweater scene> <out.mp4> [t,t,...]   (times = test sheet base.jpg)"""
 import cv2, numpy as np, json, os, subprocess, sys, glob
 W, SCENE, OUT = sys.argv[1:4]; TEST = [round(float(x) * 30) for x in sys.argv[4].split(",")] if len(sys.argv) > 4 else None
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../tools")); import background as B
@@ -17,8 +18,9 @@ def at(t):
         p = 1 if d == 0 else min(1, (t - t0) / d); e = (1 - np.cos(np.pi * p)) / 2 if d > 1 else 4 * p**3 if p < .5 else 1 - (2 - 2 * p)**3 / 2
         v = v + (np.array(to) - v) * e
     return v
-o = B.plate(SCENE); grain = np.random.default_rng(1).normal(0, 1.6, (2000, 1160, 3)[:2] + (1,)); grain = np.clip(np.round(grain), -5, 5).astype(np.int16)
-o8 = np.clip(o, 0, 255).astype(np.uint8)[:, :, ::-1].copy()          # rgb
+PL = [np.clip(B.plate(x), 0, 255).astype(np.uint8)[:, :, ::-1].copy() for x in SCENE.split(',')]     # rgb
+SW = [(round(x['t'] * 30), round(x['end'] * 30)) for x in D['segs'] if x['src'] == 'formula']; sweater = lambda i: any(a <= i < b for a, b in SW)
+grain = np.random.default_rng(1).normal(0, 1.6, (2000, 1160, 3)[:2] + (1,)); grain = np.clip(np.round(grain), -5, 5).astype(np.int16)
 ramp = np.clip((np.arange(1920) - 1540) / 250, 0, 1)[:, None, None]; ramp = np.repeat(np.repeat(ramp, 1080, 1), 3, 2)
 CH = np.zeros((1920, 1080, 3), np.uint8) + np.uint8([32, 37, 45]); SH = [(ramp * g * 255).astype(np.uint8) for g in (.45, .93)]     # charcoal at the foot of the frame, under the captions
 def draw(f, a, i):
@@ -36,7 +38,7 @@ def draw(f, a, i):
                 hole = (np.maximum.accumulate(a[:, c]) > 128) & (a[:, c] < 250)     # gaps under his arm: cloth from the last column
                 ho = hole & (np.arange(1920) > int(np.argmax(a[:, c] > 128)) + 12); k2 = int(SLOPE * .5 * d); src = np.roll(f[:, e], k2)
                 f[ho, c] = src[ho]; a[ho, c] = 255
-    z = max(1, 1 + .35 * (s - 1)); b = cv2.warpAffine(o8, np.float32([[z, 0, 540 * (1 - z)], [0, z, 700 * (1 - z)]]), (1080, 1920), borderMode=cv2.BORDER_REPLICATE)  # the park moves less than he does
+    z = max(1, 1 + .35 * (s - 1)); b = cv2.warpAffine(PL[-1 if sweater(i) else 0], np.float32([[z, 0, 540 * (1 - z)], [0, z, 700 * (1 - z)]]), (1080, 1920), borderMode=cv2.BORDER_REPLICATE)  # the park moves less than he does
     dy, dx = (i * 37) % 80, (i * 53) % 80; b = np.clip(b + grain[dy:dy + 1920, dx:dx + 1080], 0, 255).astype(np.uint8)
     wr = cv2.resize(cv2.GaussianBlur(cv2.resize(255 - a, (270, 480), interpolation=cv2.INTER_AREA), (0, 0), 4), (1080, 1920))
     k = np.repeat((a.astype(np.uint16) * (255 - (wr.astype(np.uint16) * 41 >> 8)) // 255).astype(np.uint8)[..., None], 3, 2)
