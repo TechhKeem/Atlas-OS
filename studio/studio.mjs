@@ -6,9 +6,10 @@
 //   node studio/studio.mjs jobs                        take the waiting jobs -> studio/work/jobs.json
 //   node studio/studio.mjs upload <file>...            upload files to Content360 media, print {id,url}
 //   node studio/studio.mjs done <jobId> --files a.mp4[,b.png] [--title T] [--transcript words.json|txt]
-//                                       [--template T] [--notes N] [--duration S] [--skip-cover-check "<why>"]
+//                                       [--template T] [--notes N] [--duration S] --on-camera yes|no [--skip-cover-check "<why>"]
 //                                       upload the files and hand the finished job back to Connie; a reel whose
-//                                       first frame is not the black-and-white title cover is refused
+//                                       first frame is not the black-and-white title cover is refused.
+//                                       --on-camera (required for a video): is Hakeem talking to camera in it? Connie posts only yes
 //   node studio/studio.mjs fail <jobId> "<why>"        tell Connie a job could not be made
 //   node studio/studio.mjs cover-check <file.mp4>...   is frame 0 the black-and-white title cover? (no upload)
 //   node studio/studio.mjs slide-check <slide.png>...  Carrol's check: every slide a 1080x1350 PNG, 3 to 10 of them (no upload)
@@ -176,6 +177,8 @@ try {
     if (!id || !f.files) throw new Error('Usage: done <jobId> --files a.mp4[,b.png] [--title ...]');
     const files = f.files.split(',').map((s) => s.trim()).filter(Boolean);
     let notes = f.notes || '';
+    const video = files.some((x) => ['.mp4', '.mov'].includes(extname(x).toLowerCase()));
+    if (video && !['yes', 'no'].includes(f['on-camera'])) throw new Error('Not handed back: add --on-camera yes (Hakeem talks to camera in this reel) or --on-camera no. Connie posts only the yes ones on her own.');
     for (const file of files.filter((x) => ['.mp4', '.mov'].includes(extname(x).toLowerCase()))) {
       const why = coverProblem(file);
       if (!why) continue;
@@ -194,6 +197,7 @@ try {
     await leaveDone({
       id, title: f.title || '', transcript: (await transcriptText(f.transcript)).slice(0, 6000), template: f.template || null,
       notes: notes.slice(0, 1000), durationSec: f.duration ? Number(f.duration) : null,
+      ...(video ? { onCamera: f['on-camera'] === 'yes' } : {}),
       ...(slides ? { check: 'passed', design: f.design || null } : {}),
     }, media.map((m) => m.id));
     console.log(`Done: ${id} (${media.length} file${media.length === 1 ? '' : 's'}) handed to Connie.`);

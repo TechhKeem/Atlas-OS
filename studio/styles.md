@@ -5,7 +5,7 @@ Views fell, so Hakeem asked for a new editing style: new graphics, colours and w
 https://claude.ai/artifact/CNHTf3TwKoFcetcDHqNTQS
 
 **His pick (2026-12-17): A (Editorial) and B (Studio White).** About half of each day's reels use one of these two,
-alternating A and B (with 3 reels a day: one A, one B, one in another style; swap which is which day to day). The rest
+alternating A and B (one library reel a day since 2026-12-28: A one day, B the next, another style the day after). The rest
 keep varying. C (Silver Doc) is not in use. Never cover his face with text.
 
 Fit the look to the footage: **A** needs a wide shot with room top left for the title (seated or standing, him lower
