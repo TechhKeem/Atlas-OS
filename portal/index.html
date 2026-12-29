@@ -701,7 +701,7 @@ function applyRunway(d){
  const ideas=d.ideas.map(x=>({id:'i'+x.id,kind:'Idea',title:x.note||x.topic||'Idea',style:[x.kind==='carousel'?'Carousel':'Reel',x.style].filter(Boolean).join(' · '),day:'In the rotation',status:'idea'}));
  pieces=[...week,...failed,...ready,...making,...ideas];
  scripts=d.scripts.map((f,i)=>({id:'s'+i,day:f.day+' · 3 PM',title:(f.series?f.series+': ':'')+f.title,name:f.file,
-  text:`${f.hook}\n\n${f.points.map((x,n)=>`${n+1}. ${x}`).join('\n')}${f.onScreen?`\n\nOn screen: ${f.onScreen}`:''}${f.cta?'':'\n\nNo call to action.'}`}));
+  text:`HOOKS\n${(f.hooks||[f.hook]).map((x,n)=>`Hook${n+1}: ${x}`).join('\n')}\n\nBody\n${f.points.map((x,n)=>`${n+1}. ${x}`).join('\n')}${f.cta===false?'\n\nNo call to action.':(f.ctas||[]).length?`\n\nCTA\n${f.ctas.map((x,n)=>`CTA${n+1}: ${x}`).join('\n')}`:''}${f.onScreen?`\n\nOn screen: ${f.onScreen}`:''}`}));
  prefs=d.prefs.map(n=>n.rule);
  const wait=week.filter(p=>p.status==='review').length;
  $('#src').textContent=`Live from Runway · ${week.length} pieces this month · ${making.length} being made${wait?` · ${wait} waiting on you`:''}`;

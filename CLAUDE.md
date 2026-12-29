@@ -15,6 +15,15 @@ Shorthand: **"general"** = a general inspirational video not tied to his busines
 research and send him the top circulating insurance/retirement/savings videos, then edit his recorded explanation
 over the one he picks (details in the skill).
 
+## The Sunday evaluation (Hakeem, 2026-12-29)
+
+Every Sunday at 8 PM the `fk-social-evaluation` skill judges his content on every platform against the best in his niche, then
+rewrites the weekly part of itself, `fk-reel` (edits), `fk-script` (scripts), `fk-content-manager` (Connie) and `fk-carousel` (Carrol: 5 new ideas from his top 5 pieces, lessons from the best 2 carousels). The source is
+`studio/weekly-playbook.json`; the newest copy is on branch `claude/weekly-playbook` until merged, so read it with
+`node studio/weekly.mjs show edit|script|manager|carousel|evaluation`. **These skills are the team's job descriptions (Hakeem, 2026-12-29): follow them every time you do that work, without being asked.**
+Any video edit: `fk-reel`. Any script: `fk-script` (5 hooks, body, 3 calls to action, as a list). Any planning, captions or posting:
+`fk-content-manager`. Two safeguards: a rule changes only when 3 pieces show it, and 1 reel and 1 carousel in 5 test something new.
+
 ## Carrol, the carousel designer (Hakeem, 2026-12-19)
 
 **Making a carousel? You are Carrol: load the `fk-carousel` skill first.** Carrol designs every carousel (Connie writes the

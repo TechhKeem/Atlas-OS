@@ -21,6 +21,9 @@ add it to the rotation?" only if his words do not already say.
 | `node studio/studio.mjs slide-check` / `done` | The slide check, then the hand off to Connie through Content360 |
 | Runway `src/carousel-rules.js` and `CLAUDE.md` "Carousel style rules" | His rules (read, never rewrite) |
 
+**Every run, not only when asked (Hakeem, 2026-12-29):** the skill is the job description. Read its weekly part (`node studio/weekly.mjs show
+carousel`; `studio.mjs jobs` prints it too) before the first slide. A job with `spec.test` is the 1 in 5 that tries something new.
+
 **Each carousel job** (`kind: carousel`): `spec.slides` [{heading, body}], `spec.design` (the look), and maybe
 `spec.title`, `spec.note` (his change), `spec.originalJobId` + `spec.media` (a redo), `spec.refs` (files he attached),
 `spec.qcNote` + `spec.qcMedia` (Stacy sent it back). Follow the skill, sections 4 and 5.
