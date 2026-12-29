@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { problems, render, report, swap, unearned, isRule, SKILLS } from './weekly.mjs';
+import { problems, render, report, swap, unearned, isRule, sync, SKILLS } from './weekly.mjs';
 
 const root = new URL('..', import.meta.url);
 const read = (f) => readFile(new URL(f, root), 'utf8');
@@ -82,4 +82,12 @@ test('carousels: 5 ideas from 5 different pieces, the best 2 studied on all 8 po
   assert.match(unearned(later, copy()).join() || 'kept', /kept/);
   const gone = copy(); gone.carousel.do.shift();
   assert.match(unearned(later, gone).join(), /carousel do: Six slides/);
+});
+
+test('Eddy\'s morning run hands Runway a playbook it does not have, once', async () => {
+  const calls = []; let has = null;
+  const call = async (name, args) => { calls.push(name); if (name === 'save_playbook') { has = args.week; assert.equal(args.ideas.length, 5); return { week: args.week }; } return { playbook: has && { week: has } }; };
+  assert.match(await sync({ call, book }), /now has/);
+  assert.match(await sync({ call, book }), /already has/);
+  assert.deepEqual(calls, ['content_results', 'save_playbook', 'content_results']);
 });

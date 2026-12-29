@@ -199,6 +199,23 @@ async function desk(name, args = {}) {
   return body.result;
 }
 
+const payload = (p) => ({ week: p.week, script: render(p, 'script'), edit: render(p, 'edit'), manager: render(p, 'manager'), winning: p.edit.styles.filter(isRule).map((x) => x.name),
+  carousel: render(p, 'carousel'), looks: p.carousel.looks.filter(isRule).map((x) => x.design), ideas: p.carousel.ideas });
+
+/**
+ * Hands Runway the newest playbook when it doesn't have it yet. Eddy's daily run calls this (studio.mjs jobs),
+ * so a Sunday run without a desk key still reaches Connie, Scribe and Scout by Monday morning.
+ */
+export async function sync({ call = desk, book } = {}) {
+  const p = book || await newest();
+  const bad = problems(p);
+  if (bad.length) throw new Error(`the playbook has problems: ${bad[0]}`);
+  const has = (await call('content_results')).playbook?.week;
+  if (has && has >= p.week) return `Runway already has the playbook for ${has}.`;
+  const r = await call('save_playbook', payload(p));
+  return `Runway now has the playbook for ${r.week}.`;
+}
+
 async function main([cmd, arg]) {
   const readable = async () => {
     const p = JSON.parse(await readFile(arg ? resolve(arg) : join(ROOT, FILE), 'utf8'));
@@ -226,8 +243,7 @@ async function main([cmd, arg]) {
   }
   if (cmd === 'send') {
     const p = await readable();
-    const r = await desk('save_playbook', { week: p.week, script: render(p, 'script'), edit: render(p, 'edit'), manager: render(p, 'manager'), winning: p.edit.styles.filter(isRule).map((x) => x.name),
-      carousel: render(p, 'carousel'), looks: p.carousel.looks.filter(isRule).map((x) => x.design), ideas: p.carousel.ideas });
+    const r = await desk('save_playbook', payload(p));
     return console.log(`Runway has the playbook for ${r.week}: Scribe, Scout and Connie use it from their next run. ${r.ideas ?? 0} carousel ideas are in the rotation.`);
   }
   throw new Error('Use: results, show [part], check, apply or send.');

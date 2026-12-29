@@ -26,7 +26,7 @@ node studio/weekly.mjs results      # every post Runway has numbers for, by plat
 node studio/weekly.mjs show all     # last week's playbook
 ```
 
-Then add what `results` does not have:
+No desk key here? Say so, and work from the connectors and his screenshots below. Then add what `results` does not have:
 
 - **Instagram:** if the Meta Ads connector is here, `ads_get_ig_accounts` then `ads_get_ig_media` for ad account
   `1166851907345201`: captions, times, likes and comments, never views. A reel often appears twice, once with 0 likes
@@ -99,7 +99,8 @@ do tomorrow) and the evidence. Put the change that should move the numbers most 
    week's titles; a line becomes a rule when 3 different carousels show it. Same for `carousel.looks`. A proven look comes up more often.
 4. **1 carousel in 5 is a test** (`carousel.test`).
 
-`send` puts the 5 ideas in Runway's rotation, behind Hakeem's own ideas; last week's unused ones are replaced.
+`send` puts the 5 ideas in Runway's rotation, behind Hakeem's own ideas; last week's unused ones are replaced. With no desk key, skip it: Eddy's
+run at 4:17 the next morning sends the pushed playbook itself.
 
 ## 6. Rewrite the skills
 

@@ -30,7 +30,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import { basename, extname, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { newest, render } from './weekly.mjs';
+import { newest, render, sync } from './weekly.mjs';
 
 const WORKSPACE = process.env.CONTENT360_WORKSPACE || '156129c0-156b-4650-a016-8c1048b88b16';
 const C360 = `https://app.content360.io/os/api/${WORKSPACE}`;
@@ -172,6 +172,8 @@ try {
     await mkdir(join(HERE, 'work'), { recursive: true });
     await writeFile(join(HERE, 'work', 'jobs.json'), JSON.stringify(jobs, null, 2));
     console.log(jobs.length ? jobs.map((j) => `${j.id}  ${j.kind}  ${JSON.stringify(j.spec).slice(0, 160)}${j.spec?.test ? '  TEST: try something new' : ''}`).join('\n') : 'No jobs waiting.');
+    // Sunday's playbook reaches Runway by this run at the latest.
+    try { console.log(`\n${await sync()}`); } catch (e) { console.log(`\nThe weekly playbook was not sent to Runway (${e.message}). Carry on; tell Hakeem in the summary.`); }
     // Eddy's job description comes with the jobs, every run (Hakeem, 2026-12-29).
     try { console.log(`\nYOUR JOB, EVERY RUN: load fk-reel and the style skill, then follow this week's edit list.\n\n${render(await newest(), 'edit')}`);
       if (jobs.some((j) => j.kind === 'carousel')) console.log(`\nCARROL'S JOB: load fk-carousel, then follow this week's carousel list.\n\n${render(await newest(), 'carousel')}`); }
