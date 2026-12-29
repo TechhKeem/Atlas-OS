@@ -63,3 +63,23 @@ test('safeguard: a rule changes or goes only with 3 videos behind it; early sign
   const early = copy(); early.script.stop = [];
   assert.deepEqual(unearned(book, early), []);
 });
+
+test('carousels: 5 ideas from 5 different pieces, the best 2 studied on all 8 points, same safeguards', () => {
+  assert.equal(book.carousel.ideas.length, 5);
+  const four = copy(); four.carousel.ideas.pop();
+  assert.match(problems(four).join(), /exactly 5/);
+  const same = copy(); same.carousel.ideas[1].from = same.carousel.ideas[0].from;
+  assert.match(problems(same).join(), /different piece/);
+  const thin = copy(); delete thin.carousel.studied[0].sentiment;
+  assert.match(problems(thin).join(), /sentiment/);
+  const text = render(book, 'carousel');
+  assert.match(text, /Call to action: One ask/);
+  assert.match(text, /None proven yet[\s\S]*Promising looks/);
+  assert.match(text, /Early signs \(fewer than 3 carousels: only for the test carousels, 1 in 5\)/);
+  // Two weeks later a third carousel agrees: the line is a rule, and then it can't just vanish.
+  const later = copy(); later.carousel.do[0].videos.push('A third carousel');
+  assert.match(render(later, 'carousel'), /Do \(rules: 3 or more carousels show it\)\*\*\n- Six slides/);
+  assert.match(unearned(later, copy()).join() || 'kept', /kept/);
+  const gone = copy(); gone.carousel.do.shift();
+  assert.match(unearned(later, gone).join(), /carousel do: Six slides/);
+});

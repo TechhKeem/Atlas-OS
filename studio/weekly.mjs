@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // The weekly playbook: what Sunday's Social Media Evaluation learned, handed to
-// the edit, script and content manager skills (Hakeem, 2026-12-29).
+// the edit, script, content manager and carousel skills (Hakeem, 2026-12-29).
 //
 //   node studio/weekly.mjs results             his posts' numbers from Runway (DESK_READ_KEY or DESK_WRITE_KEY)
-//   node studio/weekly.mjs show [part]         the newest playbook: evaluation, edit, script, manager or all
+//   node studio/weekly.mjs show [part]         the newest playbook: evaluation, edit, script, manager, carousel or all
 //   node studio/weekly.mjs check [file]        is the playbook complete and allowed?
-//   node studio/weekly.mjs apply [file]        rewrite the weekly part of the four skills and file the evaluation
-//   node studio/weekly.mjs send [file]         give it to Scribe, Scout and Connie in Runway (DESK_WRITE_KEY)
+//   node studio/weekly.mjs apply [file]        rewrite the weekly part of the five skills and file the evaluation
+//   node studio/weekly.mjs send [file]         give it to Scribe, Scout and Connie in Runway, with the 5 carousel ideas (DESK_WRITE_KEY)
 //
 // One file, studio/weekly-playbook.json, is the source. The Sunday run pushes it
 // to branch claude/weekly-playbook; `show` reads that branch and main's copy and
@@ -26,6 +26,7 @@ export const SKILLS = {
   edit: '.claude/skills/fk-reel/SKILL.md',
   script: '.claude/skills/fk-script/SKILL.md',
   manager: '.claude/skills/fk-content-manager/SKILL.md',
+  carousel: '.claude/skills/fk-carousel/SKILL.md',
 };
 const START = '<!-- WEEKLY:START -->';
 const END = '<!-- WEEKLY:END -->';
@@ -39,7 +40,13 @@ const BANNED = [
 
 // Hakeem's safeguard (2026-12-29): one lucky video never makes a rule. A line is a rule only when at least this
 // many different videos show it; anything less is an early sign, tried only in the test reels (1 in 5).
+// Carousels work the same way: `videos` then lists carousel titles. Only two are studied a week, so the titles
+// carry over from week to week until 3 agree.
 export const PATTERN = 3;
+// The looks Runway can hand Carrol (Runway src/carrol.js DESIGNS).
+export const LOOKS = ['glass-photo', 'bold-split', 'editorial', 'clean-type', 'quote-card', 'title-pill'];
+// What he asked to have studied on the best two carousels.
+export const STUDY = ['design', 'cta', 'information', 'length', 'background', 'font', 'style', 'sentiment'];
 export const isRule = (x) => new Set((x.videos || []).map((v) => String(v).trim().toLowerCase())).size >= PATTERN;
 
 /** Last week's rules that this week changes or drops without a pattern behind the change. */
@@ -49,7 +56,8 @@ export function unearned(prev, next) {
   const lines = (p) => [
     ...p.scorecard.map((x) => ({ ...x, id: `scorecard: ${x.area}`, text: x.judge })),
     ...p.edit.styles.map((x) => ({ ...x, id: `style: ${x.name}`, text: x.recipe })),
-    ...['edit', 'script', 'manager'].flatMap((k) => ['do', 'stop'].flatMap((d) => p[k][d].map((x) => ({ ...x, id: `${k} ${d}: ${x.line}`, text: x.line })))),
+    ...(p.carousel?.looks || []).map((x) => ({ ...x, id: `look: ${x.design}`, text: x.design })),
+    ...['edit', 'script', 'manager', 'carousel'].filter((k) => p[k]).flatMap((k) => ['do', 'stop'].flatMap((d) => p[k][d].map((x) => ({ ...x, id: `${k} ${d}: ${x.line}`, text: x.line })))),
   ];
   const now = new Map(lines(next).map((x) => [x.id, x]));
   const dropped = new Map((next.retired || []).map((x) => [x.rule, x]));
@@ -57,7 +65,7 @@ export function unearned(prev, next) {
     const n = now.get(old.id);
     if (n && (n.text === old.text || isRule(n))) continue;
     if (!n && dropped.has(old.id) && isRule(dropped.get(old.id))) continue;
-    out.push(`"${old.id}" is a rule from last week. Keep it, or show ${PATTERN} videos behind the change${n ? '' : ' in "retired" ({ rule, why, videos })'}`);
+    out.push(`"${old.id}" is a rule from last week. Keep it, or show ${PATTERN} pieces behind the change${n ? '' : ' in "retired" ({ rule, why, videos })'}`);
   }
   return out;
 }
@@ -87,10 +95,17 @@ export function problems(p) {
   need(typeof p.test === 'string' && p.test.trim(), 'test: what this week\'s test reels should try');
   need(p.retired === undefined || (Array.isArray(p.retired) && p.retired.every((x) => x.rule && x.why && seen(x.videos))), 'retired: each needs rule, why and videos');
   need(rules(m.do) && rules(m.stop), 'manager.do and manager.stop: each needs line and videos');
-  const usable = JSON.stringify([e.styles, e.do, s.hooks, s.rehooks, s.bridges, s.ctas, s.do, m.do]);
+  const c = p.carousel || {};
+  need(Array.isArray(c.ideas) && c.ideas.length === 5 && c.ideas.every((x) => x.title && x.from && x.angle && ['retirement', 'moms'].includes(x.audience)), 'carousel.ideas: exactly 5, each with title, from (the top piece it comes from), angle and audience (retirement or moms)');
+  need(Array.isArray(c.ideas) && new Set(c.ideas.map((x) => x.from)).size === c.ideas.length, 'carousel.ideas: each comes from a different piece');
+  need(Array.isArray(c.studied) && c.studied.length <= 2 && c.studied.every((x) => x.title && x.platform && x.numbers && STUDY.every((k) => typeof x[k] === 'string' && x[k].trim())), `carousel.studied: the best 2 (fewer only when fewer could be read), each with title, platform, numbers, ${STUDY.join(', ')}`);
+  need(Array.isArray(c.looks) && c.looks.every((x) => LOOKS.includes(x.design) && x.why && seen(x.videos)), `carousel.looks: each needs design (${LOOKS.join(', ')}), why and videos (carousel titles)`);
+  need(rules(c.do) && rules(c.stop), 'carousel.do and carousel.stop: each needs line and videos (carousel titles)');
+  need(typeof c.test === 'string' && c.test.trim(), 'carousel.test: what this week\'s test carousel should try');
+  const usable = JSON.stringify([e.styles, e.do, s.hooks, s.rehooks, s.bridges, s.ctas, s.do, m.do, c.ideas, c.do, c.looks, c.test]);
   for (const [re, why] of BANNED) if (re.test(usable)) out.push(why);
   if (JSON.stringify(p).includes('<!--')) out.push('contains an HTML comment');
-  if (JSON.stringify(p).length > 40000) out.push('too long: keep what matters');
+  if (JSON.stringify(p).length > 60000) out.push('too long: keep what matters');
   return out;
 }
 
@@ -98,11 +113,11 @@ const bullets = (a) => (a || []).map((x) => `- ${x}`).join('\n');
 const section = (title, body) => (body ? `**${title}**\n${body}\n` : '');
 
 // Do and Stop, with the rules apart from the early signs.
-const doStop = (x, test) => {
+const doStop = (x, test, [many, tests] = ['videos', 'test reels']) => {
   const pick = (k, ok) => bullets(x[k].filter((l) => isRule(l) === ok).map((l) => l.line));
   const early = [pick('do', false).replace(/^- /gm, '- Try: '), pick('stop', false).replace(/^- /gm, '- Try without: ')].filter(Boolean).join('\n');
-  return [section(`Do (rules: ${PATTERN} or more videos show it)`, pick('do', true)), section('Stop (rules)', pick('stop', true)),
-    section('Early signs (fewer than 3 videos: only for the test reels, 1 in 5)', early), section('This week\'s test', test)].filter(Boolean).join('\n');
+  return [section(`Do (rules: ${PATTERN} or more ${many} show it)`, pick('do', true)), section('Stop (rules)', pick('stop', true)),
+    section(`Early signs (fewer than ${PATTERN} ${many}: only for the ${tests}, 1 in 5)`, early), section('This week\'s test', test)].filter(Boolean).join('\n');
 };
 
 /** One skill's weekly part, as Markdown. */
@@ -128,7 +143,16 @@ export function render(p, part) {
       doStop(s, p.test)].join('\n').trim();
   }
   if (part === 'manager') return [top, doStop(p.manager, p.test), w].join('\n').trim();
-  throw new Error(`No part called ${part}: use evaluation, edit, script or manager.`);
+  if (part === 'carousel') {
+    const c = p.carousel;
+    const look = (x) => `- **${x.design}.** ${x.why} (${x.videos.join('; ')})`;
+    return [top, section('5 carousel ideas from his best pieces', c.ideas.map((x, i) => `${i + 1}. **${x.title}** (from "${x.from}", ${x.audience === 'moms' ? 'mothers' : 'retirement'}). ${x.angle}`).join('\n')),
+      section('The best 2 carousels, and what made them work', c.studied.map((x) => `- **${x.title}** (${x.platform}): ${x.numbers}\n${STUDY.map((k) => `  - ${k === 'cta' ? 'Call to action' : k[0].toUpperCase() + k.slice(1)}: ${x[k]}`).join('\n')}`).join('\n') || 'None had numbers this week.'),
+      section(`Proven looks (${PATTERN} or more carousels)`, c.looks.filter(isRule).map(look).join('\n') || '- None proven yet: use the look in `spec.design`.'),
+      section('Promising looks (early signs: test carousels only)', c.looks.filter((x) => !isRule(x)).map(look).join('\n')),
+      doStop(c, c.test, ['carousels', 'test carousels'])].join('\n').trim();
+  }
+  throw new Error(`No part called ${part}: use evaluation, edit, script, manager or carousel.`);
 }
 
 /** The whole evaluation, for Hakeem and the archive. */
@@ -136,7 +160,7 @@ export function report(p) {
   return `# Social media evaluation, ${p.week}\n\n${p.summary}\n\n## Improvements, most important first\n\n`
     + p.improvements.map((x, i) => `${i + 1}. **${x.area}.** ${x.change}\n   Evidence: ${x.evidence}`).join('\n')
     + `\n\n## Best in the niche\n\n${p.niche.length ? p.niche.map((x) => `- [${x.title}](${x.url})${x.creator ? `, ${x.creator}` : ''}: ${x.numbers}. ${x.why}`).join('\n') : 'None could be read with real numbers this week.'}`
-    + `\n\n${['evaluation', 'edit', 'script', 'manager'].map((k) => render(p, k).replace(/^## This week.*$/m, `## Given to: ${{ evaluation: 'this evaluation', edit: 'Edit (Eddy)', script: 'Scripts (Scribe)', manager: 'Content manager (Connie)' }[k]}`)).join('\n\n')}\n`;
+    + `\n\n${['evaluation', 'edit', 'script', 'manager', 'carousel'].map((k) => render(p, k).replace(/^## This week.*$/m, `## Given to: ${{ evaluation: 'this evaluation', edit: 'Edit (Eddy)', script: 'Scripts (Scribe)', manager: 'Content manager (Connie)', carousel: 'Carousels (Carrol)' }[k]}`)).join('\n\n')}\n`;
 }
 
 /** A skill file with its weekly part replaced; everything outside the markers is untouched. */
@@ -202,8 +226,9 @@ async function main([cmd, arg]) {
   }
   if (cmd === 'send') {
     const p = await readable();
-    const r = await desk('save_playbook', { week: p.week, script: render(p, 'script'), edit: render(p, 'edit'), manager: render(p, 'manager'), winning: p.edit.styles.filter(isRule).map((x) => x.name) });
-    return console.log(`Runway has the playbook for ${r.week}: Scribe, Scout and Connie use it from their next run.`);
+    const r = await desk('save_playbook', { week: p.week, script: render(p, 'script'), edit: render(p, 'edit'), manager: render(p, 'manager'), winning: p.edit.styles.filter(isRule).map((x) => x.name),
+      carousel: render(p, 'carousel'), looks: p.carousel.looks.filter(isRule).map((x) => x.design), ideas: p.carousel.ideas });
+    return console.log(`Runway has the playbook for ${r.week}: Scribe, Scout and Connie use it from their next run. ${r.ideas ?? 0} carousel ideas are in the rotation.`);
   }
   throw new Error('Use: results, show [part], check, apply or send.');
 }

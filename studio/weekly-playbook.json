@@ -401,5 +401,128 @@
       }
     ]
   },
-  "test": "Try \"Reaction, then his take\" with him cutting in by about second 20 to 25. It is his best reel ever, but it is one reel, so it needs two more before it becomes a rule."
+  "test": "Try \"Reaction, then his take\" with him cutting in by about second 20 to 25. It is his best reel ever, but it is one reel, so it needs two more before it becomes a rule.",
+  "carousel": {
+    "ideas": [
+      {
+        "title": "Take Social Security at 62 or wait? 3 things to weigh first",
+        "from": "The Trick With Social Security",
+        "audience": "retirement",
+        "angle": "One family, two opinions. Cover asks the question, then one slide each for health, spouse and work or other income. No verdict: it depends, and the quiz helps them see where they stand."
+      },
+      {
+        "title": "I held out on Trump Accounts. Here is what changed my mind",
+        "from": "I Finally Gave in Trump Accounts",
+        "audience": "moms",
+        "angle": "His own reasons as a dad, one per slide, then what a parent should check before opening one. Rules only as the IRS publishes them."
+      },
+      {
+        "title": "My kids got a gift. Here is the money lesson",
+        "from": "Elon Just Gifted 2 SpaceX Shares To My Kids",
+        "audience": "moms",
+        "angle": "Start from the news in his own house, then the bigger point: a gift for the kids is nice, protecting the parent who raises them comes first."
+      },
+      {
+        "title": "What just changed in your 401(k) and TSP for 2027",
+        "from": "Your 401(k) Just Changed",
+        "audience": "retirement",
+        "angle": "One change per slide with the published number, then the one step to take this month. Use only limits checked against the IRS."
+      },
+      {
+        "title": "4 things to do now for your TSP, after you leave the government",
+        "from": "5 Things to Do With Your TSP Before You Retire",
+        "audience": "retirement",
+        "angle": "A follow up to his best carousel, for people already out. Same numbered steps, new content. Any slide on taking money out says 59½ or older, or the exact exception, and that taxes come out."
+      }
+    ],
+    "studied": [
+      {
+        "title": "5 Things to Do With Your TSP Before You Retire",
+        "platform": "Instagram, Dec 9",
+        "numbers": "29 likes, 4 comments, the most of his teaching carousels since Nov 1. Views, saves and shares not seen. Matched to the Drive slides by topic and date",
+        "design": "Full photo of him on every slide with one frosted glass card low on the slide; page count and brand mark on top",
+        "cta": "One ask. Last slide asks \"Want to know where you stand?\" with one button to the Retirement Quiz; the caption says Comment PLAN",
+        "information": "A numbered promise (5 things), a slide that names the problem, a turn (\"Guess what?\"), then the steps in two groups, each one line plus a short why",
+        "length": "6 slides, about 20 to 45 words each",
+        "background": "Real settings: him on a panel for the cover, outside, in conversation, a smiling portrait at the end",
+        "font": "Outfit, medium weight titles in normal case, light body text",
+        "style": "Calm teaching, a small green label above each title",
+        "sentiment": "Worry, then relief: rushed choices, then \"a few simple steps now can bring a lot of peace later\""
+      },
+      {
+        "title": "Million Dollar Baby",
+        "platform": "Instagram, Dec 25",
+        "numbers": "28 likes, 1 comment, second of his teaching carousels since Nov 1. Views, saves and shares not seen. Matched to the Drive slides by topic and date",
+        "design": "Editorial: full photo, huge stacked capitals with one green word, no box",
+        "cta": "One ask. \"Who are you protecting?\" with one button to his calendar",
+        "information": "Myth first (\"It's not what you think\"), what it is not, the idea in one line (\"We insure mom to protect the kids\"), then what it is",
+        "length": "6 slides, about 5 to 25 words each",
+        "background": "His own family life: crossing the street with kids, walking hand in hand, a family portrait",
+        "font": "Outfit, extra bold capitals, one short line under each title",
+        "style": "Bold and quick to read, one idea a slide",
+        "sentiment": "Curiosity, then love and protection"
+      }
+    ],
+    "looks": [
+      {
+        "design": "editorial",
+        "why": "The Million Dollar Baby carousel used it. His old TSP options carousel of Dec 19, probably in the same look, got 11 likes, so the look alone does not explain it.",
+        "videos": [
+          "Million Dollar Baby"
+        ]
+      }
+    ],
+    "do": [
+      {
+        "line": "Six slides: cover, the problem or myth, the turn, the teaching, then one question with one button.",
+        "videos": [
+          "5 Things to Do With Your TSP Before You Retire",
+          "Million Dollar Baby"
+        ]
+      },
+      {
+        "line": "A photo of him in a real setting on every slide, a new one each time.",
+        "videos": [
+          "5 Things to Do With Your TSP Before You Retire",
+          "Million Dollar Baby"
+        ]
+      },
+      {
+        "line": "End on a question about the reader, with one link button under it.",
+        "videos": [
+          "5 Things to Do With Your TSP Before You Retire",
+          "Million Dollar Baby"
+        ]
+      },
+      {
+        "line": "Move the feeling: name the worry or the myth by slide 2, bring relief by slide 3.",
+        "videos": [
+          "5 Things to Do With Your TSP Before You Retire",
+          "Million Dollar Baby"
+        ]
+      },
+      {
+        "line": "For mothers, use his own family photos.",
+        "videos": [
+          "Million Dollar Baby"
+        ]
+      },
+      {
+        "line": "For retirement, promise a number on the cover (5 things) and number the steps.",
+        "videos": [
+          "5 Things to Do With Your TSP Before You Retire"
+        ]
+      }
+    ],
+    "stop": [
+      {
+        "line": "Covers that announce a topic with no promise, problem or question.",
+        "videos": [
+          "Know What Your TSP Funds Are (Dec 17)",
+          "Old TSP: Your Options (Dec 19)"
+        ]
+      }
+    ],
+    "test": "Put one of his own family or everyday photos on the cover of a retirement carousel. That warmth has only been tried on the mothers' topic."
+  }
 }

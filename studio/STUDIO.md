@@ -8,7 +8,7 @@ live: do not wait for approval. **Connie** (Runway) gets every piece approved by
 The skills are your job description, not tools to reach for when named. **On every run, scheduled or right now, before any work:**
 
 - Eddy loads `fk-reel` and the style skill for the job, and follows this week's winning styles. `studio.mjs jobs` prints them for you.
-- Carrol loads `fk-carousel`.
+- Carrol loads `fk-carousel` and follows its weekly part, printed with the jobs too.
 - Every reel is handed in with the style it was made in (`--style`). `done` refuses one without it.
 - A job with `spec.test` is the 1 in 5 that tries something new; every other reel follows the proven rules.
 
