@@ -35,6 +35,57 @@ same shape (what we have / default edit / checklist / Hakeem's notes).
 picture-per-sentence method, which outside layouts suit which job, and the phone check (`video-editor/tools/phoneview.py`)
 to run on every finished reel. The rules in this file win over it.
 
+## Make more of what is winning (Hakeem, 2026-12-29, standard)
+
+Every Sunday at 8 PM the Social Media Evaluation (`fk-social-evaluation`) judges last week's content and hands the edit changes here.
+**Before planning any reel, run `node studio/weekly.mjs show edit`.** It prints the newest version, which can be newer than the copy
+below. Then:
+
+1. **Pick the style from this week's winning styles, best first**, and make more videos in it: same kind of opening, same pace,
+   same length, same scene changes. When you make several reels, use a different winning style for each; when the list runs out,
+   use his standing styles (`fk-edit-*`).
+2. **The style repeats, the video doesn't.** New topic, new words, fresh clips (hard rule 12 and the last 100 topics still hold).
+3. **1 reel in 5 is a test** (his safeguard: never just copy last week's winners). On a studio run it is the job with `spec.test`. Build it
+   from "This week's test" or an early sign. Every other reel ignores the early signs.
+4. **Name the style when you hand it in** (`done --style "<name>"`), so the evaluation can tell which styles won.
+5. Looks still rotate (`studio/styles.md`), choosing the look that suits the winning style.
+
+His rules in this file win over the weekly list. A job he asked for himself follows his brief.
+
+<!-- WEEKLY:START -->
+## This week (rewritten every Sunday; evaluation of 2026-12-27)
+
+**Winning styles, best first (3 or more videos)**
+- **News that touches your family.** The real headline or name on screen in the first second, him talking over it, then what it means for your kids or your paycheck. One number, one step. 40 to 55 seconds. (Trump Accounts, about 6,500 views; kids' shares reel, 44 likes and 13 comments; the Dec 22 kids' account reel, 42 likes)
+
+**Promising styles (early signs: test reels only)**
+- **Reaction, then his take.** Open cold on a clip of someone telling a money story with a disagreement, his face reacting on screen from the first second. Cut to him full screen by about second 20 to 25 with his strongest line. Simple math on a glass card. 45 to 75 seconds. (The Trick With Social Security, 11,855 views)
+- **This just changed.** Title names the thing that changed for the viewer. Him to camera, evidence cards cut in as he names them, then the calm next step. (Your 401(k) Just Changed, 1,061 views against 383 for general advice)
+
+**Do (rules: 3 or more videos show it)**
+- Keep his face on screen for most of the reel.
+
+**Stop (rules)**
+- Reels that are only graphics, b-roll or voiceover.
+
+**Early signs (fewer than 3 videos: only for the test reels, 1 in 5)**
+- Try: Change the picture and land a number or a turn by second 8.
+- Try: Cut the clip the moment its point is made; his first line must add something new.
+- Try: Punch in or change the scene at the handover from a clip to him.
+- Try: Everyday settings are fine: the best reel was filmed in his car.
+- Try without: Opening on a lesson title card with nobody talking.
+- Try without: Long clips that run past their point.
+
+**This week's test**
+Try "Reaction, then his take" with him cutting in by about second 20 to 25. It is his best reel ever, but it is one reel, so it needs two more before it becomes a rule.
+
+**What won**
+- "The Trick With Social Security" (Instagram): 11,855 views, 511 likes, 45 comments, 259 shares, 196 saves, 70 follows, 32 seconds average watch of 71. Reacts to a family story with a disagreement and simple math, then gives his own take, from his car.
+- "I Finally Gave in Trump Accounts" (Instagram): about 6,500 views. He changes his own mind about something in the news.
+- "Elon Just Gifted 2 SpaceX Shares To My Kids" (Instagram): 44 likes, 13 comments, 23 shares, 9 saves; a second copy shows 32K views but no likes, so its views are not counted. A famous name plus his own kids.
+- "Your 401(k) Just Changed" (Instagram): 1,061 views. Names what changed for the viewer. General advice on the same subject drew 383.
+<!-- WEEKLY:END -->
+
 ## Additional instructions (how Hakeem's extra direction is handled)
 
 1. **For this edit, his words win.** Apply anything he adds on top of the style defaults, even when it contradicts them.

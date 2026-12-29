@@ -1,0 +1,213 @@
+#!/usr/bin/env node
+// The weekly playbook: what Sunday's Social Media Evaluation learned, handed to
+// the edit, script and content manager skills (Hakeem, 2026-12-29).
+//
+//   node studio/weekly.mjs results             his posts' numbers from Runway (DESK_READ_KEY or DESK_WRITE_KEY)
+//   node studio/weekly.mjs show [part]         the newest playbook: evaluation, edit, script, manager or all
+//   node studio/weekly.mjs check [file]        is the playbook complete and allowed?
+//   node studio/weekly.mjs apply [file]        rewrite the weekly part of the four skills and file the evaluation
+//   node studio/weekly.mjs send [file]         give it to Scribe, Scout and Connie in Runway (DESK_WRITE_KEY)
+//
+// One file, studio/weekly-playbook.json, is the source. The Sunday run pushes it
+// to branch claude/weekly-playbook; `show` reads that branch and main's copy and
+// prints the newer one, so nobody waits for a merge.
+
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { spawnSync } from 'node:child_process';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const FILE = 'studio/weekly-playbook.json';
+const BRANCH = 'claude/weekly-playbook';
+const RUNWAY = process.env.RUNWAY_URL || 'https://runway.financekeem.com';
+export const SKILLS = {
+  evaluation: '.claude/skills/fk-social-evaluation/SKILL.md',
+  edit: '.claude/skills/fk-reel/SKILL.md',
+  script: '.claude/skills/fk-script/SKILL.md',
+  manager: '.claude/skills/fk-content-manager/SKILL.md',
+};
+const START = '<!-- WEEKLY:START -->';
+const END = '<!-- WEEKLY:END -->';
+
+// Claims he can't make, in the parts that turn into scripts, edits and captions.
+const BANNED = [
+  [/\bannuit(y|ies)\b/i, 'says "annuity" (he says "private pension account")'],
+  [/can'?t (be lost|lose (money|your))|won'?t run out|never run out/i, 'promises money can\'t be lost or won\'t run out'],
+  [/\bDM me\b/i, 'says "DM me" (the call to action is Comment PLAN or LIFE)'],
+];
+
+// Hakeem's safeguard (2026-12-29): one lucky video never makes a rule. A line is a rule only when at least this
+// many different videos show it; anything less is an early sign, tried only in the test reels (1 in 5).
+export const PATTERN = 3;
+export const isRule = (x) => new Set((x.videos || []).map((v) => String(v).trim().toLowerCase())).size >= PATTERN;
+
+/** Last week's rules that this week changes or drops without a pattern behind the change. */
+export function unearned(prev, next) {
+  if (!prev) return [];
+  const out = [];
+  const lines = (p) => [
+    ...p.scorecard.map((x) => ({ ...x, id: `scorecard: ${x.area}`, text: x.judge })),
+    ...p.edit.styles.map((x) => ({ ...x, id: `style: ${x.name}`, text: x.recipe })),
+    ...['edit', 'script', 'manager'].flatMap((k) => ['do', 'stop'].flatMap((d) => p[k][d].map((x) => ({ ...x, id: `${k} ${d}: ${x.line}`, text: x.line })))),
+  ];
+  const now = new Map(lines(next).map((x) => [x.id, x]));
+  const dropped = new Map((next.retired || []).map((x) => [x.rule, x]));
+  for (const old of lines(prev).filter(isRule)) {
+    const n = now.get(old.id);
+    if (n && (n.text === old.text || isRule(n))) continue;
+    if (!n && dropped.has(old.id) && isRule(dropped.get(old.id))) continue;
+    out.push(`"${old.id}" is a rule from last week. Keep it, or show ${PATTERN} videos behind the change${n ? '' : ' in "retired" ({ rule, why, videos })'}`);
+  }
+  return out;
+}
+
+/** What is wrong with a playbook ([] when it can be used). */
+export function problems(p) {
+  const out = [];
+  const need = (ok, why) => { if (!ok) out.push(why); };
+  const list = (v, min) => Array.isArray(v) && v.length >= min;
+  const seen = (v) => Array.isArray(v) && v.length >= 1 && v.every((x) => typeof x === 'string' && x.trim());
+  const rules = (v) => Array.isArray(v) && v.every((x) => typeof x?.line === 'string' && x.line.trim() && x.line.length <= 400 && seen(x.videos));
+  const texts = (v) => Array.isArray(v) && v.every((x) => typeof x === 'string' && x.trim() && x.length <= 400);
+  if (!p || typeof p !== 'object') return ['not a playbook'];
+  need(/^\d{4}-\d{2}-\d{2}$/.test(p.week || ''), 'week must be the Sunday\'s date, YYYY-MM-DD');
+  need(typeof p.summary === 'string' && p.summary.trim(), 'summary is missing');
+  need(list(p.platforms, 1) && p.platforms.every((x) => x.name && typeof x.seen === 'boolean' && x.note), 'platforms: each needs name, seen (true or false) and note');
+  need(list(p.scorecard, 5) && p.scorecard.every((x) => x.area && x.judge && x.why && seen(x.videos)), 'scorecard: at least 5 rows, each with area, judge, why and videos (the titles that show it)');
+  need(list(p.improvements, 3) && p.improvements.every((x) => x.area && x.change && x.evidence), 'improvements: at least 3, each with area, change and evidence');
+  need(list(p.winners, 1) && p.winners.every((x) => x.title && x.platform && x.numbers && x.why), 'winners: each needs title, platform, numbers and why');
+  need(Array.isArray(p.niche) && p.niche.every((x) => x.title && x.url && x.numbers && x.why), 'niche: each needs title, url, numbers (or "none shown") and why');
+  const e = p.edit || {}; const s = p.script || {}; const m = p.manager || {};
+  need(list(e.styles, 2) && e.styles.every((x) => x.name && x.recipe && x.evidence && seen(x.videos)), 'edit.styles: at least 2, each with name, recipe, evidence and videos');
+  need(rules(e.do) && rules(e.stop), 'edit.do and edit.stop: each needs line and videos');
+  need(list(s.hooks, 3) && s.hooks.every((x) => x.line && x.source && x.shape), 'script.hooks: at least 3, each with line, source and shape');
+  for (const k of ['rehooks', 'bridges', 'ctas']) need(texts(s[k]), `script.${k} must be a list of short lines`);
+  need(rules(s.do) && rules(s.stop), 'script.do and script.stop: each needs line and videos');
+  need(typeof p.test === 'string' && p.test.trim(), 'test: what this week\'s test reels should try');
+  need(p.retired === undefined || (Array.isArray(p.retired) && p.retired.every((x) => x.rule && x.why && seen(x.videos))), 'retired: each needs rule, why and videos');
+  need(rules(m.do) && rules(m.stop), 'manager.do and manager.stop: each needs line and videos');
+  const usable = JSON.stringify([e.styles, e.do, s.hooks, s.rehooks, s.bridges, s.ctas, s.do, m.do]);
+  for (const [re, why] of BANNED) if (re.test(usable)) out.push(why);
+  if (JSON.stringify(p).includes('<!--')) out.push('contains an HTML comment');
+  if (JSON.stringify(p).length > 40000) out.push('too long: keep what matters');
+  return out;
+}
+
+const bullets = (a) => (a || []).map((x) => `- ${x}`).join('\n');
+const section = (title, body) => (body ? `**${title}**\n${body}\n` : '');
+
+// Do and Stop, with the rules apart from the early signs.
+const doStop = (x, test) => {
+  const pick = (k, ok) => bullets(x[k].filter((l) => isRule(l) === ok).map((l) => l.line));
+  const early = [pick('do', false).replace(/^- /gm, '- Try: '), pick('stop', false).replace(/^- /gm, '- Try without: ')].filter(Boolean).join('\n');
+  return [section(`Do (rules: ${PATTERN} or more videos show it)`, pick('do', true)), section('Stop (rules)', pick('stop', true)),
+    section('Early signs (fewer than 3 videos: only for the test reels, 1 in 5)', early), section('This week\'s test', test)].filter(Boolean).join('\n');
+};
+
+/** One skill's weekly part, as Markdown. */
+export function render(p, part) {
+  const top = `## This week (rewritten every Sunday; evaluation of ${p.week})\n`;
+  const w = section('What won', p.winners.map((x) => `- "${x.title}" (${x.platform}): ${x.numbers}. ${x.why}`).join('\n'));
+  if (part === 'evaluation') {
+    return [top, p.summary, '',
+      section('Judge content on this', `\n| Area | What good looks like now | Why | Standing |\n|---|---|---|---|\n${p.scorecard.map((x) => `| ${[x.area, x.judge, x.why, isRule(x) ? `Rule (${x.videos.length} videos)` : `Early sign (${x.videos.length})`].map((c) => String(c).replace(/\|/g, '/')).join(' | ')} |`).join('\n')}`),
+      section('Improvements asked for last time (check each one first)', p.improvements.map((x) => `- ${x.area}: ${x.change}`).join('\n')), w,
+      section('What could be read', p.platforms.map((x) => `- ${x.name}: ${x.seen ? '' : 'NOT SEEN. '}${x.note}`).join('\n'))].join('\n').trim();
+  }
+  if (part === 'edit') {
+    const style = (x) => `- **${x.name}.** ${x.recipe} (${x.evidence})`;
+    return [top, section(`Winning styles, best first (${PATTERN} or more videos)`, p.edit.styles.filter(isRule).map(style).join('\n') || '- None proven yet: use his standing styles (`fk-edit-*`), him on camera.'),
+      section('Promising styles (early signs: test reels only)', p.edit.styles.filter((x) => !isRule(x)).map(style).join('\n')),
+      doStop(p.edit, p.test), w].join('\n').trim();
+  }
+  if (part === 'script') {
+    const s = p.script;
+    return [top, section('Winning hooks (keep the original words)', s.hooks.map((x) => `- "${x.line}" (${x.source}). Shape: ${x.shape}`).join('\n')),
+      section('Rehooks', bullets(s.rehooks)), section('Bridges', bullets(s.bridges)), section('Calls to action', bullets(s.ctas)),
+      doStop(s, p.test)].join('\n').trim();
+  }
+  if (part === 'manager') return [top, doStop(p.manager, p.test), w].join('\n').trim();
+  throw new Error(`No part called ${part}: use evaluation, edit, script or manager.`);
+}
+
+/** The whole evaluation, for Hakeem and the archive. */
+export function report(p) {
+  return `# Social media evaluation, ${p.week}\n\n${p.summary}\n\n## Improvements, most important first\n\n`
+    + p.improvements.map((x, i) => `${i + 1}. **${x.area}.** ${x.change}\n   Evidence: ${x.evidence}`).join('\n')
+    + `\n\n## Best in the niche\n\n${p.niche.length ? p.niche.map((x) => `- [${x.title}](${x.url})${x.creator ? `, ${x.creator}` : ''}: ${x.numbers}. ${x.why}`).join('\n') : 'None could be read with real numbers this week.'}`
+    + `\n\n${['evaluation', 'edit', 'script', 'manager'].map((k) => render(p, k).replace(/^## This week.*$/m, `## Given to: ${{ evaluation: 'this evaluation', edit: 'Edit (Eddy)', script: 'Scripts (Scribe)', manager: 'Content manager (Connie)' }[k]}`)).join('\n\n')}\n`;
+}
+
+/** A skill file with its weekly part replaced; everything outside the markers is untouched. */
+export function swap(text, body) {
+  const a = text.indexOf(START); const b = text.indexOf(END);
+  if (a < 0 || b < a || text.indexOf(START, a + 1) >= 0) throw new Error('the skill has lost its WEEKLY markers');
+  return `${text.slice(0, a + START.length)}\n${body}\n${text.slice(b)}`;
+}
+
+/** The last playbook before this one, from the pushed branch or main (null when there is none). */
+function before(week) {
+  const got = [`origin/${BRANCH}`, 'origin/main', 'HEAD'].map((ref) => git('show', `${ref}:${FILE}`)).filter((r) => r.status === 0)
+    .map((r) => { try { return JSON.parse(r.stdout); } catch { return null; } }).filter((p) => p && p.week < week && !problems(p).length);
+  return got.sort((a, b) => b.week.localeCompare(a.week))[0] || null;
+}
+
+const git = (...args) => spawnSync('git', args, { cwd: ROOT, encoding: 'utf8', timeout: 60000 });
+/** The newest playbook: the pushed branch or this copy, whichever is later. */
+export async function newest() {
+  // The branch goes first, so it wins when both hold the same week.
+  const found = [];
+  git('fetch', '-q', 'origin', `+refs/heads/${BRANCH}:refs/remotes/origin/${BRANCH}`);
+  const r = git('show', `origin/${BRANCH}:${FILE}`);
+  if (r.status === 0) { try { const p = JSON.parse(r.stdout); if (!problems(p).length) found.push(p); } catch { /* a broken copy is ignored */ } }
+  try { found.push(JSON.parse(await readFile(join(ROOT, FILE), 'utf8'))); } catch { /* none here yet */ }
+  if (!found.length) throw new Error('No playbook yet.');
+  return found.sort((a, b) => String(b.week).localeCompare(String(a.week)))[0];
+}
+
+async function desk(name, args = {}) {
+  const key = process.env.DESK_WRITE_KEY || process.env.DESK_READ_KEY;
+  if (!key) throw new Error('No desk key here (DESK_WRITE_KEY). This runs in the atlas-os environment.');
+  const res = await fetch(`${RUNWAY}/api/desk/tool`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Desk-Key': key }, body: JSON.stringify({ name, args }), signal: AbortSignal.timeout(60000) });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok || body.ok === false) throw new Error(`Runway said ${res.status}: ${body.error || 'no reason given'}`);
+  return body.result;
+}
+
+async function main([cmd, arg]) {
+  const readable = async () => {
+    const p = JSON.parse(await readFile(arg ? resolve(arg) : join(ROOT, FILE), 'utf8'));
+    let bad = problems(p);
+    if (!bad.length) bad = unearned(before(p.week), p);
+    if (bad.length) throw new Error(`The playbook can't be used yet:\n- ${bad.join('\n- ')}`);
+    return p;
+  };
+  if (cmd === 'results') return console.log(JSON.stringify(await desk('content_results'), null, 1));
+  if (cmd === 'show') {
+    const p = await newest();
+    const parts = !arg || arg === 'all' ? Object.keys(SKILLS) : [arg];
+    return console.log(parts.map((k) => render(p, k)).join('\n\n'));
+  }
+  if (cmd === 'check') { const p = await readable(); return console.log(`OK: the playbook for ${p.week} is complete.`); }
+  if (cmd === 'apply') {
+    const p = await readable();
+    // Everything is worked out before anything is written, so a failure changes nothing.
+    const next = [];
+    for (const [part, file] of Object.entries(SKILLS)) next.push([file, swap(await readFile(join(ROOT, file), 'utf8'), render(p, part))]);
+    next.push([FILE, `${JSON.stringify(p, null, 2)}\n`], [`studio/evaluations/${p.week}.md`, report(p)]);
+    await mkdir(join(ROOT, 'studio/evaluations'), { recursive: true });
+    for (const [file, text] of next) await writeFile(join(ROOT, file), text);
+    return console.log(`Rewrote:\n${next.map(([f]) => `- ${f}`).join('\n')}`);
+  }
+  if (cmd === 'send') {
+    const p = await readable();
+    const r = await desk('save_playbook', { week: p.week, script: render(p, 'script'), edit: render(p, 'edit'), manager: render(p, 'manager'), winning: p.edit.styles.filter(isRule).map((x) => x.name) });
+    return console.log(`Runway has the playbook for ${r.week}: Scribe, Scout and Connie use it from their next run.`);
+  }
+  throw new Error('Use: results, show [part], check, apply or send.');
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+  main(process.argv.slice(2)).catch((e) => { console.error(e.message); process.exitCode = 1; });
+}

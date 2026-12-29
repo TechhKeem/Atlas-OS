@@ -6,10 +6,11 @@
 //   node studio/studio.mjs jobs                        take the waiting jobs -> studio/work/jobs.json
 //   node studio/studio.mjs upload <file>...            upload files to Content360 media, print {id,url}
 //   node studio/studio.mjs done <jobId> --files a.mp4[,b.png] [--title T] [--transcript words.json|txt]
-//                                       [--template T] [--notes N] [--duration S] --on-camera yes|no [--skip-cover-check "<why>"]
+//                                       [--template T] [--notes N] [--duration S] --on-camera yes|no --style "<name>" [--skip-cover-check "<why>"]
 //                                       upload the files and hand the finished job back to Connie; a reel whose
 //                                       first frame is not the black-and-white title cover is refused.
 //                                       --on-camera (required for a video): is Hakeem talking to camera in it? Connie posts only yes
+//                                       --style (required for a video): the winning style it was made in; "unchanged" for a revision
 //   node studio/studio.mjs fail <jobId> "<why>"        tell Connie a job could not be made
 //   node studio/studio.mjs cover-check <file.mp4>...   is frame 0 the black-and-white title cover? (no upload)
 //   node studio/studio.mjs slide-check <slide.png>...  Carrol's check: every slide a 1080x1350 PNG, 3 to 10 of them (no upload)
@@ -29,6 +30,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import { basename, extname, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { newest, render } from './weekly.mjs';
 
 const WORKSPACE = process.env.CONTENT360_WORKSPACE || '156129c0-156b-4650-a016-8c1048b88b16';
 const C360 = `https://app.content360.io/os/api/${WORKSPACE}`;
@@ -169,7 +171,10 @@ try {
     }
     await mkdir(join(HERE, 'work'), { recursive: true });
     await writeFile(join(HERE, 'work', 'jobs.json'), JSON.stringify(jobs, null, 2));
-    console.log(jobs.length ? jobs.map((j) => `${j.id}  ${j.kind}  ${JSON.stringify(j.spec).slice(0, 160)}`).join('\n') : 'No jobs waiting.');
+    console.log(jobs.length ? jobs.map((j) => `${j.id}  ${j.kind}  ${JSON.stringify(j.spec).slice(0, 160)}${j.spec?.test ? '  TEST: try something new' : ''}`).join('\n') : 'No jobs waiting.');
+    // Eddy's job description comes with the jobs, every run (Hakeem, 2026-12-29).
+    try { console.log(`\nYOUR JOB, EVERY RUN: load fk-reel and the style skill, then follow this week's edit list (fk-carousel for carousels).\n\n${render(await newest(), 'edit')}`); }
+    catch (e) { console.log(`\nThis week's edit list could not be read (${e.message}). Follow fk-reel as written.`); }
   } else if (cmd === 'upload') {
     for (const f of rest) console.log(JSON.stringify(await upload(f)));
   } else if (cmd === 'done') {
@@ -179,6 +184,7 @@ try {
     let notes = f.notes || '';
     const video = files.some((x) => ['.mp4', '.mov'].includes(extname(x).toLowerCase()));
     if (video && !['yes', 'no'].includes(f['on-camera'])) throw new Error('Not handed back: add --on-camera yes (Hakeem talks to camera in this reel) or --on-camera no. Connie posts only the yes ones on her own.');
+    if (video && !String(f.style || '').trim()) throw new Error('Not handed back: add --style "<name>", the style this reel was made in (this week\'s list: node studio/weekly.mjs show edit). For a change to an existing reel, use --style "unchanged".');
     for (const file of files.filter((x) => ['.mp4', '.mov'].includes(extname(x).toLowerCase()))) {
       const why = coverProblem(file);
       if (!why) continue;
@@ -197,7 +203,7 @@ try {
     await leaveDone({
       id, title: f.title || '', transcript: (await transcriptText(f.transcript)).slice(0, 6000), template: f.template || null,
       notes: notes.slice(0, 1000), durationSec: f.duration ? Number(f.duration) : null,
-      ...(video ? { onCamera: f['on-camera'] === 'yes' } : {}),
+      ...(video ? { onCamera: f['on-camera'] === 'yes', ...(/^unchanged$/i.test(f.style.trim()) ? {} : { style: f.style.trim().slice(0, 80) }) } : {}),
       ...(slides ? { check: 'passed', design: f.design || null } : {}),
     }, media.map((m) => m.id));
     console.log(`Done: ${id} (${media.length} file${media.length === 1 ? '' : 's'}) handed to Connie.`);
