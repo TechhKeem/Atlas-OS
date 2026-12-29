@@ -43,8 +43,19 @@ off topic), say which and why in `--notes`. `drive` is only his copy in Drive, L
 
 Then, in this order: `revise` first, then `carousel`, then `reel`. Each job has `id`, `kind`, `spec` and `tries`.
 
-Make as many as you can, **up to 6 reels per run** (Hakeem, 2026-12-11: you run three times a day, every day, for about
-10 reels a day: Instagram and Facebook post 7 a day, TikTok 5, YouTube 3, Threads 10). Report each job the moment it is finished, so a later failure
+**Hakeem on camera, one strong reel a day (Hakeem, 2026-12-28).** Connie's reels flopped on Instagram, so she now posts
+one reel a day, and only when he is talking to camera in it. This replaces any older daily count or style mix in this file
+and in the skills. For every reel job except one he asked for himself (`spec.from: stacy`, `spec.urgent` or `spec.fromIdea`):
+- Build it from an on-camera take. He is on screen talking for most of the reel; b-roll and graphics only support him.
+- **Open on a clip, a headline or a surprising fact** in the first 2 seconds: a clip he reacts to, a real headline on
+  screen with its source, or one specific, true fact. Never a general lesson title ("The 4% Rule Has a Catch"). A hook
+  his script gives word for word stays as written.
+- A job that still says `voiceover-broll`, `motivational` or `recruiting` is made as a `talking-head` on a teaching topic.
+- If no on-camera take fits the topic, change the topic. If none fits at all, `fail` the job and say why; don't make a
+  voiceover instead.
+- Report `--on-camera yes` or `no` honestly. Connie never posts a `no` on her own.
+
+Make **up to 3 reels per run**, best first: one that is great beats three that are fine. Report each job the moment it is finished, so a later failure
 never loses earlier work.
 
 ### reel with `spec.template: flagship`: his recorded 3 PM reel
@@ -73,12 +84,9 @@ Supplement`). `spec.script` is what he was asked to say; `spec.postOn` is the da
   - If the break clip isn't in Drive yet, make the episode without it and say so in `--notes`; never hold the
     episode for it.
 - Title the reel `spec.title`. Report it with `done` like any reel.
-- Flagships don't count toward the 6 reels per run.
+- Flagships don't count toward the 3 reels per run.
 
-Voiceover lines he records on Sunday land in the same folder as `VO <date> <n>` (about 45 a week: hooks, single
-points, share and follow closers). Add them to the voiceover bank and mix and match them: a hook from one, points from
-others and a closer make an entirely new voiceover (Hakeem, 2026-12-11). You may use a recording's audio without its
-video, or its video in one reel and only its audio in another, so the two look like different videos.
+Older voiceover lines (`VO <date> <n>`) in the same folder are for reels he asks for himself. New ones stopped on 2026-12-28.
 
 ### reel: `spec.template`, `spec.topic`, `spec.angle?`
 
@@ -86,21 +94,19 @@ video, or its video in one reel and only its audio in another, so the two look l
 
    | `spec.template` | Skill |
    |---|---|
-   | `voiceover-broll` | `fk-edit-voiceover-broll` |
-   | `three-tips` | `fk-edit-voiceover-broll` (or `fk-edit-talking-head` with an on-camera take) |
-   | `myth-vs-fact` | `fk-edit-voiceover-broll` (or `fk-edit-talking-head`) |
+   | `voiceover-broll` (only if he asked) | `fk-edit-voiceover-broll` |
+   | `three-tips` | `fk-edit-talking-head`, on-camera take |
+   | `myth-vs-fact` | `fk-edit-talking-head`, on-camera take |
    | `talking-head` | `fk-edit-talking-head` |
-   | `motivational` | `fk-edit-motivational` |
+   | `motivational` (only if he asked) | `fk-edit-motivational` |
    | `overlay` | `fk-edit-overlay` |
-   | `recruiting` | `fk-edit-talking-head` or `fk-edit-voiceover-broll` |
+   | `recruiting` (only if he asked) | `fk-edit-talking-head` or `fk-edit-voiceover-broll` |
 
-   **Hakeem's daily mix (2026-12-13, from his insights):** ten a day: talking head (three), overlay (two), 3 tips, myth vs
-   fact, voiceover over b-roll (one), one motivational (posts at 9 PM) and one recruiting (posts at 10 PM, not on
-   Instagram). What his numbers showed: his face talking beats b-roll on the same topic (talking heads 400 to 1,000+
+   **The styles (2026-12-13, from his insights; on camera only since 2026-12-28).** What his numbers showed: his face talking beats b-roll on the same topic (talking heads 400 to 1,000+
    views, b-roll voiceovers mostly under 400); "Your 401(k) Just Changed" (1,061) beat general advice; "Dad to Dad"
    (1,848) beat every acronym reel (133).
    - **Face first, every reel:** the first 2 seconds show Hakeem talking to camera (his own take, or a clip from his
-     library on the same topic), with the hook as the title. A b-roll or voiceover reel cuts to b-roll after that.
+     library on the same topic), with the hook as the title.
    - **News reels** (`spec.news`, recording named "News …"): Connie sends him a 30 second script Tuesday and Thursday.
      Cut it as a talking head the run it lands, before anything else; it posts first the next morning. Hook card names
      what changed ("YOUR TSP JUST CHANGED"). If the recording isn't in the Voiceover Library yet, leave the job for a later run.
@@ -123,7 +129,7 @@ video, or its video in one reel and only its audio in another, so the two look l
      count (like the "401(k) mess up" story), with the source's real headline. Reacting to someone else's viral video:
      only one he already reacted to in his library. Picking new viral videos for him to react to stays with him: send
      him options first (Hakeem, 2026-12-11); once you learn what he picks, you can start choosing. If no take fits,
-     make it as `voiceover-broll` and say so in `--notes`.
+     make it as `talking-head` and say so in `--notes`.
 
    Their rules are the rules here: Outfit (Deco) bold style, `#20252D` caption boxes, sage keyword, glass widgets,
    muted b-roll, captions never on his face. **Every word and graphic sits in the centre 75% of the frame (x 135–945,
@@ -140,9 +146,8 @@ video, or its video in one reel and only its audio in another, so the two look l
    `video-editor/broll-index.md`.
    - New uploads in Drive are welcome when they fit, but never wait for new footage. The point is that he does not
      have to film for these.
-   - Find a line he already said on the topic. Talking head and overlay need an on-camera take; voiceover-broll can
-     cut a voiceover from old recordings.
-   - If nothing fits the template, build the nearest template that does and note it in `--notes`.
+   - Find a line he already said on the topic. Every reel needs an on-camera take (see above).
+   - If nothing fits the template, build the nearest on-camera template that does and note it in `--notes`.
    - **Stock footage (Hakeem, 2026-12-11):** allowed only mixed in with his real footage, never a reel made only of stock.
      Every person in stock footage is African American. No watermarks: only footage licensed for this use (free stock
      libraries that allow commercial use, such as Pexels or Pixabay). Note each stock clip and its source in `--notes`.
@@ -198,7 +203,7 @@ video, or its video in one reel and only its audio in another, so the two look l
    ```bash
    node studio/studio.mjs done <jobId> --files video-editor/projects/studio/<jobId>/edit/final.mp4 \
      --title "<hook as a title>" --transcript <the words json the edit used> \
-     --template <template> --duration <seconds> --notes "<library shots used, anything odd>"
+     --template <template> --duration <seconds> --on-camera yes --notes "<library shots used, anything odd>"
    ```
 
    `node studio/studio.mjs cover-check <file>` runs the same check on its own.
@@ -265,4 +270,4 @@ The job goes back on the list and is set aside after 3 tries.
 
 ## New looks (2026-12-17)
 
-Hakeem picked **A (Editorial) and B (Studio White)** from [`styles.md`](styles.md). Of your 3 library reels a day, make one in A, one in B, and one in another style (vary it; the `reels-edit` skill's job table has layouts to draw from). Pick the look that fits the footage (A: wide shot with room top left; B: face in the top half). You make 3 library reels a day.
+Hakeem picked **A (Editorial) and B (Studio White)** from [`styles.md`](styles.md). Rotate your library reels day to day: A, B, then another style (vary it; the `reels-edit` skill's job table has layouts to draw from). Pick the look that fits the footage (A: wide shot with room top left; B: face in the top half). You make 1 library reel a day (2026-12-28).

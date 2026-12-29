@@ -154,7 +154,8 @@ to run on every finished reel. The rules in this file win over it.
 14. **Cut tight (Hakeem, 2026-12-10, standard).** Every cut lands at most **0.2 s before the first word / after the last
     word** of a piece, measured on the audio (speech energy), not on whisper end times (they stretch). Pauses inside a line
     longer than 0.4 s are squeezed to 0.2 s each side. No prolonged dead space anywhere, including into the CTA.
-15. **Voiceover Bank = voiceover first (Hakeem, 2026-12-10, standard).** The bank recordings exist mainly to be used as
+15. **Voiceover Bank = voiceover first (Hakeem, 2026-12-10), only for reels he asks for himself.** Reels Connie posts are
+    on camera only since 2026-12-28 (`studio/STUDIO.md`). The bank recordings exist mainly to be used as
     **voiceovers** (his voice over b-roll + animations), even though they're filmed to camera. When making several reels
     from the bank, make most of them voiceover + b-roll; talking-head cuts are the exception. Graphics and animations are
     encouraged on every bank video (own FK animations for numbers, steps, comparisons, product explainers).
