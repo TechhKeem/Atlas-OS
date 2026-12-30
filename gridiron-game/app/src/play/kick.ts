@@ -90,6 +90,7 @@ export class Kick implements LiveKick {
   private fairCaught = false;
   private letGo = false;                  // the returner is leaving a punt alone
   private looseT = 0;
+  private fielder: Man | null = null;      // a team mate going for a ball the returner has left
 
   private caughtZ = 0;                    // where the return started
   private returning = false;
@@ -368,6 +369,7 @@ export class Kick implements LiveKick {
       if (this.moveT > 0) { this.moveT -= TICK; if (this.moveT <= 0) this.moveEnds(); }
       if (this.result) return;
       this.fresh = Math.min(1, this.fresh + TICK * 0.18);
+      this.sendFielder();
       for (const m of this.men) this.think(m);
       this.engagements();
       this.ballTick();
@@ -447,7 +449,8 @@ export class Kick implements LiveKick {
     }
     const carry = this.reach(power) * (1 - 0.6 * Math.abs(this.error)) * clamp(this.rng.normal(1, punt ? 0.05 : 0.025), 0.85, 1.12);
     const base = this.s.kind === 'onside' ? 1.45 : punt ? K.puntHang : K.koHang;
-    this.hang = base * (this.s.kind === 'onside' ? 1 : (0.65 + 0.35 * power) * clamp(this.rng.normal(1, 0.04), 0.85, 1.12));
+    // capped so the ball never climbs past about 31 yards, where the camera could not follow
+    this.hang = this.s.kind === 'onside' ? base : Math.min(4.7, base * (0.65 + 0.35 * power) * clamp(this.rng.normal(1, 0.04), 0.85, 1.12));
     this.landX = CENTRE + carry * Math.sin(aim) + this.wind.x * this.hang * 0.8;
     this.landZ = this.spotZ + carry * Math.cos(aim) + this.wind.z * this.hang * 0.8;
     this.bvx = (this.landX - this.bx) / this.hang; this.bvz = (this.landZ - this.bz) / this.hang;
@@ -535,7 +538,8 @@ export class Kick implements LiveKick {
     }
     if (onside) { this.bounce(); return; }
     if (this.bz >= 110) { this.dead('touchback', this.bz); return; }
-    if (!this.letGo && r.dist({ x: this.bx, z: this.bz }) < 1.4 && !r.down) { this.fieldIt(); return; }
+    const f = this.reached(this.fielder) ? this.fielder! : !this.letGo && this.reached(this.returner) ? this.returner : null;
+    if (f) { this.fieldIt(f); return; }
     this.bounce();
   }
 
@@ -566,7 +570,7 @@ export class Kick implements LiveKick {
     if (this.blocked && this.bz <= 10 && (this.bz < 0 || this.bx < 0 || this.bx > WIDTH)) { this.blockedOut(); return; }
     if (this.bx < 0 || this.bx > WIDTH || this.bz < 0) {
       if (this.blocked) this.blockedDead(this.bz);
-      else if (this.muffed) this.dead('returned', this.caughtZ);
+      else if (this.muffed) this.deadWhereItLies();
       else this.dead('out_of_bounds', this.bz);
       return;
     }
@@ -580,10 +584,10 @@ export class Kick implements LiveKick {
     if (this.muffed) {
       for (const m of this.men) {
         if (this.looseT < 0.3 || m.b.down || m.b.busy > 0 || m.b.dist({ x: this.bx, z: this.bz }) > 1 || !this.rng.chance(0.15)) continue;
-        if (m.b.off) this.lost(this.bz); else this.startReturn(m, this.caughtZ);
+        if (m.b.off) this.lost(this.bz, m); else this.startReturn(m);
         return;
       }
-      if (this.looseT > 3.5) this.dead('returned', this.caughtZ);
+      if (this.looseT > 3.5) this.deadWhereItLies();
       return;
     }
     if (this.s.kind === 'punt') {
@@ -593,16 +597,44 @@ export class Kick implements LiveKick {
       }
       if (!this.letGo && this.s.user !== 'receiving' && this.returner.b.dist({ x: this.bx, z: this.bz }) < 1 && this.looseT > 0.4 && this.bz < 100 && this.coverNear(this.bx, this.bz) > 7) { this.startReturn(this.returner); return; }
       if (this.s.user === 'receiving' && this.controlled === this.returner && (this.cmd.moveX || this.cmd.moveZ) && this.returner.b.dist({ x: this.bx, z: this.bz }) < 1) { this.startReturn(this.returner); return; }
-      if (still || this.looseT > 4) this.dead('downed', this.bz);
+      if (this.reached(this.fielder)) { this.startReturn(this.fielder!); return; }
+      if (still || this.looseT > 4) this.deadWhereItLies();
       return;
     }
     // a kickoff on the ground is anybody's ball
     for (const m of this.men) {
       if (m.b.down || m.b.dist({ x: this.bx, z: this.bz }) > 1) continue;
-      if (m.b.off) { this.caughtZ = this.bz; this.lost(this.bz); } else this.startReturn(m);
+      if (m.b.off) { this.caughtZ = this.bz; this.lost(this.bz, m); } else this.startReturn(m);
       return;
     }
-    if (this.looseT > 5) this.startReturn(this.returner);
+    if (this.reached(this.fielder)) { this.startReturn(this.fielder!); return; }
+    // nobody came for it: dead on the spot
+    if (this.looseT > 6) this.deadWhereItLies();
+  }
+
+  /** Is he close enough to get his hands on the ball? Nobody fields it from further off. */
+  private reached(m: Man | null): boolean { return !!m && !m.b.down && m.b.dist({ x: this.bx, z: this.bz }) <= 1.2; }
+
+  /** When the returner leaves a kick, the nearest team mate goes to get it. */
+  private sendFielder(): void {
+    const kind = this.s.kind, punt = kind === 'punt', mine = this.s.user === 'receiving';
+    if (this.place || kind === 'onside' || this.blocked || this.muffed || this.returning) { this.fielder = null; return; }
+    const r = this.returner.b, air = this.mode === 'air';
+    const at = air ? { x: this.landX, z: this.landZ } : { x: this.bx, z: this.bz };
+    const left = this.hang - this.airT;
+    const gone = air ? mine && left < 2 && r.dist(at) > r.top * Math.max(0, left) * 0.8 + 1.5
+      : this.looseT > 0.25 && r.dist(at) > 2.5 && (mine || !punt) && (!punt || this.coverNear(at.x, at.z) > 6);
+    if (!gone) { this.fielder = null; return; }
+    if (this.fielder && !this.fielder.b.down) return;
+    let best: Man | null = null, d = 1e9;
+    for (const m of this.others) {
+      if (m === this.returner || m.b.down) continue;
+      const q = m.b.dist(at) + (m.b.eng ? 3 : 0);
+      if (q < d) { d = q; best = m; }
+    }
+    this.fielder = best;
+    const e = best?.b.eng;
+    if (best && e) { e.eng = null; best.b.eng = null; }
   }
 
   /** An onside kick: first clean hands win it. */
@@ -628,8 +660,8 @@ export class Kick implements LiveKick {
     this.finish({ type: 'onside', kick: { result: recovered ? 'recovered' : 'lost', distance } });
   }
 
-  private fieldIt(): void {
-    const r = this.returner.b, punt = this.s.kind === 'punt';
+  private fieldIt(m: Man): void {
+    const r = m.b, punt = this.s.kind === 'punt';
     const near = this.coverNear(r.x, r.z);
     this.caughtZ = clamp(this.bz, 11, 109);
     const fair = punt && this.s.user === 'receiving' ? this.cmd.fairCatch : punt && this.fairCaught;
@@ -639,8 +671,8 @@ export class Kick implements LiveKick {
       this.bvx = this.rng.normal(0, 3); this.bvz = this.rng.normal(2, 3); this.bvy = 3;
       return;
     }
-    if (fair) { this.carrier = this.returner; this.mode = 'held'; this.dead('fair_catch', this.caughtZ); return; }
-    this.startReturn(this.returner);
+    if (fair) { this.carrier = m; this.mode = 'held'; this.detail.returner = r.p; this.dead('fair_catch', this.caughtZ); return; }
+    this.startReturn(m);
   }
 
   private startReturn(m: Man, from = this.bz): void {
@@ -681,6 +713,12 @@ export class Kick implements LiveKick {
     const b = m.b;
     if (b.down) { b.drive(0, 0, TICK); return; }
     if (b.busy > 0 || b.eng) return;
+    if (m === this.fielder && !this.returning) {
+      const air = this.mode === 'air';
+      b.seek(air ? this.landX : this.bx + this.bvx * 0.2, air ? this.landZ : this.bz + this.bvz * 0.2, b.top, TICK, air ? 3.5 : 0);
+      this.turn(b);
+      return;
+    }
     if (this.returning && m === this.carrier) { this.carry(b); return; }
     const user = m === this.controlled && this.s.user !== 'none';
     if (user && this.userSteers(m)) return;
@@ -966,13 +1004,18 @@ export class Kick implements LiveKick {
     else if (c.x <= 0 || c.x >= WIDTH) this.returnOver(c.z);
   }
 
+  /** Nobody has it: the ball stays where it is, and in the end zone that is a touchback. */
+  private deadWhereItLies(): void {
+    this.dead(this.bz < 110 ? 'downed' : this.s.kind === 'punt' ? 'touchback' : 'rolled_touchback', this.bz);
+  }
+
   /** 25 seconds is the limit: whistle it where it is. */
   private force(): void {
     if (this.returning && this.carrier) this.returnOver(this.carrier.b.z);
     else if (this.place) this.finishPlace(this.blocked ? 'blocked' : 'missed', this.blocked ? { distance: -RULES.FG_HOLD_DEPTH } : undefined);
     else if (this.s.kind === 'onside') this.onsideOver(false, this.bz);
     else if (this.blocked) this.blockedDead(this.bz);
-    else this.dead('downed', this.bz);
+    else this.deadWhereItLies();
   }
 
   // ---------------------------------------------------------------- whistles
@@ -987,12 +1030,12 @@ export class Kick implements LiveKick {
     else distance = Math.min(distance, 99 - this.ballOn);
     this.detail.distance = distance;
     const kick: KickInfo = { result, distance };
-    if (result === 'returned') kick.returnYards = 0;
     this.finish({ type: punt ? 'punt' : 'kickoff', kick });
   }
 
   private blockedDead(z: number): void {
     const at = clamp(Math.round(z - this.losZ), 1 - this.ballOn, 99 - this.ballOn);
+    this.detail.returnYards = 0;
     if (this.place) this.finishPlace('blocked', { distance: at, returnYards: 0 });
     else this.finish({ type: 'punt', kick: { result: 'blocked', distance: at, returnYards: 0 } });
   }
@@ -1023,11 +1066,13 @@ export class Kick implements LiveKick {
   }
 
   /** The kicking team comes up with it. */
-  private lost(z: number): void {
+  private lost(z: number, by?: Man): void {
     const distance = clamp(Math.round(this.caughtZ - this.losZ), 1, 99 - this.ballOn);
     const at = clamp(100 - this.ballOn - distance + Math.round(this.caughtZ - z), 1, 99);
-    this.detail.distance = distance;
-    this.finish({ type: this.s.kind === 'punt' ? 'punt' : 'kickoff', turnover: { type: 'fumble', at, returnYards: 0 }, kick: { result: 'returned', distance, returnYards: at - (100 - this.ballOn - distance) } });
+    const returnYards = at - (100 - this.ballOn - distance);
+    this.detail.distance = distance; this.detail.returnYards = returnYards;
+    if (by) this.detail.recoverer = by.b.p;
+    this.finish({ type: this.s.kind === 'punt' ? 'punt' : 'kickoff', turnover: { type: 'fumble', at, returnYards: 0 }, kick: { result: 'returned', distance, returnYards } });
   }
 
   private finish(o: PlayOutcome): void {

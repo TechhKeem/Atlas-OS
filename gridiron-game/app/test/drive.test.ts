@@ -113,6 +113,14 @@ describe('controls', () => {
     const o = new Controls().read(pad({ left: [1, -1] }), view('live', 0), false);
     expect(o.moveX).toBe(-1); expect(o.moveZ).toBe(1);
   });
+  it('when the camera turns round mid-run, a held stick keeps its meaning until it is let go or swung', () => {
+    const c = new Controls(), v = view('live', 0), down = pad({ left: [0, 1] });
+    expect(c.read(down, v, false).moveZ).toBe(-1);
+    expect(c.read(down, v, false, 0, true).moveZ).toBe(-1);                       // still running the same way
+    expect(c.read(pad(), v, false, 0, true).moveZ).toBeCloseTo(0);
+    expect(c.read(pad({ left: [0, -1] }), v, false, 0, true).moveZ).toBe(-1);     // up is now that way
+    expect(c.read(pad({ left: [1, 0] }), v, false, 0, true).moveX).toBe(1);
+  });
   it('one flick is one juke', () => {
     const c = new Controls(), v = view('live', 0); c.read(pad(), v, false);
     expect(c.read(pad({ right: [1, 0] }), v, false).juke).toBe(-1); expect(c.read(pad({ right: [1, 0] }), v, false).juke).toBe(0);

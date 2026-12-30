@@ -237,7 +237,8 @@ export class Match {
     const flag = r.state.pending!.outcome.penalties![0]!, on = flag.on === 'offense' ? r.state.possession : other(r.state.possession);
     if (on !== this.me && this.mode !== 'practice') {
       this.state = r.state; this.gone = this.burn = 0; this.waiting = { before, r, o, d }; this.phase = 'call'; this.ask = 'flag';
-      this.report = { big: 'Flag', small: `${flag.code[0]!.toUpperCase()}${flag.code.slice(1).replaceAll('_', ' ')} on ${this.away.name}, ${flag.yards} yards.`, good: true };
+      const far = flag.enforce === 'spot' && flag.spot !== undefined ? Math.abs(flag.spot - before.ballOn) : flag.yards;
+      this.report = { big: 'Flag', small: `${flag.code[0]!.toUpperCase()}${flag.code.slice(1).replaceAll('_', ' ')} on ${this.away.name}, ${far} ${far === 1 ? 'yard' : 'yards'}.`, good: true };
       return;
     }
     const r2 = applyPlay(r.state, { type: 'penalty_decision', accept: acceptPenalty(r.state) });
@@ -255,7 +256,7 @@ export class Match {
     const big = scored ? (scored.side === off || o?.type === 'kickoff' ? 'Touchdown' : 'Returned for a touchdown') : has('safety') ? 'Safety' : has('two_point') ? 'Two points' : has('extra_point') ? 'Good' : has('try_failed') ? 'No good'
       : r.nullified || (has('penalty') && !o) ? 'Flag' : o?.turnover ? (o.turnover.type === 'interception' ? 'Intercepted' : 'Fumble lost') : has('field_goal') ? 'Field goal' : k?.result === 'blocked' ? 'Blocked' : has('missed_field_goal') ? 'No good'
       : has('turnover_on_downs') ? 'Stopped on fourth down' : has('timeout') ? 'Timeout' : has('touchback') ? 'Touchback' : k?.result === 'fair_catch' ? 'Fair catch' : k?.result === 'downed' ? 'Downed' : k?.result === 'recovered' ? 'Kicking team ball' : k?.result === 'out_of_bounds' ? 'Out of bounds'
-      : k ? `${k.returnYards ?? 0}-yard return` : has('first_down') ? 'First down' : o?.type === 'sack' ? 'Sacked' : o?.type === 'spike' ? 'Clock stopped' : o?.type === 'kneel' ? 'Kneel down' : o?.end === 'incomplete' ? 'Incomplete'
+      : k ? ((k.returnYards ?? 0) > 0 ? `${k.returnYards}-yard return` : 'No return') : has('first_down') ? 'First down' : o?.type === 'sack' ? 'Sacked' : o?.type === 'spike' ? 'Clock stopped' : o?.type === 'kneel' ? 'Kneel down' : o?.end === 'incomplete' ? 'Incomplete'
       : r.gain > 0 ? `Gain of ${r.gain}` : r.gain < 0 ? `Loss of ${-r.gain}` : 'No gain';
     const plus = (r.state.score[me] - before.score[me]) - (r.state.score[other(me)] - before.score[other(me)]);
     this.report = { big, small: entry.text, good: plus !== 0 ? plus > 0 : (has('first_down', off) || r.gain >= 4) === (off === me) };

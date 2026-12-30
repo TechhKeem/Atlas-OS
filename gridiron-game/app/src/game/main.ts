@@ -97,6 +97,15 @@ async function start() {
     text('mt', m.stage === 'aim' ? `Aim, then ${press}: ${far}` : m.stage === 'power' ? `${press} at the far end for full power` : `${press} again in the white band`);
   };
 
+  /** The camera stands behind whoever the person is running with: at the other end for a kick return or a takeaway. */
+  let turned: unknown = null;
+  const facesBack = (): boolean => {
+    if (match.mine) return false;
+    if (match.kick) return match.kick.view.kind === 'kickoff' || match.kick.view.kind === 'punt';
+    const v = match.play?.view; if (!v) return false;
+    if (v.phase === 'live' && v.carrier !== null && v.carrier === v.controlled && v.players.find((q) => q.id === v.carrier)?.team === 0) turned = match.play;
+    return turned === match.play; // stays put once it has turned, so the end of the run is seen from the same side
+  };
   const step = (p: PadState, dt: number, reverse: boolean) => { const v = match.view!; match.step(dt, controls.read(p, v, v.carrier !== null && v.carrier === match.qbId, 0, reverse)); };
   const frame = (now: number) => {
     requestAnimationFrame(frame);
@@ -115,8 +124,7 @@ async function start() {
       if (p.pressed.cross) begin(buttons[menuAt]!.dataset.mode as MatchMode); // the same press must not also call a play
       { touch.setMode('hidden'); r.setBall(null); r.setPlayers([]); r.setTargets([]); r.setLines(null, null); r.setControlled(null); r.setCamera('broadcast', { x: 26.7, z: 60 }); r.render(dt); return; }
     }
-    // returning a kick, the camera stands behind the returner
-    const reverse = !!match.kick && !match.mine && (match.kick.view.kind === 'kickoff' || match.kick.view.kind === 'punt');
+    const reverse = facesBack();
     if (p.lost) paused = 'Controller disconnected';
     if (paused) { if (p.pressed.circle) { toMenu(); return; } if (p.pressed.cross || p.pressed.options) paused = ''; }
     else {
@@ -141,7 +149,7 @@ async function start() {
       r.setLines(kick && (v.kind === 'kickoff' || v.kind === 'onside') ? null : v.losZ, !kick && v.firstDownZ < 110 ? v.firstDownZ : null);
       r.setTargets(v.phase !== 'dead' && match.mine ? v.receivers.map((t, i) => ({ id: t.id, label: THROW_LABELS[i]!, open: v.phase === 'presnap' ? 0.6 : t.open })) : []);
       // a ball in the air is the thing to watch; otherwise the man with it
-      const air = v.phase === 'live' && v.ball && !v.ball.heldBy, who = air ? v.ball! : v.phase === 'presnap' && !reverse ? { x: 26.7, z: v.losZ - 5 } : v.players.find((q) => q.id === (v.carrier ?? v.controlled));
+      const air = v.phase === 'live' && v.ball && !v.ball.heldBy, who = air ? v.ball! : v.phase === 'presnap' && !reverse ? { x: 26.7, z: v.losZ - (kick && v.kind === 'punt' ? 15 : 5) } : v.players.find((q) => q.id === (v.carrier ?? v.controlled));
       const at = reverse && v.phase === 'live' && !v.carrier ? v.players.find((q) => q.id === v.controlled) ?? who : reverse && v.phase === 'presnap' ? v.players.find((q) => q.id === v.controlled) : who;
       if (at) focus.x = at.x, focus.z = at.z;
     } else { r.setTargets([]); r.setLines(spot ? los : null, spot && los + s.distance < 110 ? los + s.distance : null); r.setPlayers([]); r.setBall(null); r.setControlled(null); focus.x = 26.7; focus.z = los - 5; }

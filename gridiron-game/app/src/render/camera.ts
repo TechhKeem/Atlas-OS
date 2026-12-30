@@ -75,7 +75,8 @@ export class CameraRig {
       const behind = THREE.MathUtils.lerp(19, 11.5, k) + air * 2.5 + high * 1.2;
       fov = THREE.MathUtils.lerp(52, 46, k);
       eye.set(cx, height, this.spot.y - behind * this.way);
-      look.set(cx, 0.4 + high * 0.35, this.spot.y + THREE.MathUtils.lerp(5, 6, k) * this.way);
+      // a kick goes far higher than a pass: tip up so it stays below the scoreboard
+      look.set(cx, 0.4 + high * 0.35 + Math.max(0, high - 7) * 0.5, this.spot.y + THREE.MathUtils.lerp(5, 6, k) * this.way);
       this.eye.copy(eye); this.look.copy(look);
       this.snap = false;
     } else if (this.mode === 'broadcast') {

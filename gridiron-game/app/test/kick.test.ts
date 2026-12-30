@@ -121,3 +121,38 @@ describe('a kick', () => {
     expect(gained / returns).toBeGreaterThan(18);
   });
 });
+
+describe('a returner who leaves the ball', () => {
+  /** Stick upfield and sprinting from the moment of the kick. */
+  const bolt = (k: LiveKick): KickInput => (k.view.phase === 'presnap' ? NO_KICK_INPUT : { ...NO_KICK_INPUT, moveZ: -1, sprint: true });
+
+  function returns(kind: KickKind, input: (k: LiveKick) => KickInput) {
+    let td = 0, n = 0, yards = 0, jump = 0, high = 0, lost = 0;
+    for (let seed = 0; seed < 800; seed++) {
+      const s = kickSetup(seed, kind, { user: 'receiving' });
+      const k = createLiveKick(s);
+      let { x, y, z } = k.view.ball;
+      drive(k, input, () => {
+        const b = k.view.ball;
+        jump = Math.max(jump, Math.hypot(b.x - x, b.y - y, b.z - z)); high = Math.max(high, b.y);
+        ({ x, y, z } = b);
+      });
+      const o = k.result!.outcome, r = applyPlay(s.state, o);
+      if (r.events.some((e) => e.type === 'touchdown' && e.side === 'away')) td++;
+      if (o.turnover) lost++;
+      if (o.kick!.result === 'returned' && !o.turnover) { n++; yards += o.kick!.returnYards!; }
+      expect(k.result!.detail.returnYards ?? 0, `seed ${seed}`).toBe(o.kick!.returnYards ?? 0);
+    }
+    return { td: td / 800, lost: lost / 800, n, average: yards / (n || 1), jump, high };
+  }
+
+  it.each(['kickoff', 'punt'] as const)('gains nothing by it on a %s, and the ball never jumps', { timeout: 50000 }, (kind) => {
+    const habit = returns(kind, bolt), proper = returns(kind, (k) => kickAutopilot(k));
+    expect(habit.td).toBeLessThan(0.02);
+    expect(habit.average, `${habit.average} vs ${proper.average}`).toBeLessThanOrEqual(proper.average);
+    for (const r of [habit, proper]) {
+      expect(r.jump).toBeLessThan(3);
+      expect(r.high).toBeLessThanOrEqual(32);
+    }
+  });
+});

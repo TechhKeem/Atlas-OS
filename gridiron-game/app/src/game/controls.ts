@@ -36,10 +36,23 @@ export class Controls {
   private armed = new Set<Button>(); // pressed during this pass phase, so the button that snapped the ball cannot also throw it
   private mode: Mode = 'watch';
   private flicked = false;
+  private way: 1 | -1 = 1; private held: { x: number; y: number } | null = null;
+
+  /** Which way "up" on the stick points. When the camera turns round mid-run, a stick already held keeps its meaning until it is let go or swung. */
+  private direction(p: PadState, reverse: boolean): 1 | -1 {
+    const want = reverse ? -1 : 1, { x, y } = p.left, size = Math.hypot(x, y);
+    if (want === this.way) { this.held = null; return want; }
+    if (size > 0.3) {
+      this.held ??= { x: x / size, y: y / size };
+      if (this.held.x * x + this.held.y * y > 0.6 * size) return this.way;
+    }
+    this.held = null; this.way = want;
+    return want;
+  }
 
   /** The camera looks up the field (+z), so screen-right is -x; `reverse` is the camera at the other end. */
   read(p: PadState, v: LiveView, carrierIsQb: boolean, me: 0 | 1 = 0, reverse = false): KickInput {
-    const o = Object.assign(this.out, NO_KICK_INPUT), mode = modeOf(v, me), way = reverse ? -1 : 1;
+    const o = Object.assign(this.out, NO_KICK_INPUT), mode = modeOf(v, me), way = this.direction(p, reverse);
     if (mode !== this.mode) { this.armed.clear(); this.mode = mode; }
     o.moveX = -p.left.x * way; o.moveZ = -p.left.y * way;
     o.sprint = p.held.r2;

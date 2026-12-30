@@ -24,7 +24,8 @@ function action(e: PlayLogEntry, o: PlayOutcome, d: Detail, offence: string): st
       : `${n(d.kicker)} punts ${d.distance} yards${o.kick?.result === 'returned' ? `; ${n(d.returner)} returns it ${d.returnYards ?? o.kick.returnYards ?? 0}` : `, ${flagName(o.kick!.result)}`}${turnover ? ' and fumbles it away' : ''}.`;
     case 'field_goal': return `${n(d.kicker)}'s ${d.distance}-yard field goal ${o.kick?.result === 'good' ? 'is good' : o.kick?.result === 'blocked' ? 'is blocked' : 'misses'}.`;
     case 'kickoff': return o.kick?.result === 'returned' ? `${n(d.returner)} returns the kickoff ${yds(d.returnYards ?? o.kick.returnYards ?? 0)}${turnover ? ` and loses the ball to ${n(d.recoverer)}` : ''}.`
-      : o.kick?.result === 'out_of_bounds' ? 'The kickoff sails out of bounds.' : 'The kickoff goes for a touchback.';
+      : o.kick?.result === 'out_of_bounds' ? 'The kickoff sails out of bounds.' : o.kick?.result === 'recovered' ? `${offence} get to the kickoff first and keep the ball.`
+      : o.kick?.result === 'downed' ? 'Nobody runs the kickoff back, and it is dead where it stopped.' : o.kick?.result === 'fair_catch' ? `${n(d.returner)} makes a fair catch.` : 'The kickoff goes for a touchback.';
     case 'onside': return `${offence} try an onside kick and ${o.kick?.result === 'recovered' ? 'get it back' : 'do not recover it'}.`;
     case 'extra_point': return `${n(d.kicker)}'s extra point ${o.good ? 'is good' : 'is no good'}.`;
     case 'two_point': return `The two-point try ${o.good ? 'succeeds' : 'fails'}.`;
