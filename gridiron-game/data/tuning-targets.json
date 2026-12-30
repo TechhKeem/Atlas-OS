@@ -1,0 +1,7 @@
+{
+ "_note":"CPU-vs-CPU games must land within tolerance over 1,000 simulated games. Per team per game.",
+ "found":{"_source":"2025 regular season, Pro-Football-Reference league averages, read from a search summary, not the page itself. Re-check before final tuning.",
+  "points":23.0,"plays":61.3,"yards":326.6,"yards_per_play":5.3,"rush_attempts":26.8,"rush_yards":116.9,"yards_per_carry":4.4,"pass_attempts":32.1,"completions":20.6,"completion_pct":64.2,"pass_yards":209.7,"pass_td":1.5,"interceptions":0.7,"fg_made":1.71,"fg_attempts":2.0},
+ "not_found_yet":["sacks","third_down_pct","penalties","penalty_yards","fumbles_lost","punts"],
+ "tolerance_pct":7
+}

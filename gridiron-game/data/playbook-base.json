@@ -1,0 +1,25 @@
+{
+ "_units":"Yards. x = across the field from the ball (+ = offence's right), y = depth (+ = downfield, - = backfield). Route x is mirrored for receivers on the left, so + always means toward the sideline.",
+ "routes":{
+  "flat":[[0,1],[5,2]],"slant":[[0,3],[-7,8]],"hitch":[[0,6],[0,5]],"out":[[0,10],[7,10]],"in":[[0,12],[-12,12]],"curl":[[0,12],[-1,10]],"comeback":[[0,15],[3,12]],
+  "corner":[[0,12],[8,22]],"post":[[0,12],[-7,24]],"go":[[0,40]],"seam":[[-1,30]],"cross":[[0,4],[-20,8]],"drag":[[0,2],[-18,3]],"wheel":[[5,1],[7,25]],"screen":[[-2,-1]],"swing":[[6,-2],[9,1]],"block":[]
+ },
+ "line":{"LT":[-3.2,-0.8],"LG":[-1.6,-0.6],"C":[0,-0.4],"RG":[1.6,-0.6],"RT":[3.2,-0.8]},
+ "offence_formations":{
+  "Shotgun Spread 2x2":{"QB":[0,-5],"RB":[1.8,-5],"WR1":[-20,-0.5],"WR3":[-9,-1.2],"WR4":[9,-1.2],"WR2":[20,-0.5]},
+  "Shotgun Trips":{"QB":[0,-5],"RB":[-1.8,-5],"WR1":[-20,-0.5],"WR3":[8,-1.2],"WR4":[13,-1.2],"WR2":[20,-0.5]},
+  "Shotgun Empty":{"QB":[0,-5],"RB":[-12,-1.2],"TE1":[5,-1],"WR1":[-20,-0.5],"WR3":[11,-1.2],"WR2":[20,-0.5]},
+  "Singleback Ace":{"QB":[0,-1.2],"RB":[0,-7],"TE1":[4.8,-0.8],"TE2":[-4.8,-0.8],"WR1":[-18,-0.5],"WR2":[18,-1.2]},
+  "I-Form":{"QB":[0,-1.2],"FB":[0,-4.5],"RB":[0,-7],"TE1":[4.8,-0.8],"WR1":[-18,-0.5],"WR2":[18,-1.2]},
+  "Pistol":{"QB":[0,-4],"RB":[0,-7],"TE1":[4.8,-0.8],"WR1":[-19,-0.5],"WR3":[-9,-1.2],"WR2":[19,-1.2]},
+  "Goal Line":{"QB":[0,-1.2],"FB":[0,-4],"RB":[0,-6.5],"TE1":[4.8,-0.8],"TE2":[-4.8,-0.8],"TE3":[6.4,-1.2]}
+ },
+ "defence_formations":{
+  "4-3":{"front":4,"linebackers":3,"backs":4},"3-4":{"front":3,"linebackers":4,"backs":4},"Nickel":{"front":4,"linebackers":2,"backs":5},"Dime":{"front":4,"linebackers":1,"backs":6},"Goal Line D":{"front":6,"linebackers":3,"backs":2}
+ },
+ "coverages":{
+  "Cover 0":{"deep":0,"under":"man","rush":6},"Cover 1":{"deep":1,"under":"man","rush":5},"Cover 2":{"deep":2,"under":"5 zones","rush":4},"Cover 3":{"deep":3,"under":"4 zones","rush":4},"Quarters":{"deep":4,"under":"3 zones","rush":4},"2 Man":{"deep":2,"under":"man","rush":4}
+ },
+ "runs":["Inside Zone","Outside Zone","Power","Counter","Draw","Toss","QB Sneak","Read Option"],
+ "special_teams":["Field Goal","Punt","Kickoff","Onside Kick","Kick Return","Punt Return","Field Goal Block"]
+}

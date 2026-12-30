@@ -1,0 +1,19 @@
+#!/usr/bin/env python3
+"""Checks a roster update CSV against the game's rules. Usage: check-roster.py [file.csv]"""
+import csv,json,sys,pathlib,collections
+D=pathlib.Path(__file__).resolve().parent.parent/'data'; T={t['id'] for t in json.load(open(D/'teams.json'))}
+NEED=dict(QB=1,RB=1,WR=3,TE=1,OT=2,OG=2,C=1,DE=2,DT=2,OLB=2,ILB=1,CB=2,FS=1,SS=1,K=1,P=1)
+rows=list(csv.DictReader(open(sys.argv[1] if len(sys.argv)>1 else D/'roster.csv',encoding='utf-8-sig'))); err=[]; ids=set(); nums=set(); cnt=collections.defaultdict(collections.Counter)
+RATE=list(next(csv.reader(open(D/'roster.csv'))))[10:]
+for i,r in enumerate(rows,2):
+    if r['team'] not in T: err.append(f'line {i}: unknown team {r["team"]}')
+    if r['player_id'] in ids: err.append(f'line {i}: duplicate player_id')
+    if (r['team'],r['number']) in nums: err.append(f'line {i}: number {r["number"]} used twice on {r["team"]}')
+    ids.add(r['player_id']); nums.add((r['team'],r['number'])); cnt[r['team']][r['position']]+=1
+    for k in RATE:
+        if not (r[k] or '').isdigit() or not 0<=int(r[k])<=99: err.append(f'line {i}: {k} must be 0-99')
+for t in sorted(T):
+    n=sum(cnt[t].values())
+    if n>53: err.append(f'{t}: {n} players, limit 53')
+    err+= [f'{t}: needs {v} {p}, has {cnt[t][p]}' for p,v in NEED.items() if cnt[t][p]<v]
+print('\n'.join(err[:50]) or f'OK: {len(rows)} players, {len(T)} teams'); sys.exit(bool(err))
