@@ -11,7 +11,7 @@ const flagName = (code: string): string => code.replaceAll('_', ' ');
 function action(e: PlayLogEntry, o: PlayOutcome, d: Detail, offence: string): string {
   const turnover = e.events.some((v) => v.type === 'turnover');
   switch (o.type) {
-    case 'run': return `${n(d.rusher)} ${d.concept === 'Scramble' ? 'scrambles' : `runs (${d.concept?.toLowerCase()})`} for ${yds(e.yards)}${turnover ? `, loses the ball and ${n(d.recoverer)} recovers` : ''}.`;
+    case 'run': return `${n(d.rusher)} ${d.concept === 'Scramble' ? 'scrambles' : `runs${d.concept ? ` (${d.concept.toLowerCase()})` : ''}`} for ${yds(e.yards)}${turnover ? `, loses the ball and ${n(d.recoverer)} recovers` : ''}.`;
     case 'pass':
       if (!d.receiver && !d.interceptor) return `${n(d.passer)} throws it away.`;
       if (d.interceptor) return `${n(d.passer)} throws ${d.depth} for ${n(d.receiver)} and ${n(d.interceptor)} picks it off.`;
