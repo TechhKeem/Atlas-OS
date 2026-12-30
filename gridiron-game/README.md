@@ -13,3 +13,13 @@ Original pro-football game for iPad with a PS4 controller. Research and assets o
 `fetch-rosters.sh` → `build-real-roster.py` → `verify-real-roster.py` (must show zero differences) → `check-roster.py`.
 
 **Roster updates:** edit `data/roster.csv` in Numbers, Excel or Sheets, export as CSV, run `python3 tools/check-roster.py file.csv`.
+
+## Where the build stands (2026-12-30)
+
+Gridline is an original game: its own name, look, uniforms, stadium and play names.
+
+- Done: stages 1 to 4 (controller and speed page, rules and simulation, one playable drive, full 11-on-11 game with
+  defence, kicking, penalties and final statistics). All tests pass: `cd app && npx vitest run`.
+- Not confirmed yet: a real PS4 controller and speed on a real iPad, in Safari.
+- Next: stage 5 (Exhibition: team choice and options), then stage 6 (Rosters screen, the top priority), 7 (Franchise), 8 (polish).
+- The page uses made-up players. Real rosters stay in `data/private/`, which is not in git because this repository is public.
