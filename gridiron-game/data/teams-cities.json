@@ -8,7 +8,8 @@
   "division": "East",
   "primary": "#00338D",
   "secondary": "#D50A0A",
-  "logo": null
+  "logo": null,
+  "number_color": "#FFFFFF"
  },
  {
   "id": "MIA",
@@ -19,7 +20,8 @@
   "division": "East",
   "primary": "#008E97",
   "secondary": "#FC4C02",
-  "logo": null
+  "logo": null,
+  "number_color": "#FFFFFF"
  },
  {
   "id": "NEN",
@@ -30,7 +32,8 @@
   "division": "East",
   "primary": "#002A5C",
   "secondary": "#C60C30",
-  "logo": null
+  "logo": null,
+  "number_color": "#FFFFFF"
  },
  {
   "id": "NYGR",
@@ -41,7 +44,8 @@
   "division": "East",
   "primary": "#115740",
   "secondary": "#FFFFFF",
-  "logo": null
+  "logo": null,
+  "number_color": "#FFFFFF"
  },
  {
   "id": "BAL",
@@ -52,7 +56,8 @@
   "division": "North",
   "primary": "#29126F",
   "secondary": "#000000",
-  "logo": null
+  "logo": null,
+  "number_color": "#FFFFFF"
  },
  {
   "id": "CIN",
@@ -63,7 +68,8 @@
   "division": "North",
   "primary": "#FB4F14",
   "secondary": "#000000",
-  "logo": null
+  "logo": null,
+  "number_color": "#000000"
  },
  {
   "id": "CLE",
@@ -74,7 +80,8 @@
   "division": "North",
   "primary": "#472A08",
   "secondary": "#FF3C00",
-  "logo": null
+  "logo": null,
+  "number_color": "#FF3C00"
  },
  {
   "id": "PIT",
@@ -85,7 +92,8 @@
   "division": "North",
   "primary": "#000000",
   "secondary": "#FFB612",
-  "logo": null
+  "logo": null,
+  "number_color": "#FFB612"
  },
  {
   "id": "HOU",
@@ -96,7 +104,8 @@
   "division": "South",
   "primary": "#021018",
   "secondary": "#EB0028",
-  "logo": null
+  "logo": null,
+  "number_color": "#EB0028"
  },
  {
   "id": "IND",
@@ -107,7 +116,8 @@
   "division": "South",
   "primary": "#003B75",
   "secondary": "#FFFFFF",
-  "logo": null
+  "logo": null,
+  "number_color": "#FFFFFF"
  },
  {
   "id": "JAX",
@@ -118,7 +128,8 @@
   "division": "South",
   "primary": "#007487",
   "secondary": "#D7A22A",
-  "logo": null
+  "logo": null,
+  "number_color": "#FFFFFF"
  },
  {
   "id": "TEN",
@@ -129,7 +140,8 @@
   "division": "South",
   "primary": "#4495D2",
   "secondary": "#001532",
-  "logo": null
+  "logo": null,
+  "number_color": "#001532"
  },
  {
   "id": "DEN",
@@ -140,7 +152,8 @@
   "division": "West",
   "primary": "#0A2343",
   "secondary": "#FC4C02",
-  "logo": null
+  "logo": null,
+  "number_color": "#FC4C02"
  },
  {
   "id": "KAN",
@@ -151,7 +164,8 @@
   "division": "West",
   "primary": "#E31837",
   "secondary": "#FFB612",
-  "logo": null
+  "logo": null,
+  "number_color": "#FFFFFF"
  },
  {
   "id": "LVG",
@@ -162,7 +176,8 @@
   "division": "West",
   "primary": "#000000",
   "secondary": "#A5ACAF",
-  "logo": null
+  "logo": null,
+  "number_color": "#A5ACAF"
  },
  {
   "id": "LASK",
@@ -173,7 +188,8 @@
   "division": "West",
   "primary": "#0080C6",
   "secondary": "#FFC20E",
-  "logo": null
+  "logo": null,
+  "number_color": "#FFFFFF"
  },
  {
   "id": "DAL",
@@ -184,7 +200,8 @@
   "division": "East",
   "primary": "#002A5C",
   "secondary": "#B0B7BC",
-  "logo": null
+  "logo": null,
+  "number_color": "#B0B7BC"
  },
  {
   "id": "NYBL",
@@ -195,7 +212,8 @@
   "division": "East",
   "primary": "#003C7F",
   "secondary": "#C9243F",
-  "logo": null
+  "logo": null,
+  "number_color": "#FFFFFF"
  },
  {
   "id": "PHI",
@@ -206,7 +224,8 @@
   "division": "East",
   "primary": "#06424D",
   "secondary": "#000000",
-  "logo": null
+  "logo": null,
+  "number_color": "#FFFFFF"
  },
  {
   "id": "WAS",
@@ -217,7 +236,8 @@
   "division": "East",
   "primary": "#5A1414",
   "secondary": "#FFB612",
-  "logo": null
+  "logo": null,
+  "number_color": "#FFB612"
  },
  {
   "id": "CHI",
@@ -228,7 +248,8 @@
   "division": "North",
   "primary": "#0B1C3A",
   "secondary": "#E64100",
-  "logo": null
+  "logo": null,
+  "number_color": "#E64100"
  },
  {
   "id": "DET",
@@ -239,7 +260,8 @@
   "division": "North",
   "primary": "#0076B6",
   "secondary": "#BBBBBB",
-  "logo": null
+  "logo": null,
+  "number_color": "#FFFFFF"
  },
  {
   "id": "GRB",
@@ -250,7 +272,8 @@
   "division": "North",
   "primary": "#204E32",
   "secondary": "#FFB612",
-  "logo": null
+  "logo": null,
+  "number_color": "#FFB612"
  },
  {
   "id": "MIN",
@@ -261,7 +284,8 @@
   "division": "North",
   "primary": "#4F2683",
   "secondary": "#FFC62F",
-  "logo": null
+  "logo": null,
+  "number_color": "#FFC62F"
  },
  {
   "id": "ATL",
@@ -272,7 +296,8 @@
   "division": "South",
   "primary": "#A71930",
   "secondary": "#000000",
-  "logo": null
+  "logo": null,
+  "number_color": "#FFFFFF"
  },
  {
   "id": "CAR",
@@ -283,7 +308,8 @@
   "division": "South",
   "primary": "#0085CA",
   "secondary": "#000000",
-  "logo": null
+  "logo": null,
+  "number_color": "#000000"
  },
  {
   "id": "NOR",
@@ -294,7 +320,8 @@
   "division": "South",
   "primary": "#D3BC8D",
   "secondary": "#000000",
-  "logo": null
+  "logo": null,
+  "number_color": "#000000"
  },
  {
   "id": "TAM",
@@ -305,7 +332,8 @@
   "division": "South",
   "primary": "#BD1C36",
   "secondary": "#3E3A35",
-  "logo": null
+  "logo": null,
+  "number_color": "#FFFFFF"
  },
  {
   "id": "ARI",
@@ -316,7 +344,8 @@
   "division": "West",
   "primary": "#A40227",
   "secondary": "#FFFFFF",
-  "logo": null
+  "logo": null,
+  "number_color": "#FFFFFF"
  },
  {
   "id": "LARO",
@@ -327,7 +356,8 @@
   "division": "West",
   "primary": "#003594",
   "secondary": "#FFD100",
-  "logo": null
+  "logo": null,
+  "number_color": "#FFD100"
  },
  {
   "id": "SFR",
@@ -338,7 +368,8 @@
   "division": "West",
   "primary": "#AA0000",
   "secondary": "#B3995D",
-  "logo": null
+  "logo": null,
+  "number_color": "#FFFFFF"
  },
  {
   "id": "SEA",
@@ -349,6 +380,7 @@
   "division": "West",
   "primary": "#002A5C",
   "secondary": "#69BE28",
-  "logo": null
+  "logo": null,
+  "number_color": "#69BE28"
  }
 ]
