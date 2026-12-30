@@ -3,16 +3,25 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { BUILD_SCALE, makeGeometry, type Build } from './gear';
 import { NumberAtlas, hash, playerMaterial, type PlayerMaterial } from './uniform';
-import type { Anim, PlayerView, TeamLook } from './types';
+import type { Anim, BallView, PlayerView, TeamLook } from './types';
 
-interface ClipInfo { loop: boolean; speed: number; duration: number }
+interface ClipInfo { loop: boolean; speed: number; duration: number; release?: number }
 const FADE = 0.15;
-const PACED: Anim[] = ['walk', 'jog', 'sprint', 'backpedal'];
+const GAIT = ['idle', 'walk', 'jog', 'sprint'] as const;
+const BACK = ['idle', 'backpedal', 'backrun'] as const;
+const LOWER = /^(pelvis\.|(thigh|calf|foot|ball)_)/;
+
+/** One thing a player is doing. While it is replaced it fades out as the next fades in. */
+interface Layer { key: string; upper: string; lower: string; t: number; w: number; loop: boolean }
 
 interface Player {
   root: THREE.Group; mesh: THREE.SkinnedMesh; mixer: THREE.AnimationMixer; bones: Record<string, THREE.Bone>;
-  mat: PlayerMaterial; actions: Map<string, THREE.AnimationAction>; current?: THREE.AnimationAction;
-  anim: Anim | ''; build: Build; key: string; seen: number; view: PlayerView;
+  mat: PlayerMaterial; actions: Map<string, THREE.AnimationAction>; layers: Layer[];
+  build: Build; key: string; seen: number; view: PlayerView;
+  stride: number; back: number;   // gait phases, in cycles
+  down: '' | 'front' | 'back';    // which way the player went to ground
+  reach: number;                  // how far the arms are steering toward a target
+  wrap: string;                   // the man being tackled
 }
 
 export class Players {
@@ -74,26 +83,11 @@ export class Players {
     body.deleteAttribute('_region');
     body.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(body.getAttribute('position').count * 2), 2));
     for (const b of ['light', 'medium', 'heavy'] as const) this.geometry[b] = makeGeometry(body, joints, b);
-    for (const c of gltf.animations) this.clips.set(c.name, c);
-    for (const name of ['catch', 'throw'] as const) this.clips.set(`${name}Run`, this.overLegs(name, 'jog'));
-  }
-
-  /** Upper body of one clip over the running legs of another. */
-  private overLegs(upper: string, lower: string) {
-    const up = this.clips.get(upper)!, low = this.clips.get(lower)!;
-    const isLeg = (n: string) => /^(thigh|calf|foot|ball)_|^pelvis\.position/.test(n);
-    const tracks = up.tracks.filter((t) => !isLeg(t.name));
-    for (const t of low.tracks.filter((t) => isLeg(t.name))) {
-      const size = t.getValueSize(), interp = (t as unknown as { createInterpolant(): THREE.Interpolant }).createInterpolant();
-      const n = Math.round(up.duration * 30) + 1, times = new Float32Array(n), values = new Float32Array(n * size);
-      for (let i = 0; i < n; i++) {
-        times[i] = (i / (n - 1)) * up.duration;
-        values.set(interp.evaluate(times[i]! % low.duration) as unknown as number[], i * size);
-      }
-      const Track = t.constructor as new (name: string, times: Float32Array, values: Float32Array) => THREE.KeyframeTrack;
-      tracks.push(new Track(t.name, times, values));
+    // every clip is split so legs and upper body can come from different places
+    for (const c of gltf.animations) {
+      this.clips.set(`${c.name}|L`, new THREE.AnimationClip(`${c.name}|L`, c.duration, c.tracks.filter((t) => LOWER.test(t.name))));
+      this.clips.set(`${c.name}|U`, new THREE.AnimationClip(`${c.name}|U`, c.duration, c.tracks.filter((t) => !LOWER.test(t.name))));
     }
-    return new THREE.AnimationClip(`${upper}Run`, up.duration, tracks);
   }
 
   setTeams(home: TeamLook, away: TeamLook) {
@@ -114,7 +108,9 @@ export class Players {
     // a fixed, generous sphere: cheaper than recomputing and covers lying down
     mesh.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 1, 0), 2.2);
     this.group.add(root);
-    return { root, mesh, bones, mat, mixer: new THREE.AnimationMixer(root), actions: new Map(), anim: '', build, key: '', seen: 0, view: v };
+    const phase = (hash(v.id) % 997) / 997;
+    return { root, mesh, bones, mat, mixer: new THREE.AnimationMixer(root), actions: new Map(), layers: [], build, key: '', seen: 0, view: v,
+      stride: phase, back: phase, down: '', reach: 0, wrap: '' };
   }
 
   set(views: PlayerView[]) {
@@ -131,11 +127,6 @@ export class Players {
       p.root.position.set(v.x, 0, v.z);
       p.root.rotation.y = v.heading;
       p.root.scale.set(...BUILD_SCALE[build]);
-      if (v.anim !== p.anim) this.play(p, v);
-      if (p.current && PACED.includes(v.anim)) {
-        const natural = this.info[v.anim].speed * BUILD_SCALE[build][2];
-        p.current.timeScale = THREE.MathUtils.clamp(v.speed / natural, 0.4, v.anim === 'walk' ? 2.4 : v.anim === 'backpedal' ? 2 : 1.6);
-      }
     }
     for (const [id, p] of this.players) {
       if (p.seen === this.frame) continue;
@@ -146,32 +137,199 @@ export class Players {
     }
   }
 
-  private play(p: Player, v: PlayerView) {
-    const first = p.anim === '';
-    p.anim = v.anim;
-    const moving = (v.anim === 'catch' || v.anim === 'throw') && v.speed > 2.5;
-    const name = moving ? `${v.anim}Run` : v.anim;
-    let action = p.actions.get(name);
-    if (!action) p.actions.set(name, (action = p.mixer.clipAction(this.clips.get(name)!)));
-    const info = this.info[v.anim];
-    action.reset();
-    action.setLoop(info.loop ? THREE.LoopRepeat : THREE.LoopOnce, Infinity);
-    action.clampWhenFinished = true;
-    action.timeScale = 1;
-    // loops start out of step so eleven men don't breathe as one
-    if (info.loop) action.time = ((hash(v.id) % 997) / 997) * info.duration;
-    action.play();
-    if (p.current && p.current !== action && !first) action.crossFadeFrom(p.current, FADE, false);
-    p.current = action;
+  /** The nearest opponent matching `test` within `range` yards. */
+  private opponent(p: Player, range: number, test: (o: Player) => boolean): [string, Player] | null {
+    let best: [string, Player] | null = null, d = range;
+    for (const [id, o] of this.players) {
+      if (o.view.team === p.view.team || !test(o)) continue;
+      const dist = Math.hypot(o.view.x - p.view.x, o.view.z - p.view.z);
+      if (dist < d) { d = dist; best = [id, o]; }
+    }
+    return best;
   }
 
-  update(dt: number) {
+  /** What this player should be showing now. */
+  private want(p: Player): Omit<Layer, 't' | 'w'> {
+    const { anim, speed } = p.view;
+    const one = (name: string) => ({ key: name, upper: name, lower: name, loop: this.info[name as Anim].loop });
+    if (anim === 'walk' || anim === 'jog' || anim === 'sprint' || (anim === 'idle' && speed > 0.4)) {
+      return { key: 'gait', upper: 'gait', lower: 'gait', loop: true };
+    }
+    if (anim === 'backpedal') return { key: 'back', upper: 'back', lower: 'back', loop: true };
+    if (anim === 'catch' || anim === 'throw') {
+      return speed > 1.5 ? { key: `${anim}+run`, upper: anim, lower: 'gait', loop: false } : one(anim);
+    }
+    if (anim === 'fall' || anim === 'hit') {
+      // a man tackled from behind goes down on his face, with the tackler
+      const t = this.opponent(p, 2.2, (o) => o.view.anim === 'tackle' || o.view.anim === 'dive');
+      if (t) {
+        const o = t[1].view, h = p.view.heading;
+        const behind = (o.x - p.view.x) * Math.sin(h) + (o.z - p.view.z) * Math.cos(h) < 0;
+        p.down = behind ? 'front' : 'back';
+        return one(behind ? 'fallFwd' : 'fall');
+      }
+      if (anim === 'fall') {
+        if (!p.down) p.down = 'back';
+        return one(p.down === 'front' ? 'fallFwd' : 'fall');
+      }
+    }
+    if (anim === 'getup') return one(p.down === 'front' ? 'getupFwd' : 'getup');
+    if (anim === 'tackle' || anim === 'dive') p.down = 'front';
+    else if (anim !== 'hit') p.down = '';
+    return one(anim);
+  }
+
+  private action(p: Player, clip: string) {
+    let a = p.actions.get(clip);
+    if (!a) {
+      p.actions.set(clip, (a = p.mixer.clipAction(this.clips.get(clip)!)));
+      a.play();
+      a.setEffectiveWeight(0);
+    }
+    return a;
+  }
+
+  /** Weights of the gait clips at a speed, and the distance one cycle covers: walking blends into jogging into sprinting. */
+  private gait(speed: number, backwards: boolean, scale: number): { mix: [string, number][]; length: number } {
+    const len = (n: string) => this.info[n as Anim].speed * this.info[n as Anim].duration * scale;
+    const names = backwards ? BACK : GAIT;
+    // speed bands where one gait hands over to the next
+    const bands = backwards ? [[0, 1.2], [2.6, 4.2]] : [[0, 1], [2.2, 3.4], [6.5, 8.5]];
+    let i = 0;
+    while (i < bands.length - 1 && speed > bands[i + 1]![0]!) i++;
+    const [from, to] = bands[i] as [number, number];
+    const k = THREE.MathUtils.clamp((speed - from) / (to - from), 0, 1);
+    const a = names[i]!, b = names[i + 1]!;
+    // standing into walking: shorter steps at the walking cadence
+    const length = a === 'idle' ? len(b) * Math.max(0.35, k) : THREE.MathUtils.lerp(len(a), len(b), k);
+    return { mix: [[a, 1 - k], [b, k]], length };
+  }
+
+  private animate(p: Player, dt: number) {
+    const want = this.want(p);
+    let top = p.layers[p.layers.length - 1];
+    if (!top || top.key !== want.key) {
+      const old = p.layers.findIndex((l) => l.key === want.key);
+      const layer: Layer = old >= 0 && want.loop ? p.layers.splice(old, 1)[0]! : { ...want, t: 0, w: top ? 0 : 1 };
+      if (old >= 0 && !want.loop) p.layers.splice(old, 1);
+      // loops start out of step so eleven men don't breathe as one
+      if (!top && want.loop) layer.t = ((hash(p.key) % 997) / 997) * 2;
+      p.layers.push(layer);
+      top = layer;
+    }
+    top.w = Math.min(1, top.w + dt / FADE);
+    for (const l of p.layers) if (l !== top) l.w = Math.max(0, l.w - dt / FADE);
+    p.layers = p.layers.filter((l) => l === top || l.w > 0);
+
+    const scale = BUILD_SCALE[p.build][2], speed = p.view.speed;
+    const forward = this.gait(speed, false, scale), backward = this.gait(speed, true, scale);
+    p.stride = (p.stride + (dt * speed) / forward.length) % 1;
+    p.back = (p.back + (dt * speed) / backward.length) % 1;
+
+    const weight = new Map<string, number>(), time = new Map<string, number>();
+    const add = (clip: string, w: number, t: number) => { weight.set(clip, (weight.get(clip) ?? 0) + w); time.set(clip, t); };
+    const total = p.layers.reduce((s, l) => s + l.w, 0) || 1;
+    for (const l of p.layers) {
+      l.t += dt;
+      const w = l.w / total;
+      for (const [part, source] of [['U', l.upper], ['L', l.lower]] as const) {
+        if (source === 'gait' || source === 'back') {
+          const g = source === 'gait' ? forward : backward, phase = source === 'gait' ? p.stride : p.back;
+          for (const [name, k] of g.mix) add(`${name}|${part}`, w * k, name === 'idle' ? l.t % this.info.idle.duration : phase * this.info[name as Anim].duration);
+        } else {
+          const info = this.info[source as Anim];
+          add(`${source}|${part}`, w, info.loop ? l.t % info.duration : Math.min(l.t, info.duration - 1e-4));
+        }
+      }
+    }
+    for (const [name, a] of p.actions) if (!weight.has(name)) a.setEffectiveWeight(0);
+    for (const [name, w] of weight) {
+      const a = this.action(p, name);
+      a.setEffectiveWeight(w);
+      a.time = time.get(name)!;
+    }
+    p.mixer.update(0);
+  }
+
+  /** Two-bone steer of one arm toward a point in the world, blended over the animation by `w`. */
+  private reachArm(p: Player, side: 'l' | 'r', target: THREE.Vector3, w: number) {
+    const upper = p.bones[`upperarm_${side}`]!, lower = p.bones[`lowerarm_${side}`]!, hand = p.bones[`hand_${side}`]!;
+    const pos = (b: THREE.Object3D) => b.getWorldPosition(new THREE.Vector3());
+    const turn = (bone: THREE.Object3D, from: THREE.Vector3, to: THREE.Vector3, k: number) => {
+      const q = new THREE.Quaternion().setFromUnitVectors(from.normalize(), to.normalize());
+      q.slerp(new THREE.Quaternion(), 1 - k);
+      const world = bone.getWorldQuaternion(new THREE.Quaternion()).premultiply(q);
+      bone.quaternion.copy(bone.parent!.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(world));
+      bone.updateMatrixWorld(true);
+    };
+    const s = pos(upper), e = pos(lower), h = pos(hand);
+    const l1 = s.distanceTo(e), l2 = e.distanceTo(h);
+    const to = target.clone().sub(s);
+    const len = THREE.MathUtils.clamp(to.length(), Math.abs(l1 - l2) + 0.02, l1 + l2 - 0.005);
+    to.normalize();
+    // elbows go out and down
+    const out = side === 'l' ? 1 : -1, heading = p.view.heading;
+    const pole = new THREE.Vector3(Math.cos(heading) * out, -0.9, -Math.sin(heading) * out);
+    pole.addScaledVector(to, -pole.dot(to)).normalize();
+    const cos = (l1 * l1 + len * len - l2 * l2) / (2 * l1 * len);
+    const elbow = s.clone().addScaledVector(to, l1 * cos).addScaledVector(pole, l1 * Math.sqrt(Math.max(0, 1 - cos * cos)));
+    turn(upper, e.clone().sub(s), elbow.sub(s), w);
+    const e2 = pos(lower), h2 = pos(hand);
+    turn(lower, h2.sub(e2), s.clone().addScaledVector(to, len).sub(e2), w);
+  }
+
+  /** Hands that go where the football, or the man, actually is. */
+  private hands(p: Player, id: string, dt: number, ball: BallView | null) {
+    const anim = p.view.anim;
+    let aim: THREE.Vector3 | null = null, spread = 0.09, want = 0;
+    const heading = p.view.heading, right = new THREE.Vector3(Math.cos(heading), 0, -Math.sin(heading));
+    if (anim === 'catch' && ball) {
+      p.root.updateMatrixWorld(true);
+      const chest = p.bones.spine_03!.getWorldPosition(new THREE.Vector3());
+      const ahead = new THREE.Vector3(Math.sin(heading), 0, Math.cos(heading));
+      if (ball.heldBy === id) {
+        aim = chest.clone().addScaledVector(ahead, 0.3).add(new THREE.Vector3(0, -0.06, 0));
+        want = 0.85;
+      } else if (!ball.heldBy) {
+        const at = new THREE.Vector3(ball.x, ball.y, ball.z), d = at.distanceTo(chest);
+        if (d < 3) { aim = at; want = THREE.MathUtils.clamp((3 - d) / 1.6, 0, 1); }
+      }
+    } else if (anim === 'tackle' || anim === 'dive') {
+      const known = p.wrap ? this.players.get(p.wrap) : undefined;
+      const found = anim === 'tackle' ? (known && Math.hypot(known.view.x - p.view.x, known.view.z - p.view.z) < 2 ? known : this.opponent(p, 1.8, () => true)?.[1]) : undefined;
+      if (found) {
+        p.wrap = [...this.players].find(([, o]) => o === found)![0];
+        found.root.updateMatrixWorld(true);
+        aim = found.bones.pelvis!.getWorldPosition(new THREE.Vector3());
+        aim.y = Math.max(0.16, aim.y - 0.14);
+        spread = 0.27;
+        want = 1;
+      }
+    }
+    if (anim !== 'tackle') p.wrap = '';
+    p.reach = aim ? p.reach + (want - p.reach) * Math.min(1, dt * 18) : 0;
+    if (!aim || p.reach < 0.02) return;
+    p.root.updateMatrixWorld(true);
+    this.reachArm(p, 'l', aim.clone().addScaledVector(right, spread), p.reach);
+    this.reachArm(p, 'r', aim.clone().addScaledVector(right, -spread), p.reach);
+  }
+
+  /** While a throw is winding up, the ball stays in the hand until the release frame. */
+  holding(id: string): boolean {
+    const p = this.players.get(id);
+    const top = p?.layers[p.layers.length - 1];
+    return !!top && top.upper === 'throw' && top.t < (this.info.throw.release ?? 0);
+  }
+
+  update(dt: number, ball: BallView | null) {
     this.time += dt;
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), at = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
     let i = 0;
     this.ring.visible = false;
+    // two passes: everyone is posed before anyone reaches for anyone
+    for (const p of this.players.values()) this.animate(p, dt);
     for (const [id, p] of this.players) {
-      p.mixer.update(dt);
+      this.hands(p, id, dt, ball);
       // the shadow sits under the hips and stretches when the player is down
       const hips = p.bones.pelvis!.position, headY = hips.y;
       const down = 1 - THREE.MathUtils.clamp((headY - 0.25) / 0.6, 0, 1);
@@ -193,6 +351,16 @@ export class Players {
 
   setControlled(id: string | null) { this.controlled = id; }
 
+  /** Look-dev only: world positions of the balls of both feet. */
+  feet(id: string): number[][] {
+    const p = this.players.get(id)!;
+    p.root.updateMatrixWorld(true);
+    return ['ball_l', 'ball_r'].map((n) => p.bones[n]!.getWorldPosition(new THREE.Vector3()).toArray());
+  }
+
+  /** Where a player stands, for things drawn over him. */
+  spot(id: string): PlayerView | null { return this.players.get(id)?.view ?? null; }
+
   /** Where a held ball sits: in the throwing hand, between both hands, or tucked in the arm. */
   ballPose(id: string, pos: THREE.Vector3, rot: THREE.Quaternion): boolean {
     const p = this.players.get(id);
@@ -201,10 +369,14 @@ export class Players {
     const w = (n: string) => p.bones[n]!.getWorldPosition(new THREE.Vector3());
     const hand = w('hand_r'), elbow = w('lowerarm_r');
     const along = hand.clone().sub(elbow).normalize();
-    if (p.anim === 'catch') {
+    const anim = p.view.anim;
+    if (this.holding(id) || anim === 'throw') {
+      pos.copy(hand).addScaledVector(along, 0.1);
+      rot.setFromUnitVectors(new THREE.Vector3(0, 0, 1), new THREE.Vector3(Math.sin(p.view.heading), 0.25, Math.cos(p.view.heading)).normalize());
+    } else if (anim === 'catch') {
       pos.copy(hand).add(w('hand_l')).multiplyScalar(0.5);
       rot.setFromEuler(new THREE.Euler(0, p.view.heading + Math.PI / 2, 0));
-    } else if (p.anim === 'throw' || p.anim === 'stance' || p.anim === 'idle' || p.anim === 'kick') {
+    } else if (anim === 'stance' || anim === 'idle' || anim === 'kick') {
       pos.copy(hand).addScaledVector(along, 0.1);
       pos.y -= 0.02;
       rot.setFromUnitVectors(new THREE.Vector3(0, 0, 1), new THREE.Vector3(Math.sin(p.view.heading), 0.25, Math.cos(p.view.heading)).normalize());

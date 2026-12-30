@@ -1,7 +1,7 @@
 /** The three views, all easing after the focus point. */
 import * as THREE from 'three';
 import { WIDTH } from './field';
-import type { CameraMode } from './types';
+import type { BallView, CameraMode } from './types';
 
 export class CameraRig {
   readonly camera = new THREE.PerspectiveCamera(42, 1.4, 0.3, 600);
@@ -10,29 +10,67 @@ export class CameraRig {
   private eye = new THREE.Vector3();
   private look = new THREE.Vector3();
   private snap = true;
+  // the behind camera reads the play from how things move
+  private quiet = 9;                 // seconds since anyone moved
+  private live = 0;                  // 0 = pre-snap framing, 1 = close behind the play
+  private flight = 0;                // 0..1 while the ball is in the air
+  private ballAt = new THREE.Vector3();
+  private spot = new THREE.Vector2();
+  private rate = new THREE.Vector2();
   /** Look-dev only: a fixed viewpoint that replaces the game cameras. */
   fixed: { eye: [number, number, number]; look: [number, number, number]; fov: number } | null = null;
 
   set(mode: CameraMode, focus: { x: number; z: number }) {
-    if (mode !== this.mode) this.snap = true;
+    // a jump of many yards is a new spot between plays: cut there rather than sweep the field
+    if (mode !== this.mode || Math.hypot(focus.x - this.focus.x, focus.z - this.focus.y) > 12) { this.snap = true; this.quiet = 9; }
     this.mode = mode;
     this.focus.set(focus.x, focus.z);
   }
 
-  update(dt: number) {
+  update(dt: number, ball: BallView | null = null, pace = 0) {
     if (this.fixed) {
       this.camera.position.set(...this.fixed.eye);
       this.camera.lookAt(...this.fixed.look);
       if (this.camera.fov !== this.fixed.fov) { this.camera.fov = this.fixed.fov; this.camera.updateProjectionMatrix(); }
       return;
     }
-    const { x, y: z } = this.focus;
+    let { x, y: z } = this.focus;
     const mid = WIDTH / 2;
     const eye = new THREE.Vector3(), look = new THREE.Vector3();
     let fov = 46;
     if (this.mode === 'behind') {
-      const cx = mid + (x - mid) * 0.82;
-      eye.set(cx, 5.4, z - 11.5); look.set(cx, 0.4, z + 6);
+      const moved = ball ? this.ballAt.distanceTo(new THREE.Vector3(ball.x, ball.y, ball.z)) : 0;
+      if (ball) this.ballAt.set(ball.x, ball.y, ball.z);
+      const flying = !!ball && !ball.heldBy && ball.y > 0.5 && moved > 0.02 && moved < 3;
+      this.quiet = pace > 0.6 || flying ? 0 : this.quiet + dt;
+      if (this.snap) { this.live = this.quiet > 1.2 ? 0 : 1; this.flight = 0; }
+      // ease in on the snap; widen again only once play has been dead a while
+      const wantLive = this.quiet < 1.6 ? 1 : 0;
+      this.live += (wantLive - this.live) * (1 - Math.exp(-dt * (wantLive ? 2.2 : 1.1)));
+      this.flight += ((flying ? 1 : 0) - this.flight) * (1 - Math.exp(-dt * (flying ? 3 : 2)));
+      if (flying && ball) {
+        // favour the ball, keeping the throwing side in view
+        x += (ball.x - x) * this.flight * 0.6;
+        z += (ball.z - z) * this.flight * 0.75;
+      }
+      // a critically damped spring: follows a runner or a pass with no snap and no overshoot
+      if (this.snap) { this.spot.set(x, z); this.rate.set(0, 0); }
+      const stiff = 5.5, n = Math.max(1, Math.ceil(dt * 60));
+      for (let i = 0; i < n; i++) {
+        const h = dt / n;
+        this.rate.x += ((x - this.spot.x) * stiff * stiff - 2 * stiff * this.rate.x) * h;
+        this.rate.y += ((z - this.spot.y) * stiff * stiff - 2 * stiff * this.rate.y) * h;
+        this.spot.addScaledVector(this.rate, h);
+      }
+      // the camera always looks straight downfield: it slides, it never swings round
+      const cx = mid + (this.spot.x - mid) * 0.85, k = this.live, air = this.flight;
+      const height = THREE.MathUtils.lerp(11, 5.8, k) + air * 2.4;
+      const behind = THREE.MathUtils.lerp(19, 11.5, k) + air * 2.5;
+      fov = THREE.MathUtils.lerp(52, 46, k);
+      eye.set(cx, height, this.spot.y - behind);
+      look.set(cx, 0.4, this.spot.y + THREE.MathUtils.lerp(5, 6, k));
+      this.eye.copy(eye); this.look.copy(look);
+      this.snap = false;
     } else if (this.mode === 'broadcast') {
       eye.set(-23, 15, z); look.set(mid + (x - mid) * 0.5 - 3, 0, z); fov = 34;
     } else {

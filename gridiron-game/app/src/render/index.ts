@@ -3,10 +3,11 @@ import * as THREE from 'three';
 import { Ball } from './ball';
 import { CameraRig } from './camera';
 import { Field } from './field';
+import { Overlays } from './overlays';
 import { Players } from './players';
 import { Quality } from './quality';
 import { Stadium } from './stadium';
-import type { Renderer, TeamLook } from './types';
+import type { BallView, Renderer, TeamLook } from './types';
 
 export type { Renderer } from './types';
 
@@ -51,7 +52,10 @@ export async function createRenderer(canvas: HTMLCanvasElement): Promise<Rendere
   const stadium = new Stadium();
   const ball = new Ball();
   const rig = new CameraRig();
-  scene.add(field.group, stadium.group, players.group, ball.mesh, ball.shadow);
+  const overlays = new Overlays();
+  let ballView: BallView | null = null;
+  let pace = 0;
+  scene.add(field.group, stadium.group, players.group, ball.mesh, ball.shadow, overlays.group);
 
   const setHome = (home: TeamLook) => {
     field.setHome(home.primary, home.secondary, home.name);
@@ -69,18 +73,22 @@ export async function createRenderer(canvas: HTMLCanvasElement): Promise<Rendere
   };
   resize();
 
-  const api: Renderer & { debugView(v: CameraRig['fixed']): void } = {
+  const api: Renderer & { debugView(v: CameraRig['fixed']): void; debugFeet(id: string): number[][] } = {
     debugView(v) { rig.fixed = v; },
+    debugFeet: (id) => players.feet(id),
     setTeams(home, away) { players.setTeams(home, away); setHome(home); },
-    setPlayers: (list) => players.set(list),
-    setBall: (b) => ball.set(b),
+    setPlayers(list) { players.set(list); pace = list.reduce((m, p) => Math.max(m, p.speed), 0); },
+    setBall(b) { ballView = b; ball.set(b); },
+    setLines: (los, first) => overlays.setLines(los, first),
+    setTargets: (t) => overlays.setTargets(t),
     setControlled: (id) => players.setControlled(id),
     setCamera: (mode, focus) => rig.set(mode, focus),
     render(dt) {
       if (quality.tick(dt)) resize();
-      players.update(dt);
+      players.update(dt, ballView);
       ball.update(dt, players);
-      rig.update(dt);
+      rig.update(dt, ballView, pace);
+      overlays.update(players, rig.camera);
       gl.render(scene, rig.camera);
     },
     resize,
@@ -88,6 +96,7 @@ export async function createRenderer(canvas: HTMLCanvasElement): Promise<Rendere
       triangles: gl.info.render.triangles, pixelRatio: quality.ratio }),
     dispose() {
       players.dispose();
+      overlays.dispose();
       scene.traverse((o) => {
         const m = o as THREE.Mesh;
         m.geometry?.dispose();

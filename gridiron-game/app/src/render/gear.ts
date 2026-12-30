@@ -262,16 +262,19 @@ export function makeGeometry(body: THREE.BufferGeometry, joints: Joints, build: 
     parts.push(skinned(g, REGION.number, j('spine_03').index, j('spine_02').index, bend));
   }
 
-  // Shoulder caps ride the upper arms, with a trim band at the end.
+  // Shoulder caps swing with the arm, but their inner edge stays with the chest, so raising a hand never tears them.
+  // Only their top carries the yoke colour: where they meet the shell it is jersey on jersey.
   for (const [s, side] of [['l', 1], ['r', -1]] as const) {
     const a = j(`upperarm_${s}`);
-    for (const [t0, t1, region, nt] of [[-0.075, 0.115, REGION.yoke, 4], [0.115, 0.148, REGION.trim, 1]] as const) {
+    for (const [t0, t1, from, to, region, nt] of [
+      [-0.07, 0.115, -0.3, 0.3, REGION.yoke, 4], [-0.07, 0.115, 0.3, 1.7, REGION.jersey, 4], [0.115, 0.148, 0, 2, REGION.trim, 1]] as const) {
       const g = grid(14, nt, (u, v) => {
-        const t = THREE.MathUtils.lerp(t0, t1, v), ang = u * Math.PI * 2;
-        const rad = (t < 0 ? 0.128 * Math.sqrt(Math.max(0.05, 1 - (t / 0.09) ** 2)) : 0.128 - t * 0.33) * k;
+        const t = THREE.MathUtils.lerp(t0, t1, v), ang = THREE.MathUtils.lerp(from, to, u) * Math.PI;
+        const rad = (t < 0 ? 0.122 * Math.sqrt(Math.max(0.05, 1 - (t / 0.09) ** 2)) : 0.122 - t * 0.29) * k;
         return new THREE.Vector3(a.pos.x + side * t, a.pos.y + 0.004 + Math.cos(ang) * rad, a.pos.z + side * Math.sin(ang) * rad);
       });
-      parts.push(skinned(g, region, a.index));
+      parts.push(skinned(g, region, a.index, j('spine_03').index,
+        (q) => THREE.MathUtils.clamp(0.7 - ((q.x - a.pos.x) * side + 0.07) * 4.2, 0, 0.7)));
     }
   }
 

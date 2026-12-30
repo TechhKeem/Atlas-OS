@@ -12,6 +12,8 @@ export interface Renderer {
   setPlayers(players: PlayerView[]): void;                       // call every frame; same ids keep their model
   setBall(ball: BallView | null): void;
   setControlled(id: string | null): void;                        // ring under the user's player
+  setLines(losZ: number | null, firstDownZ: number | null): void; // scrimmage and first-down lines on the turf
+  setTargets(t: { id: string; label: string; open: number }[]): void; // button badges over receivers; open 0..1
   setCamera(mode: CameraMode, focus: { x: number; z: number }): void;
   render(dtSec: number): void; resize(): void; stats(): FrameStats; dispose(): void;
 }

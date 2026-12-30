@@ -18,9 +18,12 @@ const body = await load(SRC + '140_07-idle.glb');
 const uals = [await load(SRC + 'ual1-football.glb'), await load(SRC + 'ual2-football.glb')];
 const rig = makeRig(body.rest);
 
+const takes = {};
+for (const n of ['79_91-football', '143_22-catch-and-throw-football', '104_13-stumblewalk']) takes[n] = await load(SRC + n + '.glb');
+
 // ---- retarget: rotation away from rest carries straight across; pelvis travel is scaled by hip height.
 function source(name) {
-  const r = uals.find((u) => u.root.listAnimations().some((a) => a.getName() === name));
+  const r = takes[name] ?? uals.find((u) => u.root.listAnimations().some((a) => a.getName() === name));
   const anim = r.root.listAnimations().find((a) => a.getName() === name);
   const s = sampler(r, anim);
   const scale = rig.pos.pelvis.y / r.rest.pelvis.p.y;
@@ -234,13 +237,23 @@ for (const [name, clip] of Object.entries(clips)) {
     const t = (f / (n - 1)) * clip.dur;
     const pose = clip.at(clip.loop && f === n - 1 ? 0 : t);
     // in place: the game moves players, so travel across the ground stays small
-    if (['idle', 'walk', 'jog', 'sprint', 'backpedal'].includes(name)) { pose.pelvis.x = pose.pelvis.x * 0.5; }
+    if (['idle', 'walk', 'jog', 'sprint', 'backpedal', 'backrun', 'block'].includes(name)) { pose.pelvis.x = pose.pelvis.x * 0.5; }
     frames.push(pose);
     times.push(t);
   }
-  if (['idle', 'walk', 'jog', 'sprint', 'backpedal'].includes(name)) {
+  if (['idle', 'walk', 'jog', 'sprint', 'backpedal', 'backrun', 'block'].includes(name)) {
     const meanZ = frames.reduce((a, p) => a + p.pelvis.z, 0) / n;
-    for (const p of frames) p.pelvis.z += rp.pelvis.z - meanZ + (name === 'backpedal' ? -0.06 : 0);
+    if (name !== 'jog' && name !== 'sprint') for (const p of frames) p.pelvis.z += rp.pelvis.z - meanZ + (name.startsWith('back') ? -0.06 : 0);
+  }
+  if (name === 'walk') {
+    const ys = frames.slice(0, -1).map((p) => fk(rig, p).ball_l.y);
+    const low = Math.min(...ys) + 0.05, m = ys.length;
+    let start = 0;
+    for (let f = 0; f < m; f++) if (ys[f] < low && ys[(f - 1 + m) % m] >= low) { start = f; break; }
+    const turned = frames.slice(0, -1);
+    turned.push(...turned.splice(0, start));
+    turned.push(turned[0]);
+    frames.splice(0, frames.length, ...turned);
   }
   for (const pose of frames) {
     BONES.forEach((b, i) => {
@@ -270,7 +283,9 @@ for (const [name, clip] of Object.entries(clips)) {
     const mid = vs.slice(Math.floor(vs.length * 0.3));
     speed = (mid.reduce((a, b) => a + b, 0) / mid.length) * S;
   }
-  meta[name] = { loop: clip.loop, speed: +speed.toFixed(2), duration: +clip.dur.toFixed(3) };
+  // hand-made cycles know their own ground speed exactly
+  if (clip.ground) speed = clip.ground * S;
+  meta[name] = { loop: clip.loop, speed: +speed.toFixed(2), duration: +clip.dur.toFixed(3), ...(clip.release ? { release: +clip.release.toFixed(3) } : {}) };
   const anim = doc.createAnimation(name);
   const input = acc(times, 'SCALAR', Float32Array);
   const channel = (node, p, output) => {

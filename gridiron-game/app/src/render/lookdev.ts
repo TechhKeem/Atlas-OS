@@ -40,8 +40,113 @@ r.setTeams(
 r.setControlled('p0-1');
 const ball = q.get('ball') ?? 'held';
 let t = 0;
+// ---- short scripted moments for checking motion (?scene=run|throw|catch|block|tackle|chase&speed=)
+const scene = q.get('scene');
+const speed = Number(q.get('speed') ?? 6);
+const dbg = r as unknown as { debugView(v: unknown): void; debugFeet(id: string): number[][] };
+const man = (id: string, team: 0 | 1, x: number, z: number, heading = 0): PlayerView => ({ id, team, number: team ? '54' : '1', x, z, heading, speed: 0, anim: 'idle', build: 'medium' });
+const a = man('a', 0, MID, 30), b = man('b', 1, MID, 31.1, Math.PI);
+let ballAt = { x: MID, y: 1.2, z: 30, heldBy: 'a' as string | undefined };
+const SNAP = 0.8, GO = 2.0, CAUGHT = 3.2;
+function play(t: number) {
+  const u = Math.max(0, t - SNAP);
+  const cast = players.map((p) => ({ ...p }));
+  const by = (id: string) => cast.find((p) => p.id === id)!;
+  if (t > SNAP) for (const p of cast) {
+    if (p.anim === 'stance') p.anim = 'block';
+    else if (p.id !== 'p0-1') { const end = Math.min(t, CAUGHT + 1.5) - SNAP; p.speed = t < CAUGHT + 1.5 ? 6 : 0; p.anim = p.speed ? 'jog' : 'idle'; p.z += 6 * end * (p.team ? 0.5 : 1); }
+  }
+  const qb = by('p0-1'), wr = by('p0-11');
+  if (t > SNAP && t < GO) { qb.anim = 'backpedal'; qb.speed = 3; qb.z -= Math.min(u, 1) * 3; } else if (t >= GO) { qb.z -= 3; qb.anim = t < GO + 0.7 ? 'throw' : 'idle'; }
+  let ball = { x: qb.x, y: 1.3, z: qb.z, heldBy: 'p0-1' as string | undefined };
+  if (t >= GO && t < CAUGHT) {
+    const k = (t - GO) / (CAUGHT - GO), to = { x: wr.x, z: LOS - 0.9 + 6 * (CAUGHT - SNAP) };
+    ball = { x: qb.x + (to.x - qb.x) * k, y: 1.8 + Math.sin(k * Math.PI) * 4, z: qb.z + (to.z - qb.z) * k, heldBy: undefined };
+    if (k > 0.75) wr.anim = 'catch';
+  } else if (t >= CAUGHT) ball = { x: wr.x, y: 1.3, z: wr.z, heldBy: 'p0-11' };
+  const focus = ball.heldBy ? by(ball.heldBy) : ball;
+  return { cast, ball, focus: { x: focus.x, z: focus.z } };
+}
+function act(t: number) {
+  const run = (p: PlayerView, v: number, z: number) => { p.speed = v; p.z = z; p.anim = v > 6 ? 'sprint' : 'jog'; };
+  let cast = [a], look = [a.x, 1, a.z];
+  if (scene === 'run') { run(a, speed, 20 + speed * t); if (q.has('anim')) a.anim = anim!; look = [a.x, 1, a.z]; ballAt.heldBy = 'a'; }
+  if (scene === 'throw') {
+    a.anim = t < 0.3 ? 'idle' : 'throw';
+    const u = t - 0.3;
+    ballAt = t < 0.3 ? { x: a.x, y: 1.2, z: a.z, heldBy: 'a' } : { x: a.x, y: 2.1 + u * 3 - u * u * 5, z: a.z + 0.4 + u * 20, heldBy: undefined };
+    look = [a.x, 1.2, a.z + 0.5];
+  }
+  if (scene === 'catch') {
+    run(a, speed, 25 + speed * t);
+    if (t > 0.35) a.anim = 'catch';
+    const left = 0.65 - t, meet = 25 + speed * 0.65 + 0.45;
+    ballAt = left > 0 ? { x: a.x, y: 1.55 + left * 2 - left * left * 3, z: meet + left * 12, heldBy: undefined } : { x: a.x, y: 1.4, z: a.z, heldBy: 'a' };
+    look = [a.x, 1.1, a.z];
+  }
+  if (scene === 'block') { a.anim = b.anim = 'block'; a.z = 30; b.z = 31.3; cast = [a, b]; look = [a.x, 1, 30.5]; ballAt.heldBy = undefined; ballAt.y = -5; }
+  if (scene === 'tackle' || scene === 'chase') {
+    // b runs with the ball; a brings him down from the front (tackle) or from behind (chase)
+    const hit = 0.5, stop = Math.min(t, hit), slide = Math.max(0, Math.min(t - hit, 0.4));
+    const behind = scene === 'chase';
+    b.heading = 0; a.heading = behind ? 0 : Math.PI;
+    run(b, 6, 30 + 6 * stop + 1.5 * slide);
+    run(a, behind ? 7.5 : 4, behind ? 28.65 + 7.5 * stop + 1.5 * slide : 35.7 - 4 * stop + 1.5 * slide);
+    if (t > hit - 0.15) a.anim = 'tackle';
+    if (t > hit) { b.anim = 'fall'; a.speed = b.speed = 0; }
+    if (t > 2.4) a.anim = b.anim = 'getup';
+    cast = [a, b]; look = [a.x, 0.6, (a.z + b.z) / 2];
+    ballAt = { x: b.x, y: 1, z: b.z, heldBy: 'b' };
+  }
+  list = cast;
+  const d = Number(q.get('dist') ?? 6), yaw = Number(q.get('view') ?? 1.57);
+  dbg.debugView({ eye: [look[0]! + Math.sin(yaw) * d, Number(q.get('h') ?? 1.5), look[2]! + Math.cos(yaw) * d], look, fov: 34 });
+}
+/** Mean speed of a planted foot over the turf, as a fraction of the running speed (0 = no sliding). */
+function slip(v: number) {
+  const p = man('s', 0, MID, 20);
+  p.anim = v > 6 ? 'sprint' : v < 0 ? 'backpedal' : 'jog';
+  const sp = Math.abs(v), rows: number[][][] = [];
+  p.speed = sp;
+  for (let i = 0; i < 240; i++) {
+    p.z = 20 + (v * i) / 60;
+    r.setPlayers([p]); r.render(1 / 60);
+    if (i > 40) rows.push(dbg.debugFeet('s'));
+  }
+  let sum = 0, n = 0;
+  for (const f of [0, 1]) {
+    const low = Math.min(...rows.map((x) => x[f]![1]!));
+    for (let i = 1; i < rows.length; i++) {
+      const c = rows[i]![f]!, o = rows[i - 1]![f]!;
+      if (c[1]! < low + 0.025 && o[1]! < low + 0.025) { sum += Math.hypot(c[0]! - o[0]!, c[2]! - o[2]!) * 60; n++; }
+    }
+  }
+  return n ? sum / n / sp : -1;
+}
+(window as unknown as Record<string, unknown>).slip = slip;
+
 const step = (dt: number) => {
   t += dt;
+  if (scene === 'play') {
+    const f = play(t);
+    r.setPlayers(f.cast); r.setBall(f.ball); r.setControlled(f.ball.heldBy ?? null);
+    r.setLines(LOS, LOS + 10);
+    r.setTargets(t < GO ? ['p0-11', 'p0-81', 'p0-87', 'p0-18', 'p0-26'].map((id, i) => ({ id, label: ['✕', '○', '□', '△', 'R1'][i]!, open: [0.9, 0.5, 0.1, 0.75, 0.45][i]! })) : []);
+    r.setCamera('behind', f.focus);
+    r.render(dt);
+    return;
+  }
+  if (scene) {
+    act(t);
+    r.setPlayers(list);
+    r.setBall(ballAt);
+    r.setControlled(null);
+    r.render(dt);
+    return;
+  }
+  if (q.has('lines')) r.setLines(LOS, LOS + 10);
+  if (q.has('targets')) r.setTargets([['p0-11', '✕', 0.9], ['p0-81', '○', 0.5], ['p0-87', '□', 0.1], ['p0-18', '△', 0.7], ['p0-26', 'R1', 0.4]]
+    .map(([id, label, open]) => ({ id: id as string, label: label as string, open: open as number })));
   r.setPlayers(list);
   r.setBall(ball === 'air' ? { x: MID + Math.sin(t) * 3, y: 2.6, z: LOS + 2 + t * 4 } : { x: hero.x, y: 1, z: hero.z, heldBy: hero.id });
   r.setCamera(cam, { x: MID, z: close || solo ? hero.z : LOS });
@@ -60,7 +165,8 @@ const hud = document.querySelector<HTMLDivElement>('#hud')!;
 if (freeze !== null) {
   hud.remove();
   step(0);
-  for (let s = 0; s < freeze - 1e-6; s += 1 / 60) step(Math.min(1 / 60, freeze - s));
+  const h = scene === 'play' ? 1 / 20 : 1 / 60;
+  for (let s = 0; s < freeze - 1e-6; s += h) step(Math.min(h, freeze - s));
   step(0);
   (window as unknown as Record<string, unknown>).ready = true;
 } else {

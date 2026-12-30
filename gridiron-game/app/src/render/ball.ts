@@ -22,6 +22,10 @@ export class Ball {
   private last = new THREE.Vector3();
   private dir = new THREE.Vector3(0, 0, 1);
   private spin = 0;
+  private thrower = '';
+  private holder = '';
+  private from = new THREE.Vector3();
+  private blend = 0;
 
   constructor() {
     const pts: THREE.Vector2[] = [];
@@ -54,10 +58,28 @@ export class Ball {
     this.shadow.visible = false;
     if (!v) return;
     if (v.heldBy && players.ballPose(v.heldBy, this.mesh.position, this.mesh.quaternion)) {
+      this.holder = v.heldBy;
+      this.thrower = '';
       this.last.copy(this.mesh.position);
       return;
     }
+    // Let go by a thrower: it stays in his hand up to the release frame, then joins the flight the game has given it.
+    if (this.holder && players.holding(this.holder)) this.thrower = this.holder;
+    this.holder = '';
+    if (this.thrower) {
+      if (players.holding(this.thrower) && players.ballPose(this.thrower, this.mesh.position, this.mesh.quaternion)) {
+        this.from.copy(this.mesh.position);
+        this.last.copy(this.mesh.position);
+        this.blend = 1;
+        return;
+      }
+      this.thrower = '';
+    }
     this.mesh.position.set(v.x, Math.max(RAD, v.y), v.z);
+    if (this.blend > 0) {
+      this.blend = Math.max(0, this.blend - dt / 0.16);
+      this.mesh.position.lerp(this.from, this.blend);
+    }
     const vel = this.mesh.position.clone().sub(this.last);
     this.last.copy(this.mesh.position);
     const d = vel.length();
