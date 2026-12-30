@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Checks a roster update CSV against the game's rules. Usage: check-roster.py [file.csv]"""
 import csv,json,sys,pathlib,collections
-D=pathlib.Path(__file__).resolve().parent.parent/'data'; T={t['id'] for t in json.load(open(D/'teams.json'))}
+D=pathlib.Path(__file__).resolve().parent.parent/'data'; SETS=[{t['id'] for t in json.load(open(D/f))} for f in('teams-cities.json','teams.json')]
 NEED=dict(QB=1,RB=1,WR=3,TE=1,OT=2,OG=2,C=1,DE=2,DT=2,OLB=2,ILB=1,CB=2,FS=1,SS=1,K=1,P=1)
-rows=list(csv.DictReader(open(sys.argv[1] if len(sys.argv)>1 else D/'roster.csv',encoding='utf-8-sig'))); err=[]; ids=set(); nums=set(); cnt=collections.defaultdict(collections.Counter)
+rows=list(csv.DictReader(open(sys.argv[1] if len(sys.argv)>1 else D/'roster.csv',encoding='utf-8-sig'))); T=max(SETS,key=lambda x:len(x&{r['team'] for r in rows})); err=[]; ids=set(); nums=set(); cnt=collections.defaultdict(collections.Counter)
 RATE=list(next(csv.reader(open(D/'roster.csv'))))[10:]
 for i,r in enumerate(rows,2):
     if r['team'] not in T: err.append(f'line {i}: unknown team {r["team"]}')

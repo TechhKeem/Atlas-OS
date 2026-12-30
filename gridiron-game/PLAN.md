@@ -3,6 +3,13 @@
 An original 11-on-11 pro-football game for iPad, played with a PS4 controller. Two modes: **Exhibition** and
 **Franchise**. Plus a **Rosters** screen.
 
+## Teams and players
+- **You play as city teams:** "Philadelphia Football Team", "Dallas Football Team", with real current players, positions and
+  numbers. Uniforms are plain designs of our own in each city's team colours. No nicknames, no logos.
+- Two-team cities are told apart by colour: New York Blue and New York Green, Los Angeles Royal and Los Angeles Sky.
+- The 32 original teams with crests stay in as an extra set.
+- The real players load from a private file through the Rosters screen, because the code repository is public.
+
 ## What "accurate" means here
 - **Accurate football:** real rules, field size, formations, clock and results that match pro averages.
 - **Familiar feel:** behind-the-offence camera, play-call screen, receiver buttons, sticks for moves.
@@ -49,7 +56,7 @@ and 30 defence plays, play-call screen. *Pass:* full game, start to finish.
 **5. Exhibition.** Team select, home/away, quarter length, four difficulties, weather, stadium and crowd, replays, stats,
 one player vs CPU or two controllers. *Pass:* you finish three games with no blocking bug.
 
-**6. Rosters screen.** Switch between the built-in players and an imported roster file. Edit team names, cities and colours, any player or depth chart, move players, import a CSV from the Files app, preview changes,
+**6. Rosters screen.** Switch between the city teams and the original teams. Edit team names, cities and colours, any player or depth chart, move players, import a CSV from the Files app, preview changes,
 error messages in plain words, undo, reset, and share the file back out. A new roster never alters a franchise already
 in progress unless you choose to apply it. *Pass:* a 1,696-player update loads and undoes cleanly.
 

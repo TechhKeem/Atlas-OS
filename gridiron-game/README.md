@@ -5,7 +5,7 @@ Original pro-football game for iPad with a PS4 controller. Research and assets o
 - `1-LIST.md`: everything needed and its status
 - `PLAN.md`: how it gets built, in 8 stages
 - `LICENSES.md`: sources and required credits
-- `data/`: teams, rosters, playbook base, realism targets
+- `data/`: city teams (`teams-cities.json`, the main set), original teams, rosters, playbook base, realism targets
 - `assets/`: motion, field textures, sounds, logos, fonts (`logos/_preview.png` shows all 32 teams)
 - `tools/`: `fetch-motion.sh`, `build-data.py` (overwrites `roster.csv`), `check-roster.py`
 
