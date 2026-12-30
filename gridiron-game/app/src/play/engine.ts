@@ -42,6 +42,7 @@ export class Engine implements LivePlay {
   private carrier: Body | null;
   private controlled: Body | null = null;
   private readonly isRun: boolean;
+  private readonly sneak: boolean;
   private readonly hole: number;
   private readonly side: number;
   private handedAt = -1;
@@ -96,6 +97,7 @@ export class Engine implements LivePlay {
     this.carrier = this.qb;
     this.qb.anim = 'idle';
     this.isRun = s.offPlay.kind === 'run';
+    this.sneak = s.offPlay.concept === 'QB Sneak';
     const run = RUNS[s.offPlay.concept ?? ''] ?? RUNS['Inside Zone']!;
     this.side = s.flip ? 1 : -1; // as drawn on the call sheet: to the offence's right (-x)
     this.hole = CENTRE + this.side * run.hole;
@@ -179,7 +181,8 @@ export class Engine implements LivePlay {
     if (this.over()) return;
     this.tackles();
     if (this.over()) return;
-    if (this.elapsed >= 14.8) this.end('tackled', this.carrier?.z ?? this.bz);
+    // a runner goes on until something stops him; this limit is only a backstop against a stuck play
+    if (this.elapsed >= 60 && this.mode === 'held') this.end('tackled', this.carrier?.z ?? this.bz);
     this.publish();
   }
 
@@ -224,7 +227,7 @@ export class Engine implements LivePlay {
     if (!back || this.elapsed < run.mesh) return;
     if (concept === 'Toss') { this.pitchTo(back); return; }
     if (this.qb.dist(back) > 1.5 && this.elapsed < run.mesh + 0.7) return;
-    if (this.qb.dist(back) > 3) return; // never reached him: the quarterback keeps it
+    if (this.qb.dist(back) > 3) { this.handedAt = this.elapsed; back.job = 'block'; this.runIsOn(); return; } // never reached him: keep it
     if (concept === 'Read Option' && this.keepIt()) { this.handedAt = this.elapsed; back.job = 'block'; this.runIsOn(); return; }
     this.give(back);
   }
@@ -459,9 +462,11 @@ export class Engine implements LivePlay {
       }
       if (b.job === 'rush') { b.seek(this.qb.x, this.qb.z, b.top * 0.4, TICK, 2); return; }
     }
+    // a passer who will not let it go: coverage gives up and everybody hunts him
+    if (!this.isRun && !this.thrown && this.mode === 'held' && car === this.qb && this.elapsed > 6.5) { this.chase(b, car); return; }
     if (car && car.off) {
       // does he know yet that it is a run?
-      const seen = this.runSince >= 0 && this.elapsed - this.runSince > (this.thrown ? 0.5 : 1) * (b.job === 'rush' ? 0.1 : b.react + (b.job === 'zone' && b.deep ? 0.3 : 0.05));
+      const seen = this.runSince >= 0 && this.elapsed - this.runSince > (this.thrown ? 0.5 : 1) * (b.job === 'rush' || this.sneak ? 0.1 : b.react + (b.job === 'zone' && b.deep ? 0.3 : 0.05));
       if (seen && !(this.mode === 'held' && car === this.qb && this.isRun && this.handedAt < 0)) { this.chase(b, car); return; }
     }
     if (b.job === 'rush') { this.rush(b); return; }
@@ -479,7 +484,7 @@ export class Engine implements LivePlay {
       const dx = q.x - b.x, dz = q.z - b.z;
       if (dx * dx + dz * dz < 6) { tx = q.x + (b.x >= q.x ? 1.8 : -1.8); tz = q.z - 0.5; break; }
     }
-    b.seek(tx, tz, b.top * (b.free > 0 ? 0.93 : 0.82), TICK);
+    b.seek(tx, tz, b.top * (this.elapsed > 4 ? 1 : b.free > 0 ? 0.93 : 0.82), TICK);
   }
 
   private man(b: Body): void {
@@ -564,7 +569,10 @@ export class Engine implements LivePlay {
       return;
     }
     if (b === this.qb && !this.isRun) this.detail.rusher = b.p;
-    b.drive(mx * top, mz * top, TICK);
+    // a sneak is a shove into a pile, not a sprint: a short burst and then heavy going
+    const cap = this.sneak && b === this.qb ? Math.min(top, this.elapsed < 0.55 ? 5.8 : 3.7) : top;
+    b.drive(mx * cap, mz * cap, TICK);
+    if (this.sneak && b === this.qb && b.speed > cap) { b.vx *= cap / b.speed; b.vz *= cap / b.speed; }
     if (this.move === 'spin' && this.moveT > 0) b.heading += TICK * 14 * this.moveSide;
     else if (b.speed > 0.5) b.turnTo(Math.atan2(b.vx, b.vz), TICK);
   }
@@ -875,6 +883,9 @@ export class Engine implements LivePlay {
       for (const q of this.off) if (q !== b && !q.eng && !q.down && q.mark === null && q.job === 'block' && q.dist(d) < 1.8) help = 0.55;
       let hazard = (passPro ? 0.038 : 0.27) * Math.exp(edge / (passPro ? 55 : 28)) * help;
       const toCar = car ? d.dist(car) : 99;
+      // nobody holds a block for ever; on a sneak the middle of the line closes on the quarterback
+      if (this.elapsed > 4) hazard *= 1 + (this.elapsed - 4) * 1.5;
+      if (this.sneak && Math.abs(d.x - CENTRE) < 4) hazard *= 1.6;
       if (!passPro && toCar < 3.2) hazard *= 3;
       if (b.engTime > 0.45 && this.rng.chance(hazard * TICK)) { this.shed(b, d); continue; }
       if (!passPro && car && car !== this.qb && car.z > d.z + 2.5) { this.shed(b, d); continue; }
@@ -983,7 +994,7 @@ export class Engine implements LivePlay {
     }
     if (c === this.qb && !this.isRun && !this.thrown && c.z <= this.losZ) p += 0.1;
     // wrapping up a man at speed with grass around him is harder than in the pile
-    const loose = !this.thrown && c.off && c.z > this.losZ + 4 && v > 4.5 && this.alone(d, c);
+    const loose = !this.thrown && !this.sneak && c.off && c.z > this.losZ + 4 && v > 4.5 && this.alone(d, c);
     if (loose) p -= d.deep ? 0.52 : 0.42; // one on one with grass around: this is where long gains come from
     if (!this.rng.chance(clamp(p, 0.04, 0.97))) {
       if (bonus > -0.5) { d.busy = 0.9; d.act('fall', 0.6); if (this.move === 'none') c.act('hit', 0.4); const keep = loose ? 0.98 : 0.74; c.vx *= keep; c.vz *= keep; }

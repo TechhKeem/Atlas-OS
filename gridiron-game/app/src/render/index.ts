@@ -55,7 +55,7 @@ export async function createRenderer(canvas: HTMLCanvasElement): Promise<Rendere
   const overlays = new Overlays();
   let ballView: BallView | null = null;
   let pace = 0;
-  scene.add(field.group, stadium.group, players.group, ball.mesh, ball.shadow, overlays.group);
+  scene.add(field.group, stadium.group, players.group, ball.mesh, ball.shadow, ball.trail, overlays.group);
 
   const setHome = (home: TeamLook) => {
     field.setHome(home.primary, home.secondary, home.name);
@@ -88,6 +88,8 @@ export async function createRenderer(canvas: HTMLCanvasElement): Promise<Rendere
       players.update(dt, ballView);
       ball.update(dt, players);
       rig.update(dt, ballView, pace);
+      field.clearView(rig.camera);
+      ball.face(rig.camera);
       overlays.update(players, rig.camera);
       gl.render(scene, rig.camera);
     },

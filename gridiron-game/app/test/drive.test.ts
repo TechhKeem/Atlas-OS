@@ -55,6 +55,23 @@ describe('a drive', () => {
     for (let t = 0; t < 6; t += DT) d.tick(DT);
     expect(d.phase).toBe('over'); expect(d.won).toBe(false); expect(d.report!.big).toBe('Time runs out');
   });
+  it('stops at the two-minute warning and never shows time going back up', () => {
+    const d = make('winning', 3); d.state = { ...d.state, clock: 126, clockRunning: true }; let last = d.clock;
+    for (let t = 0; t < 15; t += DT) { d.tick(DT); expect(d.clock).toBeLessThanOrEqual(last); last = d.clock; }
+    expect(d.clock).toBe(120); expect(d.state.warningDone).toBe(true); expect(d.state.clockRunning).toBe(false);
+  });
+  it('the scoreboard clock only ever counts down, over whole drives', () => {
+    for (let seed = 30; seed < 54; seed++) {
+      const d = make('winning', seed), rng = makeRng(seed); let last = d.clock, wait = 0;
+      for (let i = 0; i < 60 * 60 * 10 && d.phase !== 'over'; i++) {
+        if (d.phase === 'call') { wait += DT; if (wait > 6) { wait = 0; d.call(pickOff(d.state, rng)); } }
+        else if (d.phase === 'play') d.play!.step(DT, autopilot(d.play!));
+        else if (d.phase === 'after') { wait += DT; if (wait > 1.5) { wait = 0; d.next(); } }
+        d.tick(DT);
+        const c = d.clock; expect(c, `seed ${seed}, frame ${i}`).toBeLessThanOrEqual(last); expect(last - c, `seed ${seed}, frame ${i}`).toBeLessThanOrEqual(2); last = c;
+      }
+    }
+  });
   it('a timeout stops the clock and is spent', () => {
     const d = make('winning', 3); d.state = { ...d.state, clock: 60, clockRunning: true }; const had = d.state.timeouts.home;
     for (let t = 0; t < 4; t += DT) d.tick(DT);

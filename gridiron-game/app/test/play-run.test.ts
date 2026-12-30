@@ -40,7 +40,7 @@ describe('whole snaps', () => {
         if (![b.x, b.y, b.z].every(Number.isFinite)) throw new Error(`seed ${seed}: ball`);
       });
       expect(play.view.phase, `seed ${seed}`).toBe('dead');
-      expect(play.view.elapsed, `seed ${seed}`).toBeLessThanOrEqual(15);
+      expect(play.view.elapsed, `seed ${seed}`).toBeLessThanOrEqual(30);
       const o = play.result!.outcome;
       expect(Number.isInteger(o.yards), `seed ${seed}`).toBe(true);
       if (o.turnover) expect(Number.isInteger(o.turnover.at)).toBe(true);

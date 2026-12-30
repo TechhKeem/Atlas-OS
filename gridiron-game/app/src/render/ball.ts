@@ -4,6 +4,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import type { BallView } from './types';
 import type { Players } from './players';
 
+const TRAIL = 22; // points in the streak
 const LEN = 0.155, RAD = 0.092; // half length and radius, yards (a touch over life size so it reads)
 
 function paint(g: THREE.BufferGeometry, color: (z: number) => THREE.Color) {
@@ -26,6 +27,9 @@ export class Ball {
   private holder = '';
   private from = new THREE.Vector3();
   private blend = 0;
+  /** A chalk streak behind a pass, always turned to the camera, so a small brown ball can be followed over grass and crowd. */
+  readonly trail: THREE.Mesh;
+  private path: THREE.Vector3[] = [];
 
   constructor() {
     const pts: THREE.Vector2[] = [];
@@ -48,9 +52,35 @@ export class Ball {
     this.shadow = new THREE.Mesh(new THREE.CircleGeometry(0.14, 16).rotateX(-Math.PI / 2),
       new THREE.MeshBasicMaterial({ color: 0, transparent: true, opacity: 0.35, depthWrite: false }));
     this.shadow.visible = false;
+    const g = new THREE.BufferGeometry(), idx: number[] = [];
+    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(TRAIL * 6), 3).setUsage(THREE.DynamicDrawUsage));
+    const fade = new Float32Array(TRAIL * 8);
+    for (let i = 0; i < TRAIL; i++) { const a = 0.75 * (1 - i / (TRAIL - 1)); fade.set([0.95, 0.94, 0.9, a, 0.95, 0.94, 0.9, a], i * 8); if (i) idx.push(i * 2 - 2, i * 2 - 1, i * 2, i * 2 - 1, i * 2 + 1, i * 2); }
+    g.setAttribute('color', new THREE.BufferAttribute(fade, 4)); g.setIndex(idx);
+    this.trail = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, side: THREE.DoubleSide }));
+    this.trail.frustumCulled = false; this.trail.visible = false;
   }
 
   set(view: BallView | null) { this.view = view; }
+
+  /** Call once the camera is placed: a ball in flight never gets smaller on screen than it is about 12 yards away. */
+  face(camera: THREE.Camera) {
+    const v = this.view, flying = !!v && !v.heldBy && this.shadow.visible && v.y > 0.6, at = this.mesh.position;
+    const far = flying ? THREE.MathUtils.clamp(camera.position.distanceTo(at) / 12, 1, 3) : 1;
+    this.mesh.scale.setScalar(far); this.shadow.scale.setScalar(far);
+    if (!flying || (this.path[0] && this.path[0].distanceTo(at) > 4)) this.path.length = 0;
+    if (flying && (!this.path[0] || this.path[0].distanceTo(at) > 0.25)) { this.path.unshift(at.clone()); if (this.path.length > TRAIL) this.path.pop(); }
+    this.trail.visible = flying && this.path.length > 2;
+    if (!this.trail.visible) return;
+    const pos = this.trail.geometry.getAttribute('position') as THREE.BufferAttribute, along = new THREE.Vector3(), side = new THREE.Vector3();
+    for (let i = 0; i < TRAIL; i++) {
+      const p = this.path[Math.min(i, this.path.length - 1)]!, q = this.path[Math.min(i + 1, this.path.length - 1)]!;
+      if (p !== q) along.copy(p).sub(q);
+      side.copy(camera.position).sub(p).cross(along).normalize().multiplyScalar(0.075 * far * (1 - i / TRAIL));
+      pos.setXYZ(i * 2, p.x + side.x, p.y + side.y, p.z + side.z); pos.setXYZ(i * 2 + 1, p.x - side.x, p.y - side.y, p.z - side.z);
+    }
+    pos.needsUpdate = true;
+  }
 
   update(dt: number, players: Players) {
     const v = this.view;

@@ -22,6 +22,9 @@ function canvas(w: number, h: number, draw: (g: CanvasRenderingContext2D) => voi
 }
 
 export class Field {
+  private goals: { mesh: THREE.Mesh; end: number; out: number }[] = [];
+  /** A goalpost between the camera and the play would hide the quarterback near his own goal line. */
+  clearView(camera: THREE.Camera) { for (const g of this.goals) g.mesh.visible = (camera.position.z - g.end) * g.out < -1; }
   readonly group = new THREE.Group();
   private endzone = new THREE.MeshLambertMaterial();
   private names: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshLambertMaterial>[] = [];
@@ -113,7 +116,8 @@ export class Field {
     this.group.add(new THREE.Mesh(ag, paint));
 
     // Goalposts on the end lines, and pylons.
-    const posts: THREE.BufferGeometry[] = [];
+    let posts: THREE.BufferGeometry[] = [];
+    const gold = new THREE.MeshPhongMaterial({ color: '#ffcf1f', emissive: '#4a3800', shininess: 60 });
     const pole = (a: THREE.Vector3, b: THREE.Vector3, r: number) => {
       const d = b.clone().sub(a), g = new THREE.CylinderGeometry(r, r, d.length(), 10);
       g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()));
@@ -126,8 +130,9 @@ export class Field {
       pole(V(MID, BAR - 0.5, end + out * 1.6), V(MID, BAR, end), 0.11);
       pole(V(MID - POST_HALF, BAR, end), V(MID + POST_HALF, BAR, end), 0.09);
       for (const s of [-1, 1]) pole(V(MID + s * POST_HALF, BAR, end), V(MID + s * POST_HALF, BAR + 11.7, end), 0.065);
+      const mesh = new THREE.Mesh(mergeGeometries(posts)!, gold); posts = [];
+      this.goals.push({ mesh, end, out }); this.group.add(mesh);
     }
-    this.group.add(new THREE.Mesh(mergeGeometries(posts)!, new THREE.MeshPhongMaterial({ color: '#ffcf1f', emissive: '#4a3800', shininess: 60 })));
     const pylons: THREE.BufferGeometry[] = [];
     for (const z of [0, 10, 110, 120]) for (const x of [-0.18, WIDTH + 0.18]) pylons.push(new THREE.BoxGeometry(0.13, 0.5, 0.13).translate(x, 0.25, z));
     this.group.add(new THREE.Mesh(mergeGeometries(pylons)!, new THREE.MeshLambertMaterial({ color: '#ff6a13', emissive: '#5a2000' })));

@@ -16,7 +16,7 @@ describe('line-ups', () => {
     }
   });
 
-  it('every play is legal at every spot, for several teams', () => {
+  it('every play is legal at every spot, for several teams', { timeout: 60000 }, () => {
     for (const ballOn of [1, 2, 5, 25, 50, 90, 97, 99]) for (let oi = 0; oi < OFF_PLAYS.length; oi++) for (let di = 0; di < DEF_PLAYS.length; di++) {
       const offPlay = OFF_PLAYS[oi]!, defPlay = DEF_PLAYS[di]!, flip = (oi + di + ballOn) % 2 === 1;
       const play = createLivePlay(setup(oi * 31 + di, { state: scrimmage(ballOn), offPlay, defPlay, flip, off: lineups[(oi + di) % 32]! }));

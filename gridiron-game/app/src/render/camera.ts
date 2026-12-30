@@ -13,6 +13,7 @@ export class CameraRig {
   // the behind camera reads the play from how things move
   private quiet = 9;                 // seconds since anyone moved
   private live = 0;                  // 0 = pre-snap framing, 1 = close behind the play
+  private lift = 0;                  // how far the ball is above head height, eased
   private flight = 0;                // 0..1 while the ball is in the air
   private ballAt = new THREE.Vector3();
   private spot = new THREE.Vector2();
@@ -64,11 +65,15 @@ export class CameraRig {
       }
       // the camera always looks straight downfield: it slides, it never swings round
       const cx = mid + (this.spot.x - mid) * 0.85, k = this.live, air = this.flight;
-      const height = THREE.MathUtils.lerp(11, 5.8, k) + air * 2.4;
-      const behind = THREE.MathUtils.lerp(19, 11.5, k) + air * 2.5;
+      // a high pass pulls the camera up and back so the ball stays in the picture
+      this.lift += ((flying && ball ? Math.max(0, ball.y - 4) : 0) - this.lift) * (1 - Math.exp(-dt * (flying ? 7 : 2)));
+      if (this.snap) this.lift = 0;
+      const high = this.lift;
+      const height = THREE.MathUtils.lerp(11, 5.8, k) + air * 2.4 + high * 0.6;
+      const behind = THREE.MathUtils.lerp(19, 11.5, k) + air * 2.5 + high * 1.2;
       fov = THREE.MathUtils.lerp(52, 46, k);
       eye.set(cx, height, this.spot.y - behind);
-      look.set(cx, 0.4, this.spot.y + THREE.MathUtils.lerp(5, 6, k));
+      look.set(cx, 0.4 + high * 0.35, this.spot.y + THREE.MathUtils.lerp(5, 6, k));
       this.eye.copy(eye); this.look.copy(look);
       this.snap = false;
     } else if (this.mode === 'broadcast') {

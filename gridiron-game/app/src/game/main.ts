@@ -34,6 +34,7 @@ async function start() {
   buttons.forEach((b, i) => { b.disabled = false; b.onclick = () => { menuAt = i; begin(b.dataset.mode as DriveMode); }; });
   $('lead').textContent = 'Your drive. Your call.';
   $('hc').style.background = city(HOME).primary; $('ac').style.background = city(AWAY).primary;
+  document.querySelectorAll('#bug em').forEach((e, i) => { e.textContent = [HOME, AWAY][i]!; });
   $('hn').textContent = drive.home.name; $('an').textContent = drive.away.name;
   const sb = $<HTMLButtonElement>('safari'); sb.hidden = !(inApp && pageUrl);
   sb.onclick = async () => { try { await navigator.clipboard.writeText(pageUrl!); sb.textContent = 'Copied. Paste it into Safari'; } catch { sb.textContent = pageUrl!; } };
@@ -49,6 +50,10 @@ async function start() {
   document.addEventListener('visibilitychange', () => { if (document.hidden && !menu && drive.phase === 'play') paused = 'Paused'; });
   // tapping the result moves on, for players without a controller
   // a new touch, not a lift: letting go of the stick as the play ends must not skip the result
+  // a tap that began on the field must not press a button that appears under the finger before it lifts
+  let began = false;
+  addEventListener('pointerdown', (e) => { began = !(e.target as HTMLElement).closest?.('button,#sheet'); }, true);
+  addEventListener('click', (e) => { if (began && e.detail > 0) { e.stopPropagation(); e.preventDefault(); } }, true);
   addEventListener('pointerdown', (e) => { if (menu || (e.target as HTMLElement).closest?.('button,#sheet')) return;
     if ((e.target as HTMLElement).closest?.('#bug')) { if (drive.phase !== 'over') paused = paused ? '' : 'Paused'; return; } if (paused) paused = ''; else if (drive.phase === 'after' && afterFor > 0.5) drive.next(); else if (drive.phase === 'over' && afterFor > 1) toMenu(); });
 
@@ -106,7 +111,9 @@ async function start() {
     if (v) {
       r.setPlayers(v.players); r.setBall(v.ball); r.setControlled(v.phase === 'dead' ? null : v.controlled); r.setLines(v.losZ, v.firstDownZ < 110 ? v.firstDownZ : null);
       r.setTargets(v.phase !== 'dead' ? v.receivers.map((t, i) => ({ id: t.id, label: THROW_LABELS[i]!, open: v.phase === 'presnap' ? 0.6 : t.open })) : []);
-      const who = v.players.find((q) => q.id === (v.carrier ?? v.controlled)); if (who) focus.x = who.x, focus.z = who.z;
+      // a pass in the air is the thing to watch; otherwise the man with the ball
+      const air = v.phase === 'live' && v.ball && !v.ball.heldBy, who = air ? v.ball! : v.players.find((q) => q.id === (v.carrier ?? v.controlled));
+      if (who) focus.x = who.x, focus.z = who.z;
     } else { r.setTargets([]); r.setLines(los, los + drive.state.distance < 110 ? los + drive.state.distance : null); r.setPlayers([]); r.setBall(null); r.setControlled(null); focus.x = 26.7; focus.z = los - 5; }
     r.setCamera('behind', focus);
     const m = v && !paused && drive.phase === 'play' ? modeOf(v) : 'watch';
@@ -114,7 +121,7 @@ async function start() {
     r.render(dt);
 
     const rep = drive.phase === 'play' ? null : drive.report, big = paused || (rep ? rep.big : '');
-    if (big !== bigShown) { bigShown = big; const e = $('big'); e.textContent = big; e.classList.remove('in'); void e.offsetWidth; if (big) e.classList.add('in'); }
+    if (big !== bigShown) { bigShown = big; $('note').hidden = !big; const e = $('big'); e.textContent = big; e.classList.remove('in'); void e.offsetWidth; if (big) e.classList.add('in'); }
     text('small', paused || !rep ? '' : drive.phase === 'over' ? overLine() : rep.small);
     if ((hud += raw) > 0.1) { hud = 0; scoreboard(); text('hint', hint(p)); }
   };
