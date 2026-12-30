@@ -20,12 +20,14 @@ const RUNS: Record<string, { mesh: number; hole: number }> = {
 /** Flags, per snap unless said otherwise: about a dozen a game for the two teams together. */
 const FOUL = {
   falseStart: 0.012, offside: 0.0085,
-  hold: 0.055,        // a beaten blocker grabs instead of letting go
+  hold: 0.042,        // a beaten blocker grabs instead of letting go
   defHold: 0.008,     // a man defender hanging on to his receiver as the ball leaves
   passInt: 0.13,      // the ball falls with a defender all over the receiver
   offPassInt: 0.014,   // a catch with a defender right there
   faceMask: 0.0042,    // per tackle
 };
+/** Where the spy waits (deep, and off to one side), when he goes, and how hard: he is a check on the run, not a wall. */
+const SPY = { depth: 12, wide: 8, go: -2, pace: 0.75 };
 /** A body on the turf, or still picking himself up: nobody to switch to. */
 const grounded = (b: Body): boolean => b.down || (b.busy > 0 && (b.anim === 'fall' || b.anim === 'dive' || b.anim === 'getup')) || (b.anim === 'getup' && b.animT > 0);
 type Move = 'none' | 'juke' | 'spin' | 'stiff' | 'truck' | 'hurdle' | 'dive' | 'slide';
@@ -89,6 +91,10 @@ export class Engine implements LivePlay {
   private beatT = 0;
   private moving = false;            // his man is walking about before the snap
   private readonly returnCmd: PlayInput = { ...NO_INPUT };
+  private assigned = false;          // five or more are coming, and each blocker has a man of his own
+  private hot = false;               // more are coming than can be blocked: the ball has to come out
+  private hotAt = 0.55;              // when the quarterback notices
+  private spy: Body | null = null;   // watching a quarterback with nobody beside him
 
   // the carrier's moves
   private move: Move = 'none';
@@ -190,6 +196,8 @@ export class Engine implements LivePlay {
     if (this.over()) return;
     this.exchange();
     if (this.s.user !== 'none') this.commands();
+    if (cpu && this.hot) this.getItOut(cpu);
+    this.pickUp();
     this.think(o);
     this.engage();
     this.blocks();
@@ -233,11 +241,95 @@ export class Engine implements LivePlay {
     b.heading = Math.PI;
   }
 
-  /** Five coming against five blockers: take them in order across the line, so that the widest man is not left alone. */
+  /** Who blocks whom. The five linemen take the five most dangerous, the inside ones, in order across the line; backs and
+   *  tight ends who stayed in take the extras; if there are still too many, the widest man comes free. */
   private protect(): void {
-    const rush = this.def.filter((d) => d.job === 'rush').sort((a, b) => a.x - b.x);
-    if (rush.length !== 5) return;
-    this.off.filter((b) => OL_SLOTS.has(b.slot)).sort((a, b) => a.x - b.x).forEach((b, i) => { b.mark = rush[i]!; });
+    const rush = this.def.filter((d) => d.job === 'rush').sort((a, b) => Math.abs(a.x - this.qb.x) - Math.abs(b.x - this.qb.x));
+    // a plain four-man rush needs no plan; anything with a blitz in it, or five or more, does
+    if (rush.length < 5 && (rush.length < 4 || !this.s.defPlay.blitz.length)) return;
+    this.assigned = true;
+    const five = rush.slice(0, 5).sort((a, b) => a.x - b.x);
+    const line = this.off.filter((b) => OL_SLOTS.has(b.slot)).sort((a, b) => a.x - b.x);
+    if (five.length === 4) { // the lineman left over is the one whose absence shortens everybody else's trip
+      let spare = 0, least = 1e9;
+      for (let k = 0; k < 5; k++) {
+        const cost = five.reduce((sum, d, i) => sum + Math.abs(d.x - line[i < k ? i : i + 1]!.x), 0);
+        if (cost < least) { least = cost; spare = k; }
+      }
+      line.splice(spare, 1);
+    }
+    five.forEach((d, i) => { line[i]!.mark = d; });
+    const help = this.off.filter((b) => b !== this.qb && !OL_SLOTS.has(b.slot) && b.job === 'block');
+    for (const d of rush.slice(5)) {
+      let best = -1, near = 10;
+      for (let i = 0; i < help.length; i++) if (help[i]!.dist(d) < near) { near = help[i]!.dist(d); best = i; }
+      if (best < 0) {
+        this.hot = true;
+        this.hotAt = this.rng.chance(clamp(0.83 + (this.qb.r.awareness - 75) * 0.01, 0.6, 0.95)) ? 0.55 : 1.6; // seen before the snap, or not until it is nearly too late
+      }
+      else help.splice(best, 1)[0]!.mark = d;
+    }
+  }
+
+  /** Nobody in the backfield beside the quarterback: a linebacker, or failing him a safety, keeps his eyes on him. */
+  private postSpy(): void {
+    if (this.off.some((b) => (b.slot === 'RB' || b.slot === 'FB') && Math.abs(b.x - this.qb.x) < 6)) return;
+    const rank = (d: Body): number => {
+      const lb = d.slot.includes('LB');
+      if (d.job === 'zone' && !d.deep) return lb ? 0 : 1;
+      if (d.job === 'rush') return lb ? 2 : 9;
+      if (d.job === 'man') return lb ? 3 : d.slot === 'SS' ? 4 : 9;
+      return d.slot === 'SS' ? 5 : 9;
+    };
+    let best: Body | null = null;
+    for (const d of this.def) if (d !== this.controlled && rank(d) < (best ? rank(best) : 9)) best = d;
+    this.spy = best;
+  }
+
+  private spying(b: Body): void {
+    const qb = this.qb;
+    // he is on his way somewhere: go and meet him
+    if (qb.z > this.losZ - SPY.go) {
+      const lead = Math.min(1, b.dist(qb) / b.top) * 0.7;
+      b.seek(qb.x + qb.vx * lead, qb.z + qb.vz * lead, b.top * SPY.pace, TICK);
+      return;
+    }
+    b.seek(qb.x + (b.x < qb.x ? -SPY.wide : SPY.wide), this.losZ + SPY.depth, b.top * 0.8, TICK, 3);
+  }
+
+  /** A CPU quarterback with a man running free does not wait: the best short man, now. */
+  private getItOut(o: PlayInput): void {
+    const qb = this.qb;
+    if (this.isRun || this.thrown || this.carrier !== qb || this.windup >= 0 || this.elapsed < this.hotAt) return;
+    if (this.elapsed < this.hotAt + 0.45 && !this.def.some((d) => d.job === 'rush' && !d.eng && !d.down && d.dist(qb) < 5)) return;
+    let best = -1, score = -1e9;
+    for (let i = 0; i < this.receiverBodies.length; i++) {
+      const r = this.receiverBodies[i]!, air = r.z - this.losZ;
+      const s = this.openness(r) - Math.max(0, air - 7) * 0.09;
+      if (s > score) { score = s; best = i; }
+    }
+    if (best < 0) return;
+    o.throwTo = best; o.throwPower = 0.7; o.throwAway = false;
+  }
+
+  /** A person's man who is coming for the passer is somebody's job: a blocker with nobody to block, or else a back. */
+  private pickUp(): void {
+    const me = this.controlled;
+    if (this.s.user !== 'defence' || !me || me.off || me.job === 'rush' || me.eng || me.down) return;
+    if (this.isRun || this.thrown || this.carrier !== this.qb || me.z > this.losZ + 1.5) return;
+    if (this.off.some((b) => b.mark === me && !b.down && b.z < me.z + 0.5)) return;
+    let best: Body | null = null, bs = 1e9;
+    for (const b of this.off) {
+      if (b === this.qb || b.eng || b.down || b.busy > 0) continue;
+      const back = b.slot === 'RB' || b.slot === 'FB';
+      if (b.job !== 'block' && !back) continue;
+      const busy = b.mark && b.mark !== me && b.mark.job === 'rush' && !b.mark.down;
+      // how far he is from getting in the way
+      const q = Math.hypot(b.x - (me.x + this.qb.x) / 2, b.z - (me.z + this.qb.z) / 2) + (busy ? 8 : 0) + (back ? 1 : 0);
+      if (q < bs) { bs = q; best = b; }
+    }
+    if (!best) return;
+    best.mark = me; best.job = 'block';
   }
 
   private flag(p: Penalty): void {
@@ -254,7 +346,7 @@ export class Engine implements LivePlay {
     const mine = this.s.user === 'defence' ? this.controlled : null;
     if ((mine && mine.z < this.losZ) || this.flagRng.chance(FOUL.offside)) this.flag({ on: 'defense', code: 'offside', yards: 5 });
     this.view.phase = 'live';
-    if (!this.isRun) this.protect();
+    if (!this.isRun) { this.protect(); this.postSpy(); }
     for (const b of this.all) { b.anim = 'idle'; b.busy = b.off ? 0 : b.react * 0.7; }
     if (this.back?.job === 'back' && this.s.offPlay.concept === 'QB Sneak') this.back.job = 'block';
   }
@@ -421,6 +513,7 @@ export class Engine implements LivePlay {
       if (this.mode === 'loose') { if (b.dist({ x: this.bx, z: this.bz }) < 12) { b.seek(this.bx, this.bz, b.top, TICK); this.look(b); continue; } }
       if (this.returning) { if (b.off) this.chase(b, car!); else this.escort(b, car!); }
       else if (b.off) this.offence(b);
+      else if (b === this.spy && car === this.qb && this.mode === 'held' && !this.thrown) this.spying(b);
       else this.defence(b);
       this.look(b);
     }
@@ -529,13 +622,11 @@ export class Engine implements LivePlay {
     const qb = this.qb;
     // keep the man he has; otherwise take the most dangerous rusher nobody else has
     let t = b.mark;
-    // a person's man coming after the quarterback is picked up like any other rusher, and first if he is close
-    const me = this.s.user === 'defence' && this.controlled && !this.controlled.off && this.controlled.job !== 'rush' && this.controlled.z < this.losZ + 1.5 ? this.controlled : null;
-    if (me && !me.eng && t !== me && !this.off.some((q) => q.mark === me) && Math.abs(me.x - b.x) < 9) b.mark = t = me;
+    const me = this.s.user === 'defence' ? this.controlled : null;
     if (!t || t.down || (t.eng && t.eng !== b) || (t.job !== 'rush' && t !== me)) {
       let best = 1e9; t = null;
       for (const d of this.def) {
-        if ((d.job !== 'rush' && d !== me) || d.down || d.eng) continue;
+        if (d.job !== 'rush' || d.down || d.eng) continue;
         let claimed = false;
         for (const q of this.off) if (q !== b && q.mark === d) { claimed = true; break; }
         if (claimed) continue;
@@ -545,7 +636,9 @@ export class Engine implements LivePlay {
       b.mark = t;
     }
     const back = b.slot === 'RB' || b.slot === 'FB';
-    if (t) {
+    if (t && t === me) { // step into his path
+      b.seek(t.x + (qb.x - t.x) * 0.3, t.z + (qb.z - t.z) * 0.3, b.top * 0.95, TICK, 6);
+    } else if (t) {
       const depth = back ? qb.z + 1.5 : clamp(t.z - 0.9, qb.z + 2.2, this.losZ - 1.4);
       const x = t.x + (qb.x - t.x) * 0.22;
       if (!back || t.dist(qb) < 8) b.seek(x, depth, b.top * 0.85, TICK, 5);
@@ -1032,13 +1125,22 @@ export class Engine implements LivePlay {
       let t: Body | null = null, best = b.radius + (!this.isRun && this.runSince < 0 ? 1.0 : 0.82); // a pass blocker gets his hands out
       for (const d of this.def) {
         if (d.eng || d.down || d.free > 0 || d === this.carrier) continue;
-        const q = d.dist(b);
+        if (this.assigned && b.mark && d !== b.mark && this.spokenFor(b, d)) continue;
+        const q = d.dist(b) - (this.assigned && d === b.mark ? 0.6 : 0); // ready for his own man, he steps across to meet him
         if (q < best) { best = q; t = d; }
       }
       if (!t) continue;
       b.eng = t; t.eng = b; b.engTime = t.engTime = 0;
       b.anim = t.anim = 'block';
     }
+  }
+
+  /** In protection a man does not leave his own to take somebody else's, while both of those two are still waiting. */
+  private spokenFor(b: Body, d: Body): boolean {
+    const mine = b.mark!;
+    if (mine.eng || mine.down || mine.dist(b) > 3.5) return false;
+    for (const q of this.off) if (q !== b && q.mark === d && !q.eng && !q.down && q.dist(d) < 2.5) return true;
+    return false;
   }
 
   private blocks(): void {
@@ -1056,7 +1158,7 @@ export class Engine implements LivePlay {
       const edge = clamp(fight - hold, -18, 22);
       let help = 1;
       for (const q of this.off) if (q !== b && !q.eng && !q.down && q.mark === null && q.job === 'block' && q.dist(d) < 1.8) help = 0.55;
-      let hazard = (passPro ? 0.038 : 0.27) * Math.exp(edge / (passPro ? 55 : 28)) * help;
+      let hazard = (passPro ? 0.08 : 0.27) * Math.exp(edge / (passPro ? 55 : 28)) * help;
       const toCar = car ? d.dist(car) : 99;
       // nobody holds a block for ever; on a sneak the middle of the line closes on the quarterback
       if (this.elapsed > 4) hazard *= 1 + (this.elapsed - 4) * 1.5;

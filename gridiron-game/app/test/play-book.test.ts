@@ -1,6 +1,6 @@
 /** Every call on the sheet, run by the computer from the 25. */
 import { describe, expect, it } from 'vitest';
-import { DEF_PLAYS, OFF_PLAYS, pickDef, pickOff } from '../src/play';
+import { createLivePlay, DEF_PLAYS, defSpots, OFF_PLAYS, pickDef, pickOff } from '../src/play';
 import { COVERAGES, OFF_FORMATIONS, ROUTES } from '../src/play/playbook';
 import { makeRng } from '../src/sim/rng';
 import { called, playOut, scrimmage, setup } from './play-helpers';
@@ -52,5 +52,18 @@ describe('the playbook', () => {
     all.sort((a, b) => b[1] - a[1]);
     console.log('highest', JSON.stringify(all.slice(0, 6)), 'lowest', JSON.stringify(all.slice(-4)), 'most scores', JSON.stringify([...all].sort((a, b) => b[2] - a[2]).slice(0, 4)));
     expect(bad).toEqual([]);
+  });
+});
+
+describe('where the cards draw the defence', () => {
+  it('is where they line up against a two-by-two set', () => {
+    for (const d of DEF_PLAYS) {
+      const spots = defSpots(d);
+      expect(Object.keys(spots).length, d.id).toBe(11);
+      const play = createLivePlay(setup(3, { state: scrimmage(40), defPlay: d, offPlay: OFF_PLAYS.find((p) => p.id === 'slants')! }));
+      const real = play.view.players.slice(11).map((p) => `${(53.333 / 2 - p.x).toFixed(1)},${(p.z - play.view.losZ).toFixed(1)}`);
+      expect(Object.values(spots).map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`), d.id).toEqual(real);
+      for (const [, y] of Object.values(spots)) expect(y, d.id).toBeGreaterThan(0.5);
+    }
   });
 });

@@ -1,9 +1,9 @@
 /** Puts 22 people on the field: a legal offence, a defence that answers it, and everybody's job. */
 import type { Lineup } from '../sim/lineup';
-import type { Player } from '../sim/types';
+import { RATINGS, type Player } from '../sim/types';
 import { Body, CENTRE, clamp, WIDTH } from './body';
 import { COVERAGES, LINE, OFF_FORMATIONS, ROUTES } from './playbook';
-import type { LiveSetup } from './types';
+import type { DefPlay, LiveSetup, Slot } from './types';
 
 const OL = ['LT', 'LG', 'C', 'RG', 'RT'] as const;
 
@@ -182,4 +182,20 @@ export function buildDefence(s: LiveSetup, losZ: number, off: Body[]): Body[] {
     b.x = clamp(b.x + (b.x >= a.x ? 1 : -1) * (1.05 - d), 1, WIDTH - 1);
   }
   return out;
+}
+
+/** Where each defender lines up against a standard two-by-two set, for the play cards: yards from the ball, x positive to
+ *  the offence's right, y positive downfield. It runs the same alignment code the snap does, on a team of nobodies. */
+export function defSpots(p: DefPlay): Record<Slot, [number, number]> {
+  const r = Object.fromEntries(RATINGS.map((k) => [k, 70])) as Player['r'];
+  let n = 0;
+  const man = (position: string): Player => ({ id: `spot${n++}`, number: n, position, r }) as unknown as Player;
+  const men = (position: string, count: number): Player[] => Array.from({ length: count }, () => man(position));
+  const nobody = {
+    QB: men('QB', 1), RB: men('RB', 1), FB: man('FB'), WR: men('WR', 4), TE: men('TE', 3), OL: men('C', 5),
+    DE: men('DE', 3), DT: men('DT', 3), OLB: men('OLB', 2), ILB: men('ILB', 2), CB: men('CB', 4), FS: man('FS'), SS: man('SS'),
+  } as unknown as Lineup;
+  const s = { offSide: 'home', off: nobody, def: nobody, defPlay: p, offPlay: { id: '', name: '', formation: 'Shotgun Spread 2x2', kind: 'run' } } as unknown as LiveSetup;
+  const losZ = 50;
+  return Object.fromEntries(buildDefence(s, losZ, buildOffence(s, losZ)).map((b) => [b.slot, [CENTRE - b.x, b.z - losZ]]));
 }

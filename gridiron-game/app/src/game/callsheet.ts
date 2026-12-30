@@ -1,6 +1,6 @@
 /** The sideline call sheet: a laminated card of whatever there is to choose, picked with the stick, d-pad or a finger. */
 import type { PadState } from '../input/types';
-import { DEF_PLAYS, OFF_PLAYS, pickDef, pickOff, type DefPlay, type OffPlay } from '../play';
+import { DEF_PLAYS, defSpots, OFF_PLAYS, pickDef, pickOff, type DefPlay, type OffPlay } from '../play';
 import { COVERAGES, LINE, OFF_FORMATIONS, ROUTES } from '../play/playbook';
 import { makeRng, RULES } from '../sim';
 import type { Match, Special } from './match';
@@ -29,24 +29,12 @@ export function playArt(p: OffPlay): string {
   return svg(paths + LINEMEN + Object.values(f).map(([x, y]) => dot(x, y)).join(''));
 }
 
-const FRONTS: Record<string, [number, number]> = { '4-3': [4, 3], '3-4': [3, 4], Nickel: [4, 2], Dime: [4, 1], 'Goal Line D': [6, 3] };
-/** The defence as the offence sees it: deep areas shaded, blitzers with an arrow to the quarterback. */
+/** The defence as the offence sees it, standing where the play really puts them: deep areas shaded, blitzers with an arrow to the quarterback. */
 export function defArt(p: DefPlay): string {
-  const [front, backers] = FRONTS[p.formation]!, at: Record<string, [number, number]> = {};
-  const row = (n: number, gap: number, y: number) => Array.from({ length: n }, (_, i): [number, number] => [(i - (n - 1) / 2) * gap, y]);
-  const line = row(front, front > 4 ? 2.4 : 3, 1.6), lb = row(backers, backers > 3 ? 5.2 : 5.5, 5);
-  // outside men first, then inside, the way the slots are numbered
-  const names = backers === 4 ? ['OLB1', 'ILB1', 'ILB2', 'OLB2'] : backers === 3 ? ['OLB1', 'ILB1', 'OLB2'] : ['ILB1', 'ILB2'];
-  lb.forEach((q, i) => { at[names[i]!] = q; });
-  const backs = 11 - front - backers;
-  at['CB1'] = [-19, 6]; at['CB2'] = [19, 6];
-  if (backs > 2) { at['FS'] = [6, 13]; at['SS'] = [-6, 12]; }
-  if (backs > 4) at['CB3'] = [11, 5.5];
-  if (backs > 5) at['CB4'] = [-11, 5.5];
-  const deep = COVERAGES[p.coverage]!.deep, w = 46 / Math.max(1, deep);
+  const at = defSpots(p), deep = COVERAGES[p.coverage]!.deep, w = 46 / Math.max(1, deep);
   let extra = Array.from({ length: deep }, (_, i) => `<ellipse class="zone" cx="${(-23 + w * (i + 0.5)).toFixed(1)}" cy="-14.5" rx="${(w / 2 - 0.6).toFixed(1)}" ry="3"/>`).join('');
-  for (const s of p.blitz) { const q = at[s]; if (q) extra += `<polyline class="one" points="${pt(q[0], q[1])} ${pt(q[0] * 0.35, -4)}"/>`; }
-  return svg(extra + LINEMEN + [...line, ...Object.values(at)].map(([x, y]) => dot(x, y)).join(''));
+  for (const s of p.blitz) { const q = at[s]; if (q) extra += `<polyline class="one" points="${pt(q[0], Math.min(16, q[1]))} ${pt(q[0] * 0.35, -4)}"/>`; }
+  return svg(extra + LINEMEN + Object.values(at).map(([x, y]) => dot(Math.max(-23, Math.min(23, x)), Math.min(16, y))).join(''));
 }
 const WORDS = ['no', 'one', 'two', 'three', 'four'];
 const defNote = (p: DefPlay) => { const c = COVERAGES[p.coverage]!; return `${c.under === 'man' ? 'Man to man' : 'Zone'}, ${WORDS[c.deep]} deep${p.blitz.length ? `, ${p.blitz.length === 1 ? 'one blitzer' : `${WORDS[p.blitz.length] ?? p.blitz.length} blitzers`}` : ''}`; };
