@@ -31,5 +31,5 @@ textarea{width:100%;font:13px/1.35 ui-monospace,monospace;color:var(--chalk);bac
 .b.on{fill:var(--pylon);stroke:var(--pylon)}
 #padview text{fill:var(--chalk);font:600 12px Barlow,system-ui,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
 #padview .on+text{fill:#1c0d05}
-@media(max-width:860px),(max-height:560px){#padhint,#speedhint{display:none}#pad{width:232px}#speed{width:180px}#call{font-size:44px}h1{font-size:28px}}
-@media(max-width:480px){#pad{width:calc(100% - 32px);bottom:calc(218px + env(safe-area-inset-bottom))}#speed{left:16px;width:auto}}
+@media(max-width:640px),(max-height:560px){#padhint,#speedhint{display:none}#pad{width:232px}#speed{width:180px}#call{font-size:44px}h1{font-size:28px}}
+@media(max-width:480px){#pad{width:calc(100% - 32px);bottom:calc(218px + env(safe-area-inset-bottom))}#speed{left:16px;width:auto}body:has(#results:not([hidden])) #pad{display:none}}

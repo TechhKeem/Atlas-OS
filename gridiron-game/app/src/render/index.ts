@@ -1,0 +1,101 @@
+/** createRenderer: draws what the game tells it (see types.ts). */
+import * as THREE from 'three';
+import { Ball } from './ball';
+import { CameraRig } from './camera';
+import { Field } from './field';
+import { Players } from './players';
+import { Quality } from './quality';
+import { Stadium } from './stadium';
+import type { Renderer, TeamLook } from './types';
+
+export type { Renderer } from './types';
+
+const asset = (file: string) => `${import.meta.env.BASE_URL}${file}`;
+
+function sky() {
+  const c = document.createElement('canvas');
+  c.width = 4; c.height = 256;
+  const g = c.getContext('2d')!;
+  const grad = g.createLinearGradient(0, 0, 0, 256);
+  grad.addColorStop(0, '#04060f'); grad.addColorStop(0.55, '#101a36'); grad.addColorStop(0.8, '#33405f'); grad.addColorStop(1, '#57546a');
+  g.fillStyle = grad; g.fillRect(0, 0, 4, 256);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+export async function createRenderer(canvas: HTMLCanvasElement): Promise<Renderer> {
+  const gl = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'default', stencil: false });
+  const scene = new THREE.Scene();
+  scene.background = sky();
+  scene.fog = new THREE.Fog('#2a3350', 170, 420);
+  // Night: warm key from one side of the masts, cool fill from the other, blue sky bounce.
+  scene.add(new THREE.HemisphereLight('#b4c8ff', '#4a402c', 1.6));
+  const key = new THREE.DirectionalLight('#ffe2b8', 2.4);
+  key.position.set(-0.6, 0.9, -0.45);
+  const fill = new THREE.DirectionalLight('#8fb2ff', 1.1);
+  fill.position.set(0.8, 0.55, 0.5);
+  // a cool light from downfield edges every player, so pale and dark jerseys both lift off the turf
+  const rim = new THREE.DirectionalLight('#9cc4ff', 1.3);
+  rim.position.set(0.35, 0.45, 1);
+  scene.add(key, fill, rim);
+
+  const players = new Players();
+  const [grass] = await Promise.all([
+    new THREE.TextureLoader().loadAsync(asset('grass.jpg')),
+    players.load(asset('player.glb')),
+    // the end zone and yard numbers are drawn once, so let a web font arrive first if the page has one
+    document.fonts.ready,
+  ]);
+  const field = new Field(grass, gl.capabilities.getMaxAnisotropy());
+  const stadium = new Stadium();
+  const ball = new Ball();
+  const rig = new CameraRig();
+  scene.add(field.group, stadium.group, players.group, ball.mesh, ball.shadow);
+
+  const setHome = (home: TeamLook) => {
+    field.setHome(home.primary, home.secondary, home.name);
+    stadium.setHome(home.primary, home.secondary);
+  };
+  setHome({ name: 'Home', primary: '#1d3f8f', secondary: '#e8e8ec', numberColor: '#fff' });
+
+  const quality = new Quality(window.devicePixelRatio || 1);
+  const resize = () => {
+    const w = canvas.clientWidth || window.innerWidth, h = canvas.clientHeight || window.innerHeight;
+    gl.setPixelRatio(quality.ratio);
+    gl.setSize(w, h, false);
+    rig.camera.aspect = w / h;
+    rig.camera.updateProjectionMatrix();
+  };
+  resize();
+
+  const api: Renderer & { debugView(v: CameraRig['fixed']): void } = {
+    debugView(v) { rig.fixed = v; },
+    setTeams(home, away) { players.setTeams(home, away); setHome(home); },
+    setPlayers: (list) => players.set(list),
+    setBall: (b) => ball.set(b),
+    setControlled: (id) => players.setControlled(id),
+    setCamera: (mode, focus) => rig.set(mode, focus),
+    render(dt) {
+      if (quality.tick(dt)) resize();
+      players.update(dt);
+      ball.update(dt, players);
+      rig.update(dt);
+      gl.render(scene, rig.camera);
+    },
+    resize,
+    stats: () => ({ fps: quality.fps(), low1pct: quality.low1pct(), drawCalls: gl.info.render.calls,
+      triangles: gl.info.render.triangles, pixelRatio: quality.ratio }),
+    dispose() {
+      players.dispose();
+      scene.traverse((o) => {
+        const m = o as THREE.Mesh;
+        m.geometry?.dispose();
+        for (const mat of [m.material].flat()) if (mat) { (mat as THREE.MeshBasicMaterial).map?.dispose(); mat.dispose(); }
+      });
+      (scene.background as THREE.Texture).dispose();
+      gl.dispose();
+    },
+  };
+  return api;
+}
