@@ -1,8 +1,8 @@
-// Builds src/render/model/player.glb: one skinned body with per-vertex regions and the 17 game animations.
+// Builds src/render/model/player.glb: one skinned body with per-vertex regions and the game's animations.
 // No textures, no compression, nothing to decode. Run: node scripts/build-player.mjs
 import { Document, NodeIO } from '@gltf-transform/core';
 import { Matrix4, Vector3, Quaternion } from 'three';
-import { statSync } from 'node:fs';
+import { statSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { load, sampler } from './lib-rig.mjs';
 import { BONES, makeRig, fk, V } from './lib-pose.mjs';
@@ -19,10 +19,10 @@ const uals = [await load(SRC + 'ual1-football.glb'), await load(SRC + 'ual2-foot
 const rig = makeRig(body.rest);
 
 const takes = {};
-for (const n of ['79_91-football', '143_22-catch-and-throw-football', '104_13-stumblewalk']) takes[n] = await load(SRC + n + '.glb');
+for (const n of ['79_91-football', '143_22-catch-and-throw-football', '104_13-stumblewalk', '11_01-soccer-kick-ball']) takes[n] = await load(SRC + n + '.glb');
 
 // ---- retarget: rotation away from rest carries straight across; pelvis travel is scaled by hip height.
-function source(name) {
+function source(name, travel = false) {
   const r = takes[name] ?? uals.find((u) => u.root.listAnimations().some((a) => a.getName() === name));
   const anim = r.root.listAnimations().find((a) => a.getName() === name);
   const s = sampler(r, anim);
@@ -40,9 +40,9 @@ function source(name) {
         worldQ[n] = worldQ[par].clone().multiply(lq);
         worldP[n] = lt.clone().applyQuaternion(worldQ[par]).add(worldP[par]);
       } else {
-        // the root bone hangs off the armature: keep its rest, drop its travel
-        worldQ[n] = b.q.clone();
-        worldP[n] = b.p.clone();
+        // the root bone hangs off the armature: keep its rest, and drop its travel unless it was asked for
+        worldQ[n] = travel ? lq.clone() : b.q.clone();
+        worldP[n] = travel ? lt.clone() : b.p.clone();
       }
     };
     const d = {};
@@ -295,6 +295,14 @@ for (const [name, clip] of Object.entries(clips)) {
   BONES.forEach((b, i) => { if (b !== 'root') channel(nodes[b], 'rotation', acc(rot[i], 'VEC4', Float32Array)); });
   channel(nodes.pelvis, 'translation', acc(trans, 'VEC3', Float32Array));
 }
+const K = clips.kick.travel, r3 = (x) => +x.toFixed(3);
+writeFileSync(path('../src/play/kick-motion.ts'), `/** Made by scripts/build-player.mjs from the kick clip: do not edit. Where the kicker is during the clip, in yards from the ball. */
+export const KICK_MOTION = {
+  hit: ${r3(K.hit)},        // seconds into the clip when his foot meets the ball
+  seconds: ${r3(clips.kick.dur)},
+  path: ${JSON.stringify(K.path.map(([t, x, z]) => [r3(t), r3(x * S), r3(z * S)])).replaceAll('],[', '], [')} as const, // [seconds, x, z]
+};
+`);
 mesh.setExtras({ clips: meta });
 await new NodeIO().write(OUT, doc);
 console.log('triangles', ind.length / 3, 'vertices', pos.length / 3, 'bytes', statSync(OUT).size, 'scale', S.toFixed(3));

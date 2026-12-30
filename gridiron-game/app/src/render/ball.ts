@@ -19,6 +19,7 @@ function paint(g: THREE.BufferGeometry, color: (z: number) => THREE.Color) {
 export class Ball {
   readonly mesh: THREE.Mesh;
   readonly shadow: THREE.Mesh;
+  readonly tee: THREE.Mesh;
   private view: BallView | null = null;
   private last = new THREE.Vector3();
   private dir = new THREE.Vector3(0, 0, 1);
@@ -52,6 +53,8 @@ export class Ball {
     this.shadow = new THREE.Mesh(new THREE.CircleGeometry(0.14, 16).rotateX(-Math.PI / 2),
       new THREE.MeshBasicMaterial({ color: 0, transparent: true, opacity: 0.35, depthWrite: false }));
     this.shadow.visible = false;
+    this.tee = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.09, 0.05, 12), new THREE.MeshPhongMaterial({ color: '#ff6a2b' }));
+    this.tee.visible = false;
     const g = new THREE.BufferGeometry(), idx: number[] = [];
     g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(TRAIL * 6), 3).setUsage(THREE.DynamicDrawUsage));
     const fade = new Float32Array(TRAIL * 8);
@@ -86,6 +89,9 @@ export class Ball {
     const v = this.view;
     this.mesh.visible = !!v;
     this.shadow.visible = false;
+    // the tee stays where the ball was kicked from until the next play
+    if (v?.rest === 'tee') { this.tee.visible = true; this.tee.position.set(v.x, 0.025, v.z); }
+    else if (!v || !v.tumble) this.tee.visible = false;
     if (!v) return;
     if (v.heldBy && players.ballPose(v.heldBy, this.mesh.position, this.mesh.quaternion)) {
       this.holder = v.heldBy;
@@ -110,11 +116,24 @@ export class Ball {
       this.blend = Math.max(0, this.blend - dt / 0.16);
       this.mesh.position.lerp(this.from, this.blend);
     }
+    if (v.rest) { // on its point, leaning back a little toward the kicker
+      this.mesh.position.set(v.x, LEN + (v.rest === 'tee' ? 0.04 : 0.005), v.z);
+      this.mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, 1, -0.18).normalize());
+      this.last.copy(this.mesh.position);
+      this.shadow.visible = true; this.shadow.position.set(v.x, 0.03, v.z);
+      return;
+    }
     const vel = this.mesh.position.clone().sub(this.last);
     this.last.copy(this.mesh.position);
     const d = vel.length();
     if (d > 0.01 && d < 4) this.dir.copy(vel).divideScalar(d);
-    if (d > 0.01) this.spin += dt * 38;
+    if (d > 0.01) this.spin += dt * (v.tumble ? 15 : 38);
+    if (v.tumble) { // end over end about the line across its path
+      const across = new THREE.Vector3(this.dir.z, 0, -this.dir.x).normalize();
+      this.mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, 1, 0)).premultiply(new THREE.Quaternion().setFromAxisAngle(across, -this.spin));
+      this.shadow.visible = true; this.shadow.position.set(v.x, 0.03, v.z);
+      return;
+    }
     this.mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), this.dir)
       .multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), this.spin));
     this.shadow.visible = true;

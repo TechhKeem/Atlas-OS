@@ -111,6 +111,7 @@ export class Engine implements LivePlay {
   private readonly flags: Penalty[] = [];
   private readonly flagRng: Rng;   // its own stream, so that flags do not change what the bodies do
   private readonly snapAt: number; // when the CPU snaps against a person
+  private lately: Body[] = []; private switchedAt = -9; // the men the person has just switched away from
   private wrap: Body | null = null; private wrapT = 0; private wrapBonus = 0; private diving = false;
   private jumper: Body | null = null; // switched to while the ball was in the air
   private hindered = false;          // the receiver was hit before the ball got there
@@ -329,7 +330,10 @@ export class Engine implements LivePlay {
   /** Before the snap the person picks a man and walks him where he likes; over the line at the snap is offside. */
   private lineUp(): void {
     const c = this.cmd;
-    if (c.switchPlayer && this.controlled) this.controlled = this.def[(this.def.indexOf(this.controlled) + 1) % this.def.length]!;
+    if (c.switchPlayer && this.controlled) { // along the defence from left to right as the screen shows it
+      const row = [...this.def].sort((p, q) => q.x - p.x || p.z - q.z);
+      this.controlled = row[(row.indexOf(this.controlled) + 1) % row.length]!;
+    }
     const b = this.controlled!;
     this.moving = !!(c.moveX || c.moveZ);
     if (!this.moving) return;
@@ -497,7 +501,8 @@ export class Engine implements LivePlay {
     if (c.switchPlayer) this.switchMan();
     const b = this.controlled;
     if (grounded(b)) return;
-    if (b.eng) { if ((c.spin || c.stiffArm) && this.beatT <= 0) this.beatBlock(b, b.eng, c.spin); return; }
+    // held up by a blocker, going for the runner means getting off the block first
+    if (b.eng) { if ((c.spin || c.stiffArm || c.dive || c.tackle) && this.beatT <= 0) this.beatBlock(b, b.eng, c.spin); return; }
     if (b.busy > 0 || this.wrapT > 0) return;
     if (c.swat) { this.swatT = 0.45; b.act('catch', 0.45); }
     if (!c.tackle && !c.dive) return;
@@ -508,13 +513,14 @@ export class Engine implements LivePlay {
         this.hindered = true; t.vx *= 0.3; t.vz *= 0.3; b.act('hit', 0.4);
         this.flag(this.interference(Math.round(this.tz - this.losZ)));
       }
-      return;
+      if (!c.dive || this.hindered) return;
     }
-    if (this.mode !== 'held' || !car || car.off === b.off) return;
-    // committed: he goes now, and if he does not get there he has missed
-    const d = b.dist(car) || 1, lead = Math.min(0.25, d / 12);
-    const dx = car.x + car.vx * lead - b.x, dz = car.z + car.vz * lead - b.z, l = Math.sqrt(dx * dx + dz * dz) || 1;
-    this.diving = c.dive && !c.tackle;
+    const there = this.mode === 'held' && !!car && car.off !== b.off, d = there ? b.dist(car!) || 1 : 99;
+    if (!there && !c.dive) return;
+    // committed: he goes now, and if he does not get there he has missed. Nobody near to go for, he lays out the way he is running
+    const lead = Math.min(0.25, d / 12), at = d < 9, steer = c.moveX || c.moveZ;
+    const dx = at ? car!.x + car!.vx * lead - b.x : steer ? c.moveX : Math.sin(b.heading), dz = at ? car!.z + car!.vz * lead - b.z : steer ? c.moveZ : Math.cos(b.heading), l = Math.sqrt(dx * dx + dz * dz) || 1;
+    this.diving = c.dive;
     const go = Math.max(b.speed, 6) + (this.diving ? 3 : 1);
     const square = (Math.sin(b.heading) * dx + Math.cos(b.heading) * dz) / l;
     b.vx = dx / l * go; b.vz = dz / l * go; b.heading = Math.atan2(dx, dz);
@@ -556,12 +562,21 @@ export class Engine implements LivePlay {
   }
 
   private switchMan(): void {
-    let best: Body | null = null, bs = 1e9;
-    for (const d of this.returning ? this.off : this.def) {
-      if (d === this.controlled || grounded(d)) continue;
-      const s = this.reachTime(d);
-      if (s < bs) { bs = s; best = d; }
-    }
+    // the man nearest the play first; each press soon after that moves on to the next, so he can go round them all
+    if (this.elapsed - this.switchedAt > 1.6) this.lately = [];
+    if (this.controlled) this.lately.push(this.controlled);
+    this.switchedAt = this.elapsed;
+    const nearest = (): Body | null => {
+      let best: Body | null = null, bs = 1e9;
+      for (const d of this.returning ? this.off : this.def) {
+        if (this.lately.includes(d) || grounded(d)) continue;
+        const s = this.reachTime(d);
+        if (s < bs) { bs = s; best = d; }
+      }
+      return best;
+    };
+    let best = nearest();
+    if (!best) { this.lately = this.controlled ? [this.controlled] : []; best = nearest(); }
     if (!best) return;
     this.controlled = best;
     if (this.mode === 'flight' && this.flightDur - this.flightT > 0.2) this.jumper = best;

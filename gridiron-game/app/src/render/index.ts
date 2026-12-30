@@ -55,7 +55,7 @@ export async function createRenderer(canvas: HTMLCanvasElement): Promise<Rendere
   const overlays = new Overlays();
   let ballView: BallView | null = null;
   let pace = 0;
-  scene.add(field.group, stadium.group, players.group, ball.mesh, ball.shadow, ball.trail, overlays.group);
+  scene.add(field.group, stadium.group, players.group, ball.mesh, ball.shadow, ball.tee, ball.trail, overlays.group);
 
   const setHome = (home: TeamLook) => {
     field.setHome(home.primary, home.secondary, home.name);
@@ -92,14 +92,14 @@ export async function createRenderer(canvas: HTMLCanvasElement): Promise<Rendere
     setLines: (los, first) => overlays.setLines(los, first),
     setTargets: (t) => overlays.setTargets(t),
     setControlled: (id) => players.setControlled(id),
-    setCamera: (mode, focus, reverse = false) => rig.set(mode, focus, reverse),
+    setCamera: (mode, focus, reverse = false, live = false, kick = false) => rig.set(mode, focus, reverse, live, kick),
     warm() {
       overlays.ready(gl);
-      const anims: Anim[] = ['stance', 'idle', 'jog', 'sprint', 'throw', 'catch', 'block', 'tackle', 'fall', 'backpedal', 'hit'];
+      const anims: Anim[] = ['stance', 'idle', 'jog', 'sprint', 'throw', 'catch', 'block', 'tackle', 'fall', 'backpedal', 'hit', 'kick', 'punt', 'dive'];
       const men = Array.from({ length: 22 }, (_, i): PlayerView => ({ id: `warm${i}`, team: i < 11 ? 0 : 1, number: String(10 + i), x: 16 + (i % 11) * 2, z: 58 + (i < 11 ? 0 : 3), heading: 0,
-        speed: 3, anim: anims[i % 11]!, build: (['light', 'medium', 'heavy'] as const)[i % 3]! }));
+        speed: 3, anim: anims[i % anims.length]!, build: (['light', 'medium', 'heavy'] as const)[i % 3]! }));
       api.setPlayers(men); api.setControlled('warm0'); api.setLines(58, 68); api.setTargets(men.slice(0, 5).map((m, i) => ({ id: m.id, label: ['✕', '○', '□', '△', 'R1'][i]!, open: 1 })));
-      for (let i = 0; i < 6; i++) { api.setBall({ x: 26, y: 3 + i * 0.4, z: 60 + i }); api.setCamera('behind', { x: 26, z: 60 }); draw(1 / 60); }
+      for (let i = 0; i < 6; i++) { api.setBall(i ? { x: 26, y: 3 + i * 0.4, z: 60 + i } : { x: 26, y: 0.2, z: 60, rest: 'tee' }); api.setCamera('behind', { x: 26, z: 60 }); draw(1 / 60); }
       api.setPlayers([]); api.setControlled(null); api.setLines(null, null); api.setTargets([]); api.setBall(null);
     },
     render(dt) {

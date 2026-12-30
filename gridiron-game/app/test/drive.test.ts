@@ -102,9 +102,25 @@ describe('controls', () => {
   it('square flips the play before the snap, on either side of the ball, and never after it', () => {
     const c = new Controls(), sq = pad({ pressed: ['square'] }), theirs = (phase: 'presnap' | 'live') => ({ ...view(phase, 0), offTeam: 1, carrier: 'x' }) as unknown as LiveView;
     const a = { ...c.read(sq, view('presnap', 5), true) }; expect([a.flipPlay, a.snap]).toEqual([true, false]);
-    expect(modeOf(theirs('presnap'))).toBe('align'); const b = { ...c.read(sq, theirs('presnap'), false) }; expect([b.flipPlay, b.tackle]).toEqual([true, false]);
-    const d = { ...c.read(sq, theirs('live'), false) }; expect([d.flipPlay, d.tackle]).toEqual([false, true]);
+    expect(modeOf(theirs('presnap'))).toBe('align'); const b = { ...c.read(sq, theirs('presnap'), false) }; expect([b.flipPlay, b.dive]).toEqual([true, false]);
+    const d = { ...c.read(sq, theirs('live'), false) }; expect([d.flipPlay, d.dive]).toEqual([false, true]);
     expect(c.read(sq, view('live', 0), false).flipPlay).toBe(false);
+  });
+  it('on defence circle switches player before and after the snap, square dives and cross tackles', () => {
+    const theirs = (phase: 'presnap' | 'live') => ({ ...view(phase, 0), offTeam: 1, carrier: 'x' }) as unknown as LiveView;
+    for (const phase of ['presnap', 'live'] as const) {
+      const press = (b: string) => { const o = new Controls().read(pad({ pressed: [b] }), theirs(phase), false); return [o.switchPlayer, o.dive, o.tackle]; };
+      expect(press('circle'), phase).toEqual([true, false, false]);
+      expect(press('square'), phase).toEqual([false, phase === 'live', false]);
+      expect(press('cross'), phase).toEqual([false, false, phase === 'live']);
+    }
+  });
+  it('a stick held while waiting for a kick means upfield as soon as the camera has turned', () => {
+    const wait = { ...view('live', 0), offTeam: 1, carrier: null, kind: 'kickoff', meter: { stage: 'done' }, ball: { x: 26, y: 9, z: 100 } } as unknown as LiveView;
+    const c = new Controls(), up = pad({ left: [0, -1] });
+    expect(c.read(up, wait, false).moveZ).toBe(1);
+    c.read(up, wait, false, 0, true);
+    expect(c.read(up, { ...wait, carrier: 'q' } as LiveView, false, 0, true).moveZ).toBe(-1); // he has it: up is toward the other goal line
   });
   it('tap lobs, hold fires', () => {
     const c = new Controls(), v = view('live', 5); c.read(pad(), v, true);

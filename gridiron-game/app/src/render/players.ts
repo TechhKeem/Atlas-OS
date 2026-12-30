@@ -321,6 +321,11 @@ export class Players {
       }
     }
     if (anim !== 'tackle') p.wrap = '';
+    if (anim === 'stance' && ball?.rest === 'hold' && Math.hypot(ball.x - p.view.x, ball.z - p.view.z) < 1.1) { // the holder's finger on the point of the ball
+      p.root.updateMatrixWorld(true);
+      this.reachArm(p, 'r', new THREE.Vector3(ball.x, 0.36, ball.z), 1);
+      return;
+    }
     p.reach = aim ? p.reach + (want - p.reach) * Math.min(1, dt * 18) : 0;
     if (!aim || p.reach < 0.02) return;
     p.root.updateMatrixWorld(true);
@@ -387,10 +392,10 @@ export class Players {
     if (this.holding(id) || anim === 'throw') {
       pos.copy(hand).addScaledVector(along, 0.1);
       rot.setFromUnitVectors(new THREE.Vector3(0, 0, 1), new THREE.Vector3(Math.sin(p.view.heading), 0.25, Math.cos(p.view.heading)).normalize());
-    } else if (anim === 'catch') {
+    } else if (anim === 'catch' || anim === 'punt') {
       pos.copy(hand).add(w('hand_l')).multiplyScalar(0.5);
       rot.setFromEuler(new THREE.Euler(0, p.view.heading + Math.PI / 2, 0));
-    } else if (anim === 'stance' || anim === 'idle' || anim === 'kick') {
+    } else if (anim === 'stance' || anim === 'idle') {
       pos.copy(hand).addScaledVector(along, 0.1);
       pos.y -= 0.02;
       rot.setFromUnitVectors(new THREE.Vector3(0, 0, 1), new THREE.Vector3(Math.sin(p.view.heading), 0.25, Math.cos(p.view.heading)).normalize());

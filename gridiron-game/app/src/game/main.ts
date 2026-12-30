@@ -74,8 +74,8 @@ async function start() {
     const mine = s.possession === 'home' ? [HOME, AWAY] : [AWAY, HOME];
     if (snap) { text('dn', ORD[s.down]!); text('dist', `& ${s.ballOn + s.distance >= 100 ? 'goal' : s.distance}  ${s.ballOn === 50 ? 'midfield' : s.ballOn < 50 ? `${mine[0]} ${s.ballOn}` : `${mine[1]} ${100 - s.ballOn}`}`); }
   };
-  const HINTS: Record<Mode, string> = { presnap: '✕ to snap   □ to flip the play', align: '✕ switch player   □ to flip the call   left stick moves your player', pass: 'Tap a receiver’s button to lob, hold for a bullet. Click R3 to throw it away', run: 'R2 sprint   ✕ dive   ○ spin   □ stiff arm   △ hurdle   right stick juke',
-    defence: '✕ switch player   □ tackle   ○ dive   △ swat   R2 sprint', receive: '△ to call a fair catch', kick: '', watch: '' };
+  const HINTS: Record<Mode, string> = { presnap: '✕ to snap   □ to flip the play', align: '○ switch player   □ to flip the call   left stick moves your player', pass: 'Tap a receiver’s button to lob, hold for a bullet. Click R3 to throw it away', run: 'R2 sprint   ✕ dive   ○ spin   □ stiff arm   △ hurdle   right stick juke',
+    defence: '○ switch player   □ dive   ✕ tackle   △ swat   R2 sprint', receive: '△ to call a fair catch', kick: '', watch: '' };
   const hint = (p: PadState, m: Mode): string => {
     const pad = p.source === 'gamepad';
     if (paused) return pad ? '✕ to carry on, ○ for the menu' : 'Tap anywhere to carry on';
@@ -108,11 +108,12 @@ async function start() {
     const s = e.querySelector('small')!, t = `${c.formation.replace(/ D$/, '')}${v.flipped ? ', flipped' : ''}`; if (s.textContent !== t) s.textContent = t;
   };
 
-  /** The camera stands behind whoever the person is running with: at the other end for a kick return or a takeaway. */
+  /** The ball goes away from the camera: up the field behind the kicker, then from the other end once a kick is on its way back,
+   *  whoever has it. After a takeaway the person runs with, the camera comes round behind him too. */
   let turned: unknown = null;
   const facesBack = (): boolean => {
+    if (match.kick) return match.kick.view.coming;
     if (match.mine) return false;
-    if (match.kick) return match.kick.view.kind === 'kickoff' || match.kick.view.kind === 'punt';
     const v = match.play?.view; if (!v) return false;
     if (v.phase === 'live' && v.carrier !== null && v.carrier === v.controlled && v.players.find((q) => q.id === v.carrier)?.team === 0) turned = match.play;
     return turned === match.play; // stays put once it has turned, so the end of the run is seen from the same side
@@ -160,11 +161,11 @@ async function start() {
       r.setLines(kick && (v.kind === 'kickoff' || v.kind === 'onside') ? null : v.losZ, !kick && v.firstDownZ < 110 ? v.firstDownZ : null);
       r.setTargets(v.phase !== 'dead' && match.mine ? v.receivers.map((t, i) => ({ id: t.id, label: THROW_LABELS[i]!, open: v.phase === 'presnap' ? 0.6 : t.open })) : []);
       // a ball in the air is the thing to watch; otherwise the man with it
-      const air = v.phase === 'live' && v.ball && !v.ball.heldBy, who = air ? v.ball! : v.phase === 'presnap' && !reverse ? { x: 26.7, z: v.losZ - (kick && v.kind === 'punt' ? 15 : 5) } : v.players.find((q) => q.id === (v.carrier ?? v.controlled));
-      const at = reverse && v.phase === 'live' && !v.carrier ? v.players.find((q) => q.id === v.controlled) ?? who : reverse && v.phase === 'presnap' ? v.players.find((q) => q.id === v.controlled) : who;
-      if (at) focus.x = at.x, focus.z = at.z;
+      const air = v.phase === 'live' && v.ball && !v.ball.heldBy, who = air ? v.ball! : v.phase === 'presnap' ? { x: 26.7, z: v.losZ - (kick && v.kind === 'punt' ? 15 : 5) } : v.players.find((q) => q.id === (v.carrier ?? v.controlled));
+      if (who) focus.x = who.x, focus.z = who.z;
+      aloft = !!air && kick && (v.kind === 'kickoff' || v.kind === 'punt') && !v.ball.rest;
     } else { r.setTargets([]); r.setLines(spot ? los : null, spot && los + s.distance < 110 ? los + s.distance : null); r.setPlayers([]); r.setBall(null); r.setControlled(null); focus.x = 26.7; focus.z = los - 5; }
-    r.setCamera('behind', focus, reverse);
+    r.setCamera('behind', focus, reverse, !!v && v.phase !== 'presnap', aloft);
     const m = v && !paused && match.phase === 'play' ? modeOf(v) : 'watch';
     touch.setMode(m === 'watch' || (m === 'receive' && (v as KickView).kind !== 'punt') ? 'hidden' : m, v?.receivers.length);
     playCard();
@@ -178,7 +179,7 @@ async function start() {
     if ($('box').hidden === done) { if (done) $('box').innerHTML = boxHtml(match); $('box').hidden = !done; }
     if ((hud += raw) > 0.1) { hud = 0; scoreboard(); text('hint', hint(p, m)); }
   };
-  const focus = { x: 26.7, z: 30 };
+  const focus = { x: 26.7, z: 30 }; let aloft = false;
   const overLine = () => { const s = match.stats; return `${match.won ? 'You won it.' : match.report!.small} ${s.plays} ${s.plays === 1 ? 'play' : 'plays'}, ${s.yards} ${s.yards === 1 ? 'yard' : 'yards'}, ${s.completions} of ${s.attempts} passing.`; };
   if (import.meta.env.MODE !== 'production' || location.hash === '#check') (window as unknown as { gridline: unknown }).gridline = { drive: match, match, r };
   requestAnimationFrame(frame);

@@ -22,18 +22,20 @@ export function everyDown(defPlay: DefPlay, difficulty: 1 | 3, plays = 200) {
   }
   return { yards: yards / n, sacks: (100 * sacks) / n };
 }
-/** The person walks his man straight at the quarterback on every passing down and presses nothing else. */
-export function walkIn(plays: number, sprint: boolean, walk: boolean, pick = 0) {
+/** The person walks his man straight at the quarterback on every passing down and presses nothing else (or dives once he is near). */
+export function walkIn(plays: number, sprint: boolean, walk: boolean, pick = 0, dive = false) {
   let sacks = 0, n = 0;
   const passes = OFF_PLAYS.filter((p) => p.kind === 'pass');
   for (let seed = 0; seed < plays; seed++) {
     const p = createLivePlay(called(seed, { user: 'defence', difficulty: 1, offPlay: passes[seed % passes.length]! }));
     for (let i = 0; i < pick; i++) p.step(TICK, { ...NO_INPUT, switchPlayer: true });
+    let tick = 0;
     play(p, (q) => {
+      tick++;
       const me = q.view.players.find((x) => x.id === q.view.controlled), c = q.view.players.find((x) => x.id === q.view.carrier);
       if (!walk || q.view.phase !== 'live' || !me || !c || c.team !== q.view.offTeam) return {};
       const dx = c.x - me.x, dz = c.z - me.z, d = Math.hypot(dx, dz) || 1;
-      return { moveX: dx / d, moveZ: dz / d, sprint };
+      return { moveX: dx / d, moveZ: dz / d, sprint, dive: dive && d < 3.5 && tick % 8 === 0 };
     });
     const o = p.result!.outcome;
     if (o.type === 'presnap_penalty') continue;
@@ -69,11 +71,13 @@ describe('leaning on one thing', () => {
   });
   it('walking a man at the quarterback pays only a little', { timeout: 100000 }, () => {
     const cpu = walkIn(1000, false, false), walk = walkIn(1000, false, true), run = walkIn(1000, true, true);
-    const others = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((k) => walkIn(250, true, true, k));
-    console.log(`sacks: cpu ${cpu.toFixed(1)} walk ${walk.toFixed(1)} sprint ${run.toFixed(1)} other men ${others.map((x) => x.toFixed(0)).join(',')}`);
+    const others = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((k) => walkIn(800, true, true, k)); // (250 plays each was within luck of the limit)
+    const dives = [0, 1, 2].map((k) => walkIn(800, true, true, k, true));
+    console.log(`sacks: cpu ${cpu.toFixed(1)} walk ${walk.toFixed(1)} sprint ${run.toFixed(1)} other men ${others.map((x) => x.toFixed(1)).join(',')} diving ${dives.map((x) => x.toFixed(1)).join(',')}`);
     expect(walk).toBeLessThanOrEqual(9);
     expect(run).toBeLessThanOrEqual(9);
     for (const x of others) expect(x).toBeLessThanOrEqual(9);
+    for (const x of dives) expect(x).toBeLessThanOrEqual(11);
   });
   it('running out of an empty set is a fair gain and no more', { timeout: 60000 }, () => {
     const y = emptyRun(800);

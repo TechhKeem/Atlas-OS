@@ -199,14 +199,36 @@ export function buildClips(rig, src) {
     [1.45, { hips: [0, -0.02, 0], tilt: [0, 0, 0], spine: [0.05, 0, 0], head: [0, 0, 0], lf: [0.14, 0.086, -0.04], rf: [-0.14, 0.086, -0.06], lh: [0.1, -0.47, 0.03], rh: [-0.1, -0.47, 0.03] }],
   ]), false);
 
-  // Place kick with the right foot.
-  add('kick', authored(rig, [
-    [0, { hips: [0, -0.06, -0.12], spine: [0.15, 0, 0], head: [0.3, 0, 0], lf: [0.14, 0.086, -0.05], rf: [-0.14, 0.086, -0.3], lh: [0.2, -0.4, 0.05], rh: [-0.2, -0.4, 0.05] }],
-    [0.25, { hips: [0.02, -0.08, 0], spine: [0.25, -0.3, 0], lf: [0.14, 0.086, 0.16], rf: [-0.18, 0.5, -0.5], rfr: [1.1, 0, 0], rkp: [-0.2, 0, 1], lh: [0.42, -0.05, 0.14], rh: [-0.25, -0.3, -0.24] }],
-    [0.4, { hips: [0.02, -0.06, 0.1], spine: [0.1, 0, 0], head: [0.4, 0, 0], rf: [-0.08, 0.18, 0.2], rfr: [0.8, 0, 0] }],
-    [0.58, { hips: [0.02, 0.01, 0.16], tilt: [-0.15, 0.25, 0], spine: [0.0, 0.3, 0], head: [0.2, 0, 0], rf: [0.0, 0.95, 0.72], rfr: [-0.5, 0, 0], lh: [0.3, -0.1, -0.2], rh: [-0.1, -0.08, 0.42] }],
-    [0.8, { hips: [0.02, 0.0, 0.2], tilt: [-0.1, 0.35, 0], rf: [0.04, 1.05, 0.6], head: [-0.1, 0, 0] }],
-    [1.15, { hips: [0, -0.04, 0.12], tilt: [0, 0, 0], spine: [0.08, 0, 0], head: [-0.05, 0, 0], rf: [-0.14, 0.086, 0.26], rfr: [0, -0.1, 0], lh: [0.12, -0.45, 0.05], rh: [-0.12, -0.45, 0.05] }],
+  // Place kick: a real soccer-style run-up, plant and swing with the right foot. Its travel is taken out here and handed to
+  // the game (src/play/kick-motion.ts), which moves the kicker along it, so his feet do not slide and his boot meets the ball.
+  const boot = (name, from, hit, to, rate) => {
+    const c = src(name, true), flat = (t) => { const p = c.at(Math.min(to + 0.2, Math.max(from - 0.2, t))).pelvis; return [p.x, p.z]; };
+    const root = (t) => { // the hips' path, smoothed so the sway stays in the clip
+      let x = 0, z = 0, w = 0;
+      for (let i = -6; i <= 6; i++) { const k = 7 - Math.abs(i), [a, b] = flat(from + t * rate + i * 0.02); x += a * k; z += b * k; w += k; }
+      return [x / w, z / w];
+    };
+    const raw = (t) => { const p = c.at(from + t * rate), [x, z] = root(t); p.pelvis.set(rig.pos.pelvis.x + p.pelvis.x - x, p.pelvis.y, rig.pos.pelvis.z + p.pelvis.z - z); return p; };
+    const dur = (to - from) / rate, at = (hit - from) / rate;
+    let low = Infinity;
+    for (let i = 0; i <= 30; i++) { const j = fk(rig, raw((i / 30) * dur)); low = Math.min(low, j.ball_l.y, j.ball_r.y); }
+    const lift = rig.pos.ball_l.y - low, pose = (t) => { const p = raw(t); p.pelvis.y += lift; return p; };
+    const toe = fk(rig, pose(at)).ball_r, [hx, hz] = root(at), ball = [hx + toe.x, hz + toe.z + 0.13]; // the ball sits just off the toe
+    const n = 24, path = Array.from({ length: n + 1 }, (_, i) => { const t = (i / n) * dur, [x, z] = root(t); return [t, x - ball[0], z - ball[1]]; });
+    return { dur, at: pose, travel: { hit: at, toe: toe.y, path } };
+  };
+  add('kick', boot('11_01-soccer-kick-ball', 2.86, 3.385, 4.2, 1.2), false);
+
+  // Punt with the right foot: the ball dropped from the hands, then a long swing up through it.
+  add('punt', authored(rig, [
+    [0, { hips: [0, -0.08, -0.1], spine: [0.3, 0, 0], head: [0.4, 0, 0], lf: [0.12, 0.086, -0.12], rf: [-0.14, 0.086, 0.12], lh: [0.02, -0.32, 0.36], rh: [-0.06, -0.32, 0.36], lep: [1, -0.4, -0.4], rep: [-1, -0.4, -0.4] }],
+    [0.16, { hips: [0.01, -0.1, 0], lf: [0.12, 0.13, 0.12], rf: [-0.15, 0.12, -0.2], rfr: [0.5, 0, 0], lh: [0.2, -0.26, 0.34] }],
+    [0.3, { hips: [0.02, -0.08, 0.04], spine: [0.25, -0.2, 0], lf: [0.12, 0.086, 0.2], rf: [-0.17, 0.46, -0.46], rfr: [1.1, 0, 0], rkp: [-0.2, 0, 1], lh: [0.46, 0.0, 0.12], lep: [0.3, -0.2, -1], rh: [-0.3, -0.26, 0.1], rep: [-0.4, 0, -1] }],
+    [0.4, { hips: [0.02, -0.05, 0.1], spine: [0.2, 0, 0], rf: [-0.1, 0.3, 0.22], rfr: [0.6, 0, 0] }],
+    [0.48, { hips: [0.02, -0.01, 0.14], tilt: [-0.1, 0.15, 0], spine: [0.15, 0.15, 0], head: [0.3, 0, 0], rf: [-0.05, 0.66, 0.64], rfr: [0.1, 0, 0], lh: [0.42, -0.02, 0.1], rh: [-0.3, -0.1, -0.2] }],
+    [0.64, { hips: [0.02, 0.03, 0.18], tilt: [-0.22, 0.25, 0], spine: [0.1, 0.3, 0], head: [0.0, 0, 0], rf: [0.02, 1.32, 0.6], rfr: [-0.9, 0, 0], lfr: [0.3, 0.1, 0], lh: [0.36, -0.05, 0.3] }],
+    [0.8, { hips: [0.02, 0.02, 0.2], tilt: [-0.12, 0.3, 0], rf: [0.05, 1.12, 0.62], head: [-0.15, 0, 0] }],
+    [1.15, { hips: [0, -0.05, 0.14], tilt: [0, 0, 0], spine: [0.08, 0, 0], head: [-0.05, 0, 0], lfr: [0, 0.1, 0], rf: [-0.14, 0.086, 0.3], rfr: [0, -0.1, 0], lh: [0.12, -0.45, 0.05], rh: [-0.12, -0.45, 0.05], lep: [0.3, 0, -1], rep: [-0.3, 0, -1] }],
   ]), false);
 
   // Celebration: both arms up, pumping, little hops.

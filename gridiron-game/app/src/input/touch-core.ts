@@ -39,7 +39,7 @@ function clampReceivers(n: number | undefined): number {
 /** Which buttons a mode shows, in order. */
 export function slotDefs(mode: TouchMode, receivers?: number): SlotDef[] {
   if (mode === 'presnap') return [{ button: 'cross', label: 'Snap', big: true }, { button: 'square', label: 'Flip', big: false }];
-  if (mode === 'align') return [{ button: 'cross', label: 'Switch', big: false }, { button: 'square', label: 'Flip', big: false }];
+  if (mode === 'align') return [{ button: 'circle', label: 'Switch', big: false }, { button: 'square', label: 'Flip', big: false }];
   if (mode === 'pass') {
     const order: Button[] = ['cross', 'circle', 'square', 'triangle', 'r1'];
     const n = clampReceivers(receivers);
@@ -58,9 +58,9 @@ export function slotDefs(mode: TouchMode, receivers?: number): SlotDef[] {
   }
   if (mode === 'defence') {
     return [
-      { button: 'cross', label: 'Switch', big: false },
-      { button: 'square', label: 'Tackle', big: true },
-      { button: 'circle', label: 'Dive', big: false },
+      { button: 'circle', label: 'Switch', big: false },
+      { button: 'square', label: 'Dive', big: true },
+      { button: 'cross', label: 'Tackle', big: false },
       { button: 'triangle', label: 'Swat', big: false },
     ];
   }

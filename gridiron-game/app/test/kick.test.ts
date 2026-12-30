@@ -102,12 +102,12 @@ describe('a kick', () => {
     let kickAnim = -1, left = -1, caught = -1;
     drive(k, () => NO_KICK_INPUT, () => {
       const anims = k.view.players.map((p) => p.anim);
-      if (kickAnim < 0 && anims.includes('kick')) kickAnim = k.view.total;
+      if (kickAnim < 0 && anims.includes('punt')) kickAnim = k.view.total;
       if (kickAnim >= 0 && left < 0 && !k.view.ball.heldBy && k.view.ball.y > 1.5) left = k.view.total;
       if (caught < 0 && anims.includes('catch') && left > 0) caught = k.view.total;
     });
     expect(left - kickAnim).toBeGreaterThan(0.25);
-    expect(left - kickAnim).toBeLessThan(0.5);
+    expect(left - kickAnim).toBeLessThan(0.6); // the swing itself is 0.48 s
     expect(caught).toBeGreaterThan(left);
   });
 
@@ -143,13 +143,15 @@ describe('a returner who leaves the ball', () => {
       if (o.kick!.result === 'returned' && !o.turnover) { n++; yards += o.kick!.returnYards!; }
       expect(k.result!.detail.returnYards ?? 0, `seed ${seed}`).toBe(o.kick!.returnYards ?? 0);
     }
-    return { td: td / 800, lost: lost / 800, n, average: yards / (n || 1), jump, high };
+    return { td: td / 800, lost: lost / 800, n, average: yards / (n || 1), perKick: yards / 800, jump, high };
   }
 
   it.each(['kickoff', 'punt'] as const)('gains nothing by it on a %s, and the ball never jumps', { timeout: 50000 }, (kind) => {
     const habit = returns(kind, bolt), proper = returns(kind, (k) => kickAutopilot(k));
     expect(habit.td).toBeLessThan(0.02);
-    expect(habit.average, `${habit.average} vs ${proper.average}`).toBeLessThanOrEqual(proper.average);
+    // over every kick, not only the ones brought back: running off under a punt gives about 8 returns in 800, too few to average
+    expect(habit.perKick, `${habit.perKick} vs ${proper.perKick}`).toBeLessThanOrEqual(proper.perKick);
+    if (habit.n > 50) expect(habit.average, `${habit.average} vs ${proper.average}`).toBeLessThanOrEqual(proper.average);
     for (const r of [habit, proper]) {
       expect(r.jump).toBeLessThan(3);
       expect(r.high).toBeLessThanOrEqual(32);

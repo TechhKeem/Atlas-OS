@@ -22,6 +22,8 @@ Gridline is an original game: its own name, look, uniforms, stadium and play nam
   defence, kicking, penalties and final statistics). All tests pass: `cd app && npx vitest run`.
 - Plays: 32 offence and 14 defence formations, 170 plays and 56 calls. Choose by formation or by run and pass; □ flips the
   play on the call sheet and again at the line. Formations are ordinary football ones; play names and pairings are ours.
+- Defence buttons: ○ switches player before the snap and during the play (keep pressing to go round everybody), □ dives,
+  ✕ tackles, △ swats, R2 sprints. Kicks: the foot meets the ball, the camera follows it downfield and then turns with the returner.
 - Not confirmed yet: a real PS4 controller and speed on a real iPad, in Safari.
 - Next: stage 5 (Exhibition: team choice and options), then stage 6 (Rosters screen, the top priority), 7 (Franchise), 8 (polish).
 - The page uses made-up players. Real rosters stay in `data/private/`, which is not in git because this repository is public.

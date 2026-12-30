@@ -190,7 +190,7 @@ describe('mode changes', () => {
     expect(slotDefs('pass', 9).length).toBe(6);
     expect(slotDefs('run').map((s) => s.label)).toEqual(['Dive', 'Spin', 'Stiff arm', 'Hurdle', 'Juke']);
     expect(slotDefs('presnap').map((s) => s.label)).toEqual(['Snap', 'Flip']);
-    expect(slotDefs('align').map((s) => [s.button, s.label])).toEqual([['cross', 'Switch'], ['square', 'Flip']]);
+    expect(slotDefs('align').map((s) => [s.button, s.label])).toEqual([['circle', 'Switch'], ['square', 'Flip']]);
     expect(slotDefs('hidden')).toEqual([]);
   });
 });
@@ -413,14 +413,14 @@ describe('stage 4 modes: defence, kick, receive', () => {
   const insetCases: Insets[] = [NO_INSETS, { top: 0, right: 47, bottom: 21, left: 47 }];
   const newModes: TouchMode[] = ['defence', 'kick', 'receive'];
 
-  it('defence shows Switch (cross), Tackle (square, the largest), Dive (circle) and Swat (triangle)', () => {
+  it('defence shows Switch (circle), Dive (square, the largest), Tackle (cross) and Swat (triangle)', () => {
     const defs = slotDefs('defence');
     expect(defs.map((s) => [s.button, s.label])).toEqual([
-      ['cross', 'Switch'], ['square', 'Tackle'], ['circle', 'Dive'], ['triangle', 'Swat'],
+      ['circle', 'Switch'], ['square', 'Dive'], ['cross', 'Tackle'], ['triangle', 'Swat'],
     ]);
     const slots = layoutSlots('defence', 5, 844, 390);
-    const tackle = slots.find((s) => s.label === 'Tackle')!;
-    for (const s of slots) if (s !== tackle) expect(s.d).toBeLessThan(tackle.d);
+    const dive = slots.find((s) => s.label === 'Dive')!;
+    for (const s of slots) if (s !== dive) expect(s.d).toBeLessThan(dive.d);
   });
 
   it('kick shows one large Kick (cross) and receive one large Fair catch (triangle)', () => {
@@ -480,7 +480,7 @@ describe('stage 4 modes: defence, kick, receive', () => {
 
   it('defence buttons press the right buttons', () => {
     const core = setup('defence');
-    const expected: [string, keyof ReturnType<typeof base>['held']][] = [['Switch', 'cross'], ['Tackle', 'square'], ['Dive', 'circle'], ['Swat', 'triangle']];
+    const expected: [string, keyof ReturnType<typeof base>['held']][] = [['Switch', 'circle'], ['Dive', 'square'], ['Tackle', 'cross'], ['Swat', 'triangle']];
     let id = 1;
     for (const [label, btn] of expected) {
       const s = slotAt(core, label);

@@ -41,7 +41,8 @@ export class Controls {
   /** Which way "up" on the stick points. When the camera turns round mid-run, a stick already held keeps its meaning until it is let go or swung. */
   private direction(p: PadState, reverse: boolean): 1 | -1 {
     const want = reverse ? -1 : 1, { x, y } = p.left, size = Math.hypot(x, y);
-    if (want === this.way) { this.held = null; return want; }
+    // waiting under a kick the stick moves nobody, so there is nothing to keep
+    if (want === this.way || this.mode === 'receive') { this.way = want; this.held = null; return want; }
     if (size > 0.3) {
       this.held ??= { x: x / size, y: y / size };
       if (this.held.x * x + this.held.y * y > 0.6 * size) return this.way;
@@ -59,11 +60,11 @@ export class Controls {
     const { x, y } = p.right, out = Math.hypot(x, y) > FLICK, flick = out && !this.flicked, side = Math.abs(x) >= Math.abs(y);
     this.flicked = out;
     if (mode === 'presnap') { o.snap = p.pressed.cross; o.flipPlay = p.pressed.square; return o; }
-    if (mode === 'align') { o.switchPlayer = p.pressed.cross; o.flipPlay = p.pressed.square; return o; }
+    if (mode === 'align') { o.switchPlayer = p.pressed.circle; o.flipPlay = p.pressed.square; return o; }
     if (mode === 'kick') { const a = Math.abs(p.right.x) > Math.abs(p.left.x) ? p.right.x : p.left.x; o.aimX = -a * way; o.kick = p.pressed.cross; return o; }
     if (mode === 'receive') { o.fairCatch = p.pressed.triangle; return o; }
     if (mode === 'defence') {
-      o.switchPlayer = p.pressed.cross; o.tackle = p.pressed.square; o.dive = p.pressed.circle; o.swat = p.pressed.triangle;
+      o.switchPlayer = p.pressed.circle; o.dive = p.pressed.square; o.tackle = p.pressed.cross; o.swat = p.pressed.triangle;
       if (flick) { if (side) o.spin = true; else o.stiffArm = true; } // ways past a blocker
       return o;
     }

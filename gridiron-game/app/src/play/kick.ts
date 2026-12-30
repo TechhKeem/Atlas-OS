@@ -6,6 +6,7 @@ import { makeRng, type Rng } from '../sim/rng';
 import { RULES, trySpot, type KickInfo, type PlayOutcome } from '../sim/rules';
 import type { Player } from '../sim/types';
 import { athleticism, Body, CENTRE, clamp, TICK, WIDTH } from './body';
+import { KICK_MOTION } from './kick-motion';
 import type { KickInput, KickKind, KickMeter, KickSetup, KickView, LiveKick } from './kick-types';
 import { NO_INPUT, type LiveResult } from './types';
 
@@ -19,6 +20,10 @@ const CLOCK = 10;                 // the person's play clock on the meter: every
 const SWEET = 0.3;                // where on the bar accuracy is perfect
 const SLIP = 0.5;                 // radians of aim lost per unit of the bar missed by
 const AIM = 0.3;                  // radians at full stick
+const RUN_UP = { x: 2.8, z: -7.2, seconds: 1.4 };    // kickoff: where the kicker starts, from the ball, and how long he takes to reach his plant
+const STEPS = { x: 2, z: -2.9, seconds: 0.68 };      // the same on a kick at the posts
+const PUNT = { hit: 0.48, drop: 0.3, reach: 0.86, high: 0.82, steps: 0.72 }; // seconds into the clip of the hit, seconds the ball falls, yards ahead of him and up where he meets it
+const ROTATE = 1.6;               // presses of the switch button this close together keep moving on to somebody new
 
 /** The tuning knobs, set against sim/tuning.ts by test/kick.test.ts. */
 const K = {
@@ -81,7 +86,7 @@ export class Kick implements LiveKick {
   private mode: Mode = 'held';
   private carrier: Man | null = null;
   private controlled: Man | null = null;
-  private bx = CENTRE; private by = 0.2; private bz = 0;
+  private bx = CENTRE; private by = 0.16; private bz = 0;
   private bvx = 0; private bvy = 0; private bvz = 0;
   private kicked = false;
   private landX = CENTRE; private landZ = 0; private hang = 1; private airT = 0;
@@ -91,6 +96,8 @@ export class Kick implements LiveKick {
   private letGo = false;                  // the returner is leaving a punt alone
   private looseT = 0;
   private fielder: Man | null = null;      // a team mate going for a ball the returner has left
+  private lately: Man[] = []; private switchedAt = -9;           // the men just switched away from
+  private lunger: Man | null = null; private lungeT = 0; private diving = false;
 
   private caughtZ = 0;                    // where the return started
   private returning = false;
@@ -108,7 +115,7 @@ export class Kick implements LiveKick {
     this.ballOn = kind === 'extra_point' ? trySpot('extra_point', s.state.tryOffset) : clamp(s.state.ballOn, 1, 99);
     this.losZ = 10 + this.ballOn;
     this.spotZ = this.losZ - (this.place ? RULES.FG_HOLD_DEPTH : kind === 'punt' ? 13 : 0);
-    this.kickAt = this.place ? 1.3 : kind === 'punt' ? 2.0 : 0.9;
+    this.kickAt = this.place ? 1.3 : kind === 'punt' ? 2.0 : RUN_UP.seconds + KICK_MOTION.hit;
     this.wind = s.wind ?? { x: 0, z: 0 };
 
     this.build();
@@ -158,9 +165,9 @@ export class Kick implements LiveKick {
     else if (s.user === 'receiving') this.controlled = this.place ? this.others[4]! : this.returner;
 
     this.view = {
-      kind, meter: this.meter, phase: 'presnap', players: this.men.map((m) => m.b.view), ball: { x: CENTRE, y: 0.2, z: this.losZ },
+      kind, meter: this.meter, phase: 'presnap', players: this.men.map((m) => m.b.view), ball: { x: CENTRE, y: 0.16, z: this.losZ },
       controlled: null, carrier: null, receivers: [], losZ: this.losZ, offTeam: s.kickingSide === 'home' ? 0 : 1,
-      firstDownZ: Math.min(110, this.losZ + (this.scrim ? s.state.distance : 10)), elapsed: 0, total: 0,
+      firstDownZ: Math.min(110, this.losZ + (this.scrim ? s.state.distance : 10)), elapsed: 0, total: 0, coming: false,
     };
     this.readMeter();
     this.publish();
@@ -186,7 +193,7 @@ export class Kick implements LiveKick {
     };
     const k = pick(kl, s.kind === 'punt' ? kl.P : kl.K);
     if (!this.scrim) {
-      add(k, true, 'kicker', CENTRE + 2.5, los - 6);
+      add(k, true, 'kicker', CENTRE + RUN_UP.x, los + RUN_UP.z);
       const cov = [kl.CB[2], kl.ILB[0], kl.OLB[0], kl.SS, kl.TE[1] ?? kl.TE[0], kl.ILB[1], kl.OLB[1], kl.FS, kl.WR[3] ?? kl.WR[2], kl.CB[3] ?? kl.CB[1]];
       cov.forEach((p, i) => {
         const x = i < 5 ? 4 + i * 4.6 : CENTRE + 4.5 + (i - 5) * 4.6;
@@ -194,13 +201,13 @@ export class Kick implements LiveKick {
       });
     } else {
       const deep = s.kind === 'punt' ? 14 : RULES.FG_HOLD_DEPTH;
-      add(k, true, 'kicker', CENTRE + (this.place ? 2.6 : 0), los - (this.place ? deep + 2 : deep));
+      add(k, true, 'kicker', CENTRE + (this.place ? STEPS.x : 0), los - deep + (this.place ? STEPS.z : -1.6));
       add(pick(kl, kl.LS), true, 'snapper', CENTRE, los - 0.6);
       const line = [-6, -4, -2, 2, 4, 6];
       const men = [kl.TE[0], kl.OL[0], kl.OL[1], kl.OL[3], kl.OL[4], kl.TE[1] ?? kl.FB];
       line.forEach((x, i) => add(pick(kl, men[i]), true, 'protect', CENTRE + x * (this.place ? 0.75 : 0.9), los - 0.7));
       if (this.place) {
-        add(pick(kl, kl.QB[1] ?? kl.P), true, 'holder', CENTRE - 0.7, los - deep);
+        add(pick(kl, kl.QB[1] ?? kl.P), true, 'holder', CENTRE - 0.7, los - deep).b.heading = Math.PI / 2;
         add(pick(kl, kl.FB), true, 'protect', CENTRE - 6, los - 1.6);
         add(pick(kl, kl.ILB[0]), true, 'protect', CENTRE + 6, los - 1.6);
       } else {
@@ -348,6 +355,7 @@ export class Kick implements LiveKick {
     if (this.result) { this.settle(); return; }
     this.total += TICK;
     this.view.total = this.total;
+    if (this.cmd.switchPlayer && this.s.user === 'receiving' && this.place && !this.returning) this.nextRusher();
     if (this.t < 0) {
       let press = this.cmd.kick;
       if (this.s.user !== 'kicking') { const o = this.cpu; this.cpuMeter(o); press = o.kick; o.kick = false; }
@@ -363,7 +371,7 @@ export class Kick implements LiveKick {
       if (b.free > 0) b.free -= TICK;
       if (b.animT > 0) b.animT -= TICK;
     }
-    if (this.cmd.switchPlayer && this.s.user === 'kicking') this.takeNearest(this.controlled);
+    if (this.cmd.switchPlayer && this.s.user === 'kicking') this.rotate();
     if (!this.kicked) this.beforeKick();
     else {
       if (this.moveT > 0) { this.moveT -= TICK; if (this.moveT <= 0) this.moveEnds(); }
@@ -371,11 +379,14 @@ export class Kick implements LiveKick {
       this.fresh = Math.min(1, this.fresh + TICK * 0.18);
       this.sendFielder();
       for (const m of this.men) this.think(m);
+      this.lunge();
+      if (this.result) return;
       this.engagements();
       this.ballTick();
     }
     if (this.result) return;
     this.physics();
+    this.approach();
     if (this.returning && this.carrier) this.tackles();
     if (this.result) return;
     this.checkBounds();
@@ -385,34 +396,40 @@ export class Kick implements LiveKick {
 
   private beforeKick(): void {
     const left = this.kickAt - this.t;
-    const k = this.kicker.b;
-    if (left <= 0.35 && k.anim !== 'kick') k.act('kick', 0.8);
     if (this.scrim) {
       // the snap travels back; the holder spots it, or the punter takes it
       const holder = this.place ? this.kickers.find((m) => m.role === 'holder')! : this.kicker;
       const dur = this.place ? 0.6 : 0.8, f = Math.min(1, this.t / dur);
-      this.bx = CENTRE; this.bz = this.losZ + (this.spotZ - this.losZ) * f;
-      this.by = this.place ? (f < 1 ? 0.6 : 0.15) : 0.9;
-      this.carrier = f >= 1 ? holder : null;
-      if (f < 1 && dur - this.t < 0.3 && holder.b.anim !== 'catch') holder.b.act('catch', 0.5);
+      const to = this.place ? this.spotZ : this.kicker.b.az + 0.45;
+      this.bx = CENTRE; this.bz = this.losZ + (to - this.losZ) * f;
+      this.by = this.place ? (f < 1 ? 0.6 - 0.44 * f * f : 0.16) : 0.6 + 0.6 * f;
+      // spotted on the turf, or in the punter's hands until he drops it on to his foot
+      this.carrier = f >= 1 && !this.place && left > PUNT.drop ? holder : null;
+      if (f >= 1 && !this.place && left <= PUNT.drop) {
+        const u = clamp(1 - left / PUNT.drop, 0, 1), k = this.kicker.b;
+        this.bx = CENTRE; this.bz = k.z + 0.42 + (this.spotZ - k.z - 0.42) * u; this.by = 1.12 - (1.12 - PUNT.high) * u * u;
+      }
+      if (!this.place && f < 1 && dur - this.t < 0.3 && holder.b.anim !== 'catch') holder.b.act('catch', 0.5); // (a holder is down on the turf already)
     }
     for (const m of this.men) {
       const b = m.b;
       // the person can move his rusher or returner before the ball is kicked; a blocker in his face slows him to a crawl
-      if (m === this.controlled && this.s.user === 'receiving' && (this.cmd.moveX || this.cmd.moveZ)) {
+      if (m === this.controlled && this.s.user === 'receiving' && this.cmd.dive && m.role === 'rush' && b.busy <= 0) { // laying out for the block
+        const dx = CENTRE - b.x, dz = this.spotZ + 1 - b.z, l = Math.hypot(dx, dz) || 1;
+        b.vx = dx / l * 8; b.vz = dz / l * 8; b.heading = Math.atan2(dx, dz); b.act('dive', 0.6); b.busy = 0.5;
+        continue;
+      }
+      if (b.busy > 0 && b.anim === 'dive') continue;
+      if (m === this.controlled && this.s.user === 'receiving' && (this.scrim || left < 0.9) && (this.cmd.moveX || this.cmd.moveZ)) {
         const held = this.kickers.some((o) => o.role === 'protect' && b.dist(o.b) < 1.3);
         const top = b.top * (held ? 0.3 : this.cmd.sprint ? 1 : 0.84);
         b.drive(this.cmd.moveX * top, this.cmd.moveZ * top, TICK);
         continue;
       }
-      if (m.role === 'kicker') {
-        const tz = this.spotZ - (this.place || !this.scrim ? 0.5 : 0);
-        if (this.place && this.t < 0.6) b.drive(0, 0, TICK);
-        else if (this.scrim && !this.place) b.seek(CENTRE, this.spotZ - 0.5, 2, TICK, 3);
-        else b.seek(CENTRE + 0.4, tz, this.scrim ? 4.5 : 7, TICK);
-        b.turnTo(0, TICK);
-      } else if (!this.scrim) {
-        if (m.role === 'cover') b.seek(m.lane, this.losZ, 3, TICK); // the run-up
+      if (m.role === 'kicker') continue; // see approach()
+      if (m.role === 'holder') b.turnTo(Math.PI / 2, TICK);
+      else if (!this.scrim) {
+        if (m.role === 'cover') { if (left < 0.9) b.seek(m.lane, this.losZ, 3, TICK); else b.drive(0, 0, TICK); } // moving up with the kick
         else b.turnTo(Math.PI, TICK);
       } else if (m.role === 'rush') {
         if (m.slipped) b.seek(CENTRE + (b.x > CENTRE ? 0.6 : -0.6), this.spotZ + 1.4, b.top, TICK);
@@ -426,6 +443,35 @@ export class Kick implements LiveKick {
     if (this.t >= this.kickAt) this.launch();
   }
 
+  /** The kicker's run-up, plant and swing. He is moved along the motion itself, so his foot meets the ball at the tick it leaves. */
+  private approach(): void {
+    const b = this.kicker.b;
+    if (b.down || b.eng || this.carrier === this.kicker && this.kicked) return;
+    const punt = this.scrim && !this.place, hit = punt ? PUNT.hit : KICK_MOTION.hit, clip = this.t - (this.kickAt - hit);
+    if (clip > (punt ? 1.1 : KICK_MOTION.seconds)) return;
+    const path = KICK_MOTION.path, was = { x: b.x - b.vx * TICK, z: b.z - b.vz * TICK }; // (before this tick's step)
+    if (clip >= 0) {
+      if (b.anim !== (punt ? 'punt' : 'kick')) b.act(punt ? 'punt' : 'kick', punt ? 1.1 : KICK_MOTION.seconds);
+      if (this.kicked) b.busy = Math.max(b.busy, TICK * 2);
+      if (punt) { const u = clamp(clip / 0.32, 0, 1); b.x = CENTRE + 0.05; b.z = this.spotZ - PUNT.reach - 0.35 * (1 - u) * (1 - u); }
+      else {
+        let i = 0;
+        while (i < path.length - 2 && clip >= path[i + 1]![0]) i++;
+        const p = path[i]!, q = path[i + 1]!, u = clamp((clip - p[0]) / (q[0] - p[0]), 0, 1);
+        b.x = CENTRE + p[1] + (q[1] - p[1]) * u; b.z = this.spotZ + p[2] + (q[2] - p[2]) * u;
+      }
+      b.turnTo(0, TICK);
+    } else {
+      // from where he stands to the start of the motion, arriving at its speed
+      const T = punt ? PUNT.steps : (this.place ? STEPS : RUN_UP).seconds, u = clamp(1 + clip / T, 0, 1);
+      const e = punt ? [CENTRE + 0.05, this.spotZ - PUNT.reach - 0.35, 0, 2.2] : [CENTRE + path[0]![1], this.spotZ + path[0]![2], (path[2]![1] - path[0]![1]) / path[2]![0], (path[2]![2] - path[0]![2]) / path[2]![0]];
+      const a = u * u * (3 - 2 * u), v = (u * u * u - u * u) * T;
+      b.x = b.ax + (e[0]! - b.ax) * a + e[2]! * v; b.z = b.az + (e[1]! - b.az) * a + e[3]! * v;
+      if (b.speed > 1) b.turnTo(Math.atan2(b.vx, b.vz), TICK);
+    }
+    b.vx = (b.x - was.x) / TICK; b.vz = (b.z - was.z) / TICK;
+  }
+
   private launch(): void {
     this.kicked = true;
     const punt = this.s.kind === 'punt';
@@ -434,7 +480,7 @@ export class Kick implements LiveKick {
       if (m.b.dist({ x: CENTRE, z: this.spotZ + 1 }) < 2.7) { this.block(m); return; }
     }
     const aim = this.meter.aimX * (this.place ? AIM : AIM * 1.8) + this.error, power = this.meter.power;
-    this.bx = CENTRE; this.bz = this.spotZ; this.by = punt ? 0.9 : 0.15;
+    this.bx = CENTRE; this.bz = this.spotZ; this.by = punt ? PUNT.high : 0.16;
     this.carrier = null;
     this.mode = 'air';
     this.airT = 0;
@@ -464,7 +510,6 @@ export class Kick implements LiveKick {
     this.mode = 'loose';
     this.carrier = null;
     by.b.act('hit', 0.4);
-    this.kicker.b.act('kick', 0.5);
     this.bx = CENTRE; this.bz = this.spotZ + 0.5; this.by = 1;
     this.bvx = this.rng.normal(0, 3.5); this.bvz = -this.rng.next() * 6 + 1; this.bvy = 3;
     this.detail.distance = this.place ? this.detail.distance : 0;
@@ -690,12 +735,28 @@ export class Kick implements LiveKick {
     else if (this.s.user === 'kicking') this.takeNearest(null);
   }
 
-  private takeNearest(not: Man | null): void {
+  /** The switch button: the man nearest the play first, and each press soon after that moves on to the next. */
+  private rotate(): void {
+    if (this.total - this.switchedAt > ROTATE) this.lately = [];
+    if (this.controlled) this.lately.push(this.controlled);
+    const was = this.controlled;
+    this.takeNearest(null, this.lately);
+    if (this.controlled === was) { this.lately = was ? [was] : []; this.takeNearest(was); }
+    this.switchedAt = this.total;
+  }
+
+  /** Before and during a kick at the posts: along the rush from left to right as the screen shows it. */
+  private nextRusher(): void {
+    const men = this.others.filter((m) => m.role !== 'returner' && !m.b.down).sort((a, b) => b.b.ax - a.b.ax);
+    if (men.length) this.controlled = men[(men.indexOf(this.controlled!) + 1) % men.length]!;
+  }
+
+  private takeNearest(not: Man | null, skip: Man[] = []): void {
     const at = this.carrier && this.returning ? this.carrier.b : { x: this.kicked ? this.landX : CENTRE, z: this.kicked ? this.landZ : this.losZ };
     const spot = this.blocked && !this.returning ? { x: this.bx, z: this.bz } : at;
     let best: Man | null = null, d = 1e9;
     for (const m of this.kickers) {
-      if (m === not || m.b.down) continue;
+      if (m === not || m.b.down || skip.includes(m)) continue;
       const q = m.b.dist(spot) + (m.b.eng ? 8 : 0) + (m.b.z < spot.z && this.returning ? 4 : 0);
       if (q < d) { d = q; best = m; }
     }
@@ -794,20 +855,38 @@ export class Kick implements LiveKick {
   private userSteers(m: Man): boolean {
     const b = m.b, c = this.cmd;
     const car = this.returning ? this.carrier!.b : null;
-    if (c.tackle && car && b.off && b.tackleCd <= 0) {
-      const d = b.dist(car);
-      if (d < 2.4) {
-        b.vx += (car.x - b.x) / (d || 1) * 2; b.vz += (car.z - b.z) / (d || 1) * 2; b.act('dive', 0.5);
-        this.attempt(b, car, 0.05);
-        if (!b.down) b.busy = 0.8;
-        return true;
-      }
+    if ((c.tackle || c.dive) && b.off && b.tackleCd <= 0 && this.lungeT <= 0) {
+      // he goes now: at the runner if he is anywhere near, otherwise the way he is running
+      const d = car ? b.dist(car) : 99, near = car && d < 7, lead = Math.min(0.25, d / 12);
+      let dx = near ? car.x + car.vx * lead - b.x : c.moveX || c.moveZ ? c.moveX : Math.sin(b.heading), dz = near ? car.z + car.vz * lead - b.z : c.moveX || c.moveZ ? c.moveZ : Math.cos(b.heading);
+      const l = Math.hypot(dx, dz) || 1;
+      this.diving = c.dive; this.lunger = m; this.lungeT = c.dive ? 0.36 : 0.22;
+      const go = Math.max(b.speed, 6) + (c.dive ? 3 : 1);
+      dx /= l; dz /= l;
+      b.vx = dx * go; b.vz = dz * go; b.heading = Math.atan2(dx, dz);
+      b.busy = this.lungeT + TICK; b.act(c.dive ? 'dive' : 'tackle', c.dive ? 0.6 : 0.4);
+      return true;
     }
     if (!c.moveX && !c.moveZ) return false;
     const top = b.top * (c.sprint ? 1 : 0.84);
     b.drive(c.moveX * top, c.moveZ * top, TICK);
     this.turn(b);
     return true;
+  }
+
+  /** The person's man in the air: he gets there, or he is on the grass. */
+  private lunge(): void {
+    if (this.lungeT <= 0 || !this.lunger) return;
+    this.lungeT -= TICK;
+    const b = this.lunger.b, car = this.returning ? this.carrier!.b : null;
+    if (b.down) { this.lungeT = 0; return; }
+    if (car && b.dist(car) < b.radius + car.radius + (this.diving ? 0.65 : 0.5)) {
+      this.lungeT = 0;
+      this.attempt(b, car, this.diving ? 0 : 0.08);
+      if (!b.down) { b.busy = this.diving ? 1.2 : 0.8; b.vx *= 0.3; b.vz *= 0.3; }
+      return;
+    }
+    if (this.lungeT <= 0) { b.busy = this.diving ? 1.2 : 0.6; b.act(this.diving ? 'fall' : 'hit', 0.6); b.tackleCd = 0.8; b.vx *= 0.25; b.vz *= 0.25; }
   }
 
   // ---------------------------------------------------------------- the returner
@@ -1109,7 +1188,7 @@ export class Kick implements LiveKick {
     for (const m of this.men) {
       const b = m.b, p = b.view, s = b.speed;
       p.x = b.x; p.z = b.z; p.heading = b.heading; p.speed = s;
-      if (this.view.phase === 'presnap') p.anim = m.role === 'protect' || m.role === 'rush' || m.role === 'snapper' || m.role === 'holder' ? 'stance' : 'idle';
+      if (this.view.phase === 'presnap' || (m.role === 'holder' && !this.kicked && b.animT <= 0)) p.anim = m.role === 'protect' || m.role === 'rush' || m.role === 'snapper' || m.role === 'holder' ? 'stance' : 'idle';
       else if (b.animT > 0) p.anim = b.anim;
       else if (b.down) p.anim = 'fall';
       else if (b.eng) p.anim = 'block';
@@ -1123,6 +1202,12 @@ export class Kick implements LiveKick {
     ball.x = held && this.kicked ? held.b.x : this.bx; ball.z = held && this.kicked ? held.b.z : this.bz;
     ball.y = held && this.kicked ? 1 : this.by;
     ball.heldBy = held ? held.b.p.id : undefined;
+    ball.rest = this.kicked ? undefined : !this.scrim ? 'tee' : this.place && !held && this.by < 0.2 ? 'hold' : undefined;
+    ball.tumble = this.kicked && this.s.kind !== 'punt';
+    // the look from behind the returner, taken just before the ball comes down to him and kept until the play is put away
+    if (!v.coming && this.kicked) v.coming = this.returning ? this.s.kind !== 'onside' && (!this.blocked || this.runT > 0.25)
+      : this.scrim === (this.s.kind === 'punt') && this.s.kind !== 'onside' && this.mode === 'air' && this.hang - this.airT < 0.55 && !this.fairCaught && !this.cmd.fairCatch && !this.letGo
+        && this.landZ < 111 && this.returner.b.dist({ x: this.landX, z: this.landZ }) < 5;
     v.controlled = this.s.user === 'none' || !this.controlled ? null : this.controlled.b.p.id;
   }
 
