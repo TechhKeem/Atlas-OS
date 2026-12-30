@@ -63,7 +63,7 @@ export function measure(kind: KickKind, n: number) {
   for (let seed = 0; seed < n; seed++) {
     const s = kickSetup(seed, kind);
     const k = run(createLiveKick(s));
-    seconds = Math.max(seconds, k.view.elapsed);
+    seconds = Math.max(seconds, k.view.total);
     count(t, s.state, k.result!.outcome, fieldGoalChance(s.kicking.K, 117 - s.state.ballOn));
   }
   return { ...out(t), longest: round(seconds) };

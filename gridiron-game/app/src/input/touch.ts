@@ -5,7 +5,7 @@
 import type { PadState } from './types';
 import { TouchCore, NO_INSETS, STICK_TRAVEL, type Insets } from './touch-core';
 
-export type TouchMode = 'hidden' | 'presnap' | 'pass' | 'run';
+export type TouchMode = 'hidden' | 'presnap' | 'pass' | 'run' | 'defence' | 'kick' | 'receive';
 
 export interface TouchPad {
   apply(p: PadState, nowMs: number): PadState;
@@ -105,7 +105,7 @@ export function createTouchPad(host: HTMLElement): TouchPad {
       b.style.top = `${s.cy - s.d / 2}px`;
       b.style.width = `${s.d}px`;
       b.style.height = `${s.d}px`;
-      b.style.fontSize = `${Math.round(s.d * (s.big ? 0.3 : 0.2))}px`;
+      b.style.fontSize = `${Math.round(s.d * (s.big ? 0.22 : 0.2))}px`;
       if (b.textContent !== s.label) b.textContent = s.label;
       b.classList.add('tp-show');
       b.classList.toggle('tp-pressed', !!v.pressed[i]);

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gridline: one drive</title>
-<meta name="claude:search" content="Gridline is an original 3D football game. Call a play from a sideline call sheet, snap, throw or run, and try to score a touchdown before time runs out, or practise with no clock. Night stadium, chalk and turf colours. Works with a game controller, touch or keyboard. Also known as: American football game, two-minute drill, quarterback game.">
+<title>Gridline</title>
+<meta name="claude:search" content="Gridline is an original 3D football game. Play a whole game on offence, defence and kicks, or one last drive against the clock, or practise with no clock. Plays come from a sideline call sheet. Night stadium, chalk and turf colours. Works with a game controller, touch or keyboard. Also known as: American football game, two-minute drill, quarterback game.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -15,20 +15,25 @@
 <div id="bug" role="button" aria-label="Scoreboard. Tap to pause" hidden>
   <div class="side"><i id="hc"></i><span id="hn"></span><em>PHI</em><b id="hs"></b></div>
   <div class="side"><i id="ac"></i><span id="an"></span><em>DAL</em><b id="as"></b></div>
-  <div class="time"><b id="clock"></b><small id="pc"></small></div>
+  <div class="time"><small id="qtr"></small><b id="clock"></b><small id="pc"></small></div>
   <div class="down" id="down"><b id="dn"></b><span id="dist"></span></div>
 </div>
 <div id="note" hidden><p id="big" aria-live="polite"></p><p id="small"></p></div>
+<div id="meter" hidden><svg viewBox="-60 -44 120 46" aria-hidden="true"><path d="M-31-28A42 42 0 0 1 31-28"/><g id="aim"><path d="M0 0V-34M-5-28L0-36L5-28"/></g></svg><div class="bar"><i id="sweet"></i><i id="power"></i><i id="mark"></i></div><p id="mt"></p></div>
 <p id="hint"></p>
+<button id="tout" hidden>Timeout</button>
 <button id="quit" hidden>Back to the menu</button>
 <section id="sheet" aria-label="Call sheet" hidden></section>
+<section id="box" aria-label="Final statistics" hidden></section>
 <main id="menu">
   <h1>Gridline</h1>
   <p id="lead">Loading the stadium</p>
   <nav>
+    <button data-mode="game" disabled><b>Full game</b><span id="len">Four quarters, both sides of the ball</span></button>
     <button data-mode="winning" disabled><b>Winning drive</b><span>Down four, 2:30 left, 75 yards to go</span></button>
     <button data-mode="practice" disabled><b>Practice</b><span>No clock. Run any play you like</span></button>
   </nav>
+  <button id="mins">4-minute quarters</button>
   <p id="padline" role="status">Looking for a controller</p>
   <button id="safari" hidden>Copy link for Safari</button>
   <button id="copy">Copy my results</button>

@@ -10,6 +10,7 @@ export class CameraRig {
   private eye = new THREE.Vector3();
   private look = new THREE.Vector3();
   private snap = true;
+  private way: 1 | -1 = 1;           // which way the behind camera looks along the field
   // the behind camera reads the play from how things move
   private quiet = 9;                 // seconds since anyone moved
   private live = 0;                  // 0 = pre-snap framing, 1 = close behind the play
@@ -21,10 +22,11 @@ export class CameraRig {
   /** Look-dev only: a fixed viewpoint that replaces the game cameras. */
   fixed: { eye: [number, number, number]; look: [number, number, number]; fov: number } | null = null;
 
-  set(mode: CameraMode, focus: { x: number; z: number }) {
+  set(mode: CameraMode, focus: { x: number; z: number }, reverse = false) {
+    const way = reverse ? -1 : 1;
     // a jump of many yards is a new spot between plays: cut there rather than sweep the field
-    if (mode !== this.mode || Math.hypot(focus.x - this.focus.x, focus.z - this.focus.y) > 12) { this.snap = true; this.quiet = 9; }
-    this.mode = mode;
+    if (mode !== this.mode || way !== this.way || Math.hypot(focus.x - this.focus.x, focus.z - this.focus.y) > 12) { this.snap = true; this.quiet = 9; }
+    this.mode = mode; this.way = way;
     this.focus.set(focus.x, focus.z);
   }
 
@@ -72,8 +74,8 @@ export class CameraRig {
       const height = THREE.MathUtils.lerp(11, 5.8, k) + air * 2.4 + high * 0.6;
       const behind = THREE.MathUtils.lerp(19, 11.5, k) + air * 2.5 + high * 1.2;
       fov = THREE.MathUtils.lerp(52, 46, k);
-      eye.set(cx, height, this.spot.y - behind);
-      look.set(cx, 0.4 + high * 0.35, this.spot.y + THREE.MathUtils.lerp(5, 6, k));
+      eye.set(cx, height, this.spot.y - behind * this.way);
+      look.set(cx, 0.4 + high * 0.35, this.spot.y + THREE.MathUtils.lerp(5, 6, k) * this.way);
       this.eye.copy(eye); this.look.copy(look);
       this.snap = false;
     } else if (this.mode === 'broadcast') {

@@ -15,7 +15,8 @@ export interface KickInput extends PlayInput {
 export interface KickMeter { stage: 'aim' | 'power' | 'accuracy' | 'done'; value: number; power: number; sweet: [number, number]; aimX: number;
   distance: number;             // field goal or extra point: yards of the try. Kickoff and punt: expected yards at this power
   chance: number }              // field goal and extra point: 0..1, a fair guess at this aim and full power
-export interface KickView extends LiveView { kind: KickKind; meter: KickMeter }
+/** `elapsed` is game-clock time: it starts with the snap, or on a kickoff when somebody fields the ball. `total` is real time, meter included. */
+export interface KickView extends LiveView { kind: KickKind; meter: KickMeter; total: number }
 export interface KickSetup { seed: number; kind: KickKind; state: GameState; kicking: Lineup; receiving: Lineup; kickingSide: Side;
   user: 'kicking' | 'receiving' | 'none'; difficulty: 0 | 1 | 2 | 3; wind?: { x: number; z: number } } // yards per second
 export interface LiveKick { step(dtSec: number, input: KickInput): void; readonly view: KickView; readonly result: LiveResult | null }

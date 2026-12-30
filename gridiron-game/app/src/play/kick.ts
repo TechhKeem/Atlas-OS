@@ -159,7 +159,7 @@ export class Kick implements LiveKick {
     this.view = {
       kind, meter: this.meter, phase: 'presnap', players: this.men.map((m) => m.b.view), ball: { x: CENTRE, y: 0.2, z: this.losZ },
       controlled: null, carrier: null, receivers: [], losZ: this.losZ, offTeam: s.kickingSide === 'home' ? 0 : 1,
-      firstDownZ: Math.min(110, this.losZ + (this.scrim ? s.state.distance : 10)), elapsed: 0,
+      firstDownZ: Math.min(110, this.losZ + (this.scrim ? s.state.distance : 10)), elapsed: 0, total: 0,
     };
     this.readMeter();
     this.publish();
@@ -346,7 +346,7 @@ export class Kick implements LiveKick {
   private tick(): void {
     if (this.result) { this.settle(); return; }
     this.total += TICK;
-    this.view.elapsed = this.total;
+    this.view.total = this.total;
     if (this.t < 0) {
       let press = this.cmd.kick;
       if (this.s.user !== 'kicking') { const o = this.cpu; this.cpuMeter(o); press = o.kick; o.kick = false; }
@@ -354,6 +354,7 @@ export class Kick implements LiveKick {
       if (this.t < 0) { this.publish(); return; }
     }
     this.t += TICK;
+    if (this.scrim || this.returning) this.view.elapsed += TICK; // a kickoff takes no time off the clock until it is fielded
     for (const m of this.men) {
       const b = m.b;
       if (b.busy > 0) b.busy -= TICK;
@@ -1031,7 +1032,9 @@ export class Kick implements LiveKick {
 
   private finish(o: PlayOutcome): void {
     if (this.result) return;
-    o.duration = Math.max(1, Math.round(Math.max(0, this.t)));
+    const dead = o.kick && (o.kick.result === 'touchback' || o.kick.result === 'rolled_touchback') && !this.scrim;
+    if (dead) this.view.elapsed = 0;
+    o.duration = dead ? 0 : Math.round(this.view.elapsed);
     this.result = { outcome: o, detail: this.detail };
     this.view.phase = 'dead';
     for (const m of this.men) m.b.eng = null;

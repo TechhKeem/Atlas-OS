@@ -11,7 +11,7 @@ export const STICK_TRAVEL = 60;
 export const STICK_DEAD_ZONE = 6;
 /** Left stick is claimed when the thumb lands in the left share of the host. */
 export const STICK_EDGE_SHARE = 0.45;
-/** In pass and run modes, the stick at this length or more also holds sprint (r2). */
+/** In pass, run, defence and receive modes, the stick at this length or more also holds sprint (r2). Not in kick. */
 export const SPRINT_LEVEL = 0.92;
 /** Juke: a horizontal swipe of this many px sets right stick x for JUKE_HOLD_MS. */
 export const JUKE_SWIPE_PX = 24;
@@ -22,6 +22,7 @@ const MARGIN = 12;
 const HIT_SLOP = 4;
 const ROW_STEP = Math.sqrt(3) / 2;
 const MAX_RECEIVERS = 5;
+const SPRINT_MODES: ReadonlySet<TouchMode> = new Set<TouchMode>(['pass', 'run', 'defence', 'receive']);
 
 export interface Insets { top: number; right: number; bottom: number; left: number }
 export const NO_INSETS: Insets = { top: 0, right: 0, bottom: 0, left: 0 };
@@ -54,6 +55,16 @@ export function slotDefs(mode: TouchMode, receivers?: number): SlotDef[] {
       { button: 'juke', label: 'Juke', big: false },
     ];
   }
+  if (mode === 'defence') {
+    return [
+      { button: 'cross', label: 'Switch', big: false },
+      { button: 'square', label: 'Tackle', big: true },
+      { button: 'circle', label: 'Dive', big: false },
+      { button: 'triangle', label: 'Swat', big: false },
+    ];
+  }
+  if (mode === 'kick') return [{ button: 'cross', label: 'Kick', big: true }];
+  if (mode === 'receive') return [{ button: 'triangle', label: 'Fair catch', big: true }];
   return [];
 }
 
@@ -63,9 +74,10 @@ export function touchSize(w: number, h: number): number {
 }
 
 /**
- * Places the buttons of a mode. Ordinary buttons sit on a hexagonal grid anchored at the bottom-right corner
- * (inside the insets), nearest the thumb first. Neighbours on that grid are exactly one pitch apart, so
- * they can never overlap. The large Snap button sits alone in the corner.
+ * Places the buttons of a mode. A large button (if any) sits in the bottom-right corner. Ordinary buttons sit on
+ * a hexagonal grid anchored at the corner (or just left of the large button), nearest the thumb first. Neighbours
+ * on that grid are exactly one pitch apart, so they never overlap, and grid cells that would touch the large
+ * button are skipped.
  */
 export function layoutSlots(mode: TouchMode, receivers: number, w: number, h: number, insets: Insets = NO_INSETS): Slot[] {
   const defs = slotDefs(mode, receivers);
@@ -78,15 +90,21 @@ export function layoutSlots(mode: TouchMode, receivers: number, w: number, h: nu
 
   let rest = defs;
   const big = defs.find((s) => s.big);
+  let bigX = 0;
+  let bigY = 0;
+  let bigR = 0;
   if (big) {
     const bd = Math.round(d * 1.6);
-    out.push({ ...big, cx: rightEdge - bd / 2, cy: bottomEdge - bd / 2, d: bd });
+    bigX = rightEdge - bd / 2;
+    bigY = bottomEdge - bd / 2;
+    bigR = bd / 2;
+    out.push({ ...big, cx: bigX, cy: bigY, d: bd });
     rest = defs.filter((s) => !s.big);
   }
   if (rest.length === 0) return out;
 
-  const ax = rightEdge - d / 2;
-  const ay = bottomEdge - d / 2;
+  const ax = big ? bigX - (bigR + d / 2 + BUTTON_GAP) : rightEdge - d / 2;
+  const ay = big ? bigY : bottomEdge - d / 2;
   const cands: { x: number; y: number; k: number }[] = [];
   for (let r = 0; r < 12; r++) {
     for (let c = 0; c < 12; c++) {
@@ -94,6 +112,7 @@ export function layoutSlots(mode: TouchMode, receivers: number, w: number, h: nu
       const y = ay - r * pitch * ROW_STEP;
       if (x - d / 2 < insets.left + 2 || x + d / 2 > w - insets.right - 2) continue;
       if (y - d / 2 < insets.top + 2 || y + d / 2 > h - insets.bottom - 2) continue;
+      if (big && Math.hypot(x - bigX, y - bigY) < bigR + d / 2 + BUTTON_GAP - 0.5) continue;
       cands.push({ x, y, k: Math.hypot(x - ax, y - ay) });
     }
   }
@@ -395,7 +414,7 @@ export class TouchCore {
   }
 
   private sprintOn(): boolean {
-    if (this.mode !== 'pass' && this.mode !== 'run') return false;
+    if (!SPRINT_MODES.has(this.mode)) return false;
     const sp = this.stickPtr();
     if (!sp) return false;
     const v = stickVector(sp.x - sp.ox, sp.y - sp.oy, this.stickBuf);

@@ -19,8 +19,9 @@ export const openedAs = () => matchMedia('(display-mode: standalone)').matches ?
 
 /** Watches real play: which controller inputs arrived, and how fast the picture ran while a play was live. */
 export class PlayLog {
-  private seen = new Set<string>(); private padId = ''; private touch = false; private frames: number[] = []; plays = 0;
+  private modes = new Set<string>(); private seen = new Set<string>(); private padId = ''; private touch = false; private frames: number[] = []; plays = 0;
   constructor() { addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') this.touch = true; }, true); }
+  mode(m: string) { this.modes.add(m); }
   input(p: PadState) {
     if (p.source !== 'gamepad') return;
     if (p.id) this.padId = p.id;
@@ -37,7 +38,7 @@ export class PlayLog {
   }
   report(screen: string): string {
     const all = [...BUTTONS, 'left stick', 'right stick'] as string[], missing = all.filter((b) => !this.seen.has(b));
-    return ['Gridline stage 3 results', `Device: ${device()}`, `Controller: ${this.padId || 'none seen'}`, `Controller access: ${padAccess()}`, `Used: ${all.length - missing.length} of ${all.length}`, `Not used yet: ${missing.join(', ') || 'nothing'}`,
-      `Touch used: ${this.touch ? 'yes' : 'no'}`, `Plays run: ${this.plays}`, `Speed: ${this.speed()}`, `Screen: ${screen}`, `Opened as: ${openedAs()}`, `Browser: ${navigator.userAgent}`].join('\n');
+    return ['Gridline stage 4 results', `Device: ${device()}`, `Controller: ${this.padId || 'none seen'}`, `Controller access: ${padAccess()}`, `Used: ${all.length - missing.length} of ${all.length}`, `Not used yet: ${missing.join(', ') || 'nothing'}`,
+      `Touch used: ${this.touch ? 'yes' : 'no'}`, `Plays run: ${this.plays}`, `Played: ${[...this.modes].join(', ') || 'nothing yet'}`, `Speed: ${this.speed()}`, `Screen: ${screen}`, `Opened as: ${openedAs()}`, `Browser: ${navigator.userAgent}`].join('\n');
   }
 }

@@ -70,7 +70,7 @@ describe('a kick', () => {
           juke: rng.chance(0.01) ? 1 : 0, tackle: rng.chance(0.02), switchPlayer: rng.chance(0.01), hurdle: rng.chance(0.01) };
       });
       expect(k.result, `seed ${seed} ${kind}`).not.toBeNull();
-      expect(k.view.elapsed).toBeLessThanOrEqual(25);
+      expect(k.view.total).toBeLessThanOrEqual(25);
       expect(k.view.players).toHaveLength(22);
       expect(new Set(k.view.players.map((p) => p.id + p.team)).size).toBe(22);
       for (const p of k.view.players) expect(Number.isFinite(p.x + p.z + p.heading)).toBe(true);
@@ -102,9 +102,9 @@ describe('a kick', () => {
     let kickAnim = -1, left = -1, caught = -1;
     drive(k, () => NO_KICK_INPUT, () => {
       const anims = k.view.players.map((p) => p.anim);
-      if (kickAnim < 0 && anims.includes('kick')) kickAnim = k.view.elapsed;
-      if (kickAnim >= 0 && left < 0 && !k.view.ball.heldBy && k.view.ball.y > 1.5) left = k.view.elapsed;
-      if (caught < 0 && anims.includes('catch') && left > 0) caught = k.view.elapsed;
+      if (kickAnim < 0 && anims.includes('kick')) kickAnim = k.view.total;
+      if (kickAnim >= 0 && left < 0 && !k.view.ball.heldBy && k.view.ball.y > 1.5) left = k.view.total;
+      if (caught < 0 && anims.includes('catch') && left > 0) caught = k.view.total;
     });
     expect(left - kickAnim).toBeGreaterThan(0.25);
     expect(left - kickAnim).toBeLessThan(0.5);

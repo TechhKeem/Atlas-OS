@@ -1,11 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { Drive, type DriveMode } from '../src/game/drive';
+import { Match as Drive, type MatchMode as DriveMode } from '../src/game/match';
 import { Controls, modeOf } from '../src/game/controls';
 import { playArt } from '../src/game/callsheet';
 import type { PadState } from '../src/input/types';
 import { autopilot, OFF_PLAYS, pickOff, type LiveView } from '../src/play';
 import { makeRng, parseRoster } from '../src/sim';
+import { kickAutopilot, NO_KICK_INPUT } from '../src/play/kick';
 
 const teams = parseRoster(readFileSync(new URL('../../data/roster.csv', import.meta.url), 'utf8'));
 const DT = 1 / 60;
@@ -20,8 +21,8 @@ function playOut(d: Drive, seed: number, maxPlays = 40, think = 4): { calls: num
     expect(s.down).toBeGreaterThanOrEqual(1); expect(s.down).toBeLessThanOrEqual(4);
     expect(s.ballOn).toBeGreaterThan(0); expect(s.ballOn).toBeLessThanOrEqual(100);
     expect(d.clock).toBeGreaterThanOrEqual(0);
-    if (d.phase === 'call') { wait += DT; if (wait > think) { if (calls >= maxPlays) break; wait = 0; calls++; d.call(pickOff(d.state, rng)); } }
-    else if (d.phase === 'play') d.play!.step(DT, autopilot(d.play!));
+    if (d.ask === 'flag') d.decide(true); else if (d.phase === 'call') { wait += DT; if (wait > think) { if (calls >= maxPlays) break; wait = 0; calls++; d.call(pickOff(d.state, rng)); } }
+    else if (d.phase === 'play') d.step(DT, d.kick ? kickAutopilot(d.kick) : { ...NO_KICK_INPUT, ...autopilot(d.play!) });
     else if (d.phase === 'after') { wait += DT; if (wait > 1.5) { wait = 0; d.next(); } }
     d.tick(DT);
   }
@@ -64,8 +65,8 @@ describe('a drive', () => {
     for (let seed = 30; seed < 54; seed++) {
       const d = make('winning', seed), rng = makeRng(seed); let last = d.clock, wait = 0;
       for (let i = 0; i < 60 * 60 * 10 && d.phase !== 'over'; i++) {
-        if (d.phase === 'call') { wait += DT; if (wait > 6) { wait = 0; d.call(pickOff(d.state, rng)); } }
-        else if (d.phase === 'play') d.play!.step(DT, autopilot(d.play!));
+        if (d.ask === 'flag') d.decide(true); else if (d.phase === 'call') { wait += DT; if (wait > 6) { wait = 0; d.call(pickOff(d.state, rng)); } }
+        else if (d.phase === 'play') d.step(DT, d.kick ? kickAutopilot(d.kick) : { ...NO_KICK_INPUT, ...autopilot(d.play!) });
         else if (d.phase === 'after') { wait += DT; if (wait > 1.5) { wait = 0; d.next(); } }
         d.tick(DT);
         const c = d.clock; expect(c, `seed ${seed}, frame ${i}`).toBeLessThanOrEqual(last); expect(last - c, `seed ${seed}, frame ${i}`).toBeLessThanOrEqual(2); last = c;

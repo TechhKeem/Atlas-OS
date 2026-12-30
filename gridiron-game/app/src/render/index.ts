@@ -92,7 +92,7 @@ export async function createRenderer(canvas: HTMLCanvasElement): Promise<Rendere
     setLines: (los, first) => overlays.setLines(los, first),
     setTargets: (t) => overlays.setTargets(t),
     setControlled: (id) => players.setControlled(id),
-    setCamera: (mode, focus) => rig.set(mode, focus),
+    setCamera: (mode, focus, reverse = false) => rig.set(mode, focus, reverse),
     warm() {
       overlays.ready(gl);
       const anims: Anim[] = ['stance', 'idle', 'jog', 'sprint', 'throw', 'catch', 'block', 'tackle', 'fall', 'backpedal', 'hit'];

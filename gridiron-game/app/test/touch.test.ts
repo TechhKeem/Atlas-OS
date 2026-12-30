@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { TouchCore, layoutSlots, slotDefs, touchSize, STICK_TRAVEL, JUKE_HOLD_MS, NO_INSETS, type Insets } from '../src/input/touch-core';
 import { BUTTONS, type PadState } from '../src/input/types';
+import type { TouchMode } from '../src/input/touch';
 
 function base(source: PadState['source'] = 'keyboard'): PadState {
   const z = () => ({ x: 0, y: 0 });
@@ -20,7 +21,7 @@ function slotAt(core: TouchCore, label: string) {
   return s;
 }
 
-function setup(mode: 'presnap' | 'pass' | 'run' | 'hidden', receivers = 5, w = W, h = H) {
+function setup(mode: TouchMode, receivers = 5, w = W, h = H) {
   const core = new TouchCore();
   core.setLayout(w, h, NO_INSETS);
   core.setMode(mode, receivers);
@@ -403,4 +404,160 @@ describe('waking up', () => {
     const c = new TouchCore(); c.setLayout(1194, 834, NO_INSETS); c.setMode('presnap');
     expect(c.view().on).toBe(false); c.wake(); expect(c.view().on).toBe(true);
   });
+});
+
+describe('stage 4 modes: defence, kick, receive', () => {
+  const sizes: [number, number][] = [[844, 390], [440, 840], [834, 1194], [1194, 834]];
+  const insetCases: Insets[] = [NO_INSETS, { top: 0, right: 47, bottom: 21, left: 47 }];
+  const newModes: TouchMode[] = ['defence', 'kick', 'receive'];
+
+  it('defence shows Switch (cross), Tackle (square, the largest), Dive (circle) and Swat (triangle)', () => {
+    const defs = slotDefs('defence');
+    expect(defs.map((s) => [s.button, s.label])).toEqual([
+      ['cross', 'Switch'], ['square', 'Tackle'], ['circle', 'Dive'], ['triangle', 'Swat'],
+    ]);
+    const slots = layoutSlots('defence', 5, 844, 390);
+    const tackle = slots.find((s) => s.label === 'Tackle')!;
+    for (const s of slots) if (s !== tackle) expect(s.d).toBeLessThan(tackle.d);
+  });
+
+  it('kick shows one large Kick (cross) and receive one large Fair catch (triangle)', () => {
+    expect(slotDefs('kick').map((s) => [s.button, s.label, s.big])).toEqual([['cross', 'Kick', true]]);
+    expect(slotDefs('receive').map((s) => [s.button, s.label, s.big])).toEqual([['triangle', 'Fair catch', true]]);
+    for (const m of ['kick', 'receive'] as const) {
+      const slots = layoutSlots(m, 5, 440, 840);
+      expect(slots.length).toBe(1);
+      expect(slots[0]!.d).toBeGreaterThan(touchSize(440, 840));
+    }
+  });
+
+  it('defence: pushing the left stick to the edge holds r2 (sprint)', () => {
+    const core = setup('defence');
+    core.pointerDown(1, 100, 250, 0);
+    core.pointerMove(1, 100 + STICK_TRAVEL, 250, 5);
+    const out = core.apply(base(), 10);
+    expect(out.held.r2).toBe(true);
+    expect(out.left.x).toBeCloseTo(1, 6);
+  });
+
+  it('receive: the stick sprints at the edge too', () => {
+    const core = setup('receive');
+    core.pointerDown(1, 100, 250, 0);
+    core.pointerMove(1, 100 + STICK_TRAVEL, 250, 5);
+    expect(core.apply(base(), 10).held.r2).toBe(true);
+  });
+
+  it('kick: the stick still aims (left x,y) but pushing it to the edge does NOT hold r2', () => {
+    const core = setup('kick');
+    core.pointerDown(1, 100, 250, 0);
+    core.pointerMove(1, 100 + STICK_TRAVEL, 250 + 20, 5);
+    const out = core.apply(base(), 10);
+    expect(out.held.r2).toBe(false);
+    expect(out.r2).toBe(0);
+    expect(out.left.x).toBeGreaterThan(0.9);
+    expect(out.left.y).toBeGreaterThan(0);
+  });
+
+  it('kick: tapping Kick holds cross and releases it cleanly', () => {
+    const core = setup('kick');
+    const k = slotAt(core, 'Kick');
+    core.pointerDown(1, k.cx, k.cy, 0);
+    expect(core.apply(base(), 16).pressed.cross).toBe(true);
+    core.pointerUp(1, 100);
+    expect(core.apply(base(), 116).released.cross).toBe(true);
+  });
+
+  it('receive: Fair catch (triangle) presses triangle', () => {
+    const core = setup('receive');
+    const f = slotAt(core, 'Fair catch');
+    core.pointerDown(1, f.cx, f.cy, 0);
+    const out = core.apply(base(), 16);
+    expect(out.held.triangle).toBe(true);
+    expect(out.pressed.triangle).toBe(true);
+  });
+
+  it('defence buttons press the right buttons', () => {
+    const core = setup('defence');
+    const expected: [string, keyof ReturnType<typeof base>['held']][] = [['Switch', 'cross'], ['Tackle', 'square'], ['Dive', 'circle'], ['Swat', 'triangle']];
+    let id = 1;
+    for (const [label, btn] of expected) {
+      const s = slotAt(core, label);
+      core.pointerDown(id, s.cx, s.cy, 0);
+      expect(core.apply(base(), 10 * id).held[btn], label).toBe(true);
+      core.pointerUp(id, 10 * id + 5);
+      core.apply(base(), 10 * id + 6);
+      id++;
+    }
+  });
+
+  it('every mode change, including to and from the new modes, never fires released or leaves a button down', () => {
+    const all: TouchMode[] = ['presnap', 'pass', 'run', ...newModes];
+    for (const from of all) {
+      for (const to of all) {
+        if (from === to) continue;
+        const core = setup(from);
+        const first = core.view().slots[0]!;
+        core.pointerDown(1, first.cx, first.cy, 0);
+        expect(core.apply(base(), 16).held[first.button === 'juke' ? 'cross' : first.button]).toBe(true);
+        core.setMode(to);
+        const a = core.apply(base(), 32);
+        const tag = `${from} -> ${to}`;
+        for (const b of BUTTONS) {
+          expect(a.released[b], `${tag} released ${b}`).toBe(false);
+          expect(a.held[b], `${tag} held ${b}`).toBe(false);
+        }
+        core.pointerUp(1, 40);
+        const c = core.apply(base(), 48);
+        for (const b of BUTTONS) expect(c.released[b], `${tag} late release ${b}`).toBe(false);
+      }
+    }
+  });
+
+  it('a stick held across any mode change does not get stuck, and sprint drops with it when leaving sprint modes', () => {
+    const core = setup('defence');
+    core.pointerDown(1, 100, 250, 0);
+    core.pointerMove(1, 100 + STICK_TRAVEL, 250, 5);
+    expect(core.apply(base(), 10).held.r2).toBe(true);
+    core.setMode('kick');
+    const out = core.apply(base(), 20);
+    expect(out.held.r2).toBe(false);
+    expect(out.left.x).toBeGreaterThan(0.9);
+    core.pointerUp(1, 30);
+    expect(core.apply(base(), 40).left.x).toBe(0);
+  });
+
+  for (const [w, h] of sizes) {
+    for (const ins of insetCases) {
+      for (const mode of newModes) {
+        for (const receivers of [5]) {
+          it(`${mode} at ${w}x${h} (insets ${ins.left ? 'safe' : 'none'}): no overlap, on screen, all placed, buttons hittable`, () => {
+            const slots = layoutSlots(mode, receivers, w, h, ins);
+            expect(slots.length).toBe(slotDefs(mode, receivers).length);
+            for (const s of slots) {
+              expect(s.d).toBeGreaterThanOrEqual(60);
+              expect(s.cx - s.d / 2).toBeGreaterThanOrEqual(ins.left);
+              expect(s.cx + s.d / 2).toBeLessThanOrEqual(w - ins.right);
+              expect(s.cy - s.d / 2).toBeGreaterThanOrEqual(ins.top);
+              expect(s.cy + s.d / 2).toBeLessThanOrEqual(h - ins.bottom);
+            }
+            for (let i = 0; i < slots.length; i++) {
+              for (let j = i + 1; j < slots.length; j++) {
+                const a = slots[i]!;
+                const b = slots[j]!;
+                const gap = Math.hypot(a.cx - b.cx, a.cy - b.cy) - (a.d / 2 + b.d / 2);
+                expect(gap, `${a.label} vs ${b.label}`).toBeGreaterThanOrEqual(0);
+              }
+            }
+            const core = new TouchCore();
+            core.setLayout(w, h, ins);
+            core.setMode(mode, receivers);
+            core.view().slots.forEach((s, i) => {
+              expect(core.pointerDown(50 + i, s.cx, s.cy, 0), s.label).toBe(true);
+            });
+            expect(core.view().stick.on).toBe(false);
+          });
+        }
+      }
+    }
+  }
 });

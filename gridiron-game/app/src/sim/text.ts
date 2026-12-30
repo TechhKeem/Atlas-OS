@@ -13,6 +13,7 @@ function action(e: PlayLogEntry, o: PlayOutcome, d: Detail, offence: string): st
   switch (o.type) {
     case 'run': return `${n(d.rusher)} ${d.concept === 'Scramble' ? 'scrambles' : `runs (${d.concept?.toLowerCase()})`} for ${yds(e.yards)}${turnover ? `, loses the ball and ${n(d.recoverer)} recovers` : ''}.`;
     case 'pass':
+      if (!d.receiver && !d.interceptor) return `${n(d.passer)} throws it away.`;
       if (d.interceptor) return `${n(d.passer)} throws ${d.depth} for ${n(d.receiver)} and ${n(d.interceptor)} picks it off.`;
       if (o.end === 'incomplete') return `${n(d.passer)}'s ${d.depth} throw to ${n(d.receiver)} falls incomplete.`;
       return `${n(d.passer)} finds ${n(d.receiver)} (${d.depth}) for ${yds(e.yards)}${turnover ? `, and ${n(d.recoverer)} takes the ball away` : ''}.`;
@@ -20,9 +21,9 @@ function action(e: PlayLogEntry, o: PlayOutcome, d: Detail, offence: string): st
     case 'kneel': return `${n(d.rusher)} takes a knee.`;
     case 'spike': return `${n(d.passer)} spikes the ball to stop the clock.`;
     case 'punt': return o.kick?.result === 'blocked' ? `The punt by ${n(d.kicker)} is blocked.`
-      : `${n(d.kicker)} punts ${d.distance} yards${o.kick?.result === 'returned' ? `; ${n(d.returner)} returns it ${d.returnYards}` : `, ${flagName(o.kick!.result)}`}${turnover ? ' and fumbles it away' : ''}.`;
+      : `${n(d.kicker)} punts ${d.distance} yards${o.kick?.result === 'returned' ? `; ${n(d.returner)} returns it ${d.returnYards ?? o.kick.returnYards ?? 0}` : `, ${flagName(o.kick!.result)}`}${turnover ? ' and fumbles it away' : ''}.`;
     case 'field_goal': return `${n(d.kicker)}'s ${d.distance}-yard field goal ${o.kick?.result === 'good' ? 'is good' : o.kick?.result === 'blocked' ? 'is blocked' : 'misses'}.`;
-    case 'kickoff': return o.kick?.result === 'returned' ? `${n(d.returner)} returns the kickoff ${d.returnYards} yards.`
+    case 'kickoff': return o.kick?.result === 'returned' ? `${n(d.returner)} returns the kickoff ${yds(d.returnYards ?? o.kick.returnYards ?? 0)}${turnover ? ` and loses the ball to ${n(d.recoverer)}` : ''}.`
       : o.kick?.result === 'out_of_bounds' ? 'The kickoff sails out of bounds.' : 'The kickoff goes for a touchback.';
     case 'onside': return `${offence} try an onside kick and ${o.kick?.result === 'recovered' ? 'get it back' : 'do not recover it'}.`;
     case 'extra_point': return `${n(d.kicker)}'s extra point ${o.good ? 'is good' : 'is no good'}.`;
