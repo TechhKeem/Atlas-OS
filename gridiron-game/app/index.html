@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gridline controller test</title>
+<meta name="claude:search" content="A 3D football test page for iPad. Shows every controller button lighting up, runs a 30 second speed test with 22 moving players, and has a short run-and-dodge drill. Night stadium look. Also known as: gamepad tester, frame rate test, football game prototype.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0d2a22">
+</head>
+<body>
+<canvas id="field" aria-label="Football field with 22 players"></canvas>
+<header>
+  <h1>Gridline</h1>
+  <p id="status" role="status">Loading the stadium</p>
+</header>
+<p id="call" aria-live="polite"></p>
+<section id="pad" aria-label="Controller check">
+  <div class="row"><h2>Controller</h2><strong id="seen">0 of 18</strong></div>
+  <div id="padview"></div>
+  <p id="padhint">On the controller, hold PS and Share until the light flashes. On the iPad, open Settings, Bluetooth, and tap the controller. Then press any button here.</p>
+</section>
+<section id="speed" aria-label="Speed check">
+  <div class="row"><h2>Speed</h2><strong id="fps">0</strong></div>
+  <p id="speedhint">Frames a second right now. 60 is the goal.</p>
+  <button id="run">Run 30 second test</button>
+  <button id="cam" class="quiet">Change camera</button>
+  <button id="copy" class="quiet">Copy results</button>
+  <textarea id="results" readonly rows="7" hidden aria-label="Test results"></textarea>
+</section>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

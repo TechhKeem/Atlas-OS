@@ -1,0 +1,50 @@
+import './ui/style.css';
+import teams from '../../data/teams-cities.json';
+import { createInput } from './input';
+import { BUTTONS } from './input/types';
+import { createRenderer } from './render';
+import type { CameraMode, TeamLook } from './render/types';
+import { createPadView } from './ui/padview';
+import { Drill } from './drill';
+
+const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+const look = (id: string): TeamLook => { const t = teams.find(t => t.id === id)!; return { name: t.name, primary: t.primary, secondary: t.secondary, numberColor: t.number_color }; };
+
+async function start() {
+  const input = createInput(window), pad = createPadView($('padview')), drill = new Drill();
+  const r = await createRenderer($<HTMLCanvasElement>('field'));
+  r.setTeams(look('PHI'), look('DAL'));
+  const cams: CameraMode[] = ['behind', 'broadcast', 'high']; let cam = 0, padId = '', last = performance.now(), hud = 0;
+  let test: { left: number; frames: number; time: number; worst: number[] } | null = null, speed = 'not run';
+  const runBtn = $<HTMLButtonElement>('run'), out = $<HTMLTextAreaElement>('results');
+  const report = () => { const s = pad.seen(), st = r.stats();
+    return ['Gridline stage 1 results', `Controller: ${padId || 'none seen'}`, `Working: ${s.count} of ${BUTTONS.length + 2}`, `Missing: ${[...s.missing, ...['left', 'right'].filter(k => !s.sticks.includes(k)).map(k => k + ' stick')].join(', ') || 'nothing'}`,
+      `Speed test: ${speed}`, `Screen: ${innerWidth}x${innerHeight} at ${st.pixelRatio}, ${st.drawCalls} draws, ${Math.round(st.triangles / 1000)}k triangles`, `Opened as: ${matchMedia('(display-mode: standalone)').matches ? 'Home Screen app' : self !== top ? 'inside Claude' : 'browser tab'}`, `Browser: ${navigator.userAgent}`].join('\n'); };
+  const show = () => { out.hidden = false; out.value = report(); };
+  runBtn.onclick = () => { test = { left: 30, frames: 0, time: 0, worst: [] }; runBtn.disabled = true; drill.reset(); };
+  $('cam').onclick = () => { cam = (cam + 1) % cams.length; };
+  $('copy').onclick = async () => { show(); try { await navigator.clipboard.writeText(out.value); $('copy').textContent = 'Copied'; } catch { out.select(); $('copy').textContent = 'Select and copy'; } setTimeout(() => { $('copy').textContent = 'Copy results'; }, 2000); };
+  addEventListener('resize', () => r.resize());
+
+  const frame = (now: number) => {
+    requestAnimationFrame(frame);
+    const raw = (now - last) / 1000, dt = Math.min(.05, raw); last = now;
+    const p = input.poll(now); pad.update(p);
+    if (p.pressed.share) cam = (cam + 1) % cams.length;
+    if (p.pressed.options && !test) drill.reset();
+    drill.step(dt, p, !!test);
+    r.setPlayers(drill.men); r.setBall(drill.ball); r.setControlled(drill.me.id); r.setCamera(cams[cam]!, drill.me); r.render(dt);
+    if (test && raw < 1) { test.left -= raw; test.frames++; test.time += raw; test.worst.push(raw);
+      if (test.left <= 0) { const w = test.worst.sort((a, b) => b - a), n = Math.max(1, Math.floor(w.length / 100)), low = n / w.slice(0, n).reduce((a, b) => a + b, 0);
+        speed = `average ${(test.frames / test.time).toFixed(1)}, slowest 1% ${low.toFixed(1)} frames a second`; test = null; runBtn.disabled = false; runBtn.textContent = 'Run 30 second test'; drill.reset(); show(); } }
+    if ((hud += dt) > .25) { hud = 0; const f = r.stats().fps, s = pad.seen();
+      $('fps').textContent = String(Math.round(f)); $('fps').classList.toggle('slow', f < 55); $('seen').textContent = `${s.count} of ${BUTTONS.length + 2}`;
+      if (test) runBtn.textContent = `Testing: ${Math.ceil(test.left)} s left`;
+      if (p.source === 'gamepad' && p.id) padId = p.id;
+      $('status').textContent = p.connected && p.source === 'gamepad' ? 'Controller connected' : 'No controller yet';
+      if (p.source === 'gamepad') $('padhint').textContent = s.missing.length || s.sticks.length < 2 ? 'Press every button and roll both sticks. Left stick runs, R2 sprints, ✕ dives, ○ sidesteps, □ stiff arm, Options restarts.' : 'Everything on the controller works.';
+      $('call').textContent = test ? '' : drill.call; }
+  };
+  requestAnimationFrame(frame);
+}
+start().catch(e => { $('status').textContent = 'The 3D view could not start: ' + (e as Error).message; console.error(e); });
