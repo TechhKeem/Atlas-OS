@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Turns saved public roster feeds into a roster update file for the city teams, for private use.
-Every player stays with his real city, position and jersey number. Ratings are our own estimate from this season's
+Every player in the feed is kept: active, injured and practice squad, with his real city, position and jersey number.
+`depth` is the full-strength order (injuries off). `chart_today` is his place on the real depth chart today (injuries on).
+A blank number means the feed has none yet. Teammates may share a number only if at least one is not active. Ratings are our own estimate from this season's
 production, efficiency, experience and roster status; nothing comes from another game.
 Depth charts set starters and exact positions; a regular who is hurt or resting keeps his normal place.
 Usage: build-real-roster.py <folder of r<feed_id>.json and d<feed_id>.json> <weekly stats csv> <out.csv>"""
@@ -34,40 +36,35 @@ for t in teams:
     for g in json.load(open(f"{src}/r{t['feed_id']}.json")).get('athletes',[]):
         for a in g.get('items',[]):
             if a['id'] in seen: continue
-            seen.add(a['id']); ab=a['position']['abbreviation']; w=int(a.get('weight') or 220)
+            seen.add(a['id']); ab=a['position']['abbreviation']; w=int(a.get('weight') or 220); inj=(a.get('injuries') or [{}])[0]; con=a.get('contract') or {}
             pos='ILB' if ab=='LB' and w<238 else 'OLB' if ab=='LB' else 'SS' if ab=='S' and w>=205 else 'FS' if ab=='S' else P[ab]
             rank,slot=chart.get(a['id'],(None,'')); pos=SLOT.get(slot,pos) if ab in('LB','S') else pos
-            pl.append(dict(rank=rank,hurt=g['position']=='injuredReserveOrOut',team=t['id'],first=a.get('firstName',''),last=a.get('lastName',''),number=a.get('jersey') or '',position=pos,age=a.get('age') or 25,height_in=int(a.get('height') or 73),weight_lb=w,exp=(a.get('experience') or {}).get('years',0),ps=g['position']=='practiceSquad',k=norm(a['fullName'])))
+            grp=g['position']; status='practice' if grp=='practiceSquad' else 'injured' if grp=='injuredReserveOrOut' else 'suspended' if grp=='suspended' else 'active'
+            pl.append(dict(player_id='E'+a['id'],rank=rank,hurt=status=='injured' or inj.get('status') in('Out','Injured Reserve'),ps=status=='practice',team=t['id'],first=a.get('firstName',''),last=a.get('lastName',''),number=a.get('jersey') or '',position=pos,listed_position=ab,
+                status=status,injury=inj.get('status',''),injury_date=(inj.get('date') or '')[:10],chart_today='' if rank is None else rank+1,age=a.get('age') or '',experience=(a.get('experience') or {}).get('years',''),college=(a.get('college') or {}).get('name',''),
+                salary=con.get('salary') or '',signed_through=con.get('signedThrough') or '',height_in=int(a.get('height') or 73),weight_lb=w,exp=(a.get('experience') or {}).get('years',0),k=norm(a['fullName'])))
 by=collections.defaultdict(list)
 for p in pl: p['s']=score(p); by[p['position']].append(p)
 for L in by.values():
     order=sorted(L,key=lambda p:p['s']); n=max(1,len(L)-1)
-    for i,p in enumerate(order): p['q']=(i/n*14-7)*(1 if p['s'] else .5)+min(p['exp'],7)*.6+min(games[p['k']],7)*.4-(9 if p['ps'] else 0)-max(0,p['age']-31)*.4+((3 if p['s'] and i>n*.55 else 0) if p['hurt'] else {0:3,1:0}.get(p['rank'],-2))
-rows=[]; clash=[]; moved=0
+    for i,p in enumerate(order): p['q']=(i/n*14-7)*(1 if p['s'] else .5)+min(p['exp'],7)*.6+min(games[p['k']],7)*.4-(9 if p['ps'] else 0)-max(0,(p['age'] or 25)-31)*.4+((3 if p['s'] and i>n*.55 else 0) if p['hurt'] else {0:3,1:0}.get(p['rank'],-2))
+rows=[]; moved=[]
+EXTRA='status injury injury_date chart_today listed_position experience college salary signed_through'.split()
 for t in teams:
-    squad=sorted((p for p in pl if p['team']==t['id']),key=lambda p:-p['q']); cnt=lambda L,x:sum(p['position']==x for p in L)
-    for pos,n in NEED.items():                                  # cover thin spots from the neighbouring position
-        while cnt(squad,pos)<n:
+    squad=sorted((p for p in pl if p['team']==t['id']),key=lambda p:-p['q']); cnt=lambda x:sum(p['position']==x for p in squad)
+    for pos,n in NEED.items():                                  # cover a spot nobody is listed at from the neighbouring position
+        while cnt(pos)<n:
             c=[p for p in squad if p['position']==SIB.get(pos)]
             if len(c)<=NEED.get(SIB.get(pos),0): break
-            c[-1]['position']=pos; moved+=1
-    pick=[]
-    for quota in(NEED,QUOTA,None):
-        for p in squad:
-            if len(pick)<53 and p not in pick and (quota is None or cnt(pick,p['position'])<quota.get(p['position'],0)): pick.append(p)
-    used=set(); depth=collections.Counter(); m=0
-    pick.sort(key=lambda p:(list(QUOTA).index(p['position']),-p['q']))
-    for p in sorted(pick,key=lambda p:-p['q']):
-        if not p['number'] or p['number'] in used: p['old']=p['number'] or 'none'; p['number']=''
-        else: used.add(p['number'])
-    for p in pick:
-        if not p['number']: p['number']=next(str(x) for x in range(99,0,-1) if str(x) not in used); used.add(p['number']); clash.append(f"{t['id']} {p['first']} {p['last']} {p['old']}->{p['number']}")
-        pos=p['position']; depth[pos]+=1; m+=1; b=BASE[pos]; q=p['q']*.8-1
+            c[-1]['position']=pos; moved.append(f"{t['id']} {c[-1]['last']}->{pos}")
+    depth=collections.Counter(); squad.sort(key=lambda p:(list(QUOTA).index(p['position']),-p['q']))
+    for p in squad:
+        pos=p['position']; depth[pos]+=1; b=BASE[pos]; q=p['q']*.8-1; rnd.seed(p['player_id'])
         r={a:max(25,min(99,round(b[a]+q*(.4 if a in('speed','strength') else 1)+rnd.gauss(0,1.2)))) if a in b else rnd.randint(30,55) for a in ATT}
         r['awareness']=max(40,min(99,round(70+q*.7+min(p['exp'],8)*1.5))); r['stamina']=rnd.randint(78,95)
         for a in('accel','agility'):
             if a not in b: r[a]=max(35,min(99,r['speed']+rnd.randint(-3,3)))
         key=list(b)+['awareness']
-        rows.append({**{c:p[c] for c in('team','first','last','number','position','age','height_in','weight_lb')},'player_id':f"{t['id']}{m:02d}",'depth':depth[pos],'overall':round(sum(r[x] for x in key)/len(key)),**r})
-with open(out,'w',newline='',encoding='utf-8') as fh: w=csv.DictWriter(fh,cols); w.writeheader(); w.writerows(rows)
-print(len(pl),'read;',len(rows),'on rosters;',moved,'moved to a neighbouring position;',len(clash),'numbers assigned:',clash)
+        rows.append({**{c:p[c] for c in('player_id','team','first','last','number','position','age','height_in','weight_lb',*EXTRA)},'depth':depth[pos],'overall':round(sum(r[x] for x in key)/len(key)),**r})
+with open(out,'w',newline='',encoding='utf-8') as fh: w=csv.DictWriter(fh,cols[:10]+EXTRA+cols[10:]); w.writeheader(); w.writerows(rows)
+print(len(pl),'read;',len(rows),'saved;',dict(collections.Counter(r['status'] for r in rows)),'; no number:',sum(r['number']=='' for r in rows),'; moved:',moved)

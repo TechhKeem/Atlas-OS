@@ -12,8 +12,8 @@
 | Helmet, pads, uniform | 🔨 | Modelled in code, coloured from each team's two colours |
 | Ball, field, stadium, crowd | 🟡 | Grass textures in `assets/field/`. Ball, stadium and crowd are modelled in code |
 | Teams | ✅ | **Main set:** 32 city teams, such as "Philadelphia Football Team", in their city's team colours, plain uniforms, no nicknames or logos (`data/teams-cities.json`). Extra set: 32 original teams with crests (`data/teams.json`, `assets/logos/`) |
-| Rosters | ✅ | 1,696 real current players, 53 per team, on their real city team with their real position and number (private file). Extra set: 1,696 fictional players (`data/roster.csv`) |
-| Roster updates | 🟡 | File format, checker and a refresh tool done (`tools/check-roster.py`, `tools/build-real-roster.py`); the in-game screen is built later |
+| Rosters | ✅ | 2,624 real players: every active, injured and practice-squad player ESPN lists, on his real city team, with number, position, injury status, today's depth chart, college, experience and contract (private file). Extra set: 1,696 fictional players (`data/roster.csv`) |
+| Roster updates | 🟡 | File format, checker and refresh tools done (`tools/fetch-rosters.sh`, `build-real-roster.py`, `verify-real-roster.py`, `check-roster.py`); the in-game screen is built later |
 | Playbook | 🟡 | 17 routes, 7 offence and 5 defence formations, 6 coverages. Full plays are built on these |
 | Realism targets | 🟡 | 15 league averages. Sacks, third downs, penalties, fumbles and punts still missing |
 | Franchise rules | 🔨 | Specified in the plan |

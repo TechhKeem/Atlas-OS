@@ -8,6 +8,8 @@ An original 11-on-11 pro-football game for iPad, played with a PS4 controller. T
   numbers. Uniforms are plain designs of our own in each city's team colours. No nicknames, no logos.
 - Two-team cities are told apart by colour: New York Blue and New York Green, Los Angeles Royal and Los Angeles Sky.
 - The 32 original teams with crests stay in as an extra set.
+- **Full rosters:** every active, injured and practice-squad player. An **Injuries** switch in both modes: *Off* = everyone
+  healthy and the best lineup plays; *Real* = today's injuries and today's real depth chart.
 - The real players load from a private file through the Rosters screen, because the code repository is public.
 
 ## What "accurate" means here
@@ -56,12 +58,14 @@ and 30 defence plays, play-call screen. *Pass:* full game, start to finish.
 **5. Exhibition.** Team select, home/away, quarter length, four difficulties, weather, stadium and crowd, replays, stats,
 one player vs CPU or two controllers. *Pass:* you finish three games with no blocking bug.
 
-**6. Rosters screen.** Switch between the city teams and the original teams. Edit team names, cities and colours, any player or depth chart, move players, import a CSV from the Files app, preview changes,
+**6. Rosters screen (top priority).** Search and filter by team, position and status. Load a fresh roster file and see what
+changed (signed, moved, injured, new number) before accepting it; your own edits are kept unless you choose otherwise.
+Switch between the city teams and the original teams. Edit team names, cities and colours, any player or depth chart, move players, import a CSV from the Files app, preview changes,
 error messages in plain words, undo, reset, and share the file back out. A new roster never alters a franchise already
-in progress unless you choose to apply it. *Pass:* a 1,696-player update loads and undoes cleanly.
+in progress unless you choose to apply it. *Pass:* a 2,624-player update loads and undoes cleanly.
 
 **7. Franchise.** Pro-league structure: 32 teams, 2 conferences, 8 divisions of 4. 17-game schedule, standings and tiebreakers, 14-team playoffs and final, simulate or play any game,
-injuries, player growth and ageing, contracts and salary cap, trades, free agency, scouting and a 7-round draft, 30
+injuries, player growth and ageing, 53 active players plus injured reserve and practice squad, real contracts where known and salary cap, trades, free agency, scouting and a 7-round draft, 30
 seasons. Autosave plus backup file. *Pass:* 30 seasons simulate without broken rosters or cap errors.
 
 **8. Polish.** Sound, lighting, menus, commentary text, tuning, credits screen.
