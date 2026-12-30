@@ -1,4 +1,4 @@
-// Builds public/player.glb: one skinned body with per-vertex regions and the 17 game animations.
+// Builds src/render/model/player.glb: one skinned body with per-vertex regions and the 17 game animations.
 // No textures, no compression, nothing to decode. Run: node scripts/build-player.mjs
 import { Document, NodeIO } from '@gltf-transform/core';
 import { Matrix4, Vector3, Quaternion } from 'three';
@@ -10,7 +10,7 @@ import { buildClips } from './clips.mjs';
 
 const path = (p) => fileURLToPath(new URL(p, import.meta.url));
 const SRC = path('../../assets/motion/');
-const OUT = path('../public/player.glb');
+const OUT = path('../src/render/model/player.glb');
 const FPS = 30;
 const HEIGHT = 1.99; // yards to the crown; the helmet adds the rest of a 6'2" player
 

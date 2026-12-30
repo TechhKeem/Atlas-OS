@@ -54,8 +54,10 @@ export class Players {
     this.group.add(this.shadows, this.ring);
   }
 
-  async load(url: string) {
-    const gltf = await new GLTFLoader().loadAsync(url);
+  /** `dataUri` holds the model itself (base64): some hosts refuse to serve .glb files, so it travels inside the script. */
+  async load(dataUri: string) {
+    const bytes = Uint8Array.from(atob(dataUri.slice(dataUri.indexOf(',') + 1)), (c) => c.charCodeAt(0));
+    const gltf = await new GLTFLoader().parseAsync(bytes.buffer, '');
     let src: THREE.SkinnedMesh | undefined;
     gltf.scene.traverse((o) => { if ((o as THREE.SkinnedMesh).isSkinnedMesh) src = o as THREE.SkinnedMesh; });
     if (!src) throw new Error('player model has no skinned mesh');

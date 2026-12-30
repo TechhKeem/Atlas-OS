@@ -43,7 +43,7 @@ export async function createRenderer(canvas: HTMLCanvasElement): Promise<Rendere
   const players = new Players();
   const [grass] = await Promise.all([
     new THREE.TextureLoader().loadAsync(asset('grass.jpg')),
-    players.load(asset('player.glb')),
+    import('./model/player.glb?inline').then((m) => players.load(m.default)),
     // the end zone and yard numbers are drawn once, so let a web font arrive first if the page has one
     document.fonts.ready,
   ]);
