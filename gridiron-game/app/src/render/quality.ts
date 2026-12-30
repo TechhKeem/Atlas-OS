@@ -7,6 +7,7 @@ export class Quality {
   private changedAt = 0;
   private wait = 5;
   private raised = false;
+  private checkAt = 0;
   constructor(dpr: number) { this.max = Math.min(2, dpr); this.ratio = this.max; }
 
   private recent(seconds: number) { return this.frames.filter((f) => f.at > this.clock - seconds).map((f) => f.dt); }
@@ -19,9 +20,11 @@ export class Quality {
     this.frames.push({ dt, at: this.clock });
     while (this.frames.length && this.frames[0]!.at < this.clock - 5) this.frames.shift();
     const since = this.clock - this.changedAt;
-    if (since < 1.5) return false;
-    const last = this.recent(1.5);
-    const avg = last.reduce((a, b) => a + b, 0) / last.length;
+    if (since < 1.5 || this.clock < this.checkAt) return false;
+    this.checkAt = this.clock + 0.5;
+    // one hitch is not load: judge the picture by the steady frames, not the few slowest
+    const last = this.recent(1.5).sort((a, b) => a - b).slice(0, -5);
+    const avg = last.reduce((a, b) => a + b, 0) / Math.max(1, last.length);
     if (avg > 0.0175 && this.ratio > 1) {
       // if the last step up is what broke it, wait longer before trying again
       if (this.raised && since < 8) this.wait = Math.min(60, this.wait * 2);

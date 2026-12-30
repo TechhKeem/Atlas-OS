@@ -24,7 +24,7 @@ async function start() {
   const drive = new Drive('winning', named(0, HOME), named(1, AWAY), Date.now() & 0xffffff);
   const input = createInput(window), touch = createTouchPad($('touch')), controls = new Controls();
   const r = await createRenderer($<HTMLCanvasElement>('field'));
-  r.setTeams(look(HOME), look(AWAY));
+  r.setTeams(look(HOME), look(AWAY)); r.warm();
   const sheet = new CallSheet($('sheet'), () => drive, () => { afterFor = 0; });
   let menu = true, menuAt = 0, last = performance.now(), afterFor = 0, paused = '', lost = false, bigShown = '', hud = 0, menuHeld = false;
 

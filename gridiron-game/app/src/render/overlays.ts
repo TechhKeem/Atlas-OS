@@ -52,6 +52,14 @@ export class Overlays {
     this.lines = [line(LOS), line(FIRST)];
   }
 
+  /** Draws every badge before the first snap, so none has to be made while a play is live. */
+  ready(gl: THREE.WebGLRenderer) {
+    for (const label of ['✕', '○', '□', '△', 'R1']) for (const level of [0, 1, 2]) {
+      const key = `${label}${level}`; if (!this.textures.has(key)) this.textures.set(key, badge(label, level));
+      gl.initTexture(this.textures.get(key)!);
+    }
+  }
+
   setLines(losZ: number | null, firstDownZ: number | null) {
     [losZ, firstDownZ].forEach((z, i) => {
       const m = this.lines[i]!;

@@ -15,5 +15,6 @@ export interface Renderer {
   setLines(losZ: number | null, firstDownZ: number | null): void; // scrimmage and first-down lines on the turf
   setTargets(t: { id: string; label: string; open: number }[]): void; // button badges over receivers; open 0..1
   setCamera(mode: CameraMode, focus: { x: number; z: number }): void;
+  warm(): void;                                                  // call once after setTeams: prepares everything a play can show
   render(dtSec: number): void; resize(): void; stats(): FrameStats; dispose(): void;
 }

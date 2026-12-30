@@ -7,7 +7,7 @@ import { Overlays } from './overlays';
 import { Players } from './players';
 import { Quality } from './quality';
 import { Stadium } from './stadium';
-import type { BallView, Renderer, TeamLook } from './types';
+import type { Anim, BallView, PlayerView, Renderer, TeamLook } from './types';
 
 export type { Renderer } from './types';
 
@@ -73,6 +73,16 @@ export async function createRenderer(canvas: HTMLCanvasElement): Promise<Rendere
   };
   resize();
 
+  const draw = (dt: number) => {
+    players.update(dt, ballView);
+    ball.update(dt, players);
+    rig.update(dt, ballView, pace);
+    field.clearView(rig.camera);
+    ball.face(rig.camera);
+    overlays.update(players, rig.camera);
+    gl.render(scene, rig.camera);
+  };
+
   const api: Renderer & { debugView(v: CameraRig['fixed']): void; debugFeet(id: string): number[][] } = {
     debugView(v) { rig.fixed = v; },
     debugFeet: (id) => players.feet(id),
@@ -83,15 +93,18 @@ export async function createRenderer(canvas: HTMLCanvasElement): Promise<Rendere
     setTargets: (t) => overlays.setTargets(t),
     setControlled: (id) => players.setControlled(id),
     setCamera: (mode, focus) => rig.set(mode, focus),
+    warm() {
+      overlays.ready(gl);
+      const anims: Anim[] = ['stance', 'idle', 'jog', 'sprint', 'throw', 'catch', 'block', 'tackle', 'fall', 'backpedal', 'hit'];
+      const men = Array.from({ length: 22 }, (_, i): PlayerView => ({ id: `warm${i}`, team: i < 11 ? 0 : 1, number: String(10 + i), x: 16 + (i % 11) * 2, z: 58 + (i < 11 ? 0 : 3), heading: 0,
+        speed: 3, anim: anims[i % 11]!, build: (['light', 'medium', 'heavy'] as const)[i % 3]! }));
+      api.setPlayers(men); api.setControlled('warm0'); api.setLines(58, 68); api.setTargets(men.slice(0, 5).map((m, i) => ({ id: m.id, label: ['✕', '○', '□', '△', 'R1'][i]!, open: 1 })));
+      for (let i = 0; i < 6; i++) { api.setBall({ x: 26, y: 3 + i * 0.4, z: 60 + i }); api.setCamera('behind', { x: 26, z: 60 }); draw(1 / 60); }
+      api.setPlayers([]); api.setControlled(null); api.setLines(null, null); api.setTargets([]); api.setBall(null);
+    },
     render(dt) {
       if (quality.tick(dt)) resize();
-      players.update(dt, ballView);
-      ball.update(dt, players);
-      rig.update(dt, ballView, pace);
-      field.clearView(rig.camera);
-      ball.face(rig.camera);
-      overlays.update(players, rig.camera);
-      gl.render(scene, rig.camera);
+      draw(dt);
     },
     resize,
     stats: () => ({ fps: quality.fps(), low1pct: quality.low1pct(), drawCalls: gl.info.render.calls,

@@ -24,9 +24,13 @@ interface Player {
   wrap: string;                   // the man being tackled
 }
 
+const BENCH = 90; // two full game-day squads, less the 22 on the field
+
 export class Players {
   readonly group = new THREE.Group();
   private players = new Map<string, Player>();
+  /** Men off the field, kept ready: rebuilding 22 players and their graphics programs at every snap froze the picture. */
+  private bench = new Map<string, Player>();
   private geometry = {} as Record<Build, THREE.BufferGeometry>;
   private clips = new Map<string, THREE.AnimationClip>();
   private info!: Record<Anim, ClipInfo>;
@@ -92,7 +96,7 @@ export class Players {
 
   setTeams(home: TeamLook, away: TeamLook) {
     this.looks = [home, away];
-    for (const p of this.players.values()) p.key = '';
+    for (const p of [...this.players.values(), ...this.bench.values()]) p.key = '';
   }
 
   private create(v: PlayerView): Player {
@@ -117,7 +121,12 @@ export class Players {
     this.frame++;
     for (const v of views) {
       let p = this.players.get(v.id);
-      if (!p) this.players.set(v.id, (p = this.create(v)));
+      if (!p) {
+        p = this.bench.get(v.id);
+        if (p) { this.bench.delete(v.id); p.root.visible = true; p.layers.length = 0; p.down = ''; p.reach = 0; p.wrap = ''; for (const a of p.actions.values()) a.setEffectiveWeight(0); }
+        else p = this.create(v);
+        this.players.set(v.id, p);
+      }
       p.seen = this.frame;
       p.view = v;
       const build = v.build ?? 'medium';
@@ -130,12 +139,17 @@ export class Players {
     }
     for (const [id, p] of this.players) {
       if (p.seen === this.frame) continue;
-      this.group.remove(p.root);
-      p.mesh.skeleton.dispose();
-      p.mat.material.dispose();
+      p.root.visible = false;
       this.players.delete(id);
+      this.bench.set(id, p);
+    }
+    for (const [id, p] of this.bench) { // the longest on the bench goes first
+      if (this.bench.size <= BENCH) break;
+      this.drop(p); this.bench.delete(id);
     }
   }
+
+  private drop(p: Player) { this.group.remove(p.root); p.mesh.skeleton.dispose(); p.mat.material.dispose(); }
 
   /** The nearest opponent matching `test` within `range` yards. */
   private opponent(p: Player, range: number, test: (o: Player) => boolean): [string, Player] | null {
@@ -390,7 +404,7 @@ export class Players {
   }
 
   dispose() {
-    for (const p of this.players.values()) { p.mat.material.dispose(); p.mesh.skeleton.dispose(); }
+    for (const p of [...this.players.values(), ...this.bench.values()]) { p.mat.material.dispose(); p.mesh.skeleton.dispose(); }
     Object.values(this.geometry).forEach((g) => g.dispose());
     this.atlas.texture.dispose();
     this.players.clear();
