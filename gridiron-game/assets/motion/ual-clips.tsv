@@ -1,0 +1,39 @@
+file	clip	seconds	use_in_game
+ual1-football.glb	Idle_Loop	2.50	Relaxed idle between plays
+ual1-football.glb	Idle_Talking_Loop	2.93	Huddle / sideline talk
+ual1-football.glb	Crouch_Idle_Loop	2.93	Pre-snap crouch; base for a stance (two-point, not three-point)
+ual1-football.glb	Crouch_Fwd_Loop	2.00	Low approach: linebacker creep / line drive
+ual1-football.glb	Walk_Loop	1.33	Walk back to huddle
+ual1-football.glb	Jog_Fwd_Loop	0.93	Jog: routes and pursuit at half speed
+ual1-football.glb	Sprint_Loop	0.67	Full sprint: ball carrier and coverage
+ual1-football.glb	Jump_Start	1.33	Leap for catch/deflect: takeoff
+ual1-football.glb	Jump_Loop	2.50	Leap for catch/deflect: airborne
+ual1-football.glb	Jump_Land	1.27	Leap for catch/deflect: landing
+ual1-football.glb	Roll	1.47	Tumble after tackle or dive
+ual1-football.glb	Roll_RM	1.47	Tumble with root motion
+ual1-football.glb	Push_Loop	2.67	Pass-block / run-block engage (pair two players facing)
+ual1-football.glb	Punch_Enter	0.87	Pass-block set: hands up
+ual1-football.glb	Punch_Jab	0.87	Lineman hand punch
+ual1-football.glb	Punch_Cross	1.00	Stiff-arm base (hold at full extension)
+ual1-football.glb	Hit_Chest	0.33	Hit reaction: chest contact
+ual1-football.glb	Hit_Head	0.43	Hit reaction: high contact
+ual1-football.glb	Death01	2.40	Fall to ground after tackle
+ual1-football.glb	Interact	2.00	Handoff base (blend upper body over run)
+ual1-football.glb	PickUp_Table	0.83	Fumble pickup / ball spot base (waist height)
+ual1-football.glb	Fixing_Kneeling	5.20	Kneel: injury pause or ball hold
+ual1-football.glb	Dance_Loop	1.00	Touchdown celebration
+ual2-football.glb	Hit_Knockback	0.83	Big hit: knocked back
+ual2-football.glb	Hit_Knockback_RM	0.83	Big hit with root motion
+ual2-football.glb	LayToIdle	1.53	Get up from the ground
+ual2-football.glb	OverhandThrow	1.33	QB / trick-play overhand throw
+ual2-football.glb	Slide_Start	0.83	QB slide: start
+ual2-football.glb	Slide_Loop	2.00	QB slide: on ground
+ual2-football.glb	Slide_Exit	0.50	QB slide: rise
+ual2-football.glb	Shield_Dash_RM	1.10	Shoulder-charge tackle / lead block base (check arm pose)
+ual2-football.glb	Melee_Hook	0.47	Pass-rush rip / swim base
+ual2-football.glb	Melee_Hook_Rec	0.60	Pass-rush rip recovery
+ual2-football.glb	NinjaJump_Start	0.97	Hurdle / dive takeoff
+ual2-football.glb	NinjaJump_Land	1.27	Hurdle / dive landing
+ual2-football.glb	Idle_FoldArms_Loop	2.50	Coach / sideline idle
+ual2-football.glb	Idle_No_Loop	2.50	Disappointed reaction
+ual2-football.glb	Yes	2.50	Nod: celebration or approval

@@ -49,7 +49,7 @@ and 30 defence plays, play-call screen. *Pass:* full game, start to finish.
 **5. Exhibition.** Team select, home/away, quarter length, four difficulties, weather, stadium and crowd, replays, stats,
 one player vs CPU or two controllers. *Pass:* you finish three games with no blocking bug.
 
-**6. Rosters screen.** Edit team names, cities and colours, any player or depth chart, move players, import a CSV from the Files app, preview changes,
+**6. Rosters screen.** Switch between the built-in players and an imported roster file. Edit team names, cities and colours, any player or depth chart, move players, import a CSV from the Files app, preview changes,
 error messages in plain words, undo, reset, and share the file back out. A new roster never alters a franchise already
 in progress unless you choose to apply it. *Pass:* a 1,696-player update loads and undoes cleanly.
 
@@ -67,7 +67,7 @@ seasons. Autosave plus backup file. *Pass:* 30 seasons simulate without broken r
 ## Biggest risks
 | Risk | Answer |
 |---|---|
-| Tackles and blocks look stiff: there is no free football tackle capture | Hand-made poses blended with physics; first tried in stage 3 |
+| Tackles and blocks look stiff: we found no free football tackle capture | Hand-made poses blended with physics; first tried in stage 3 |
 | Shoulder buttons or speed on your iPad | Stage 1 decides before we invest further |
 | Safari can clear saved data | Home Screen install, autosave and an exportable backup |
 | CPU opponents feel dumb or unfair | Difficulty changes reaction time and awareness first, not hidden boosts |
