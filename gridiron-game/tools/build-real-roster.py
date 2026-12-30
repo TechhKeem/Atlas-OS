@@ -66,5 +66,17 @@ for t in teams:
             if a not in b: r[a]=max(35,min(99,r['speed']+rnd.randint(-3,3)))
         key=list(b)+['awareness']
         rows.append({**{c:p[c] for c in('player_id','team','first','last','number','position','age','height_in','weight_lb',*EXTRA)},'depth':depth[pos],'overall':round(sum(r[x] for x in key)/len(key)),**r})
+# Put the league's starters on the same scale the game engine is tuned to (data/roster.csv), position by position.
+# Without this, one side of the ball is rated higher across the league and every score comes out wrong.
+FIRST=dict(QB=1,RB=1,FB=1,WR=3,TE=1,OT=2,OG=2,C=1,DE=2,DT=2,OLB=2,ILB=2,CB=3,FS=1,SS=1,K=1,P=1,LS=1)
+ref=list(csv.DictReader(open(R/'roster.csv'))); mean=lambda L:sum(L)/len(L)
+for pos,n in FIRST.items():
+    mine=[r for r in rows if r['position']==pos]; keys=list(BASE[pos])+['awareness']
+    for k in keys:
+        st=[r[k] for r in mine if r['depth']<=n]; rf=[int(r[k]) for r in ref if r['position']==pos and int(r['depth'])<=n]
+        if not st: continue
+        gap=mean(rf)-mean(st)
+        for r in mine: r[k]=max(25,min(99,round(r[k]+gap)))
+    for r in mine: r['overall']=round(mean([r[k] for k in keys]))
 with open(out,'w',newline='',encoding='utf-8') as fh: w=csv.DictWriter(fh,cols[:10]+EXTRA+cols[10:]); w.writeheader(); w.writerows(rows)
 print(len(pl),'read;',len(rows),'saved;',dict(collections.Counter(r['status'] for r in rows)),'; no number:',sum(r['number']=='' for r in rows),'; moved:',moved)
