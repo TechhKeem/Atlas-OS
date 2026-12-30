@@ -7,13 +7,12 @@ import { createTouchPad } from '../input/touch';
 import { createRenderer } from '../render';
 import type { TeamLook } from '../render/types';
 import { parseRoster } from '../sim';
+import { inApp, pageUrl, PlayLog } from '../ui/device';
 import { CallSheet } from './callsheet';
 import { Controls, modeOf, THROW_LABELS } from './controls';
 import { Drive, type DriveMode } from './drive';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-const inApp = navigator.maxTouchPoints > 1 && !/Safari\/|CriOS|FxiOS/.test(navigator.userAgent);
-const pageUrl = import.meta.env.VITE_PAGE_URL as string | undefined;
 const HOME = 'PHI', AWAY = 'DAL', AFTER_S = 2.6;
 const city = (id: string) => cities.find((t) => t.id === id)!;
 const look = (id: string): TeamLook => { const t = city(id); return { name: t.name, primary: t.primary, secondary: t.secondary, numberColor: t.number_color }; };
@@ -31,7 +30,7 @@ async function start() {
 
   const buttons = [...document.querySelectorAll<HTMLButtonElement>('#menu nav button')];
   const begin = (m: DriveMode) => { drive.restart(m); menu = false; paused = ''; document.body.classList.remove('menu'); $('bug').hidden = false; };
-  const toMenu = () => { menu = true; paused = ''; document.body.classList.add('menu'); $('bug').hidden = true; sheet.show(false); $('lead').textContent = 'Your drive. Your call.'; };
+  const toMenu = () => { menu = true; paused = ''; document.body.classList.add('menu'); out.hidden = true; copy.textContent = 'Copy my results'; $('bug').hidden = true; sheet.show(false); $('lead').textContent = 'Your drive. Your call.'; };
   buttons.forEach((b, i) => { b.disabled = false; b.onclick = () => { menuAt = i; begin(b.dataset.mode as DriveMode); }; });
   $('lead').textContent = 'Your drive. Your call.';
   $('hc').style.background = city(HOME).primary; $('ac').style.background = city(AWAY).primary;
@@ -39,6 +38,10 @@ async function start() {
   const sb = $<HTMLButtonElement>('safari'); sb.hidden = !(inApp && pageUrl);
   sb.onclick = async () => { try { await navigator.clipboard.writeText(pageUrl!); sb.textContent = 'Copied. Paste it into Safari'; } catch { sb.textContent = pageUrl!; } };
   addEventListener('resize', () => r.resize());
+  const log = new PlayLog(), out = $<HTMLTextAreaElement>('results'), copy = $<HTMLButtonElement>('copy');
+  copy.onclick = async () => { const st = r.stats();
+    out.value = log.report(`${innerWidth}x${innerHeight} at ${st.pixelRatio}`); 
+    try { await navigator.clipboard.writeText(out.value); copy.textContent = 'Copied. Paste it to Claude'; } catch { out.hidden = false; out.select(); copy.textContent = 'Select and copy the box'; } };
   const quit = $<HTMLButtonElement>('quit'); quit.onclick = () => { quit.hidden = true; toMenu(); };
   const canvas = $('field');
   canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); lost = true; });
@@ -72,7 +75,9 @@ async function start() {
     requestAnimationFrame(frame);
     const raw = (now - last) / 1000, dt = Math.min(0.05, raw); last = now;
     const p = touch.apply(input.poll(now), now);
+    log.input(p);
     if (lost) return;
+    document.body.classList.toggle('pad', p.source === 'gamepad');
     if (menu) {
       const y = p.held.down || p.left.y > 0.6 ? 1 : p.held.up || p.left.y < -0.6 ? -1 : 0;
       if (y && !menuHeld) menuAt = (menuAt + y + buttons.length) % buttons.length; menuHeld = y !== 0;
@@ -91,7 +96,8 @@ async function start() {
       else if (drive.phase === 'play' && v) drive.play!.step(dt, controls.read(p, v, v.carrier !== null && v.carrier === qbId()));
       else if (drive.phase === 'after') { drive.play?.step(dt, controls.read(p, drive.play.view, false)); afterFor += dt; if (afterFor > AFTER_S || (afterFor > 0.4 && p.pressed.cross)) { afterFor = 0; drive.next(); } }
       else if (drive.phase === 'over') { afterFor += dt; if (afterFor > 0.8) { if (p.pressed.cross) { afterFor = 0; drive.restart(); } else if (p.pressed.circle) { afterFor = 0; toMenu(); return; } } }
-      const was = drive.phase; drive.tick(dt); if (drive.phase !== was) afterFor = 0;
+      if (v?.phase === 'live') log.frame(raw);
+      const was = drive.phase; drive.tick(dt); if (drive.phase !== was) { afterFor = 0; if (was === 'play') log.plays++; }
     }
     if (drive.phase !== 'call' || paused) sheet.show(false);
     quit.hidden = !paused;

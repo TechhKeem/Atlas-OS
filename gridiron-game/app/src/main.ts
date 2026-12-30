@@ -5,26 +5,13 @@ import { BUTTONS } from './input/types';
 import { createRenderer } from './render';
 import type { CameraMode, TeamLook } from './render/types';
 import { createPadView } from './ui/padview';
+import { device, inApp, openedAs, padAccess, pageUrl } from './ui/device';
 import { Drill } from './drill';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const look = (id: string): TeamLook => { const t = teams.find(t => t.id === id)!; return { name: t.name, primary: t.primary, secondary: t.secondary, numberColor: t.number_color }; };
 
-/** Tells "no controller paired" apart from "this app does not let pages see controllers". */
-let padEvents = 0;
-addEventListener('gamepadconnected', () => { padEvents++; });
-function padAccess(): string {
-  if (typeof navigator.getGamepads !== 'function') return 'not offered by this browser';
-  const policy = (document as { featurePolicy?: { allowsFeature(f: string): boolean } }).featurePolicy;
-  if (policy && !policy.allowsFeature('gamepad')) return 'blocked by the app showing this page';
-  try { return `allowed, ${[...navigator.getGamepads()].filter(Boolean).length} found, ${padEvents} connected so far, page ${document.hasFocus() ? 'has' : 'does not have'} focus`; }
-  catch (e) { return `blocked: ${(e as Error).name}`; }
-}
-/** Apps with a built-in browser (the Claude app is one) often keep controllers from pages; Safari and other real browsers pass them on. */
-const inApp = navigator.maxTouchPoints > 1 && !/Safari\/|CriOS|FxiOS/.test(navigator.userAgent);
-const pageUrl = import.meta.env.VITE_PAGE_URL as string | undefined; // set when building for a host, so the link can be copied
 const SAFARI = 'The Claude app often hides controllers from games. Copy the link, paste it into Safari and sign in to Claude. Then press any button on the controller.';
-const device = () => /iPhone/.test(navigator.userAgent) ? 'iPhone' : /iPad/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1) ? 'iPad' : 'other';
 
 async function start() {
   const input = createInput(window), pad = createPadView($('padview')), drill = new Drill();
@@ -35,7 +22,7 @@ async function start() {
   const runBtn = $<HTMLButtonElement>('run'), out = $<HTMLTextAreaElement>('results');
   const report = () => { const s = pad.seen(), st = r.stats();
     return ['Gridline stage 1 results', `Device: ${device()}`, `Controller: ${padId || 'none seen'}`, `Controller access: ${padAccess()}`, `Working: ${s.count} of ${BUTTONS.length + 2}`, `Missing: ${[...s.missing, ...['left', 'right'].filter(k => !s.sticks.includes(k)).map(k => k + ' stick')].join(', ') || 'nothing'}`,
-      `Speed test: ${speed}`, `Screen: ${innerWidth}x${innerHeight} at ${st.pixelRatio}, ${st.drawCalls} draws, ${Math.round(st.triangles / 1000)}k triangles`, `Opened as: ${matchMedia('(display-mode: standalone)').matches ? 'Home Screen app' : inApp ? 'inside an app (not Safari)' : self !== top ? 'inside Claude' : 'browser tab'}`, `Browser: ${navigator.userAgent}`].join('\n'); };
+      `Speed test: ${speed}`, `Screen: ${innerWidth}x${innerHeight} at ${st.pixelRatio}, ${st.drawCalls} draws, ${Math.round(st.triangles / 1000)}k triangles`, `Opened as: ${openedAs()}`, `Browser: ${navigator.userAgent}`].join('\n'); };
   const show = () => { out.hidden = false; out.value = report(); };
   runBtn.onclick = () => { test = { left: 30, frames: 0, time: 0, worst: [] }; runBtn.disabled = true; drill.reset(); };
   $('cam').onclick = () => { cam = (cam + 1) % cams.length; };

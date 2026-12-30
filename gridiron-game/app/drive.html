@@ -28,10 +28,12 @@
   <p id="lead">Loading the stadium</p>
   <nav>
     <button data-mode="winning" disabled><b>Winning drive</b><span>Down four, 2:30 left, 75 yards to go</span></button>
-    <button data-mode="practice" disabled><b>Practice</b><span>No clock. Run any play as often as you like</span></button>
+    <button data-mode="practice" disabled><b>Practice</b><span>No clock. Run any play you like</span></button>
   </nav>
   <p id="padline" role="status">Looking for a controller</p>
   <button id="safari" hidden>Copy link for Safari</button>
+  <button id="copy">Copy my results</button>
+  <textarea id="results" readonly hidden aria-label="Results"></textarea>
 </main>
 <script type="module" src="/src/game/main.ts"></script>
 </body>
