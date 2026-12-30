@@ -2,7 +2,7 @@
  "_units":"Yards. x = across the field from the ball (+ = offence's right), y = depth (+ = downfield, - = backfield). Route x is mirrored for receivers on the left, so + always means toward the sideline.",
  "routes":{
   "flat":[[0,1],[5,2]],"slant":[[0,3],[-7,8]],"hitch":[[0,6],[0,5]],"out":[[0,10],[7,10]],"in":[[0,12],[-12,12]],"curl":[[0,12],[-1,10]],"comeback":[[0,15],[3,12]],
-  "corner":[[0,12],[8,22]],"post":[[0,12],[-7,24]],"go":[[0,40]],"seam":[[-1,30]],"cross":[[0,4],[-20,8]],"drag":[[0,2],[-18,3]],"wheel":[[5,1],[7,25]],"screen":[[-2,-1]],"swing":[[6,-2],[9,1]],"block":[]
+  "corner":[[0,12],[8,22]],"post":[[0,12],[-7,24]],"go":[[0,40]],"seam":[[-1,30]],"cross":[[0,4],[-20,8]],"drag":[[0,2],[-18,3]],"wheel":[[5,1],[7,25]],"screen":[[-2,-1]],"fade":[[4,6],[5,28]],"angle":[[4,1],[-3,8]],"swing":[[6,-2],[9,1]],"block":[]
  },
  "line":{"LT":[-3.2,-0.8],"LG":[-1.6,-0.6],"C":[0,-0.4],"RG":[1.6,-0.6],"RT":[3.2,-0.8]},
  "offence_formations":{
@@ -15,14 +15,63 @@
   "Shotgun Bunch":{"QB":[0,-5],"RB":[-1.8,-5],"WR1":[-20,-0.5],"WR3":[9,-1.4],"WR4":[10.6,-2.4],"WR2":[12.2,-0.5]},
   "Shotgun Tight":{"QB":[0,-5],"RB":[1.8,-5],"TE1":[4.8,-0.8],"WR1":[-19,-0.5],"WR3":[-9,-1.2],"WR2":[19,-1.2]},
   "Singleback Trips":{"QB":[0,-1.2],"RB":[0,-7],"TE1":[-4.8,-0.8],"WR1":[-18,-0.5],"WR3":[9,-1.4],"WR2":[18,-0.5]},
-  "Goal Line":{"QB":[0,-1.2],"FB":[0,-4],"RB":[0,-6.5],"TE1":[4.8,-0.8],"TE2":[-4.8,-0.8],"TE3":[6.4,-1.2]}
+  "Goal Line":{"QB":[0,-1.2],"FB":[0,-4],"RB":[0,-6.5],"TE1":[4.8,-0.8],"TE2":[-4.8,-0.8],"TE3":[6.4,-1.2]},
+  "I-Form Twins":{"QB":[0,-1.2],"FB":[0,-4.5],"RB":[0,-7],"TE1":[4.8,-0.8],"WR1":[-18,-0.5],"WR2":[-12,-1.4]},
+  "Strong I":{"QB":[0,-1.2],"FB":[1.8,-4.5],"RB":[0,-7],"TE1":[4.8,-0.8],"WR1":[-18,-0.5],"WR2":[18,-1.4]},
+  "Weak I":{"QB":[0,-1.2],"FB":[-1.8,-4.5],"RB":[0,-7],"TE1":[4.8,-0.8],"WR1":[-18,-0.5],"WR2":[18,-1.4]},
+  "Split Backs":{"QB":[0,-1.2],"FB":[-2.2,-5],"RB":[2.2,-5],"TE1":[4.8,-0.8],"WR1":[-18,-0.5],"WR2":[18,-1.4]},
+  "Singleback Bunch":{"QB":[0,-1.2],"RB":[0,-7],"WR1":[-18,-0.5],"TE1":[8.8,-1.6],"WR2":[10.4,-0.5],"WR3":[12,-1.8]},
+  "Singleback Wing":{"QB":[0,-1.2],"RB":[0,-7],"TE1":[4.8,-0.8],"TE2":[6.2,-2],"WR1":[-18,-0.5],"WR2":[18,-1.4]},
+  "Singleback Spread":{"QB":[0,-1.2],"RB":[0,-7],"WR1":[-20,-0.5],"WR3":[-9,-1.4],"WR4":[9,-1.4],"WR2":[20,-0.5]},
+  "Power I":{"QB":[0,-1.2],"FB":[0,-4.5],"RB2":[1.8,-4.5],"RB":[0,-7],"TE1":[4.8,-0.8],"WR1":[-18,-0.5]},
+  "Full House T":{"QB":[0,-1.2],"FB":[0,-4.8],"RB":[2.2,-4.8],"RB2":[-2.2,-4.8],"TE1":[4.8,-0.8],"WR1":[-18,-0.5]},
+  "Wishbone":{"QB":[0,-1.2],"FB":[0,-3.6],"RB":[2.6,-5.6],"RB2":[-2.6,-5.6],"TE1":[4.8,-0.8],"WR1":[-18,-0.5]},
+  "Flexbone":{"QB":[0,-1.2],"FB":[0,-4],"RB":[-4.6,-1.8],"RB2":[4.6,-1.8],"WR1":[-18,-0.5],"WR2":[18,-0.5]},
+  "Wing-T":{"QB":[0,-1.2],"FB":[0,-4.5],"RB":[2,-4.8],"RB2":[-6.2,-2],"TE1":[-4.8,-0.8],"WR1":[18,-0.5]},
+  "Pistol Trips":{"QB":[0,-4],"RB":[0,-7],"WR1":[-19,-0.5],"WR3":[8,-1.4],"WR4":[13,-1.4],"WR2":[19,-0.5]},
+  "Pistol Twin Backs":{"QB":[0,-4],"RB":[0,-7],"RB2":[2,-4],"TE1":[4.8,-0.8],"WR1":[-19,-0.5],"WR2":[19,-1.4]},
+  "Pistol Diamond":{"QB":[0,-4],"FB":[-2,-4],"RB2":[2,-4],"RB":[0,-7],"WR1":[-18,-0.5],"WR2":[18,-0.5]},
+  "Shotgun Split Backs":{"QB":[0,-5],"RB":[2,-5],"RB2":[-2,-5],"WR1":[-20,-0.5],"WR3":[-10,-1.4],"WR2":[20,-0.5]},
+  "Shotgun Stack":{"QB":[0,-5],"RB":[1.8,-5],"WR1":[-16,-0.5],"WR3":[-16,-2.2],"WR4":[16,-2.2],"WR2":[16,-0.5]},
+  "Shotgun Wing":{"QB":[0,-5],"RB":[-1.8,-5],"TE1":[4.8,-0.8],"TE2":[6.2,-2],"WR1":[-20,-0.5],"WR2":[18,-1.4]},
+  "Shotgun Quads":{"QB":[0,-5],"WR1":[-20,-0.5],"TE1":[5.2,-1.6],"WR3":[9,-1.8],"WR4":[14,-1.8],"WR2":[20,-0.5]},
+  "Empty Bunch":{"QB":[0,-5],"RB":[-11,-1.4],"WR1":[-20,-0.5],"WR3":[8.8,-1.8],"WR2":[10.4,-0.5],"TE1":[12,-1.8]},
+  "Wildcat":{"QB":[0,-5],"RB2":[1.8,-5],"WR1":[-20,-0.5],"WR3":[-6,-1.8],"TE1":[4.8,-0.8],"WR2":[18,-1.4]},
+  "Three Tight Ends":{"QB":[0,-1.2],"RB":[0,-7],"TE1":[4.8,-0.8],"TE2":[-4.8,-0.8],"TE3":[6.4,-1.8],"WR1":[-14,-1.4]}
  },
+ "offence_line":{
+  "I-Form Twins":["WR1","TE1"],
+  "Strong I":["WR1","TE1"],
+  "Weak I":["WR1","TE1"],
+  "Split Backs":["WR1","TE1"],
+  "Singleback Bunch":["WR1","WR2"],
+  "Singleback Wing":["WR1","TE1"],
+  "Singleback Spread":["WR1","WR2"],
+  "Power I":["WR1","TE1"],
+  "Full House T":["WR1","TE1"],
+  "Wishbone":["WR1","TE1"],
+  "Flexbone":["WR1","WR2"],
+  "Wing-T":["TE1","WR1"],
+  "Pistol Trips":["WR1","WR2"],
+  "Pistol Twin Backs":["WR1","TE1"],
+  "Pistol Diamond":["WR1","WR2"],
+  "Shotgun Split Backs":["WR1","WR2"],
+  "Shotgun Stack":["WR1","WR2"],
+  "Shotgun Wing":["WR1","TE1"],
+  "Shotgun Quads":["WR1","WR2"],
+  "Empty Bunch":["WR1","WR2"],
+  "Wildcat":["WR1","TE1"],
+  "Three Tight Ends":["TE2","TE1"]
+ },
+ "offence_fill":{"Wildcat":{"QB":"RB","WR1":"QB"}},
  "defence_formations":{
-  "4-3":{"front":4,"linebackers":3,"backs":4},"3-4":{"front":3,"linebackers":4,"backs":4},"Nickel":{"front":4,"linebackers":2,"backs":5},"Dime":{"front":4,"linebackers":1,"backs":6},"Goal Line D":{"front":6,"linebackers":3,"backs":2}
+  "4-3":{"front":4,"linebackers":3,"backs":4},"4-3 Under":{"front":4,"linebackers":3,"backs":4},"3-4":{"front":3,"linebackers":4,"backs":4},"4-4":{"front":4,"linebackers":4,"backs":3},"5-2":{"front":5,"linebackers":2,"backs":4},"46":{"front":4,"linebackers":3,"backs":4},
+  "Nickel":{"front":4,"linebackers":2,"backs":5},"Nickel 3-3-5":{"front":3,"linebackers":3,"backs":5},"Dime":{"front":4,"linebackers":1,"backs":6},"Dime 3-2-6":{"front":3,"linebackers":2,"backs":6},"Quarter 3-1-7":{"front":3,"linebackers":1,"backs":7},"Prevent":{"front":3,"linebackers":2,"backs":6},
+  "5-3 Short Yardage":{"front":5,"linebackers":3,"backs":3},"Goal Line D":{"front":6,"linebackers":3,"backs":2}
  },
  "coverages":{
-  "Cover 0":{"deep":0,"under":"man","rush":6},"Cover 1":{"deep":1,"under":"man","rush":5},"Cover 2":{"deep":2,"under":"5 zones","rush":4},"Cover 3":{"deep":3,"under":"4 zones","rush":4},"Quarters":{"deep":4,"under":"3 zones","rush":4},"2 Man":{"deep":2,"under":"man","rush":4}
+  "Cover 0":{"deep":0,"under":"man","rush":6},"Cover 1":{"deep":1,"under":"man","rush":5},"Cover 2":{"deep":2,"under":"5 zones","rush":4},"Cover 3":{"deep":3,"under":"4 zones","rush":4},"Quarters":{"deep":4,"under":"3 zones","rush":4},"2 Man":{"deep":2,"under":"man","rush":4},"Prevent":{"deep":4,"under":"3 zones","rush":3,"depth":22},"Deep Three":{"deep":3,"under":"5 zones","rush":3,"depth":20}
  },
- "runs":["Inside Zone","Outside Zone","Power","Counter","Draw","Toss","QB Sneak","Read Option"],
+ "runs":["Inside Zone","Outside Zone","Power","Counter","Draw","Toss","QB Sneak","Read Option","FB Dive","Sweep","QB Power"],
  "special_teams":["Field Goal","Punt","Kickoff","Onside Kick","Kick Return","Punt Return","Field Goal Block"]
 }

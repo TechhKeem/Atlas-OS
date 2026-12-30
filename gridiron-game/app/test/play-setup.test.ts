@@ -28,11 +28,13 @@ describe('line-ups', () => {
       const off = players.slice(0, 11), def = players.slice(11);
       expect(off.every((p) => p.team === play.view.offTeam) && def.every((p) => p.team !== play.view.offTeam), tag).toBe(true);
       expect(off.filter((p) => losZ - p.z <= 1.0).length, tag).toBe(7);
-      for (const p of off) expect(p.z, tag).toBeLessThan(losZ);
-      for (const p of def) expect(p.z, tag).toBeGreaterThan(losZ + 0.5);
-      for (const p of players) expect(p.x >= 0.5 && p.x <= 52.8 && p.z >= 0 && p.z <= 120, `${tag} ${p.id} ${p.x},${p.z}`).toBe(true);
+      for (const p of off) if (!(p.z < losZ)) expect(p.z, tag).toBeLessThan(losZ);
+      for (const p of def) if (!(p.z > losZ + 0.5)) expect(p.z, tag).toBeGreaterThan(losZ + 0.5);
+      for (const p of players) if (!(p.x >= 0.5 && p.x <= 52.8 && p.z >= 0 && p.z <= 120)) expect.fail(`${tag} ${p.id} ${p.x},${p.z}`);
+      // (a plain test first: an expect for each of 231 pairs on 80,000 line-ups would take most of a minute)
       for (let i = 0; i < 22; i++) for (let j = i + 1; j < 22; j++) {
-        expect(Math.hypot(players[i]!.x - players[j]!.x, players[i]!.z - players[j]!.z), `${tag} ${i} ${j}`).toBeGreaterThan(0.6);
+        const d = Math.hypot(players[i]!.x - players[j]!.x, players[i]!.z - players[j]!.z);
+        if (!(d > 0.6)) expect(d, `${tag} ${i} ${j}`).toBeGreaterThan(0.6);
       }
       expect(receivers.length > 0, tag).toBe(offPlay.kind === 'pass');
     }

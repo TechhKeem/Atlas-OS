@@ -189,7 +189,8 @@ describe('mode changes', () => {
     expect(slotDefs('pass', 5).map((s) => s.label)).toEqual(['✕', '○', '□', '△', 'R1', 'Throw away']);
     expect(slotDefs('pass', 9).length).toBe(6);
     expect(slotDefs('run').map((s) => s.label)).toEqual(['Dive', 'Spin', 'Stiff arm', 'Hurdle', 'Juke']);
-    expect(slotDefs('presnap').map((s) => s.label)).toEqual(['Snap']);
+    expect(slotDefs('presnap').map((s) => s.label)).toEqual(['Snap', 'Flip']);
+    expect(slotDefs('align').map((s) => [s.button, s.label])).toEqual([['cross', 'Switch'], ['square', 'Flip']]);
     expect(slotDefs('hidden')).toEqual([]);
   });
 });
@@ -345,7 +346,8 @@ describe('first touch reveals the controls', () => {
 describe('layout', () => {
   const sizes: [number, number][] = [[844, 390], [440, 840], [834, 1194], [1194, 834]];
   const insetCases: Insets[] = [NO_INSETS, { top: 0, right: 47, bottom: 21, left: 47 }];
-  const modes: { mode: 'presnap' | 'pass' | 'run'; receivers: number }[] = [
+  const modes: { mode: 'presnap' | 'align' | 'pass' | 'run'; receivers: number }[] = [
+    { mode: 'align', receivers: 5 },
     { mode: 'presnap', receivers: 5 },
     ...[1, 2, 3, 4, 5].map((receivers) => ({ mode: 'pass' as const, receivers })),
     { mode: 'run', receivers: 5 },
@@ -491,7 +493,7 @@ describe('stage 4 modes: defence, kick, receive', () => {
   });
 
   it('every mode change, including to and from the new modes, never fires released or leaves a button down', () => {
-    const all: TouchMode[] = ['presnap', 'pass', 'run', ...newModes];
+    const all: TouchMode[] = ['presnap', 'align', 'pass', 'run', ...newModes];
     for (const from of all) {
       for (const to of all) {
         if (from === to) continue;

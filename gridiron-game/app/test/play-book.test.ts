@@ -34,7 +34,7 @@ describe('the playbook', () => {
     expect([off.size, def.size]).toEqual([OFF_PLAYS.length, DEF_PLAYS.length]);
   });
 
-  it('no play averages over 9 yards or scores over 6% from the own 25', { timeout: 100000 }, () => {
+  it('no play averages over 9 yards or scores over 6% from the own 25', { timeout: 240000 }, () => {
     const bad: string[] = [], all: [string, number, number][] = [];
     for (const offPlay of OFF_PLAYS) {
       let yards = 0, td = 0, n = 0;

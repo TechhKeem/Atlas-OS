@@ -44,7 +44,8 @@ export function walkIn(plays: number, sprint: boolean, walk: boolean, pick = 0) 
 /** A person who takes the snap in an empty set and runs for it, every time. */
 export function emptyRun(plays: number) {
   let yards = 0, n = 0;
-  const empty = OFF_PLAYS.filter((p) => p.formation === 'Shotgun Empty');
+  // (its pass plays only: the set now has designed quarterback runs too, and those are held to the limits on runs)
+  const empty = OFF_PLAYS.filter((p) => p.formation === 'Shotgun Empty' && p.kind === 'pass');
   for (let seed = 0; seed < plays; seed++) {
     const state = scrimmage(25), { off, def } = called(seed);
     const p = createLivePlay(setup(seed, { state, off, def, offPlay: empty[seed % empty.length]!, defPlay: pickDef(state, makeRng(seed + 5)), flip: seed % 2 === 1, user: 'offence', difficulty: 1 }));

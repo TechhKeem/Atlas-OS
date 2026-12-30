@@ -92,13 +92,13 @@ export class Match {
     if (this.phase !== 'call' || this.ask !== 'offence') return;
     this.snapUp(p, pickDef(this.state, this.rng()), 'offence', flip);
   }
-  defend(p: DefPlay) {
+  defend(p: DefPlay, flip = false) {
     if (this.phase !== 'call' || this.ask !== 'defence') return;
     const rng = this.rng(), want = this.cpu!, at = this.scene();
     let off = pickOff(at, rng);
     for (let i = 0; i < 40 && want.type !== 'two_point' && (off.kind !== want.type || (want.type === 'run' && (off.concept === 'QB Sneak') !== (want.concept === 'QB Sneak'))); i++) off = pickOff(at, rng);
     this.burn = Math.max(0, tempo(this.state, rng) * this.pace - this.gone);
-    this.snapUp(off, p, 'defence', rng.chance(0.5));
+    this.snapUp(off, p, 'defence', rng.chance(0.5), flip);
   }
   special(k: Special) {
     if (k === 'timeout') { if (this.canTimeout) this.timeout(this.me); return; }
@@ -192,10 +192,10 @@ export class Match {
     const says: Record<string, string> = { punt: 'Punt', field_goal: 'Field goal try', extra_point: 'Extra point', kickoff: 'Kickoff', onside: 'Onside kick', kneel: 'Kneeling it out', spike: 'Rushing to spike it' };
     if (this.report?.big !== 'Kickoff') this.report ??= { big: says[c.type] ?? '', small: `${this.away.name} ${c.type === 'kneel' || c.type === 'spike' ? 'line up' : 'send out the kicking team'}.`, good: false };
   }
-  private snapUp(off: OffPlay, def: DefPlay, user: 'offence' | 'defence', flip: boolean) {
+  private snapUp(off: OffPlay, def: DefPlay, user: 'offence' | 'defence', flip: boolean, flipDef = false) {
     const side = this.state.possession;
     this.called = user === 'offence' ? off : def; this.report = null;
-    this.play = createLivePlay({ seed: this.seed + ++this.count * 7919, state: this.scene(), off: this.line[side], def: this.line[other(side)], offSide: side, offPlay: off, defPlay: def, flip, user, difficulty: this.difficulty });
+    this.play = createLivePlay({ seed: this.seed + ++this.count * 7919, state: this.scene(), off: this.line[side], def: this.line[other(side)], offSide: side, offPlay: off, defPlay: def, flip, flipDef, user, difficulty: this.difficulty });
     this.phase = 'play';
   }
   private boot(kind: KickKind) {

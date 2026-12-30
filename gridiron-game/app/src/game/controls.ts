@@ -9,7 +9,7 @@ export const THROW_LABELS = ['✕', '○', '□', '△', 'R1'];
 const LOB_MS = 90, BULLET_MS = 380; // tap = lob, hold = bullet
 const FLICK = 0.6;
 
-export type Mode = 'presnap' | 'pass' | 'run' | 'defence' | 'kick' | 'receive' | 'watch';
+export type Mode = 'presnap' | 'align' | 'pass' | 'run' | 'defence' | 'kick' | 'receive' | 'watch';
 export const isKick = (v: LiveView): v is KickView => 'meter' in v;
 /** What the buttons mean now. `me` is the person's team number in the view. */
 export function modeOf(v: LiveView, me: 0 | 1 = 0): Mode {
@@ -25,7 +25,7 @@ export function modeOf(v: LiveView, me: 0 | 1 = 0): Mode {
     }
     return v.kind === 'punt' || v.kind === 'kickoff' ? 'receive' : 'defence';
   }
-  if (!mine) return 'defence';
+  if (!mine) return v.phase === 'presnap' ? 'align' : 'defence';
   if (v.phase === 'presnap') return 'presnap';
   const holder = v.carrier === null ? undefined : v.players.find((p) => p.id === v.carrier);
   return v.controlled !== null && holder && holder.team !== me ? 'defence' : 'watch'; // chasing down a takeaway
@@ -58,7 +58,8 @@ export class Controls {
     o.sprint = p.held.r2;
     const { x, y } = p.right, out = Math.hypot(x, y) > FLICK, flick = out && !this.flicked, side = Math.abs(x) >= Math.abs(y);
     this.flicked = out;
-    if (mode === 'presnap') { o.snap = p.pressed.cross; return o; }
+    if (mode === 'presnap') { o.snap = p.pressed.cross; o.flipPlay = p.pressed.square; return o; }
+    if (mode === 'align') { o.switchPlayer = p.pressed.cross; o.flipPlay = p.pressed.square; return o; }
     if (mode === 'kick') { const a = Math.abs(p.right.x) > Math.abs(p.left.x) ? p.right.x : p.left.x; o.aimX = -a * way; o.kick = p.pressed.cross; return o; }
     if (mode === 'receive') { o.fairCatch = p.pressed.triangle; return o; }
     if (mode === 'defence') {

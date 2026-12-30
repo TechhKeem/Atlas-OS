@@ -2,9 +2,9 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { Match as Drive, type MatchMode as DriveMode } from '../src/game/match';
 import { Controls, modeOf } from '../src/game/controls';
-import { playArt } from '../src/game/callsheet';
+import { formArt, playArt } from '../src/game/callsheet';
 import type { PadState } from '../src/input/types';
-import { autopilot, OFF_PLAYS, pickOff, type LiveView } from '../src/play';
+import { autopilot, DEF_FORMATION_LIST, DEF_PLAYS, OFF_FORMATION_LIST, OFF_PLAYS, pickOff, type LiveView } from '../src/play';
 import { makeRng, parseRoster } from '../src/sim';
 import { kickAutopilot, NO_KICK_INPUT } from '../src/play/kick';
 
@@ -99,6 +99,13 @@ describe('controls', () => {
     expect(c.read(pad({ pressed: ['cross'], held: ['cross'] }), view('presnap', 5), true).snap).toBe(true);
     expect(c.read(pad({ released: ['cross'], heldMs: { cross: 200 } }), view('live', 5), true).throwTo).toBeNull();
   });
+  it('square flips the play before the snap, on either side of the ball, and never after it', () => {
+    const c = new Controls(), sq = pad({ pressed: ['square'] }), theirs = (phase: 'presnap' | 'live') => ({ ...view(phase, 0), offTeam: 1, carrier: 'x' }) as unknown as LiveView;
+    const a = { ...c.read(sq, view('presnap', 5), true) }; expect([a.flipPlay, a.snap]).toEqual([true, false]);
+    expect(modeOf(theirs('presnap'))).toBe('align'); const b = { ...c.read(sq, theirs('presnap'), false) }; expect([b.flipPlay, b.tackle]).toEqual([true, false]);
+    const d = { ...c.read(sq, theirs('live'), false) }; expect([d.flipPlay, d.tackle]).toEqual([false, true]);
+    expect(c.read(sq, view('live', 0), false).flipPlay).toBe(false);
+  });
   it('tap lobs, hold fires', () => {
     const c = new Controls(), v = view('live', 5); c.read(pad(), v, true);
     c.read(pad({ pressed: ['square'] }), v, true); const lob = { ...c.read(pad({ released: ['square'], heldMs: { square: 60 } }), v, true) };
@@ -133,4 +140,11 @@ describe('controls', () => {
   it('knows which mode it is in', () => { expect([modeOf(view('presnap', 5)), modeOf(view('live', 5)), modeOf(view('live', 0)), modeOf(view('dead', 0))]).toEqual(['presnap', 'pass', 'run', 'watch']); });
 });
 
+it('every formation on the call sheet has a drawing and plays of its own', () => {
+  for (const [list, plays, def] of [[OFF_FORMATION_LIST, OFF_PLAYS, false], [DEF_FORMATION_LIST, DEF_PLAYS, true]] as const) {
+    const names = list.map((f) => f.name); expect(new Set(names).size).toBe(names.length);
+    for (const n of names) { expect(formArt(n, def), n).not.toMatch(/NaN|undefined/); expect(plays.some((p) => p.formation === n), n).toBe(true); }
+    for (const p of plays) expect(names, p.name).toContain(p.formation); // nothing is unreachable from the Formations page
+  }
+});
 it('every play on the call sheet has a drawing', () => { for (const p of OFF_PLAYS) { const a = playArt(p); expect(a, p.name).toContain('class="one"'); expect(a).not.toMatch(/NaN|undefined/); } });

@@ -9,7 +9,7 @@ import { createRenderer } from '../render';
 import type { TeamLook } from '../render/types';
 import { parseRoster } from '../sim';
 import { inApp, pageUrl, PlayLog } from '../ui/device';
-import { CallSheet } from './callsheet';
+import { CallSheet, defArt, playArt } from './callsheet';
 import { Controls, isKick, modeOf, THROW_LABELS, type Mode } from './controls';
 import { boxHtml } from './boxscore';
 import { Match, type MatchMode } from './match';
@@ -74,7 +74,7 @@ async function start() {
     const mine = s.possession === 'home' ? [HOME, AWAY] : [AWAY, HOME];
     if (snap) { text('dn', ORD[s.down]!); text('dist', `& ${s.ballOn + s.distance >= 100 ? 'goal' : s.distance}  ${s.ballOn === 50 ? 'midfield' : s.ballOn < 50 ? `${mine[0]} ${s.ballOn}` : `${mine[1]} ${100 - s.ballOn}`}`); }
   };
-  const HINTS: Record<Mode, string> = { presnap: '✕ to snap', pass: 'Tap a receiver’s button to lob, hold for a bullet. Click R3 to throw it away', run: 'R2 sprint   ✕ dive   ○ spin   □ stiff arm   △ hurdle   right stick juke',
+  const HINTS: Record<Mode, string> = { presnap: '✕ to snap   □ to flip the play', align: '✕ switch player   □ to flip the call   left stick moves your player', pass: 'Tap a receiver’s button to lob, hold for a bullet. Click R3 to throw it away', run: 'R2 sprint   ✕ dive   ○ spin   □ stiff arm   △ hurdle   right stick juke',
     defence: '✕ switch player   □ tackle   ○ dive   △ swat   R2 sprint', receive: '△ to call a fair catch', kick: '', watch: '' };
   const hint = (p: PadState, m: Mode): string => {
     const pad = p.source === 'gamepad';
@@ -82,6 +82,7 @@ async function start() {
     if (match.phase === 'over') return pad ? '✕ to play again, ○ for the menu' : 'Tap for the menu';
     if (match.phase === 'after') return pad ? `✕ to go on${match.canTimeout ? '   SHARE for a timeout' : ''}` : '';
     if (match.phase !== 'play' || !pad) return p.source === 'keyboard' && match.phase === 'play' && navigator.maxTouchPoints === 0 ? 'WASD to move, Shift to sprint, Space is ✕, E ○, Q □, F △, 2 is R1' : '';
+    if (m === 'presnap' && match.play?.view.shifting) return 'Getting set';
     return m === 'receive' && (match.view as KickView).kind !== 'punt' ? '' : HINTS[m];
   };
   let sweet = '';
@@ -95,6 +96,16 @@ async function start() {
     $('mark').style.left = pc(m.stage === 'aim' ? 0 : m.value);
     const far = v.kind === 'field_goal' || v.kind === 'extra_point' ? `${m.distance} yards, ${Math.round(m.chance * 100)}% at full power` : `about ${m.distance} yards`;
     text('mt', m.stage === 'aim' ? `Aim, then ${press}: ${far}` : m.stage === 'power' ? `${press} at the far end for full power` : `${press} again in the white band`);
+  };
+
+  /** Before the snap: the play you called, drawn the way it will go. */
+  let drawn: unknown = null;
+  const playCard = () => {
+    const c = match.called, v = match.play?.view, on = !!c && v?.phase === 'presnap' && match.phase === 'play' && !paused, e = $('play');
+    e.hidden = !on; if (!on) return;
+    if (drawn !== c) { drawn = c; e.innerHTML = `${'coverage' in c ? defArt(c) : playArt(c)}<b>${c.name}</b><small></small>`; }
+    e.classList.toggle('flipped', !!v.flipped);
+    const s = e.querySelector('small')!, t = `${c.formation.replace(/ D$/, '')}${v.flipped ? ', flipped' : ''}`; if (s.textContent !== t) s.textContent = t;
   };
 
   /** The camera stands behind whoever the person is running with: at the other end for a kick return or a takeaway. */
@@ -156,6 +167,7 @@ async function start() {
     r.setCamera('behind', focus, reverse);
     const m = v && !paused && match.phase === 'play' ? modeOf(v) : 'watch';
     touch.setMode(m === 'watch' || (m === 'receive' && (v as KickView).kind !== 'punt') ? 'hidden' : m, v?.receivers.length);
+    playCard();
     drawMeter(m === 'kick' ? v as KickView : null, p.source !== 'gamepad' && navigator.maxTouchPoints > 0);
     r.render(dt);
 

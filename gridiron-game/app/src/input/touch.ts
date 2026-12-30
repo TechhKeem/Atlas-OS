@@ -5,7 +5,7 @@
 import type { PadState } from './types';
 import { TouchCore, NO_INSETS, STICK_TRAVEL, type Insets } from './touch-core';
 
-export type TouchMode = 'hidden' | 'presnap' | 'pass' | 'run' | 'defence' | 'kick' | 'receive';
+export type TouchMode = 'hidden' | 'presnap' | 'align' | 'pass' | 'run' | 'defence' | 'kick' | 'receive';
 
 export interface TouchPad {
   apply(p: PadState, nowMs: number): PadState;
