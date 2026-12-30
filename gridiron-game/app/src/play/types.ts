@@ -15,7 +15,8 @@ export interface OffPlay {
   routes?: Record<Slot, string>;         // passes: slot -> route name in playbook-base "routes"
   reads?: Slot[];                        // passes: receivers in the order of the buttons (cross, circle, square, triangle, r1); up to 5
 }
-export interface DefPlay { id: string; name: string; formation: string; coverage: string; blitz: Slot[] }
+export interface DefPlay { id: string; name: string; formation: string; coverage: string; blitz: Slot[];
+  look?: 'press' | 'soft' }              // how the corners and safeties line up: tight to their men, or well off them
 
 /** What the person does this frame, already turned from buttons into intent and from screen into field directions. */
 export interface PlayInput {

@@ -11,7 +11,7 @@ function userPlays(kind: 'run' | 'pass', input: PlayInput, plays: number) {
     const s = called(seed, { user: 'offence', difficulty: 1, offPlay: passes[seed % passes.length]! });
     const play = createLivePlay(s);
     play.step(TICK, { ...NO_INPUT, snap: true });
-    for (let i = 0; i < 1000 && play.view.phase !== 'dead'; i++) play.step(TICK, input);
+    for (let i = 0; i < 3600 && play.view.phase !== 'dead'; i++) play.step(TICK, input);
     const o = play.result!.outcome;
     n++;
     if (o.type === 'sack' && play.view.elapsed < 2.5) early++;

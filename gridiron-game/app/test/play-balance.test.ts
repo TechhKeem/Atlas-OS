@@ -17,6 +17,7 @@ function tally(plays: number, change?: { off?: number; def?: number }) {
     if (change?.off) s.off = shift(s.off, change.off);
     if (change?.def) s.def = shift(s.def, change.def);
     const o = playOut(s).result!.outcome;
+    if (o.type === 'presnap_penalty') continue; // no play happened
     const y = o.turnover?.type === 'fumble' ? o.turnover.at - s.state.ballOn : o.yards!;
     net += o.turnover ? y - 40 : y;
     if (s.offPlay.kind === 'run') { runs.push(y); continue; }

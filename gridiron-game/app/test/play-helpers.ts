@@ -4,7 +4,8 @@ import { TICK } from '../src/play/body';
 import { lineup } from '../src/sim/lineup';
 import { parseRoster } from '../src/sim/roster';
 import { makeRng } from '../src/sim/rng';
-import { newGame, type GameState } from '../src/sim/rules';
+import { acceptPenalty } from '../src/sim/ai';
+import { applyPlay, newGame, type ApplyResult, type GameState, type PlayOutcome } from '../src/sim/rules';
 
 export const teams = parseRoster(readFileSync(new URL('../../data/roster.csv', import.meta.url), 'utf8'));
 export const lineups = teams.map((t) => lineup(t, { injuries: 'off' }));
@@ -13,9 +14,10 @@ export function scrimmage(ballOn = 25, down = 1, distance = 10): GameState {
   const s = newGame({ quarterMinutes: 15, playoff: false });
   return { ...s, phase: 'scrimmage', possession: 'home', ballOn, down, distance: Math.min(distance, 100 - ballOn) };
 }
+const OPEN_FIELD = DEF_PLAYS.filter((p) => p.formation !== 'Goal Line D');
 export function setup(seed: number, over: Partial<LiveSetup> = {}): LiveSetup {
   return { seed, state: scrimmage(), off: lineups[seed % 32]!, def: lineups[(seed + 7) % 32]!, offSide: 'home',
-    offPlay: OFF_PLAYS[seed % OFF_PLAYS.length]!, defPlay: DEF_PLAYS[seed % (DEF_PLAYS.length - 1)]!, user: 'none', difficulty: 2, ...over };
+    offPlay: OFF_PLAYS[seed % OFF_PLAYS.length]!, defPlay: OPEN_FIELD[seed % OPEN_FIELD.length]!, user: 'none', difficulty: 2, ...over };
 }
 /** An everyday down, both calls made by the CPU. */
 export function called(seed: number, over: Partial<LiveSetup> = {}): LiveSetup {
@@ -30,3 +32,8 @@ export function run(play: LivePlay, each?: () => void): LivePlay {
   return play;
 }
 export const playOut = (s: LiveSetup): LivePlay => run(createLivePlay(s));
+/** The rules, with any flag answered the way the computer would answer it. */
+export function ruled(state: GameState, o: PlayOutcome): ApplyResult {
+  const r = applyPlay(state, o);
+  return r.state.phase === 'decision' ? applyPlay(r.state, { type: 'penalty_decision', accept: acceptPenalty(r.state) }) : r;
+}

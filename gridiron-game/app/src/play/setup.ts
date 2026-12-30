@@ -156,13 +156,17 @@ export function buildDefence(s: LiveSetup, losZ: number, off: Body[]): Body[] {
   };
   for (const b of out) {
     if (isDL(b)) continue;
-    if (b.job === 'rush') { // blitzer creeps to the line
+    if (b.job === 'rush' && b.slot.startsWith('CB')) place(b, CENTRE - 6, 4); // a corner comes off the slot
+    else if (b.job === 'rush' && front.length === 4 && b.slot.startsWith('OLB') && s.defPlay.formation === '4-3') { // through a gap, not round the end
+      place(b, CENTRE + (b.slot === 'OLB1' ? 2.6 : -2.6), 2.8);
+    } else if (b.job === 'rush') { // blitzer creeps to the line
       place(b, CENTRE + (b.slot === 'OLB1' || b.slot === 'ILB1' ? 1 : -1) * (b.slot.startsWith('OLB') ? 6.8 : 2), b.slot.startsWith('OLB') ? 1 : 3.2);
     } else if (b.job === 'man' && !b.slot.startsWith('CB') && b.slot !== 'FS') {
       place(b, b.mark!.x, 4.5); // a man defender starts close enough to matter
     } else if (b.slot.startsWith('CB')) {
       const r = b.job === 'man' ? b.mark! : press(b.slot);
-      if (r) { taken.push(r); place(b, r.x, b.deep ? 7 : 5); }
+      const look = s.defPlay.look === 'press' ? -3 : s.defPlay.look === 'soft' ? 2.5 : 0;
+      if (r) { taken.push(r); place(b, r.x, (b.deep ? 7 : 5) + look); }
       else place(b, CENTRE + (b.slot === 'CB1' ? 12 : -12), 6);
     } else if (b.slot === 'FS') place(b, b.deep ? (CENTRE + b.ax) / 2 : CENTRE + 6, 13);
     else if (b.slot === 'SS') place(b, b.deep ? (CENTRE + b.ax) / 2 : CENTRE - 7, b.deep ? 12 : 7);

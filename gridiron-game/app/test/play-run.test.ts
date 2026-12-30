@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { autopilot, createLivePlay } from '../src/play';
-import { applyPlay } from '../src/sim/rules';
-import { called, lineups, playOut, run, scrimmage, setup } from './play-helpers';
+import { called, lineups, playOut, ruled, run, scrimmage, setup } from './play-helpers';
 
 describe('whole snaps', () => {
   it('same seed and inputs, same play', () => {
@@ -44,8 +43,8 @@ describe('whole snaps', () => {
       const o = play.result!.outcome;
       expect(Number.isInteger(o.yards), `seed ${seed}`).toBe(true);
       if (o.turnover) expect(Number.isInteger(o.turnover.at)).toBe(true);
-      const after = applyPlay(s.state, o);
-      expect(after.played, `seed ${seed}`).toBe(true);
+      const after = ruled(s.state, o);
+      expect(after.played || o.type === 'presnap_penalty', `seed ${seed}`).toBe(true);
       for (let i = 0; i < 90; i++) play.step(1 / 60, autopilot(play)); // lying there afterwards changes nothing
       expect(play.result!.outcome).toBe(o);
     }
@@ -60,7 +59,7 @@ describe('whole snaps', () => {
       const ballOn = seed % 2 ? 98 : 1;
       const s = setup(seed, { state: scrimmage(ballOn) });
       const r = playOut(s).result!.outcome;
-      const after = applyPlay(s.state, r);
+      const after = ruled(s.state, r);
       if (after.events.some((e) => e.type === 'touchdown')) td++;
       if (after.events.some((e) => e.type === 'safety')) safety++;
       if (r.turnover?.type === 'interception') picks++;

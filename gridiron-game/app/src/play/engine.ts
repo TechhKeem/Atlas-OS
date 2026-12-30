@@ -2,7 +2,7 @@
  *  The offence attacks +z. Nothing in the per-tick path allocates. */
 import type { Detail } from '../sim/playmodel';
 import { makeRng, type Rng } from '../sim/rng';
-import type { PlayOutcome, Turnover } from '../sim/rules';
+import type { Penalty, PlayOutcome, Turnover } from '../sim/rules';
 import { autopilot } from './autopilot';
 import { athleticism, Body, CENTRE, clamp, TICK, WIDTH } from './body';
 import { buildDefence, buildOffence } from './setup';
@@ -17,6 +17,17 @@ const RUNS: Record<string, { mesh: number; hole: number }> = {
   Counter: { mesh: 0.95, hole: 3.6 }, Draw: { mesh: 1.15, hole: 0.8 }, Toss: { mesh: 0.4, hole: 9 },
   'QB Sneak': { mesh: 9, hole: 0.5 }, 'Read Option': { mesh: 0.75, hole: 2.5 },
 };
+/** Flags, per snap unless said otherwise: about a dozen a game for the two teams together. */
+const FOUL = {
+  falseStart: 0.012, offside: 0.0085,
+  hold: 0.055,        // a beaten blocker grabs instead of letting go
+  defHold: 0.008,     // a man defender hanging on to his receiver as the ball leaves
+  passInt: 0.13,      // the ball falls with a defender all over the receiver
+  offPassInt: 0.014,   // a catch with a defender right there
+  faceMask: 0.0042,    // per tackle
+};
+/** A body on the turf, or still picking himself up: nobody to switch to. */
+const grounded = (b: Body): boolean => b.down || (b.busy > 0 && (b.anim === 'fall' || b.anim === 'dive' || b.anim === 'getup')) || (b.anim === 'getup' && b.animT > 0);
 type Move = 'none' | 'juke' | 'spin' | 'stiff' | 'truck' | 'hurdle' | 'dive' | 'slide';
 
 export class Engine implements LivePlay {
@@ -68,6 +79,17 @@ export class Engine implements LivePlay {
   private swatT = 0;
   private reaching = false;
 
+  // the person on the other side of the ball, and the flags
+  private readonly flags: Penalty[] = [];
+  private readonly flagRng: Rng;   // its own stream, so that flags do not change what the bodies do
+  private readonly snapAt: number; // when the CPU snaps against a person
+  private wrap: Body | null = null; private wrapT = 0; private wrapBonus = 0; private diving = false;
+  private jumper: Body | null = null; // switched to while the ball was in the air
+  private hindered = false;          // the receiver was hit before the ball got there
+  private beatT = 0;
+  private moving = false;            // his man is walking about before the snap
+  private readonly returnCmd: PlayInput = { ...NO_INPUT };
+
   // the carrier's moves
   private move: Move = 'none';
   private moveT = 0;
@@ -83,6 +105,8 @@ export class Engine implements LivePlay {
 
   constructor(private readonly s: LiveSetup) {
     this.rng = makeRng(s.seed);
+    this.flagRng = makeRng((s.seed ^ 0x5f3759df) >>> 0);
+    this.snapAt = 1.5 + this.flagRng.next() * 2.5;
     this.losZ = 10 + clamp(s.state.ballOn, 1, 99);
     this.off = buildOffence(s, this.losZ);
     this.def = buildDefence(s, this.losZ, this.off);
@@ -151,7 +175,8 @@ export class Engine implements LivePlay {
     const o = cpu ?? this.cmd; // the offence's orders
     if (this.view.phase === 'presnap') {
       this.waited += TICK;
-      if (o.snap && (this.s.user === 'offence' || this.waited >= (this.s.user === 'none' ? 0.5 : 1.5))) this.snap();
+      if (this.s.user === 'defence') this.lineUp();
+      if (o.snap && (this.s.user === 'offence' || this.waited >= (this.s.user === 'none' ? 0.5 : this.snapAt))) this.snap();
       this.publish();
       return;
     }
@@ -164,6 +189,7 @@ export class Engine implements LivePlay {
     else if (this.mode === 'pitch') this.pitch();
     if (this.over()) return;
     this.exchange();
+    if (this.s.user !== 'none') this.commands();
     this.think(o);
     this.engage();
     this.blocks();
@@ -179,6 +205,8 @@ export class Engine implements LivePlay {
     if (this.over()) return;
     this.lines();
     if (this.over()) return;
+    this.lunge();
+    if (this.over()) return;
     this.tackles();
     if (this.over()) return;
     // a runner goes on until something stops him; this limit is only a backstop against a stuck play
@@ -188,8 +216,45 @@ export class Engine implements LivePlay {
 
   private over(): boolean { return this.view.phase === 'dead'; }
 
+  /** Before the snap the person picks a man and walks him where he likes; over the line at the snap is offside. */
+  private lineUp(): void {
+    const c = this.cmd;
+    if (c.switchPlayer && this.controlled) this.controlled = this.def[(this.def.indexOf(this.controlled) + 1) % this.def.length]!;
+    const b = this.controlled!;
+    this.moving = !!(c.moveX || c.moveZ);
+    if (!this.moving) return;
+    const v = (c.sprint ? 6 : 4) * TICK;
+    b.x = clamp(b.x + c.moveX * v, 1, WIDTH - 1); b.z = clamp(b.z + c.moveZ * v, this.losZ - 1.5, 119);
+    for (const q of this.def) { // round his team-mates, not through them
+      if (q === b) continue;
+      const d = q.dist(b), min = b.radius + q.radius;
+      if (d < min && d > 1e-4) { b.x = clamp(q.x + (b.x - q.x) / d * min, 1, WIDTH - 1); b.z = clamp(q.z + (b.z - q.z) / d * min, this.losZ - 1.5, 119); }
+    }
+    b.heading = Math.PI;
+  }
+
+  /** Five coming against five blockers: take them in order across the line, so that the widest man is not left alone. */
+  private protect(): void {
+    const rush = this.def.filter((d) => d.job === 'rush').sort((a, b) => a.x - b.x);
+    if (rush.length !== 5) return;
+    this.off.filter((b) => OL_SLOTS.has(b.slot)).sort((a, b) => a.x - b.x).forEach((b, i) => { b.mark = rush[i]!; });
+  }
+
+  private flag(p: Penalty): void {
+    if (!this.flags.some((q) => q.on === p.on)) this.flags.push(p);
+  }
+
   private snap(): void {
+    if (this.flagRng.chance(FOUL.falseStart)) { // dead ball: there is no play
+      this.result = { outcome: { type: 'presnap_penalty', yards: 0, penalties: [{ on: 'offense', code: 'false_start', yards: 5, preSnap: true }] }, detail: {} };
+      this.view.phase = 'dead';
+      return;
+    }
+    // the play runs on; the offence chooses afterwards
+    const mine = this.s.user === 'defence' ? this.controlled : null;
+    if ((mine && mine.z < this.losZ) || this.flagRng.chance(FOUL.offside)) this.flag({ on: 'defense', code: 'offside', yards: 5 });
     this.view.phase = 'live';
+    if (!this.isRun) this.protect();
     for (const b of this.all) { b.anim = 'idle'; b.busy = b.off ? 0 : b.react * 0.7; }
     if (this.back?.job === 'back' && this.s.offPlay.concept === 'QB Sneak') this.back.job = 'block';
   }
@@ -214,6 +279,88 @@ export class Engine implements LivePlay {
     if (this.moveT > 0) { this.moveT -= TICK; if (this.moveT <= 0) this.moveEnds(); }
     if (this.fakeT > 0) this.fakeT -= TICK;
     if (this.swatT > 0) this.swatT -= TICK;
+    if (this.beatT > 0) this.beatT -= TICK;
+  }
+
+  // ---------------------------------------------------------------- the person, without the ball
+  private commands(): void {
+    const c = this.cmd;
+    if (!this.controlled || this.controlled === this.carrier || this.controlled.off !== this.returning) return;
+    if (c.switchPlayer) this.switchMan();
+    const b = this.controlled;
+    if (grounded(b)) return;
+    if (b.eng) { if ((c.spin || c.stiffArm) && this.beatT <= 0) this.beatBlock(b, b.eng, c.spin); return; }
+    if (b.busy > 0 || this.wrapT > 0) return;
+    if (c.swat) { this.swatT = 0.45; b.act('catch', 0.45); }
+    if (!c.tackle && !c.dive) return;
+    const car = this.carrier;
+    if (this.mode === 'flight') { // laying a hand on the receiver before the ball is there
+      const t = this.target;
+      if (t && !b.off && b.dist(t) < 1.4 && this.flightDur - this.flightT > 0.12) {
+        this.hindered = true; t.vx *= 0.3; t.vz *= 0.3; b.act('hit', 0.4);
+        this.flag(this.interference(Math.round(this.tz - this.losZ)));
+      }
+      return;
+    }
+    if (this.mode !== 'held' || !car || car.off === b.off) return;
+    // committed: he goes now, and if he does not get there he has missed
+    const d = b.dist(car) || 1, lead = Math.min(0.25, d / 12);
+    const dx = car.x + car.vx * lead - b.x, dz = car.z + car.vz * lead - b.z, l = Math.sqrt(dx * dx + dz * dz) || 1;
+    this.diving = c.dive && !c.tackle;
+    const go = Math.max(b.speed, 6) + (this.diving ? 3 : 1);
+    const square = (Math.sin(b.heading) * dx + Math.cos(b.heading) * dz) / l;
+    b.vx = dx / l * go; b.vz = dz / l * go; b.heading = Math.atan2(dx, dz);
+    this.wrap = b; this.wrapT = this.diving ? 0.36 : 0.22;
+    this.wrapBonus = (this.diving ? -0.06 : d < 1.8 ? 0.08 : 0) + 0.04 * square;
+    b.busy = this.wrapT; b.act(this.diving ? 'dive' : 'tackle', this.diving ? 0.6 : 0.4);
+  }
+
+  private lunge(): void {
+    const b = this.wrap;
+    if (!b || this.wrapT <= 0) return;
+    this.wrapT -= TICK;
+    const car = this.carrier;
+    if (car && this.mode === 'held' && car.off !== b.off && this.move !== 'slide' && b.dist(car) < b.radius + car.radius + (this.diving ? 0.65 : 0.5)) {
+      this.wrapT = 0;
+      const front = car.speed > 1 && (b.x - car.x) * car.vx + (b.z - car.z) * car.vz > 0 ? 0.04 : 0;
+      this.attempt(b, car, this.wrapBonus + front, this.diving);
+      if (this.carrier === car && !this.over()) { b.busy = this.diving ? 1.3 : 0.8; b.down = false; }
+      return;
+    }
+    if (this.wrapT <= 0) { b.busy = this.diving ? 1.3 : 0.7; b.act(this.diving ? 'fall' : 'hit', 0.6); b.tackleCd = 0.8; }
+  }
+
+  private beatBlock(d: Body, b: Body, spin: boolean): void {
+    this.beatT = 1.1;
+    const edge = spin ? d.r.agility - b.r.agility * 0.5 - b.r.pass_block * 0.5 : d.r.strength * 0.5 + d.r.block_shed * 0.5 - b.r.strength * 0.5 - b.r.pass_block * 0.5;
+    if (this.rng.chance(clamp(0.4 + edge * 0.01, 0.15, 0.75))) { this.shed(b, d); d.act('hit', 0.35); }
+    else b.engTime = 0; // he is squared up again
+  }
+
+  /** Seconds it would take this man to get to the ball, or to the man who has it. */
+  private reachTime(d: Body): number {
+    const slow = (d.eng ? 0.9 : 0) + (d.busy > 0 ? d.busy : 0);
+    if (this.mode === 'flight') return Math.hypot(this.tx - d.x, this.tz - d.z) / d.top + slow;
+    const car = this.carrier ?? this.target;
+    const x = car ? car.x : this.bx, z = car ? car.z : this.bz, vx = car ? car.vx : this.bvx, vz = car ? car.vz : this.bvz;
+    for (let t = 0.1; t < 4; t += 0.1) if (Math.hypot(x + vx * t - d.x, z + vz * t - d.z) <= d.top * t + 0.8) return t + slow;
+    return 4 + Math.hypot(x - d.x, z - d.z) / d.top + slow;
+  }
+
+  private switchMan(): void {
+    let best: Body | null = null, bs = 1e9;
+    for (const d of this.returning ? this.off : this.def) {
+      if (d === this.controlled || grounded(d)) continue;
+      const s = this.reachTime(d);
+      if (s < bs) { bs = s; best = d; }
+    }
+    if (!best) return;
+    this.controlled = best;
+    if (this.mode === 'flight' && this.flightDur - this.flightT > 0.2) this.jumper = best;
+  }
+
+  private interference(airYards: number): Penalty {
+    return { on: 'defense', code: 'pass_interference', yards: 0, autoFirst: true, enforce: 'spot', spot: Math.min(99, this.s.state.ballOn + Math.max(1, airYards)) };
   }
 
   // ---------------------------------------------------------------- handing the ball over
@@ -269,8 +416,8 @@ export class Engine implements LivePlay {
     for (const b of this.all) {
       if (b.down || b.busy > 0 || b.eng) continue;
       if (b === car) { this.carry(b, o); continue; }
-      if (b === this.controlled && this.s.user === 'defence' && !b.off && (this.cmd.moveX || this.cmd.moveZ || this.cmd.tackle || this.cmd.swat)) { this.userDefender(b); continue; }
-      if (b === this.controlled && this.returning && this.s.user === 'offence' && (this.cmd.moveX || this.cmd.moveZ)) { this.userDefender(b); continue; }
+      // with the stick let go he plays his assignment
+      if (b === this.controlled && this.s.user !== 'none' && b.off === this.returning && (this.cmd.moveX || this.cmd.moveZ)) { this.userDefender(b); continue; }
       if (this.mode === 'loose') { if (b.dist({ x: this.bx, z: this.bz }) < 12) { b.seek(this.bx, this.bz, b.top, TICK); this.look(b); continue; } }
       if (this.returning) { if (b.off) this.chase(b, car!); else this.escort(b, car!); }
       else if (b.off) this.offence(b);
@@ -292,14 +439,11 @@ export class Engine implements LivePlay {
 
   private userDefender(b: Body): void {
     const c = this.cmd;
-    b.drive(c.moveX * b.top * (c.sprint ? 1 : 0.84), c.moveZ * b.top * (c.sprint ? 1 : 0.84), TICK);
+    // rushing a passer he goes at a rusher's pace, hands and feet busy, like everybody else up front
+    const rushing = !this.isRun && !this.thrown && this.mode === 'held' && this.carrier === this.qb && this.elapsed < 4 && b.z < this.losZ + 1.5;
+    const pace = b.top * (rushing ? 0.72 : c.sprint ? 1 : 0.84);
+    b.drive(c.moveX * pace, c.moveZ * pace, TICK);
     if (b.speed > 0.5) b.turnTo(Math.atan2(b.vx, b.vz), TICK);
-    if (c.swat) { this.swatT = 0.5; b.act('catch', 0.4); }
-    const car = this.carrier;
-    if (c.tackle && car && car.off !== b.off && b.tackleCd <= 0) {
-      const d = b.dist(car);
-      if (d < 2.4) { b.vx += (car.x - b.x) / (d || 1) * 2; b.vz += (car.z - b.z) / (d || 1) * 2; b.act('dive', 0.5); this.attempt(b, car, 0.05); if (!b.down) { b.busy = 0.8; b.down = false; } }
-    }
   }
 
   private offence(b: Body): void {
@@ -385,10 +529,13 @@ export class Engine implements LivePlay {
     const qb = this.qb;
     // keep the man he has; otherwise take the most dangerous rusher nobody else has
     let t = b.mark;
-    if (!t || t.down || (t.eng && t.eng !== b) || t.job !== 'rush') {
+    // a person's man coming after the quarterback is picked up like any other rusher, and first if he is close
+    const me = this.s.user === 'defence' && this.controlled && !this.controlled.off && this.controlled.job !== 'rush' && this.controlled.z < this.losZ + 1.5 ? this.controlled : null;
+    if (me && !me.eng && t !== me && !this.off.some((q) => q.mark === me) && Math.abs(me.x - b.x) < 9) b.mark = t = me;
+    if (!t || t.down || (t.eng && t.eng !== b) || (t.job !== 'rush' && t !== me)) {
       let best = 1e9; t = null;
       for (const d of this.def) {
-        if (d.job !== 'rush' || d.down || d.eng) continue;
+        if ((d.job !== 'rush' && d !== me) || d.down || d.eng) continue;
         let claimed = false;
         for (const q of this.off) if (q !== b && q.mark === d) { claimed = true; break; }
         if (claimed) continue;
@@ -453,8 +600,9 @@ export class Engine implements LivePlay {
     if (this.mode === 'flight') {
       const T = this.flightDur - this.flightT;
       const dx = this.tx - b.x, dz = this.tz - b.z, d = Math.sqrt(dx * dx + dz * dz);
-      const near = b.job === 'zone' ? d < b.top * T + 5 : b.job === 'man' ? b.mark === this.target || d < 6 : false;
-      if (!this.away && near && this.flightT > b.react * (b.job === 'man' ? 0.9 : 1.1)) {
+      const jump = b === this.jumper;
+      const near = jump || (b.job === 'zone' ? d < b.top * T + 5 : b.job === 'man' ? b.mark === this.target || d < 6 : false);
+      if (!this.away && near && (jump || this.flightT > b.react * (b.job === 'man' ? 0.9 : 1.1))) {
         // a man defender trails his receiver's hip; a zone defender breaks on the ball itself
         if (b.job === 'man' && this.target) b.seek(this.tx + (b.x - this.tx) * 0.12, this.tz + (b.z - this.tz) * 0.12, b.top, TICK);
         else b.seek(this.tx, this.tz, b.top, TICK, 6);
@@ -543,7 +691,12 @@ export class Engine implements LivePlay {
   // ---------------------------------------------------------------- the man with the ball
   private carry(b: Body, o: PlayInput): void {
     // whose orders is he under?
-    const mine = !this.returning ? o : this.s.user === 'defence' ? this.cmd : autopilot(this);
+    let mine = !this.returning ? o : this.s.user === 'defence' ? this.cmd : autopilot(this);
+    if (this.returning && this.s.user === 'defence' && !this.cmd.moveX && !this.cmd.moveZ) { // hands off: he finds his own way back
+      const a = autopilot(this), m = Object.assign(this.returnCmd, this.cmd);
+      m.moveX = a.moveX; m.moveZ = a.moveZ; m.sprint = true;
+      mine = m;
+    }
     if (this.move === 'slide' || this.move === 'dive') { b.vx *= 0.975; b.vz *= 0.975; return; }
     const passer = b === this.qb && !this.isRun && !this.thrown && !this.returning && b.z <= this.losZ + 0.3;
     const meshing = b === this.qb && this.isRun && this.handedAt < 0 && this.s.offPlay.concept !== 'QB Sneak';
@@ -697,6 +850,8 @@ export class Engine implements LivePlay {
     this.flightT = 0;
     this.flightDur = Math.max(0.15, Math.hypot(this.tx - this.sx, this.tz - this.sz) / speed);
     this.arc = G * this.flightDur * this.flightDur / 8;
+    const hung = this.target && this.def.find((d) => d.job === 'man' && d.mark === this.target && !d.down && !d.eng && d.dist(this.target!) < 1.6);
+    if (hung && this.flagRng.chance(FOUL.defHold)) this.flag({ on: 'defense', code: 'defensive_holding', yards: 5, autoFirst: true });
     for (const b of this.all) b.moved = false;
     this.reaching = false;
     if (this.controlled === qb && this.target) this.controlled = this.target;
@@ -720,12 +875,13 @@ export class Engine implements LivePlay {
     // a low ball can be batted down or picked on the way: that is the price of throwing through people
     if (!this.away && f < 0.82 && this.by < 3.0) {
       for (const d of this.def) {
-        if (d.moved || d.down || Math.hypot(d.x - this.bx, d.z - this.bz) > (d.eng ? 0.45 : 0.7)) continue;
+        const up = this.s.user === 'defence' && d === this.controlled && this.swatT > 0 ? 0.4 : 0; // hands up in time
+        if (d.moved || d.down || Math.hypot(d.x - this.bx, d.z - this.bz) > (d.eng ? 0.45 : 0.7) + up) continue;
         d.moved = true;
         if (f * this.flightDur < 0.04) continue;
         const u = this.rng.next();
         if (!d.eng && u < 0.05) { this.pick(d); return; }
-        if (u < (d.eng ? 0.1 : 0.3)) {
+        if (u < (d.eng ? 0.1 : 0.3) + up) {
           d.act('catch', 0.5);
           const t = this.target;
           if (t && !t.down && Math.hypot(t.x - this.bx, t.z - this.bz) < 3) t.act('catch', 0.5);
@@ -760,6 +916,17 @@ export class Engine implements LivePlay {
     }
     const zip = this.throwPow;
     const canCatch = !t.down && miss < 1.6;
+    if (this.hindered) { this.incomplete(); return; }
+    const me = this.s.user === 'defence' && this.controlled && !this.controlled.off && !this.controlled.eng && !grounded(this.controlled) ? this.controlled : null;
+    if (me) { // a person's man gets something for being timed right
+      const md = Math.hypot(me.x - x, me.z - z), swat = this.swatT > 0 && md < 2.2, jumped = me === this.jumper && md < 1.7;
+      if (swat || jumped) {
+        const cov = me.job === 'man' ? me.r.man_cov : me.r.zone_cov;
+        if (md < 1.3 && this.rng.chance(clamp((swat ? 0.07 : 0.1) + (cov - 75) * 0.003, 0.02, 0.2))) { this.pick(me); return; }
+        if (this.rng.chance(clamp((swat ? 0.7 : 0.35) - md * 0.2 + (cov - 75) * 0.004, 0.05, 0.75))) { if (me.anim !== 'catch' || me.animT <= 0) me.act('catch', 0.4); this.incomplete(me); return; }
+      }
+    }
+    const draped = d && !d.eng && d.dist(t) < 1.6;
     if (d && dd < 1.7 && !d.eng) {
       const cov = d.job === 'man' ? d.r.man_cov : d.r.zone_cov;
       const swat = d === this.controlled && this.swatT > 0 ? 0.2 : 0;
@@ -768,12 +935,20 @@ export class Engine implements LivePlay {
       const pick = (inFront ? 0.14 : 0.022) + (cov - 75) * 0.0025 + (miss > 1.6 ? 0.12 : 0) - swat;
       if (dd < 1.25 && u < clamp(pick, 0.004, 0.45)) { this.pick(d); return; }
       const breakUp = (inFront ? 0.55 : 0.34) + (cov - t.r.catch) * 0.007 - dd * 0.14 - zip * 0.06 + swat;
-      if (this.rng.chance(clamp(breakUp, 0.04, 0.75))) { if (d.anim !== 'catch' || d.animT <= 0) d.act('catch', 0.4); this.incomplete(d); return; }
+      if (this.rng.chance(clamp(breakUp, 0.04, 0.75))) {
+        if (d.anim !== 'catch' || d.animT <= 0) d.act('catch', 0.4);
+        if (draped && this.flagRng.chance(FOUL.passInt)) this.flag(this.interference(this.detail.airYards ?? 8));
+        this.incomplete(d); return;
+      }
     }
     if (!canCatch) { this.incomplete(); return; }
     const contested = d && dd < 1.5 ? 0.09 : 0;
     const p = 0.952 + (t.r.catch - 80) * 0.006 - Math.max(0, miss - 0.55) * 0.34 - zip * 0.05 - contested;
-    if (!this.rng.chance(clamp(p, 0.15, 0.98))) { this.incomplete(); return; }
+    if (!this.rng.chance(clamp(p, 0.15, 0.98))) {
+      if (draped && this.flagRng.chance(FOUL.passInt)) this.flag(this.interference(this.detail.airYards ?? 8));
+      this.incomplete(); return;
+    }
+    if (draped && this.flagRng.chance(FOUL.offPassInt)) this.flag({ on: 'offense', code: 'offensive_pass_interference', yards: 10 });
     // caught
     this.mode = 'held';
     this.carrier = t;
@@ -887,7 +1062,10 @@ export class Engine implements LivePlay {
       if (this.elapsed > 4) hazard *= 1 + (this.elapsed - 4) * 1.5;
       if (this.sneak && Math.abs(d.x - CENTRE) < 4) hazard *= 1.6;
       if (!passPro && toCar < 3.2) hazard *= 3;
-      if (b.engTime > 0.45 && this.rng.chance(hazard * TICK)) { this.shed(b, d); continue; }
+      if (b.engTime > 0.45 && this.rng.chance(hazard * TICK)) {
+        if (this.flagRng.chance(FOUL.hold)) { this.flag({ on: 'offense', code: 'holding', yards: 10 }); b.engTime = 0; }
+        else { this.shed(b, d); continue; }
+      }
       if (!passPro && car && car !== this.qb && car.z > d.z + 2.5) { this.shed(b, d); continue; }
 
       // who is driving whom
@@ -959,7 +1137,7 @@ export class Engine implements LivePlay {
     const c = this.carrier;
     if (!c || this.mode !== 'held' || this.move === 'slide') return;
     for (const d of c.off ? this.def : this.off) {
-      if (d.down || d.busy > 0 || d.tackleCd > 0 || d.eng) continue;
+      if (d.down || d.busy > 0 || d.tackleCd > 0 || d.eng || (d === this.wrap && this.wrapT > 0)) continue;
       const q = d.dist(c);
       if (d.animT <= 0 && q < 4 && Math.hypot(c.x + (c.vx - d.vx) * 0.3 - d.x, c.z + (c.vz - d.vz) * 0.3 - d.z) < c.radius + d.radius + 0.3) d.act('tackle', 0.6);
       if (q < c.radius + d.radius + 0.38) this.attempt(d, c, 0);
@@ -1011,6 +1189,9 @@ export class Engine implements LivePlay {
     const forward = c.off ? Math.max(0, c.vz) : Math.max(0, -c.vz);
     const fall = forward * (this.move === 'truck' ? 0.2 : 0.1) - (ahead > 0.6 && d.mass >= c.mass ? 0.2 : 0);
     const z = c.z + (c.off ? fall : -fall);
+    if (c.off && !this.turnover && this.flagRng.chance(FOUL.faceMask * (diving || ahead < -0.3 ? 1.6 : 1))) {
+      this.flag({ on: 'defense', code: 'face_mask', yards: 15, autoFirst: true, enforce: z > this.losZ ? 'end' : 'previous' });
+    }
     c.act('fall', 9);
     this.down(c, 'tackled', z);
   }
@@ -1062,6 +1243,7 @@ export class Engine implements LivePlay {
       d.concept = this.isRun ? this.s.offPlay.concept : 'Scramble';
       if (!d.rusher) d.rusher = this.qb.p;
     } else delete d.rusher;
+    if (this.flags.length) o.penalties = this.flags;
     this.result = { outcome: o, detail: d };
     this.view.phase = 'dead';
     for (const b of this.all) b.eng = null;
@@ -1109,7 +1291,7 @@ export class Engine implements LivePlay {
     for (const b of this.all) {
       const s = b.speed, p = b.view;
       p.x = b.x; p.z = b.z; p.heading = b.heading; p.speed = s;
-      if (v.phase === 'presnap') { p.anim = b === this.qb || !(b.off ? OL_SLOTS.has(b.slot) : b.slot.startsWith('D')) ? 'idle' : 'stance'; continue; }
+      if (v.phase === 'presnap') { if (this.moving && b === this.controlled) { p.anim = 'walk'; p.speed = 2; continue; } p.anim = b === this.qb || !(b.off ? OL_SLOTS.has(b.slot) : b.slot.startsWith('D')) ? 'idle' : 'stance'; continue; }
       if (b.animT > 0) p.anim = b.anim;
       else if (b.down) p.anim = 'fall';
       else if (b.eng) p.anim = 'block';
