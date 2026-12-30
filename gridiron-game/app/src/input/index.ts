@@ -82,6 +82,7 @@ function usablePad(p: Gamepad | null | undefined): p is Gamepad {
 export function createInput(target: Window): Input {
   const keys = new Set<string>();
   let padIndex: number | null = null;
+  let hadPad = false;
   let prevHeld = emptyButtons(false);
   const pressAt: Partial<Record<Button, number>> = {};
 
@@ -173,6 +174,8 @@ export function createInput(target: Window): Input {
   return {
     poll(nowMs: number): PadState {
       const pad = findPad();
+      const lost = hadPad && !pad;
+      hadPad = !!pad;
       const source = pad ? readGamepad(pad) : readKeyboard();
 
       const held = source.held;
@@ -184,7 +187,8 @@ export function createInput(target: Window): Input {
         const down = held[b];
         const was = prevHeld[b];
         pressed[b] = down && !was;
-        released[b] = !down && was;
+        released[b] = !down && was && !lost;
+        if (lost && !down) delete pressAt[b];
         if (pressed[b]) {
           pressAt[b] = nowMs;
           heldMs[b] = 0;
@@ -209,6 +213,7 @@ export function createInput(target: Window): Input {
         held,
         pressed,
         released,
+        lost,
         heldMs,
       };
     },

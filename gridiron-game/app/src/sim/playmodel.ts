@@ -2,7 +2,7 @@
 import type { Player, Side } from './types';
 import type { Lineup } from './lineup';
 import type { Rng } from './rng';
-import { RULES, type GameState, type Penalty, type PlayOutcome } from './rules';
+import { RULES, trySpot, type GameState, type Penalty, type PlayOutcome } from './rules';
 import { BASELINE, TUNE } from './tuning';
 
 export type PassDepth = 'screen' | 'short' | 'medium' | 'deep';
@@ -285,7 +285,7 @@ function addPenalties(x: PlayContext, r: Resolved): Resolved {
     ];
     let u = rng.next();
     for (const [p, pen] of pre) {
-      if (u < p) return { outcome: { type: 'presnap_penalty', penalties: [pen] }, detail: {} };
+      if (u < p) return { outcome: { type: 'presnap_penalty', penalties: [pen], ...(o.type === 'two_point' || o.type === 'extra_point' ? { attempt: o.type } : {}) }, detail: {} };
       u -= p;
     }
   }
@@ -341,7 +341,7 @@ export function resolvePlay(x: PlayContext): Resolved {
       return addPenalties(x, { outcome: { type: 'extra_point', good: rng.chance(TUNE.xp + (off.K.r.kick_acc - BASELINE.kickAcc) * 0.003 + state.tryOffset * 0.002) }, detail: { kicker: off.K } });
     case 'two_point': {
       const m = matchups(x);
-      const good = rng.chance(clamp(TUNE.twoPoint + (m.run + m.cover) * 0.006 + state.tryOffset * 0.02, 0.15, 0.8));
+      const good = rng.chance(clamp(TUNE.twoPoint + (m.run + m.cover) * 0.006 + (trySpot('two_point', state.tryOffset) - RULES.TWO_POINT_SPOT) * (state.tryOffset > 0 ? 0.08 : 0.02), 0.15, 0.8));
       return addPenalties(x, { outcome: { type: 'two_point', good, defenseScores: !good && rng.chance(0.01) }, detail: {} });
     }
   }

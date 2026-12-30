@@ -36,7 +36,7 @@ export function describePlay(e: PlayLogEntry, o: PlayOutcome | null, d: Detail, 
   if (o && e.type !== 'info' && !e.nullified) parts.push(action(e, o, d, offence));
   const teamOf = (side: string | undefined): string => (side === e.side ? offence : defence);
   for (const v of e.events) {
-    if (v.type === 'penalty') parts.push(`Penalty on ${teamOf(v.side)}: ${flagName(v.code!)}, ${v.yards} yards.`);
+    if (v.type === 'penalty') parts.push(`Penalty on ${teamOf(v.side)}: ${flagName(v.code!)}, ${v.yards ? yds(v.yards) : 'half the distance to the goal'}.`);
     else if (v.type === 'offsetting') parts.push('Fouls on both sides offset; the down is replayed.');
     else if (v.type === 'penalty_declined') parts.push(`The ${flagName(v.code!)} foul is declined.`);
     else if (v.type === 'touchdown') parts.push(`Touchdown, ${teamOf(v.side)}!`);

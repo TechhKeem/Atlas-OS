@@ -26,7 +26,7 @@ export interface GameState {
   playClock: number;        // 40 or 25
   warningDone: boolean;
   untimedDown: boolean;
-  tryOffset: number;        // penalty yards applied to the next try (+ = closer)
+  tryOffset: number;        // penalty yards applied to the next try (+ = closer); see trySpot()
   otHad: Record<Side, boolean>;
   pending: { outcome: PlayOutcome; phase: Phase } | null;
 }
@@ -80,6 +80,7 @@ export interface PlayOutcome {
   good?: boolean;             // extra point / two-point try
   defenseScores?: boolean;    // try returned by the defence
   penalties?: Penalty[];
+  attempt?: 'extra_point' | 'two_point'; // presnap_penalty on a try: which try was lined up
   accept?: boolean;           // penalty_decision
   team?: Side;                // timeout
 }

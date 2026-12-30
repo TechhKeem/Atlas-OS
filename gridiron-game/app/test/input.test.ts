@@ -260,7 +260,7 @@ describe('pressed, released and heldMs', () => {
 });
 
 describe('disconnect', () => {
-  it('releases everything held exactly once', () => {
+  it('reports the loss once and lets go without a release, so no throw happens', () => {
     const { asWindow, state } = fakeWindow();
     const pad = makePad();
     state.pads = [pad];
@@ -274,12 +274,14 @@ describe('disconnect', () => {
     const gone = input.poll(16);
     expect(gone.connected).toBe(false);
     expect(gone.source).toBe('keyboard');
-    expect(gone.released.cross).toBe(true);
-    expect(gone.released.l1).toBe(true);
+    expect(gone.lost).toBe(true);
+    expect(gone.released.cross).toBe(false);
+    expect(gone.released.l1).toBe(false);
     expect(gone.held.cross).toBe(false);
     expect(gone.left).toEqual({ x: 0, y: 0 });
-    expect(gone.heldMs.cross).toBe(16);
+    expect(gone.heldMs.cross).toBe(0);
     const next = input.poll(32);
+    expect(next.lost).toBe(false);
     expect(next.released.cross).toBe(false);
     expect(next.released.l1).toBe(false);
   });

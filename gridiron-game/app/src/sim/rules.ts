@@ -83,6 +83,10 @@ function addPoints(s: GameState, side: Side, pts: number): void {
 }
 const half = (yards: number, room: number): number => (yards * 2 > room ? Math.floor(room / 2) : yards);
 
+/** Where a try is snapped from. A foul that moves the kick up moves a two-point try half the distance: from the 2 to the 1. */
+export const trySpot = (type: 'extra_point' | 'two_point', offset: number): number =>
+  type === 'two_point' ? RULES.TWO_POINT_SPOT + Math.min(1, offset) : RULES.XP_SPOT + offset;
+
 function firstDown(s: GameState, side: Side, spot: number): void {
   s.phase = 'scrimmage';
   s.possession = side;
@@ -174,14 +178,14 @@ const inOobWindow = (s: GameState): boolean =>
   (s.quarter > 4 && s.clock <= RULES.TWO_MINUTE);
 
 // ---------------------------------------------------------------- penalties
-function enforcePrevious(s: GameState, p: Penalty, ev: GameEvent[]): void {
+function enforcePrevious(s: GameState, p: Penalty, ev: GameEvent[], attempt: 'extra_point' | 'two_point' = 'extra_point'): void {
   const off = s.possession;
   const foulSide = p.on === 'offense' ? off : other(off);
   if (s.phase === 'try') {
-    const at = RULES.XP_SPOT + s.tryOffset;
+    const at = trySpot(attempt, s.tryOffset);
     const y = p.on === 'offense' ? -p.yards : half(p.yards, 100 - at);
     s.tryOffset += y;
-    s.ballOn = RULES.XP_SPOT + s.tryOffset;
+    s.ballOn = at + y;
     ev.push({ type: 'penalty', side: foulSide, yards: Math.abs(y), code: p.code });
     return;
   }
@@ -234,6 +238,21 @@ function returnSpot(c: Ctx, spot: number, returner: Side): number {
   return s0 + y;
 }
 
+/**
+ * A return reached the end zone. If the returning team fouled on the way, the touchdown comes off and the ball goes back:
+ * the outcome has no foul spot, so the middle of the return stands in for it. A foul by the beaten team is simply declined.
+ */
+function returnTouchdown(c: Ctx, start: number, returner: Side): void {
+  const p = c.endFoul;
+  const foulSide = p && (p.on === 'offense' ? c.s.possession : other(c.s.possession));
+  if (p && foulSide === returner) {
+    firstDown(c.s, returner, returnSpot(c, Math.min(99, Math.max(1, Math.round((Math.max(0, start) + 100) / 2))), returner));
+    return;
+  }
+  if (p) { c.endFoul = null; c.ev.push({ type: 'penalty_declined', side: foulSide!, code: p.code }); }
+  touchdown(c.s, returner, c.ev);
+}
+
 function takeaway(c: Ctx, o: PlayOutcome): void {
   const { s, ev } = c;
   const t = o.turnover!;
@@ -246,7 +265,7 @@ function takeaway(c: Ctx, o: PlayOutcome): void {
   ev.push({ type: 'turnover', side: off });
   const start = 100 - t.at;
   const end = start + (t.returnYards ?? 0);
-  if (end >= 100) { c.endFoul = null; touchdown(s, def, ev); return; }
+  if (end >= 100) { returnTouchdown(c, start, def); return; }
   if (end <= 0) { touchbackFor(s, def, RULES.TOUCHBACK, ev); return; }
   firstDown(s, def, returnSpot(c, end, def));
 }
@@ -279,7 +298,8 @@ function scrimmage(c: Ctx, o: PlayOutcome): void {
     c.endFoul = null;
     const y = half(p.yards, 100 - spot);
     spot += y; gained += y; auto = p.autoFirst ?? false;
-    s.clockRunning = false;
+    s.clockRunning = s.clockRunning && !inOobWindow(s);
+    s.playClock = RULES.PLAY_CLOCK_SHORT;
     ev.push({ type: 'penalty', side: other(off), yards: y, code: p.code });
   }
   if (auto || gained >= s.distance) { ev.push({ type: 'first_down', side: off }); firstDown(s, off, spot); return; }
@@ -309,8 +329,9 @@ function fieldGoal(c: Ctx, o: PlayOutcome): void {
   ev.push({ type: 'missed_field_goal', side: off });
   if (k.result === 'blocked' && k.outOfEndZone) { safety(s, off, ev); return; }
   if (k.result === 'blocked' && k.returnYards !== undefined) {
-    const end = 100 - (s.ballOn + (k.distance ?? -RULES.FG_HOLD_DEPTH)) + k.returnYards;
-    if (end >= 100) { touchdown(s, def, ev); return; }
+    const from = 100 - (s.ballOn + (k.distance ?? -RULES.FG_HOLD_DEPTH));
+    const end = from + k.returnYards;
+    if (end >= 100) { returnTouchdown(c, from, def); return; }
     firstDown(s, def, returnSpot(c, end, def));
     return;
   }
@@ -355,7 +376,7 @@ function kick(c: Ctx, o: PlayOutcome): void {
   }
   const canReturn = k.result === 'returned' || k.result === 'blocked';
   const end = 100 - landing + (canReturn ? (k.returnYards ?? 0) : 0);
-  if (end >= 100) { c.endFoul = null; touchdown(s, rec, ev); return; }
+  if (end >= 100) { returnTouchdown(c, 100 - landing, rec); return; }
   if (end <= 0) { touchbackFor(s, rec, RULES.TOUCHBACK, ev); return; }
   firstDown(s, rec, returnSpot(c, end, rec));
 }
@@ -449,12 +470,15 @@ export function applyPlay(state: GameState, outcome: PlayOutcome): ApplyResult {
     }
   }
 
+  /** After a live-ball foul the clock restarts on the ready signal if the play itself would have kept it going, except late in a half. */
+  const clockRestarts = (off: Side): boolean => s.phase === 'scrimmage' && s.possession === off && !inOobWindow(s) && s.clock > 0 &&
+    (o.type === 'run' || o.type === 'sack' || o.type === 'kneel' || (o.type === 'pass' && o.end !== 'incomplete')) && !o.turnover;
   const flags = o.penalties ?? [];
   const dead = flags.find((p) => p.preSnap) ?? (o.type === 'presnap_penalty' ? flags[0] : undefined);
   if (dead) {
     const wasRunning = s.clockRunning;
     const off = s.possession;
-    enforcePrevious(s, dead, ev);
+    enforcePrevious(s, dead, ev, o.attempt);
     s.playClock = RULES.PLAY_CLOCK_SHORT;
     s.clockRunning = wasRunning && s.possession === off && s.phase === 'scrimmage' && !inOobWindow(s);
     if (wasRunning && dead.on === 'offense' && (s.quarter === 2 || s.quarter === 4) && s.clock <= RULES.RUNOFF_WINDOW &&
@@ -472,8 +496,9 @@ export function applyPlay(state: GameState, outcome: PlayOutcome): ApplyResult {
   const holder: Side = s.phase === 'kickoff' || s.phase === 'freekick' ? other(s.possession) : s.possession;
   if (offense && defense) {
     ev.push({ type: 'offsetting' });
+    const warned = s.warningDone;
     if (s.phase !== 'try') tick(s, o.duration ?? 0, ev, false);
-    s.clockRunning = false;
+    s.clockRunning = clockRestarts(s.possession) && s.warningDone === warned;
     s.playClock = RULES.PLAY_CLOCK_SHORT;
     if (s.clock <= 0) { s.untimedDown = true; ev.push({ type: 'untimed_down' }); }
     return result(true, true);
@@ -497,13 +522,14 @@ export function applyPlay(state: GameState, outcome: PlayOutcome): ApplyResult {
 
   const isKick = o.type === 'punt' || KICK_TYPES.has(o.type);
   // a foul before a change of possession lets the offence keep the ball
-  const wipesTakeaway = !isKick && o.turnover !== undefined && accepted?.on === 'defense';
+  // (a foul on the return itself comes after it, so the takeaway stands)
+  const wipesTakeaway = !isKick && o.turnover !== undefined && accepted?.on === 'defense' && accepted.enforce !== 'return';
   const addOn = accepted && !wipesTakeaway && (isKick || accepted.enforce === 'return' || accepted.enforce === 'end') ? accepted : null;
   if (accepted && !addOn) {
     const off = s.possession;
     s.untimedDown = false;
-    enforcePrevious(s, accepted, ev);
-    s.clockRunning = false;
+    enforcePrevious(s, accepted, ev, o.type === 'two_point' ? 'two_point' : 'extra_point');
+    s.clockRunning = clockRestarts(off) && !warnedDuringPlay;
     s.playClock = RULES.PLAY_CLOCK_SHORT;
     if (s.clock <= 0 && accepted.on === 'defense') { s.untimedDown = true; ev.push({ type: 'untimed_down' }); }
     settle(s, ev, off, s.possession !== off || s.phase === 'freekick');

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { applyPlay, legalChoices, newGame, runOff, type GameState, type PlayOutcome, type Penalty } from '../src/sim/rules';
+import { applyPlay, legalChoices, newGame, runOff, trySpot, type GameState, type PlayOutcome, type Penalty } from '../src/sim/rules';
 
 const start = (playoff = false): GameState => newGame({ quarterMinutes: 15, playoff });
 /** Home has 1st and 10 at its own 25 unless told otherwise. */
@@ -180,6 +180,37 @@ describe('penalties', () => {
     const o = run(20, { penalties: [foul('offense', 10), foul('defense', 5)] });
     expect(go(at({ down: 2, distance: 7 }), o)).toMatchObject({ down: 2, distance: 7, ballOn: 25 });
     expect(types(at(), o)).toContain('offsetting');
+  });
+  it('a foul by the returning team takes the touchdown off', () => {
+    const block = [foul('defense', 10, { enforce: 'return', accept: true })];
+    const ko = applyPlay(start(), { type: 'kickoff', kick: { result: 'returned', distance: 61, returnYards: 96 }, penalties: block });
+    expect(ko.state).toMatchObject({ phase: 'scrimmage', possession: 'away', ballOn: 42, score: { away: 0 } }); // caught at the 4, middle of the return 52, back 10
+    expect(ko.events.map((e) => e.type)).toContain('penalty');
+    expect(go(at({ ballOn: 40, down: 4 }), { type: 'punt', kick: { result: 'returned', distance: 40, returnYards: 80 }, penalties: block })).toMatchObject({ phase: 'scrimmage', ballOn: 50, score: { away: 0 } });
+    const pick: PlayOutcome = { type: 'pass', turnover: { type: 'interception', at: 45, returnYards: 10 }, penalties: block };
+    expect(go(at(), pick)).toMatchObject({ possession: 'away', ballOn: 55 });
+    expect(go(at(), { ...pick, turnover: { type: 'interception', at: 45, returnYards: 60 } })).toMatchObject({ phase: 'scrimmage', possession: 'away', score: { away: 0 } });
+  });
+  it('a foul by the beaten team does not take a return touchdown off', () => {
+    const r = applyPlay(start(), { type: 'kickoff', kick: { result: 'returned', distance: 61, returnYards: 96 }, penalties: [foul('offense', 15, { accept: true })] });
+    expect(r.state).toMatchObject({ phase: 'try', score: { away: 6 } });
+    expect(r.events.map((e) => e.type)).toContain('penalty_declined');
+  });
+  it('measures a foul on a two-point try from the 2, and on a kick from the 15', () => {
+    const t = at({ phase: 'try', ballOn: 85, ...score(6, 0) });
+    const off = (attempt: 'two_point' | 'extra_point', on: 'offense' | 'defense') => applyPlay(t, { type: 'presnap_penalty', attempt, penalties: [foul(on, 5, { preSnap: true })] });
+    expect(off('two_point', 'defense').state).toMatchObject({ phase: 'try', ballOn: 99, tryOffset: 1 });
+    expect(off('two_point', 'offense').state).toMatchObject({ ballOn: 93, tryOffset: -5 });
+    expect(off('extra_point', 'defense').state).toMatchObject({ ballOn: 90, tryOffset: 5 });
+    expect(trySpot('two_point', 5)).toBe(99);
+  });
+  it('restarts the clock after a foul on a running play, but not after an incompletion or late in a half', () => {
+    const hold = [foul('offense', 10, { accept: true })];
+    expect(go(at(), run(5, { penalties: hold }))).toMatchObject({ clockRunning: true, playClock: 25 });
+    expect(go(at(), { ...miss, penalties: hold }).clockRunning).toBe(false);
+    expect(go(at({ quarter: 2, clock: 90, warningDone: true }), run(5, { penalties: hold })).clockRunning).toBe(false);
+    expect(go(at({ quarter: 4, clock: 290 }), run(5, { penalties: hold })).clockRunning).toBe(false);
+    expect(go(at(), run(6, { penalties: [foul('defense', 15, { enforce: 'end', autoFirst: true, accept: true })] })).clockRunning).toBe(true);
   });
   it('safety on a penalty in the end zone', () => {
     const s = go(at({ ballOn: 2 }), run(5, { penalties: [foul('offense', 10, { spot: 0, accept: true })] }));
