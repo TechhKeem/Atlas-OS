@@ -47,7 +47,7 @@ by=collections.defaultdict(list)
 for p in pl: p['s']=score(p); by[p['position']].append(p)
 for L in by.values():
     order=sorted(L,key=lambda p:p['s']); n=max(1,len(L)-1)
-    for i,p in enumerate(order): p['q']=(i/n*14-7)*(1 if p['s'] else .5)+min(p['exp'],7)*.6+min(games[p['k']],7)*.4-(9 if p['ps'] else 0)-max(0,(p['age'] or 25)-31)*.4+((3 if p['s'] and i>n*.55 else 0) if p['hurt'] else {0:3,1:0}.get(p['rank'],-2))
+    for i,p in enumerate(order): p['q']=(i/n*14-7)*(1 if p['s'] else .5)+min(p['exp'],7)*.6+min(games[p['k']],7)*.4-(9 if p['ps'] else 0)-max(0,(p['age'] or 25)-31)*.4+((3 if (p['s'] and i>n*.55) or float(p['salary'] or 0)>=8e6 else 0)+(2 if not p['s'] and float(p['salary'] or 0)>=8e6 else 0) if p['hurt'] else {0:3,1:0}.get(p['rank'],-2))
 rows=[]; moved=[]
 EXTRA='status injury injury_date chart_today listed_position experience college salary signed_through'.split()
 for t in teams:
