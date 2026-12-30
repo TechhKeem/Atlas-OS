@@ -7,6 +7,7 @@ The session's main Claude is the **master agent**: it owns the plan, the contrac
 |---|---|---|---|
 | `gridline-render` | Sonnet | `app/src/render/`, `app/scripts/`, `app/public/` | 3D work needs judgement and looking at pictures |
 | `gridline-sim` | Sonnet | `app/src/sim/`, `app/test/sim*` | Rules and tuning, checked by tests |
+| `gridline-play` | Sonnet | `app/src/play/`, `app/test/play*` | Real-time football: the hardest part, needs judgement |
 | `gridline-input` | Haiku | `app/src/input/`, `app/test/input*` | Small, well defined |
 | `gridline-qa` | Sonnet | nothing: reads and reports | A fresh pair of eyes on finished stages |
 
