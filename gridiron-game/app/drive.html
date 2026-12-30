@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gridline: one drive</title>
+<meta name="claude:search" content="Gridline is an original 3D football game. Call a play from a sideline call sheet, snap, throw or run, and try to score a touchdown before time runs out, or practise with no clock. Night stadium, chalk and turf colours. Works with a game controller, touch or keyboard. Also known as: American football game, two-minute drill, quarterback game.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0d2a22">
+</head>
+<body class="menu">
+<div id="touch"><canvas id="field" aria-label="Football field"></canvas></div>
+<div id="bug" role="button" aria-label="Scoreboard. Tap to pause" hidden>
+  <div class="side"><i id="hc"></i><span id="hn"></span><b id="hs"></b></div>
+  <div class="side"><i id="ac"></i><span id="an"></span><b id="as"></b></div>
+  <div class="time"><b id="clock"></b><small id="pc"></small></div>
+  <div class="down" id="down"><b id="dn"></b><span id="dist"></span></div>
+</div>
+<p id="big" aria-live="polite"></p>
+<p id="small"></p>
+<p id="hint"></p>
+<button id="quit" hidden>Back to the menu</button>
+<section id="sheet" aria-label="Call sheet" hidden></section>
+<main id="menu">
+  <h1>Gridline</h1>
+  <p id="lead">Loading the stadium</p>
+  <nav>
+    <button data-mode="winning" disabled><b>Winning drive</b><span>Down four, 2:30 left, 75 yards to go</span></button>
+    <button data-mode="practice" disabled><b>Practice</b><span>No clock. Run any play as often as you like</span></button>
+  </nav>
+  <p id="padline" role="status">Looking for a controller</p>
+  <button id="safari" hidden>Copy link for Safari</button>
+</main>
+<script type="module" src="/src/game/main.ts"></script>
+</body>
+</html>

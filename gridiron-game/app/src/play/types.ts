@@ -36,12 +36,14 @@ export interface LiveView {
   controlled: string | null;             // the person's player; null when the CPU has both sides
   carrier: string | null;                // who has the ball
   receivers: Target[];                   // eligible throws now, in button order; empty once the ball is gone or past the line
+  offTeam?: 0 | 1;                       // which PlayerView.team has the ball at the snap
   losZ: number; firstDownZ: number; elapsed: number;
 }
 export interface LiveResult { outcome: PlayOutcome; detail: Detail }
 export interface LiveSetup {
   seed: number; state: GameState; off: Lineup; def: Lineup; offSide: Side;
   offPlay: OffPlay; defPlay: DefPlay;
+  flip?: boolean;                        // mirror the offence's play. Unflipped, every run goes to the OFFENCE'S RIGHT (-x), as the call sheet draws it
   user: 'offence' | 'defence' | 'none';
   difficulty: 0 | 1 | 2 | 3;             // changes CPU reaction time and decisions, never the players' ratings
 }

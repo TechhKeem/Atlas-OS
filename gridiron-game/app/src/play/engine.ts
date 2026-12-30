@@ -1,0 +1,1130 @@
+/** One snap, played out tick by tick. Nothing is decided in advance: the result is whatever happens to these 22 bodies.
+ *  The offence attacks +z. Nothing in the per-tick path allocates. */
+import type { Detail } from '../sim/playmodel';
+import { makeRng, type Rng } from '../sim/rng';
+import type { PlayOutcome, Turnover } from '../sim/rules';
+import { autopilot } from './autopilot';
+import { athleticism, Body, CENTRE, clamp, TICK, WIDTH } from './body';
+import { buildDefence, buildOffence } from './setup';
+import { NO_INPUT, type LivePlay, type LiveResult, type LiveSetup, type LiveView, type PlayInput, type Target } from './types';
+
+const HIST = 64;
+const G = 10.72; // yards per second per second
+const OL_SLOTS = new Set(['LT', 'LG', 'C', 'RG', 'RT']);
+/** When the ball is handed over, and how far to the side of the snap the hole is. */
+const RUNS: Record<string, { mesh: number; hole: number }> = {
+  'Inside Zone': { mesh: 0.7, hole: 1.2 }, 'Outside Zone': { mesh: 0.75, hole: 6.5 }, Power: { mesh: 0.8, hole: 3.8 },
+  Counter: { mesh: 0.95, hole: 3.6 }, Draw: { mesh: 1.15, hole: 0.8 }, Toss: { mesh: 0.4, hole: 9 },
+  'QB Sneak': { mesh: 9, hole: 0.5 }, 'Read Option': { mesh: 0.75, hole: 2.5 },
+};
+type Move = 'none' | 'juke' | 'spin' | 'stiff' | 'truck' | 'hurdle' | 'dive' | 'slide';
+
+export class Engine implements LivePlay {
+  readonly view: LiveView;
+  result: LiveResult | null = null;
+  private readonly rng: Rng;
+  private readonly off: Body[];
+  private readonly def: Body[];
+  private readonly all: Body[];
+  private readonly qb: Body;
+  private readonly back: Body | null;
+  private readonly center: Body;
+  private readonly losZ: number;
+  private readonly hist = new Float32Array(11 * HIST * 4);
+  private tick = 0;
+  private acc = 0;
+  private elapsed = 0;
+  private waited = 0;
+  private deadFor = 0;
+  private readonly cmd: PlayInput = { ...NO_INPUT };
+
+  private mode: 'held' | 'pitch' | 'flight' | 'loose' = 'held';
+  private carrier: Body | null;
+  private controlled: Body | null = null;
+  private readonly isRun: boolean;
+  private readonly hole: number;
+  private readonly side: number;
+  private handedAt = -1;
+  private runSince = -1;       // when it became clear the ball is being run
+  private returning = false;   // the defence has the ball
+  private turnover: 'interception' | 'fumble' | null = null;
+  private turnAt = 0;
+  private thrown = false;
+  private windup = -1;
+  private fakeT = 0;
+  private qbManual = false;
+  private readonly detail: Detail = {};
+
+  // ball in the air or on the ground
+  private bx = 0; private by = 1; private bz = 0;
+  private sx = 0; private sy = 2; private sz = 0;
+  private tx = 0; private ty = 1.3; private tz = 0;
+  private flightT = 0; private flightDur = 1; private arc = 0;
+  private bvx = 0; private bvz = 0; private bvy = 0;
+  private target: Body | null = null;
+  private away = false;        // thrown away on purpose
+  private throwIdx = 0; private throwPow = 0;
+  private swatT = 0;
+  private reaching = false;
+
+  // the carrier's moves
+  private move: Move = 'none';
+  private moveT = 0;
+  private fresh = 1;
+  private moveSide = 1;
+  private protecting = false;
+  private slideZ = 0;
+
+  private readonly targets: Target[] = [];
+  private readonly receiverBodies: Body[] = [];
+  private readonly pred = { x: 0, z: 0 };
+  private readonly reactShift: [number, number]; // offence, defence: difficulty only slows or quickens the CPU's eyes
+
+  constructor(private readonly s: LiveSetup) {
+    this.rng = makeRng(s.seed);
+    this.losZ = 10 + clamp(s.state.ballOn, 1, 99);
+    this.off = buildOffence(s, this.losZ);
+    this.def = buildDefence(s, this.losZ, this.off);
+    this.all = [...this.off, ...this.def];
+    for (const side of [this.off, this.def]) {
+      const edge = athleticism(side.map((b) => b.p));
+      for (const b of side) b.rate(edge);
+    }
+    this.qb = this.off.find((b) => b.slot === 'QB')!;
+    this.back = this.off.find((b) => b.slot === 'RB') ?? null;
+    this.center = this.off.find((b) => b.slot === 'C')!;
+    this.carrier = this.qb;
+    this.qb.anim = 'idle';
+    this.isRun = s.offPlay.kind === 'run';
+    const run = RUNS[s.offPlay.concept ?? ''] ?? RUNS['Inside Zone']!;
+    this.side = s.flip ? 1 : -1; // as drawn on the call sheet: to the offence's right (-x)
+    this.hole = CENTRE + this.side * run.hole;
+    if (this.isRun && s.offPlay.concept !== 'QB Sneak' && this.back) this.back.job = 'back';
+
+    const shift = [0.12, 0.05, 0, -0.04][s.difficulty]!;
+    this.reactShift = [s.user === 'offence' ? 0 : shift, s.user === 'defence' ? 0 : shift];
+    for (const b of this.all) {
+      b.react = clamp(0.24 + (75 - b.r.awareness) * 0.004 + this.reactShift[b.off ? 0 : 1] + this.rng.next() * 0.1, 0.1, 0.65);
+      // some men take the runner head on, some run to where he was, a few overrun it
+      b.angle = clamp(this.rng.normal(0.82, 0.3) + (b.r.awareness - 74) * 0.006, 0.15, 1.5);
+    }
+    for (const slot of s.offPlay.reads ?? []) {
+      const b = this.off.find((q) => q.slot === slot && q.job === 'route');
+      if (!b || this.receiverBodies.length >= 5) continue;
+      this.receiverBodies.push(b);
+      this.targets.push({ id: b.p.id, slot, x: b.x, z: b.z, open: 1 });
+    }
+    if (s.user === 'offence') this.controlled = this.qb;
+    else if (s.user === 'defence') this.controlled = this.def.find((b) => b.slot === 'ILB1') ?? this.def[this.def.length - 1]!;
+
+    this.view = {
+      phase: 'presnap', players: this.all.map((b) => b.view), ball: { x: 0, y: 0.2, z: this.losZ }, controlled: null,
+      carrier: this.qb.p.id, receivers: [], losZ: this.losZ, offTeam: this.off[0]!.view.team,
+      firstDownZ: Math.min(110, this.losZ + s.state.distance), elapsed: 0,
+    };
+    this.publish();
+  }
+
+  step(dtSec: number, input: PlayInput): void {
+    const c = this.cmd, mine = this.s.user !== 'none' ? input : NO_INPUT;
+    // one-off presses are kept until a tick has used them
+    c.moveX = mine.moveX; c.moveZ = mine.moveZ; c.sprint = mine.sprint; c.protect = mine.protect;
+    c.snap ||= mine.snap; c.throwAway ||= mine.throwAway; c.pumpFake ||= mine.pumpFake; c.spin ||= mine.spin;
+    c.stiffArm ||= mine.stiffArm; c.hurdle ||= mine.hurdle; c.truck ||= mine.truck; c.dive ||= mine.dive; c.slide ||= mine.slide;
+    c.switchPlayer ||= mine.switchPlayer; c.tackle ||= mine.tackle; c.swat ||= mine.swat;
+    if (mine.juke) c.juke = mine.juke;
+    if (mine.throwTo !== null) { c.throwTo = mine.throwTo; c.throwPower = mine.throwPower; }
+    this.acc += Math.min(0.25, Math.max(0, dtSec));
+    while (this.acc >= TICK - 1e-9) {
+      this.acc -= TICK;
+      this.advance();
+      c.snap = c.throwAway = c.pumpFake = c.spin = c.stiffArm = c.hurdle = c.truck = c.dive = c.slide = c.switchPlayer = c.tackle = c.swat = false;
+      c.juke = 0; c.throwTo = null;
+    }
+  }
+
+  private advance(): void {
+    if (this.view.phase === 'dead') { this.settleDown(); return; }
+    const cpu = this.s.user === 'offence' ? null : autopilot(this);
+    const o = cpu ?? this.cmd; // the offence's orders
+    if (this.view.phase === 'presnap') {
+      this.waited += TICK;
+      if (o.snap && (this.s.user === 'offence' || this.waited >= (this.s.user === 'none' ? 0.5 : 1.5))) this.snap();
+      this.publish();
+      return;
+    }
+    this.tick++;
+    this.elapsed += TICK;
+    this.record();
+    this.timers();
+    if (this.mode === 'flight') this.flight();
+    else if (this.mode === 'loose') this.loose();
+    else if (this.mode === 'pitch') this.pitch();
+    if (this.over()) return;
+    this.exchange();
+    this.think(o);
+    this.engage();
+    this.blocks();
+    for (const b of this.all) {
+      if (b.down) { b.vx *= 0.9; b.vz *= 0.9; }
+      else if (b.busy > 0 && !b.eng) { b.vx *= 0.96; b.vz *= 0.96; }
+      const v = b.speed, cap = b.top * 1.03;
+      if (v > cap) { b.vx *= cap / v; b.vz *= cap / v; }
+      b.x += b.vx * TICK; b.z += b.vz * TICK;
+      if (b !== this.carrier) { b.x = clamp(b.x, 0.5, WIDTH - 0.5); b.z = clamp(b.z, 0.5, 119.5); }
+    }
+    this.separate();
+    if (this.over()) return;
+    this.lines();
+    if (this.over()) return;
+    this.tackles();
+    if (this.over()) return;
+    if (this.elapsed >= 14.8) this.end('tackled', this.carrier?.z ?? this.bz);
+    this.publish();
+  }
+
+  private over(): boolean { return this.view.phase === 'dead'; }
+
+  private snap(): void {
+    this.view.phase = 'live';
+    for (const b of this.all) { b.anim = 'idle'; b.busy = b.off ? 0 : b.react * 0.7; }
+    if (this.back?.job === 'back' && this.s.offPlay.concept === 'QB Sneak') this.back.job = 'block';
+  }
+
+  private record(): void {
+    const k = this.tick % HIST;
+    for (let i = 0; i < 11; i++) {
+      const b = this.off[i]!, at = (i * HIST + k) * 4;
+      this.hist[at] = b.x; this.hist[at + 1] = b.z; this.hist[at + 2] = b.vx; this.hist[at + 3] = b.vz;
+    }
+  }
+
+  private timers(): void {
+    for (const b of this.all) {
+      if (b.busy > 0) { b.busy -= TICK; if (b.busy <= 0 && b.anim === 'fall') b.act('getup', 0.3); }
+      if (b.free > 0) b.free -= TICK;
+      if (b.tackleCd > 0) b.tackleCd -= TICK;
+      if (b.bite > 0) b.bite -= TICK;
+      if (b.animT > 0) b.animT -= TICK;
+    }
+    this.fresh = Math.min(1, this.fresh + TICK * 0.28);
+    if (this.moveT > 0) { this.moveT -= TICK; if (this.moveT <= 0) this.moveEnds(); }
+    if (this.fakeT > 0) this.fakeT -= TICK;
+    if (this.swatT > 0) this.swatT -= TICK;
+  }
+
+  // ---------------------------------------------------------------- handing the ball over
+  private exchange(): void {
+    if (!this.isRun || this.handedAt >= 0 || this.mode !== 'held' || this.carrier !== this.qb || this.returning) return;
+    const concept = this.s.offPlay.concept ?? '';
+    const run = RUNS[concept] ?? RUNS['Inside Zone']!;
+    if (concept === 'QB Sneak') { if (this.elapsed > 0.15) this.runIsOn(); return; }
+    const back = this.back;
+    if (concept === 'Toss' && this.elapsed > run.mesh - 0.25 && this.qb.animT <= 0) this.qb.act('throw', 0.55);
+    if (!back || this.elapsed < run.mesh) return;
+    if (concept === 'Toss') { this.pitchTo(back); return; }
+    if (this.qb.dist(back) > 1.5 && this.elapsed < run.mesh + 0.7) return;
+    if (this.qb.dist(back) > 3) return; // never reached him: the quarterback keeps it
+    if (concept === 'Read Option' && this.keepIt()) { this.handedAt = this.elapsed; back.job = 'block'; this.runIsOn(); return; }
+    this.give(back);
+  }
+
+  private keepIt(): boolean {
+    if (this.s.user === 'offence') return this.cmd.protect;
+    // the unblocked end on the hand-off side: if he chases the back, keep it
+    for (const d of this.def) if (d.job === 'rush' && !d.eng && d.dist(this.qb) < 6 && (d.x - CENTRE) * this.side > 1) return true;
+    return this.rng.chance(0.12);
+  }
+
+  private give(back: Body): void {
+    this.handedAt = this.elapsed;
+    this.carrier = back;
+    this.detail.rusher = back.p;
+    if (this.controlled === this.qb) this.controlled = back;
+    this.fresh = 1;
+    this.runIsOn();
+  }
+
+  private pitchTo(back: Body): void {
+    this.mode = 'pitch'; this.carrier = null; this.target = back;
+    this.sx = this.qb.x; this.sz = this.qb.z; this.flightT = 0; this.flightDur = clamp(this.qb.dist(back) / 14, 0.15, 0.5);
+  }
+  private pitch(): void {
+    const back = this.target!;
+    this.flightT += TICK;
+    const f = Math.min(1, this.flightT / this.flightDur);
+    this.bx = this.sx + (back.x - this.sx) * f; this.bz = this.sz + (back.z - this.sz) * f; this.by = 1 + f * (1 - f) * 1.5;
+    if (f >= 1) { this.mode = 'held'; this.target = null; this.give(back); }
+  }
+
+  private runIsOn(): void { if (this.runSince < 0) this.runSince = this.elapsed; }
+
+  // ---------------------------------------------------------------- what everybody wants to do
+  private think(o: PlayInput): void {
+    const car = this.carrier;
+    if (!this.isRun && car && car.off && !this.returning && (this.thrown || car !== this.qb || car.z > this.losZ + 0.3)) this.runIsOn();
+    for (const b of this.all) {
+      if (b.down || b.busy > 0 || b.eng) continue;
+      if (b === car) { this.carry(b, o); continue; }
+      if (b === this.controlled && this.s.user === 'defence' && !b.off && (this.cmd.moveX || this.cmd.moveZ || this.cmd.tackle || this.cmd.swat)) { this.userDefender(b); continue; }
+      if (b === this.controlled && this.returning && this.s.user === 'offence' && (this.cmd.moveX || this.cmd.moveZ)) { this.userDefender(b); continue; }
+      if (this.mode === 'loose') { if (b.dist({ x: this.bx, z: this.bz }) < 12) { b.seek(this.bx, this.bz, b.top, TICK); this.look(b); continue; } }
+      if (this.returning) { if (b.off) this.chase(b, car!); else this.escort(b, car!); }
+      else if (b.off) this.offence(b);
+      else this.defence(b);
+      this.look(b);
+    }
+  }
+
+  private look(b: Body): void {
+    const v = b.speed;
+    if (b.job === 'zone' || b.job === 'man') {
+      // backpedal while still facing the offence
+      if (this.runSince < 0 && this.mode !== 'flight' && b.vz > 0.4 && v < 5.3) { b.turnTo(Math.PI, TICK); return; }
+    }
+    if (b.off && b.job === 'block' && this.runSince < 0) { b.turnTo(0, TICK); return; }
+    if (v > 0.5) b.turnTo(Math.atan2(b.vx, b.vz), TICK);
+    else if (this.carrier) b.face(this.carrier.x, this.carrier.z, TICK);
+  }
+
+  private userDefender(b: Body): void {
+    const c = this.cmd;
+    b.drive(c.moveX * b.top * (c.sprint ? 1 : 0.84), c.moveZ * b.top * (c.sprint ? 1 : 0.84), TICK);
+    if (b.speed > 0.5) b.turnTo(Math.atan2(b.vx, b.vz), TICK);
+    if (c.swat) { this.swatT = 0.5; b.act('catch', 0.4); }
+    const car = this.carrier;
+    if (c.tackle && car && car.off !== b.off && b.tackleCd <= 0) {
+      const d = b.dist(car);
+      if (d < 2.4) { b.vx += (car.x - b.x) / (d || 1) * 2; b.vz += (car.z - b.z) / (d || 1) * 2; b.act('dive', 0.5); this.attempt(b, car, 0.05); if (!b.down) { b.busy = 0.8; b.down = false; } }
+    }
+  }
+
+  private offence(b: Body): void {
+    if (b === this.qb) {
+      if (this.isRun && this.handedAt < 0 && this.back) { // turn to the mesh
+        const under = this.qb.az > this.losZ - 2.5;
+        b.seek(this.qb.ax + this.side * 0.3, under ? this.qb.az - 2.4 : this.qb.az, 4.5, TICK, 3);
+      } else b.drive(0, 0, TICK);
+      return;
+    }
+    if (this.mode === 'flight' && b === this.target) { this.toBall(b); return; }
+    if (b.job === 'back') { this.backPath(b); return; }
+    const car = this.carrier;
+    if (b.job === 'route') {
+      if (car && car !== this.qb) this.blockFor(b, car);
+      else this.route(b);
+      return;
+    }
+    if (!this.isRun) {
+      if (car && car !== this.qb) this.blockFor(b, car);
+      else if (this.runSince >= 0 && car) this.blockFor(b, car);
+      else if (this.mode === 'flight') b.drive(0, 0, TICK);
+      else this.passSet(b);
+      return;
+    }
+    if (this.s.offPlay.concept === 'Draw' && this.elapsed < 0.85) { this.passSet(b); return; }
+    this.runBlock(b);
+  }
+
+  private backPath(b: Body): void {
+    const concept = this.s.offPlay.concept;
+    if (concept === 'Toss') { b.seek(CENTRE + this.side * 6, this.qb.az - 0.5, b.top * 0.85, TICK); return; }
+    if (concept === 'Counter' && this.elapsed < 0.35) { b.seek(b.ax - this.side * 2, b.az + 0.3, 4, TICK); return; }
+    const under = this.qb.az > this.losZ - 2.5;
+    const mz = under ? this.qb.az - 2.6 : this.qb.az - 0.1;
+    if (concept === 'Draw' && this.elapsed < 0.8) { b.drive(0, 0, TICK); return; }
+    b.seek(this.qb.x + this.side * 0.6, mz, b.top * 0.62, TICK, 4);
+  }
+
+  private route(b: Body): void {
+    if (b.wp < b.npath) {
+      const wx = b.path[b.wp * 2]!, wz = b.path[b.wp * 2 + 1]!;
+      const d = b.seek(wx, wz, b.top * 0.96, TICK);
+      if (d < 0.5 + b.speed * 0.07) {
+        const nx = b.wp + 1 < b.npath ? b.path[b.wp * 2 + 2]! - wx : 0, nz = b.wp + 1 < b.npath ? b.path[b.wp * 2 + 3]! - wz : 0;
+        const n = Math.sqrt(nx * nx + nz * nz), v = b.speed;
+        if (n > 0.1 && v > 1) { // the cut: a good route runner keeps more of his speed through it
+          const turn = Math.acos(clamp((b.vx * nx + b.vz * nz) / (v * n), -1, 1));
+          const keep = 1 - (turn / Math.PI) * clamp(0.75 - (b.r.route - 50) * 0.008, 0.2, 0.75);
+          b.vx = nx / n * v * keep; b.vz = nz / n * v * keep;
+        }
+        b.wp++;
+      }
+      return;
+    }
+    if (b.settle || b.npath === 0) { // sit, and slide away from whoever is closest
+      const d = this.nearest(this.def, b.x, b.z);
+      if (this.elapsed > 2.2 && d && d.dist(b) < 3.5) b.seek(clamp(b.x + (b.x - d.x) * 2, 2, WIDTH - 2), clamp(b.z + (b.z - d.z), this.losZ - 3, 118), b.top * 0.6, TICK);
+      else b.drive(0, 0, TICK);
+      return;
+    }
+    const n = b.npath - 1;
+    let dx = b.path[n * 2]! - (n > 0 ? b.path[n * 2 - 2]! : b.ax), dz = b.path[n * 2 + 1]! - (n > 0 ? b.path[n * 2 - 1]! : b.az);
+    const l = Math.sqrt(dx * dx + dz * dz) || 1;
+    dx /= l; dz /= l;
+    // turn up the field rather than run out of bounds or through the back of the end zone
+    if ((b.x < 2.5 && dx < 0) || (b.x > WIDTH - 2.5 && dx > 0)) dx = 0;
+    if (b.z > 117 && dz > 0) dz = 0;
+    b.drive(dx * b.top * 0.96, dz * b.top * 0.96, TICK);
+  }
+
+  private nearest(list: Body[], x: number, z: number): Body | null {
+    let best: Body | null = null, bd = 1e9;
+    for (const d of list) {
+      if (d.down) continue;
+      const q = (d.x - x) * (d.x - x) + (d.z - z) * (d.z - z);
+      if (q < bd) { bd = q; best = d; }
+    }
+    return best;
+  }
+
+  private passSet(b: Body): void {
+    const qb = this.qb;
+    // keep the man he has; otherwise take the most dangerous rusher nobody else has
+    let t = b.mark;
+    if (!t || t.down || (t.eng && t.eng !== b) || t.job !== 'rush') {
+      let best = 1e9; t = null;
+      for (const d of this.def) {
+        if (d.job !== 'rush' || d.down || d.eng) continue;
+        let claimed = false;
+        for (const q of this.off) if (q !== b && q.mark === d) { claimed = true; break; }
+        if (claimed) continue;
+        const score = Math.abs(d.x - b.x) * 2 + d.dist(qb) * 0.4;
+        if (Math.abs(d.x - b.x) < (b.slot === 'RB' || b.slot === 'FB' ? 14 : 6) && score < best) { best = score; t = d; }
+      }
+      b.mark = t;
+    }
+    const back = b.slot === 'RB' || b.slot === 'FB';
+    if (t) {
+      const depth = back ? qb.z + 1.5 : clamp(t.z - 0.9, qb.z + 2.2, this.losZ - 1.4);
+      const x = t.x + (qb.x - t.x) * 0.22;
+      if (!back || t.dist(qb) < 8) b.seek(x, depth, b.top * 0.85, TICK, 5);
+      else b.seek(qb.x + (t.x > qb.x ? 1.5 : -1.5), qb.z + 0.8, 4, TICK, 3);
+    } else { // nobody of his own: drop and help the nearest block
+      b.seek(b.ax, Math.max(qb.z + 2.5, this.losZ - 2.2), 3.5, TICK, 3);
+    }
+  }
+
+  private runBlock(b: Body): void {
+    const car = this.carrier;
+    const lead = b.slot === 'FB';
+    let t = b.mark;
+    if (!t || t.down || (t.eng && t.eng !== b) || t.free > 0 || (car && car !== this.qb && t.z < car.z - 2)) {
+      t = null;
+      let best = 1e9;
+      const hx = this.hole, hz = this.losZ + 2;
+      const fromZ = car && car !== this.qb ? Math.max(b.z, car.z) : b.z;
+      for (const d of this.def) {
+        if (d.down || d.eng || d.free > 0 || d.z < fromZ - 1.2) continue;
+        let claimed = 0;
+        for (const q of this.off) if (q !== b && q.mark === d) claimed++;
+        let score = d.dist(b) + claimed * 7;
+        if (lead) score = Math.hypot(d.x - hx, d.z - hz) + d.dist(b) * 0.3 + claimed * 7;
+        else if (b.slot.startsWith('WR')) score += d.slot.startsWith('CB') ? -4 : d.deep ? -1 : 3;
+        else score += Math.abs(d.x - hx) * 0.15 + (d.job === 'rush' && d.z - this.losZ < 2 ? -2 : 0);
+        if (score < best) { best = score; t = d; }
+      }
+      b.mark = t;
+    }
+    if (!t) { b.seek(b.x, Math.min(b.z + 4, 118), b.top * 0.7, TICK); return; }
+    // get between him and the hole
+    const gx = t.x + Math.sign(this.hole - t.x) * 0.45 + t.vx * 0.2, gz = t.z - 0.35 + t.vz * 0.2;
+    b.seek(gx, gz, b.top * 0.9, TICK);
+  }
+
+  /** After a catch or a scramble: find the chaser nearest the carrier and get in his way. */
+  private blockFor(b: Body, car: Body): void {
+    let t: Body | null = null, best = 1e9;
+    for (const d of this.def) {
+      if (d.down || d.eng || d.free > 0) continue;
+      const s = d.dist(b) + d.dist(car) * 0.4;
+      if (s < best) { best = s; t = d; }
+    }
+    b.mark = t;
+    if (!t || best > 22) { b.seek(car.x + (b.x - car.x) * 0.6, Math.min(car.z + 3, 118), b.top * 0.8, TICK); return; }
+    b.seek(t.x + (car.x - t.x) * 0.15, t.z + (car.z - t.z) * 0.15, b.top * 0.9, TICK);
+  }
+
+  private defence(b: Body): void {
+    const car = this.carrier;
+    if (this.mode === 'flight') {
+      const T = this.flightDur - this.flightT;
+      const dx = this.tx - b.x, dz = this.tz - b.z, d = Math.sqrt(dx * dx + dz * dz);
+      const near = b.job === 'zone' ? d < b.top * T + 5 : b.job === 'man' ? b.mark === this.target || d < 6 : false;
+      if (!this.away && near && this.flightT > b.react * (b.job === 'man' ? 0.9 : 1.1)) {
+        // a man defender trails his receiver's hip; a zone defender breaks on the ball itself
+        if (b.job === 'man' && this.target) b.seek(this.tx + (b.x - this.tx) * 0.12, this.tz + (b.z - this.tz) * 0.12, b.top, TICK);
+        else b.seek(this.tx, this.tz, b.top, TICK, 6);
+        return;
+      }
+      if (b.job === 'rush') { b.seek(this.qb.x, this.qb.z, b.top * 0.4, TICK, 2); return; }
+    }
+    if (car && car.off) {
+      // does he know yet that it is a run?
+      const seen = this.runSince >= 0 && this.elapsed - this.runSince > (this.thrown ? 0.5 : 1) * (b.job === 'rush' ? 0.1 : b.react + (b.job === 'zone' && b.deep ? 0.3 : 0.05));
+      if (seen && !(this.mode === 'held' && car === this.qb && this.isRun && this.handedAt < 0)) { this.chase(b, car); return; }
+    }
+    if (b.job === 'rush') { this.rush(b); return; }
+    if (b.bite > 0) { b.seek(this.qb.x, this.losZ + 2, b.top * 0.6, TICK); return; }
+    if (b.job === 'man') this.man(b);
+    else this.zone(b);
+  }
+
+  private rush(b: Body): void {
+    const t = this.carrier && this.carrier.off ? this.carrier : this.qb;
+    let tx = t.x, tz = t.z;
+    // go round the nearest blocker rather than through him
+    if (t.z < b.z - 1.5) for (const q of this.off) {
+      if (q.eng || q.down || q.free > 0 || q.z > b.z || q.z < t.z) continue;
+      const dx = q.x - b.x, dz = q.z - b.z;
+      if (dx * dx + dz * dz < 6) { tx = q.x + (b.x >= q.x ? 1.8 : -1.8); tz = q.z - 0.5; break; }
+    }
+    b.seek(tx, tz, b.top * (b.free > 0 ? 0.93 : 0.82), TICK);
+  }
+
+  private man(b: Body): void {
+    const r = b.mark;
+    if (!r) { b.drive(0, 0, TICK); return; }
+    if (r.job !== 'route' && r.job !== 'back') { // he stayed in to block: watch the quarterback
+      b.seek(r.x, this.losZ + 6, b.top * 0.6, TICK, 2);
+      return;
+    }
+    const i = this.off.indexOf(r);
+    const lag = Math.min(HIST - 1, Math.round(clamp(b.react - (b.r.man_cov - 75) * 0.004, 0.08, 0.6) * 60));
+    const at = (i * HIST + ((this.tick - Math.min(lag, this.tick - 1)) % HIST)) * 4;
+    const dt = Math.min(lag, this.tick) * TICK * 0.8;
+    const vx = this.hist[at + 2]!, vz = this.hist[at + 3]!;
+    const cushion = Math.max(0.5, 3.5 - this.elapsed * 1.6);
+    const gx = this.hist[at]! + vx * dt + (r.x < CENTRE ? 0.5 : -0.5), gz = this.hist[at + 1]! + vz * dt + cushion;
+    let wx = vx + (gx - b.x) * 3, wz = vz + (gz - b.z) * 3;
+    const w = Math.sqrt(wx * wx + wz * wz);
+    if (w > b.top) { wx *= b.top / w; wz *= b.top / w; }
+    b.drive(wx, wz, TICK);
+  }
+
+  private zone(b: Body): void {
+    let t: Body | null = null, best = 1e9;
+    for (const r of this.off) {
+      if (r.job !== 'route' || Math.abs(r.x - b.ax) > (b.deep ? 11 : 9)) continue;
+      if (b.deep ? r.z < b.az - 9 : Math.abs(r.z - b.az) > 7) continue;
+      const s = b.deep ? -r.z : r.dist(b);
+      if (s < best) { best = s; t = r; }
+    }
+    if (!t) { b.seek(b.ax, b.az, b.top * 0.7, TICK, 2.5); return; }
+    const i = this.off.indexOf(t);
+    const lag = Math.min(HIST - 1, Math.round(clamp(b.react - (b.r.zone_cov - 75) * 0.004, 0.08, 0.6) * 60), this.tick - 1);
+    const at = (i * HIST + ((this.tick - lag) % HIST)) * 4;
+    const x = this.hist[at]! + this.hist[at + 2]! * 0.3, z = this.hist[at + 1]! + this.hist[at + 3]! * 0.3;
+    if (b.deep) { // stay on top of the deepest man
+      const gz = Math.min(119, Math.max(b.az, z + 3.5));
+      b.seek(b.ax + (x - b.ax) * 0.7, gz, z > b.z - 5 ? b.top : b.top * 0.7, TICK, 3);
+    } else b.seek(b.ax + (x - b.ax) * 0.75, b.az + (z - b.az) * 0.6 + 0.8, b.top * 0.85, TICK, 4);
+  }
+
+  private chase(b: Body, car: Body): void {
+    const d = b.dist(car);
+    const lead = Math.min(1.6, d / b.top) * (this.thrown ? 0.9 : b.angle);
+    let tx = car.x + car.vx * lead, tz = car.z + car.vz * lead;
+    if (b.deep && !this.returning && d > 4 && (this.thrown || b.angle > 0.8)) tz = Math.min(119, Math.max(tz, car.z + 2)); // a sound last man stays on top
+    b.seek(clamp(tx, 0.5, WIDTH - 0.5), tz, b.top, TICK);
+  }
+
+  private escort(b: Body, car: Body): void {
+    const t = this.nearest(this.off, car.x, car.z);
+    if (t && b.dist(t) < 10) b.seek((t.x + car.x) / 2, (t.z + car.z) / 2, b.top * 0.85, TICK);
+    else b.seek(car.x + (b.x > car.x ? 3 : -3), car.z - 3, b.top * 0.85, TICK);
+  }
+
+  // ---------------------------------------------------------------- the man with the ball
+  private carry(b: Body, o: PlayInput): void {
+    // whose orders is he under?
+    const mine = !this.returning ? o : this.s.user === 'defence' ? this.cmd : autopilot(this);
+    if (this.move === 'slide' || this.move === 'dive') { b.vx *= 0.975; b.vz *= 0.975; return; }
+    const passer = b === this.qb && !this.isRun && !this.thrown && !this.returning && b.z <= this.losZ + 0.3;
+    const meshing = b === this.qb && this.isRun && this.handedAt < 0 && this.s.offPlay.concept !== 'QB Sneak';
+    if (meshing) { this.offence(b); b.turnTo(Math.PI * 0.85 * -this.side, TICK); return; }
+    this.protecting = mine.protect && !passer;
+    this.moves(b, mine);
+    const going = this.move as Move; // moves() may just have started one
+    if (this.moveT > 0 && (going === 'dive' || going === 'slide')) return;
+
+    let mx = mine.moveX, mz = mine.moveZ;
+    const l = Math.sqrt(mx * mx + mz * mz);
+    if (l > 1) { mx /= l; mz /= l; }
+    const top = b.top * (mine.sprint ? 1 : 0.8) * (this.protecting ? 0.93 : 1);
+    if (passer) {
+      if (l > 0.15) this.qbManual = true;
+      if (this.qbManual) b.drive(mx * top, mz * top, TICK);
+      else { // drop back and set
+        const under = b.az > this.losZ - 2.5;
+        b.seek(b.ax, under ? b.az - 5.5 : b.az - 1.2, 4.6, TICK, 2.5);
+      }
+      if (b.speed > 3.5 && b.vz > 1) b.turnTo(Math.atan2(b.vx, b.vz), TICK); else b.turnTo(0, TICK);
+      this.passing(b, mine);
+      return;
+    }
+    if (b === this.qb && !this.isRun) this.detail.rusher = b.p;
+    b.drive(mx * top, mz * top, TICK);
+    if (this.move === 'spin' && this.moveT > 0) b.heading += TICK * 14 * this.moveSide;
+    else if (b.speed > 0.5) b.turnTo(Math.atan2(b.vx, b.vz), TICK);
+  }
+
+  private moves(b: Body, o: PlayInput): void {
+    if (this.moveT > 0) return;
+    const agi = clamp(0.6 + (b.r.agility - 60) * 0.012, 0.5, 1.1);
+    if (o.slide) { this.slideZ = b.z; this.begin(b, 'slide', 0.35, 1); b.act('slide', 2); }
+    else if (o.dive) {
+      const h = b.heading, v = b.speed;
+      this.begin(b, 'dive', 0.3, 1); b.act('dive', 2);
+      const push = Math.max(v, 4) + 1;
+      b.vx = Math.sin(h) * push; b.vz = Math.cos(h) * push;
+    } else if (o.juke) {
+      this.moveSide = o.juke;
+      this.begin(b, 'juke', 0.35, 0.72);
+      // sideways to the way he is running
+      let px = Math.cos(b.heading), pz = -Math.sin(b.heading);
+      if (px * o.juke < 0) { px = -px; pz = -pz; }
+      const kick = 4.6 * agi * (0.4 + 0.6 * this.fresh);
+      b.vx += px * kick; b.vz += pz * kick;
+    } else if (o.spin) { this.moveSide = b.x < CENTRE ? 1 : -1; this.begin(b, 'spin', 0.45, 0.72); }
+    else if (o.stiffArm) { this.begin(b, 'stiff', 0.5, 0.93); b.act('block', 0.5); }
+    else if (o.truck) { this.begin(b, 'truck', 0.5, 0.9); b.act('hit', 0.5); }
+    else if (o.hurdle) { this.begin(b, 'hurdle', 0.45, 0.85); b.act('dive', 0.3); }
+  }
+
+  /** Every move costs speed and freshness, so doing them over and over stops working. */
+  private begin(b: Body, m: Move, t: number, keep: number): void {
+    this.move = m; this.moveT = t; b.vx *= keep; b.vz *= keep;
+    this.fresh = Math.max(0, this.fresh - 0.4);
+  }
+
+  private moveEnds(): void {
+    const b = this.carrier;
+    if (!b) { this.move = 'none'; return; }
+    if (this.move === 'slide') { this.down(b, 'tackled', this.slideZ); return; }
+    if (this.move === 'dive') { this.down(b, 'tackled', b.z + 0.4); return; }
+    this.move = 'none';
+  }
+
+  private down(b: Body, end: 'tackled' | 'out_of_bounds', z: number): void {
+    b.down = true;
+    this.end(end, z);
+  }
+
+  // ---------------------------------------------------------------- throwing
+  private passing(qb: Body, o: PlayInput): void {
+    if (this.windup >= 0) {
+      this.windup -= TICK;
+      if (this.windup < 0) this.release(qb);
+      return;
+    }
+    if (this.fakeT > 0) return;
+    if (o.pumpFake) {
+      this.fakeT = 0.4; qb.act('throw', 0.4);
+      for (const d of this.def) if (d.job === 'zone' && this.rng.chance(clamp((88 - d.r.awareness) * 0.02, 0.05, 0.6))) d.bite = 0.45;
+      return;
+    }
+    if (this.elapsed < 0.35) return;
+    if (o.throwAway) { this.away = true; this.throwIdx = -1; this.throwPow = 0.7; this.windup = 0.26; qb.act('throw', 0.6); return; }
+    if (o.throwTo !== null && o.throwTo >= 0 && o.throwTo < this.receiverBodies.length) {
+      this.throwIdx = o.throwTo; this.throwPow = clamp(o.throwPower, 0, 1); this.windup = 0.29 - 0.09 * this.throwPow; qb.act('throw', 0.6);
+    }
+  }
+
+  /** Where a man will be in t seconds if he keeps to his route. Written into this.pred. */
+  private predict(b: Body, t: number): void {
+    let x = b.x, z = b.z;
+    const speed = Math.max(b.speed, b.top * 0.75);
+    let left = speed * Math.max(0, t - (speed > b.speed ? 0.15 : 0)), wp = b.wp;
+    let dx = 0, dz = 0;
+    while (b.job === 'route' && wp < b.npath && left > 0) {
+      const ex = b.path[wp * 2]! - x, ez = b.path[wp * 2 + 1]! - z, d = Math.sqrt(ex * ex + ez * ez);
+      if (d > 0.01) { dx = ex / d; dz = ez / d; }
+      const s = Math.min(d, left);
+      x += dx * s; z += dz * s; left -= s;
+      if (s >= d - 1e-6) wp++; else break;
+    }
+    if (left > 0 && b.job === 'route' && !b.settle) {
+      if (!dx && !dz) { const v = b.speed || 1; dx = b.vx / v; dz = b.vz / v; }
+      x += dx * left; z += dz * left;
+    } else if (b.job !== 'route') { x = b.x + b.vx * t; z = b.z + b.vz * t; }
+    this.pred.x = clamp(x, 1, WIDTH - 1); this.pred.z = clamp(z, 1, 118.8);
+  }
+
+  private airSpeed(qb: Body, power: number): number { return 15.5 + (qb.r.throw_power - 70) * 0.12 + power * 9; }
+
+  private release(qb: Body): void {
+    const r = qb.r;
+    this.sx = qb.x; this.sz = qb.z; this.sy = 2.1;
+    let pressure = false;
+    for (const d of this.def) if (!d.down && !d.eng && d.dist(qb) < 2.2) pressure = true;
+    const speed = this.airSpeed(qb, this.throwPow);
+    if (this.away) {
+      const right = qb.x > CENTRE;
+      this.target = null;
+      this.tx = right ? WIDTH + 3 : -3; this.tz = Math.min(119, Math.max(this.losZ + 4, qb.z + 10)); this.ty = 0.2;
+    } else {
+      const t = this.receiverBodies[this.throwIdx]!;
+      this.target = t;
+      let T = t.dist(qb) / speed;
+      for (let i = 0; i < 4; i++) { this.predict(t, T); T = Math.hypot(this.pred.x - qb.x, this.pred.z - qb.z) / speed; }
+      let x = this.pred.x, z = this.pred.z;
+      const dist = Math.hypot(x - qb.x, z - qb.z);
+      const sigma = (0.3 + dist * 0.028 + Math.max(0, dist - 15) * 0.07) * clamp(1 + (78 - r.throw_acc) / 32, 0.6, 2.4)
+        * (pressure ? 1.7 : 1) * (1 + qb.speed * 0.07) * (this.throwPow > 0.8 ? 1.12 : 1);
+      x += this.rng.normal(0, sigma); z += this.rng.normal(0, sigma);
+      const reach = 40 + (r.throw_power - 60) * 0.7;
+      const d = Math.hypot(x - qb.x, z - qb.z);
+      if (d > reach) { x = qb.x + (x - qb.x) * reach / d; z = qb.z + (z - qb.z) * reach / d; }
+      this.tx = x; this.tz = z; this.ty = 1.3;
+      this.detail.receiver = t.p;
+      this.detail.airYards = Math.round(z - this.losZ);
+      const air = this.detail.airYards;
+      this.detail.depth = air < 0 ? 'screen' : air < 10 ? 'short' : air < 19 ? 'medium' : 'deep';
+    }
+    this.detail.passer = qb.p;
+    this.thrown = true;
+    this.mode = 'flight';
+    this.carrier = null;
+    this.flightT = 0;
+    this.flightDur = Math.max(0.15, Math.hypot(this.tx - this.sx, this.tz - this.sz) / speed);
+    this.arc = G * this.flightDur * this.flightDur / 8;
+    for (const b of this.all) b.moved = false;
+    this.reaching = false;
+    if (this.controlled === qb && this.target) this.controlled = this.target;
+  }
+
+  private toBall(b: Body): void {
+    const left = Math.max(0.05, this.flightDur - this.flightT);
+    const d = Math.hypot(this.tx - b.x, this.tz - b.z);
+    // keep running the route until the ball can be seen coming
+    if (this.flightT < 0.18 && b.wp < b.npath) { this.route(b); return; }
+    b.seek(this.tx, this.tz, Math.min(b.top, Math.max(3, d / left * 1.15)), TICK);
+    this.look(b);
+  }
+
+  private flight(): void {
+    this.flightT += TICK;
+    const f = Math.min(1, this.flightT / this.flightDur);
+    this.bx = this.sx + (this.tx - this.sx) * f;
+    this.bz = this.sz + (this.tz - this.sz) * f;
+    this.by = this.sy + (this.ty - this.sy) * f + 4 * this.arc * f * (1 - f);
+    // a low ball can be batted down or picked on the way: that is the price of throwing through people
+    if (!this.away && f < 0.82 && this.by < 3.0) {
+      for (const d of this.def) {
+        if (d.moved || d.down || Math.hypot(d.x - this.bx, d.z - this.bz) > (d.eng ? 0.45 : 0.7)) continue;
+        d.moved = true;
+        if (f * this.flightDur < 0.04) continue;
+        const u = this.rng.next();
+        if (!d.eng && u < 0.05) { this.pick(d); return; }
+        if (u < (d.eng ? 0.1 : 0.3)) {
+          d.act('catch', 0.5);
+          const t = this.target;
+          if (t && !t.down && Math.hypot(t.x - this.bx, t.z - this.bz) < 3) t.act('catch', 0.5);
+          this.incomplete(d); return;
+        }
+      }
+    }
+    if (!this.away && !this.reaching && (1 - f) * this.flightDur <= 0.3) this.reach();
+    if (f < 1) return;
+    this.arrive();
+  }
+
+  /** Whoever is going to be at the ball puts his hands up in time. */
+  private reach(): void {
+    this.reaching = true;
+    const t = this.target;
+    if (t && !t.down && Math.hypot(t.x - this.tx, t.z - this.tz) < 3) t.act('catch', 0.5);
+    const d = this.nearest(this.def, this.tx, this.tz);
+    if (d && !d.eng && Math.hypot(d.x - this.tx, d.z - this.tz) < 2) d.act('catch', 0.5);
+  }
+
+  private arrive(): void {
+    const t = this.target;
+    const x = this.tx, z = this.tz;
+    if (this.away || !t || x < 0.2 || x > WIDTH - 0.2 || z > 120 || z < 0) { this.incomplete(); return; }
+    const miss = Math.hypot(t.x - x, t.z - z);
+    let d: Body | null = null, dd = 1e9;
+    for (const q of this.def) {
+      if (q.down) continue;
+      const s = Math.hypot(q.x - x, q.z - z);
+      if (s < dd) { dd = s; d = q; }
+    }
+    const zip = this.throwPow;
+    const canCatch = !t.down && miss < 1.6;
+    if (d && dd < 1.7 && !d.eng) {
+      const cov = d.job === 'man' ? d.r.man_cov : d.r.zone_cov;
+      const swat = d === this.controlled && this.swatT > 0 ? 0.2 : 0;
+      const inFront = dd < miss + 0.25; // he is at least as close to the ball as the receiver
+      const u = this.rng.next();
+      const pick = (inFront ? 0.14 : 0.022) + (cov - 75) * 0.0025 + (miss > 1.6 ? 0.12 : 0) - swat;
+      if (dd < 1.25 && u < clamp(pick, 0.004, 0.45)) { this.pick(d); return; }
+      const breakUp = (inFront ? 0.55 : 0.34) + (cov - t.r.catch) * 0.007 - dd * 0.14 - zip * 0.06 + swat;
+      if (this.rng.chance(clamp(breakUp, 0.04, 0.75))) { if (d.anim !== 'catch' || d.animT <= 0) d.act('catch', 0.4); this.incomplete(d); return; }
+    }
+    if (!canCatch) { this.incomplete(); return; }
+    const contested = d && dd < 1.5 ? 0.09 : 0;
+    const p = 0.952 + (t.r.catch - 80) * 0.006 - Math.max(0, miss - 0.55) * 0.34 - zip * 0.05 - contested;
+    if (!this.rng.chance(clamp(p, 0.15, 0.98))) { this.incomplete(); return; }
+    // caught
+    this.mode = 'held';
+    this.carrier = t;
+    t.vx *= 0.58; t.vz *= 0.58;
+    this.fresh = 1;
+    if (this.s.user === 'offence') this.controlled = t;
+    this.runIsOn();
+  }
+
+  private incomplete(knocked: Body | null = null): void {
+    // the ball carries on from where it was, or comes off the defender's hand
+    this.bvx = knocked ? (this.bx - knocked.x) * 3 + this.rng.normal(0, 1.5) : (this.tx - this.sx) / this.flightDur * 0.3;
+    this.bvz = knocked ? (this.bz - knocked.z) * 3 + this.rng.normal(0, 1.5) : (this.tz - this.sz) / this.flightDur * 0.3;
+    this.bvy = knocked ? 2 : 0;
+    this.end('incomplete', this.losZ);
+  }
+
+  private pick(d: Body): void {
+    this.mode = 'held';
+    this.carrier = d;
+    this.returning = true;
+    this.turnover = 'interception';
+    this.turnAt = clamp(Math.round(d.z - 10), 1, 109);
+    this.detail.interceptor = d.p;
+    if (d.anim !== 'catch' || d.animT <= 0) d.act('catch', 0.35);
+    d.vx *= 0.5; d.vz *= 0.5;
+    this.fresh = 1;
+    this.flip(d);
+  }
+
+  private flip(carrier: Body): void {
+    for (const b of this.all) { if (b.eng) { b.eng = null; } b.mark = null; }
+    if (this.s.user === 'defence') this.controlled = carrier;
+    else if (this.s.user === 'offence') this.controlled = this.nearest(this.off, carrier.x, carrier.z);
+  }
+
+  private loose(): void {
+    this.flightT += TICK;
+    this.bx += this.bvx * TICK; this.bz += this.bvz * TICK;
+    this.bvx *= 0.96; this.bvz *= 0.96;
+    this.bvy -= G * TICK; this.by += this.bvy * TICK;
+    if (this.by < 0.2) { this.by = 0.2; this.bvy = Math.abs(this.bvy) * 0.45; }
+    if (this.bx < 0 || this.bx > WIDTH || this.bz < 0 || this.bz > 120) {
+      if (this.bz <= 10 || this.bz >= 110) {
+        this.turnover = 'fumble';
+        this.turnAt = this.bz >= 110 ? 100 : 0;
+        this.end('out_of_bounds', this.bz, true);
+      } else { this.turnover = null; this.end('out_of_bounds', this.bz); }
+      return;
+    }
+    if (this.flightT < 0.3) return;
+    let got: Body | null = null, best = this.flightT > 2 ? 1e9 : 0.9;
+    for (const b of this.all) {
+      if (b.down || b.eng) continue;
+      const d = Math.hypot(b.x - this.bx, b.z - this.bz) + this.rng.next() * 0.3;
+      if (d < best) { best = d; got = b; }
+    }
+    if (!got) return;
+    if (got.off) {
+      this.turnover = null;
+      this.carrier = got; this.mode = 'held';
+      this.down(got, 'tackled', got.z);
+      return;
+    }
+    this.turnover = 'fumble';
+    this.turnAt = clamp(Math.round(this.bz - 10), 0, 109);
+    this.detail.recoverer = got.p;
+    this.carrier = got; this.mode = 'held'; this.returning = true;
+    this.fresh = 1;
+    this.flip(got);
+    if (this.rng.chance(0.55)) this.down(got, 'tackled', this.bz);
+  }
+
+  // ---------------------------------------------------------------- blocking
+  private engage(): void {
+    if (this.returning || this.mode === 'loose') return;
+    for (const b of this.off) {
+      if (b.eng || b.down || b.busy > 0 || b.free > 0 || b === this.carrier || b === this.target || b === this.qb) continue;
+      if (b.job === 'back') continue;
+      if (b.job === 'route' && !(this.carrier && this.carrier !== this.qb)) continue;
+      let t: Body | null = null, best = b.radius + (!this.isRun && this.runSince < 0 ? 1.0 : 0.82); // a pass blocker gets his hands out
+      for (const d of this.def) {
+        if (d.eng || d.down || d.free > 0 || d === this.carrier) continue;
+        const q = d.dist(b);
+        if (q < best) { best = q; t = d; }
+      }
+      if (!t) continue;
+      b.eng = t; t.eng = b; b.engTime = t.engTime = 0;
+      b.anim = t.anim = 'block';
+    }
+  }
+
+  private blocks(): void {
+    const car = this.carrier;
+    for (const b of this.off) {
+      const d = b.eng;
+      if (!d) continue;
+      b.engTime += TICK;
+      if (car && !car.off) { b.eng = d.eng = null; continue; }
+      const passPro = !this.isRun && this.runSince < 0;
+      const br = b.r, dr = d.r;
+      const skill = passPro ? br.pass_block : br.run_block;
+      const hold = Math.max(skill, 50) * 0.75 + br.strength * 0.25;
+      const fight = Math.max(dr.block_shed, 52) * 0.75 + dr.strength * 0.15 + dr.speed * 0.1;
+      const edge = clamp(fight - hold, -18, 22);
+      let help = 1;
+      for (const q of this.off) if (q !== b && !q.eng && !q.down && q.mark === null && q.job === 'block' && q.dist(d) < 1.8) help = 0.55;
+      let hazard = (passPro ? 0.038 : 0.27) * Math.exp(edge / (passPro ? 55 : 28)) * help;
+      const toCar = car ? d.dist(car) : 99;
+      if (!passPro && toCar < 3.2) hazard *= 3;
+      if (b.engTime > 0.45 && this.rng.chance(hazard * TICK)) { this.shed(b, d); continue; }
+      if (!passPro && car && car !== this.qb && car.z > d.z + 2.5) { this.shed(b, d); continue; }
+
+      // who is driving whom
+      let ux: number, uz: number, v: number;
+      const wob = Math.sin(this.elapsed * 5 + d.ax * 3);
+      if (passPro) {
+        ux = this.qb.x - d.x; uz = this.qb.z - d.z;
+        v = clamp(0.55 + edge * 0.012, 0.15, 1.2);
+      } else {
+        ux = (d.x >= this.hole ? 1 : -1) * 0.8; uz = 0.65;
+        v = clamp(0.2 - edge * 0.014, -0.5, 1.4);
+      }
+      const l = Math.sqrt(ux * ux + uz * uz) || 1;
+      ux /= l; uz /= l;
+      const vx = ux * v - uz * wob * 0.35, vz = uz * v + ux * wob * 0.35;
+      // hold them chest to chest
+      const gx = d.x - b.x, gz = d.z - b.z, g = Math.sqrt(gx * gx + gz * gz) || 1;
+      const pull = (g - (b.radius + d.radius)) * 4;
+      b.vx = vx + gx / g * pull; b.vz = vz + gz / g * pull;
+      d.vx = vx - gx / g * pull; d.vz = vz - gz / g * pull;
+      b.face(d.x, d.z, TICK); d.face(b.x, b.z, TICK);
+      b.anim = d.anim = 'block';
+      // an arm out as the runner goes by
+      if (car && toCar < 1.05 && d.tackleCd <= 0) this.attempt(d, car, -0.62);
+      if (this.over()) return;
+    }
+  }
+
+  private shed(b: Body, d: Body): void {
+    b.eng = d.eng = null;
+    b.mark = null;
+    d.free = 1.4; b.free = 1.1; b.busy = 0.55;
+    const t = this.carrier ?? this.qb;
+    const dx = t.x - d.x, dz = t.z - d.z, l = Math.sqrt(dx * dx + dz * dz) || 1;
+    d.vx = dx / l * 3; d.vz = dz / l * 3;
+    b.anim = 'idle'; d.anim = 'jog';
+  }
+
+  // ---------------------------------------------------------------- bodies, lines, tackles
+  private separate(): void {
+    const all = this.all;
+    for (let i = 0; i < 22; i++) {
+      const a = all[i]!;
+      for (let j = i + 1; j < 22; j++) {
+        const b = all[j]!;
+        const dx = b.x - a.x, dz = b.z - a.z, q = dx * dx + dz * dz;
+        const min = (a.radius + b.radius) * (a.down || b.down ? 0.5 : 1);
+        if (q >= min * min) continue;
+        const d = Math.sqrt(q), nx = d > 1e-4 ? dx / d : 1, nz = d > 1e-4 ? dz / d : 0;
+        const wa = b.mass / (a.mass + b.mass), wb = 1 - wa, push = (min - d) * 0.8;
+        a.x -= nx * push * wa; a.z -= nz * push * wa; b.x += nx * push * wb; b.z += nz * push * wb;
+        const close = (a.vx - b.vx) * nx + (a.vz - b.vz) * nz;
+        if (close > 0 && a.eng !== b) { a.vx -= nx * close * wa * 0.6; a.vz -= nz * close * wa * 0.6; b.vx += nx * close * wb * 0.6; b.vz += nz * close * wb * 0.6; }
+      }
+    }
+  }
+
+  private lines(): void {
+    const c = this.carrier;
+    if (!c) return;
+    const goal = c.off ? c.z >= 110 : c.z <= 10;
+    const out = c.x < 0.25 || c.x > WIDTH - 0.25;
+    if (goal && !out) { c.act('celebrate', 9); this.end('tackled', c.z); return; }
+    if (out) { c.x = clamp(c.x, 0, WIDTH); this.end('out_of_bounds', this.move === 'slide' ? this.slideZ : c.z); return; }
+    if (c.z > 119.8 || c.z < 0.2) this.end('out_of_bounds', c.z);
+  }
+
+  private tackles(): void {
+    const c = this.carrier;
+    if (!c || this.mode !== 'held' || this.move === 'slide') return;
+    for (const d of c.off ? this.def : this.off) {
+      if (d.down || d.busy > 0 || d.tackleCd > 0 || d.eng) continue;
+      const q = d.dist(c);
+      if (d.animT <= 0 && q < 4 && Math.hypot(c.x + (c.vx - d.vx) * 0.3 - d.x, c.z + (c.vz - d.vz) * 0.3 - d.z) < c.radius + d.radius + 0.3) d.act('tackle', 0.6);
+      if (q < c.radius + d.radius + 0.38) this.attempt(d, c, 0);
+      else if (q < 2.1) { // he is getting away: leave the feet
+        const sep = ((c.vx - d.vx) * (c.x - d.x) + (c.vz - d.vz) * (c.z - d.z)) / q;
+        if (sep > 0.8) {
+          d.vx += (c.x - d.x) / q * 2.5; d.vz += (c.z - d.z) / q * 2.5;
+          d.act('dive', 0.5);
+          this.attempt(d, c, -0.36, true);
+          if (this.carrier === c && !this.over()) { d.busy = 1.3; d.down = false; }
+        }
+      }
+      if (this.over() || this.carrier !== c) return;
+    }
+  }
+
+  private attempt(d: Body, c: Body, bonus: number, diving = false): void {
+    if (this.move === 'slide' && this.moveT > 0) return;
+    d.tackleCd = 1.0;
+    const tackle = Math.max(d.r.tackle, 52);
+    let p = 0.8 + bonus + (tackle - 74) * 0.007 - (c.r.break_tackle - 68) * 0.0035 - (c.r.strength - d.r.strength) * 0.0008;
+    // is the tackler in front of him?
+    const v = c.speed, ahead = v > 1 ? ((d.x - c.x) * c.vx + (d.z - c.z) * c.vz) / (v * (d.dist(c) || 1)) : 0;
+    if (this.move !== 'none' && this.moveT > 0) {
+      const f = 0.25 + 0.75 * Math.min(1, this.fresh + 0.4);
+      const str = clamp(c.r.strength / 65, 0.6, 1.35), agi = clamp(c.r.agility / 80, 0.55, 1.2);
+      if (this.move === 'juke') p -= 0.3 * f * agi;
+      else if (this.move === 'spin') p -= 0.27 * f * agi;
+      else if (this.move === 'stiff') p -= (Math.abs(ahead) < 0.8 ? 0.3 : 0.12) * f * str;
+      else if (this.move === 'truck') p -= ahead > 0.3 ? 0.3 * f * str : 0;
+      else if (this.move === 'hurdle') p += diving ? -0.55 * f : 0.08;
+    }
+    if (c === this.qb && !this.isRun && !this.thrown && c.z <= this.losZ) p += 0.1;
+    // wrapping up a man at speed with grass around him is harder than in the pile
+    const loose = !this.thrown && c.off && c.z > this.losZ + 4 && v > 4.5 && this.alone(d, c);
+    if (loose) p -= d.deep ? 0.52 : 0.42; // one on one with grass around: this is where long gains come from
+    if (!this.rng.chance(clamp(p, 0.04, 0.97))) {
+      if (bonus > -0.5) { d.busy = 0.9; d.act('fall', 0.6); if (this.move === 'none') c.act('hit', 0.4); const keep = loose ? 0.98 : 0.74; c.vx *= keep; c.vz *= keep; }
+      return;
+    }
+    d.down = true; d.act('tackle', 9);
+    if (!this.detail.tackler) this.detail.tackler = d.p;
+    let fum = 0.011 * clamp(1 + (75 - c.r.carry) / 30, 0.45, 2.6);
+    if (this.move === 'truck' || this.move === 'hurdle' || this.move === 'spin') fum *= 1.8;
+    if (this.protecting) fum *= 0.35;
+    if (c === this.qb && !this.isRun && !this.thrown && c.z <= this.losZ) fum *= 3;
+    if (!this.returning && this.rng.chance(fum)) { this.fumble(c, d); return; }
+    // he falls forward with whatever he had
+    const forward = c.off ? Math.max(0, c.vz) : Math.max(0, -c.vz);
+    const fall = forward * (this.move === 'truck' ? 0.2 : 0.1) - (ahead > 0.6 && d.mass >= c.mass ? 0.2 : 0);
+    const z = c.z + (c.off ? fall : -fall);
+    c.act('fall', 9);
+    this.down(c, 'tackled', z);
+  }
+
+  /** Is this tackler the only one there? */
+  private alone(d: Body, c: Body): boolean {
+    for (const q of this.def) if (q !== d && !q.down && !q.eng && q.busy <= 0 && q.dist(c) < 4) return false;
+    return true;
+  }
+
+  private fumble(c: Body, d: Body): void {
+    this.detail.fumbler = c.p;
+    this.mode = 'loose';
+    this.carrier = null;
+    c.act('fall', 9); c.busy = 1.2;
+    this.moveT = 0; this.move = 'none';
+    d.busy = 0.8; d.down = false;
+    this.bx = c.x; this.bz = c.z; this.by = 1;
+    this.bvx = this.rng.normal(c.vx * 0.5, 2.5); this.bvz = this.rng.normal(c.vz * 0.3, 2.5); this.bvy = 2;
+    this.flightT = 0;
+  }
+
+  // ---------------------------------------------------------------- the whistle
+  private end(end: 'tackled' | 'out_of_bounds' | 'incomplete', z: number, outOfEndZone = false): void {
+    if (this.view.phase === 'dead') return;
+    const on = this.s.state.ballOn;
+    const spot = z - 10;
+    const scrimmageYards = spot >= 100 ? 100 - on : spot <= 0 ? -on : clamp(Math.round(z - this.losZ), 1 - on, 99 - on);
+    const behind = !this.isRun && !this.thrown && (this.turnover === 'fumble' ? this.detail.fumbler === this.qb.p && this.turnAt <= on
+      : this.carrier === this.qb && z <= this.losZ + 0.001);
+    const type: PlayOutcome['type'] = this.thrown ? 'pass' : behind ? 'sack' : 'run';
+    const d = this.detail;
+    const o: PlayOutcome = { type, end: end === 'incomplete' ? 'incomplete' : end, duration: Math.max(1, Math.round(this.elapsed)), yards: 0 };
+    if (this.turnover) {
+      const t: Turnover = { type: this.turnover, at: this.turnAt };
+      if (outOfEndZone) t.outOfEndZone = true;
+      else {
+        // yards back toward the offence's goal; 100 - at + returnYards is where the new team ends up
+        const final = spot <= 0 ? 0 : clamp(Math.round(spot), 1, 99);
+        t.returnYards = this.turnAt - (spot >= 100 ? 100 : final);
+        d.returnYards = t.returnYards;
+      }
+      o.turnover = t;
+      o.yards = this.turnover === 'interception' ? 0 : clamp(this.turnAt - on, -on, 100 - on);
+      o.end = 'tackled';
+    } else if (end !== 'incomplete') o.yards = scrimmageYards;
+    if (type === 'sack') { d.sacker = d.tackler; delete d.rusher; delete d.passer; delete d.receiver; d.passer = this.qb.p; }
+    else if (type === 'run') {
+      d.concept = this.isRun ? this.s.offPlay.concept : 'Scramble';
+      if (!d.rusher) d.rusher = this.qb.p;
+    } else delete d.rusher;
+    this.result = { outcome: o, detail: d };
+    this.view.phase = 'dead';
+    for (const b of this.all) b.eng = null;
+    this.publish();
+  }
+
+  private settleDown(): void {
+    if (this.deadFor > 3) return;
+    this.deadFor += TICK;
+    if (this.mode === 'flight' && this.result?.outcome.end === 'incomplete') { // let the dead ball fall
+      this.bvy -= G * TICK;
+      this.bx += this.bvx * TICK; this.bz += this.bvz * TICK; this.by = Math.max(0.15, this.by + this.bvy * TICK);
+      if (this.by <= 0.15) { this.bvx *= 0.9; this.bvz *= 0.9; this.bvy = 0; }
+    }
+    for (const b of this.all) {
+      b.vx *= 0.94; b.vz *= 0.94;
+      b.x = clamp(b.x + b.vx * TICK, 0, WIDTH); b.z = clamp(b.z + b.vz * TICK, 0, 120);
+      if (b.animT > 0) b.animT -= TICK;
+    }
+    this.separate();
+    this.publish();
+  }
+
+  // ---------------------------------------------------------------- what the screen sees
+  private openness(r: Body): number {
+    const qb = this.qb;
+    const t = 0.2 + r.dist(qb) / 22;
+    this.predict(r, t);
+    const x = this.pred.x, z = this.pred.z, lx = x - qb.x, lz = z - qb.z, len = lx * lx + lz * lz || 1;
+    let min = 9, lane = 1;
+    for (const d of this.def) {
+      if (d.down) continue;
+      const k = Math.min(t, 0.4);
+      // a long throw gives him time to close what looks like room now
+      const m = Math.hypot(d.x + d.vx * k - x, d.z + d.vz * k - z) - Math.max(0, t - 0.55) * 3;
+      if (m < min) min = m;
+      const f = ((d.x - qb.x) * lx + (d.z - qb.z) * lz) / len;
+      if (f > 0.15 && f < 0.75 && !d.eng && Math.hypot(d.x - qb.x - lx * f, d.z - qb.z - lz * f) < 0.9) lane = 0.6;
+    }
+    return clamp((min - 0.4) / 3, 0, 1) * lane;
+  }
+
+  private publish(): void {
+    const v = this.view;
+    for (const b of this.all) {
+      const s = b.speed, p = b.view;
+      p.x = b.x; p.z = b.z; p.heading = b.heading; p.speed = s;
+      if (v.phase === 'presnap') { p.anim = b === this.qb || !(b.off ? OL_SLOTS.has(b.slot) : b.slot.startsWith('D')) ? 'idle' : 'stance'; continue; }
+      if (b.animT > 0) p.anim = b.anim;
+      else if (b.down) p.anim = 'fall';
+      else if (b.eng) p.anim = 'block';
+      else if (b.busy > 0 && b.anim === 'fall') p.anim = 'fall';
+      else if (s < (p.anim === 'idle' ? 0.45 : 0.25)) p.anim = 'idle';
+      else if (b.vx * Math.sin(b.heading) + b.vz * Math.cos(b.heading) < -0.5 && s < 5.7) p.anim = 'backpedal';
+      else { // a little give at each change of gait, so it does not flicker
+        const walk = p.anim === 'walk' ? 2.7 : 2.2, jog = p.anim === 'jog' ? 6.3 : p.anim === 'sprint' ? 5.6 : 6;
+        p.anim = s < walk ? 'walk' : s < jog ? 'jog' : 'sprint';
+      }
+    }
+    const ball = v.ball, c = this.carrier;
+    if (v.phase === 'presnap') { ball.x = this.center.x; ball.y = 0.2; ball.z = this.losZ; ball.heldBy = undefined; }
+    else if (c && this.mode === 'held') { ball.x = c.x; ball.z = c.z; ball.y = c.down ? 0.3 : 1.1; ball.heldBy = c.p.id; }
+    else { ball.x = this.bx; ball.y = this.by; ball.z = this.bz; ball.heldBy = undefined; }
+    v.carrier = c ? c.p.id : null;
+    v.controlled = this.controlled ? this.controlled.p.id : null;
+    v.elapsed = this.elapsed;
+    const open = v.phase !== 'dead' && !this.isRun && !this.thrown && c === this.qb && this.qb.z <= this.losZ + 0.3;
+    if (!open) { v.receivers.length = 0; return; }
+    for (let i = 0; i < this.receiverBodies.length; i++) {
+      const b = this.receiverBodies[i]!, t = this.targets[i]!;
+      t.x = b.x; t.z = b.z;
+      if (v.phase === 'presnap') t.open = 1;
+      else if (this.tick % 6 === i) t.open = this.openness(b);
+      v.receivers[i] = t;
+    }
+  }
+}
