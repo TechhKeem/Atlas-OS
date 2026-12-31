@@ -1,6 +1,6 @@
 ---
 name: fk-script
-description: Write a video script for Hakeem (Finance Keem) to read on camera, in his voice, built on the hooks and structures that performed best, in his list format of 5 hooks, body and 3 calls to action. Use whenever he asks for a script, hooks, a reel idea written out, or a rewrite of a script.
+description: Write a video script for Hakeem (Finance Keem) to read on camera, in his voice, built on the hooks and structures that performed best, in his list format of 5 hooks, body and 3 calls to action. Use whenever he asks for a script, a talking script or Yap, hooks, a reel idea written out, or a rewrite of a script.
 ---
 
 # Scripts, in Hakeem's voice
@@ -32,6 +32,12 @@ CTA3: ...
 - **3 calls to action, worded differently, asking for the same one thing:** Comment PLAN (retirement, federal, private pension) or Comment
   LIFE (mothers). He records one. A series episode ends on "Follow for part N", so its 3 are three ways to say that.
 - Nothing else inside the script. Put shot ideas or facts to check after it.
+
+## A "talking script" or "Yap" (Hakeem, 2026-12-31)
+
+**When he asks for a talking script, or says Yap, read [`references/yap.md`](references/yap.md) and follow it.** Seven beats: hook, rehook, the no,
+the answer with a name, walk it through, the careful turn and the line, CTA. 160 to 210 words. Same list format as above. Its beats and
+length replace step 5 below; every other rule on this page still holds, and this week's winning hooks still go in first when one fits.
 
 ## How to write it
 

@@ -70,6 +70,9 @@ how to end), ask up to 4 short questions before building; otherwise just build.
 
 ## Hakeem's notes (append new standing instructions here, dated)
 
+- **2026-12-31:** a recording made from a **Yap** script (`fk-script/references/yap.md`): put its on screen title up from
+  frame 0, keep its beats in order, and give "the no", the name of the idea and the last line before the CTA the
+  strongest captions (punch words). All other defaults here stay.
 
 - **2026-12-10 (standard):** bold brand title on the black-and-white cover (charcoal box, Outfit 800, sage keyword);
   cuts <= 0.2 s before/after the words (speech energy, not whisper ends); bank-built talking heads get graphics and
